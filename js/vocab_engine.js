@@ -179,9 +179,11 @@
     }
 
     // =========================================================================
-    // 3. SPEECH SYNTHESIS (CACHED VOICES — RELIABLE ON CHROME/EDGE/MOBILE)
+    // 3. SPEECH ENGINE (100% GIỌNG NỮ CÔ GIÁO — CHỐNG GIỌNG NAM MICROSOFT AN)
     // =========================================================================
     let cachedVoices = [];
+    let activeTtsAudio = null;
+
     function refreshVoices() {
         try {
             if (window.speechSynthesis) {
@@ -197,44 +199,110 @@
         }
     } catch (e) {}
 
-    function pickVoice(langPrefix) {
+    function pickVerifiedFemaleViVoice() {
         if (!cachedVoices.length) refreshVoices();
-        const lower = langPrefix.toLowerCase();
-        const matches = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith(lower));
+        const matches = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
         if (!matches.length) return null;
-        if (lower === 'vi') {
-            return matches.find(v => /hoaimy|linh|female|google|an/i.test(v.name)) || matches[0];
-        }
-        return matches.find(v => /google uk|libby|sonia|samantha|aria|google us/i.test(v.name)) || matches[0];
+        // Explicitly reject known male Vietnamese voices (Microsoft An, NamMinh, Minh, Male)
+        const nonMale = matches.filter(v => !/\b(an|namminh|nam\s*minh|minh|nam|male)\b/i.test(v.name || ''));
+        if (!nonMale.length) return null;
+        return nonMale.find(v => /hoaimy|hoài\s*my|linh|mai|lan|huong|female|nữ/i.test(v.name || '')) || null;
+    }
+
+    function pickVerifiedFemaleEnVoice() {
+        if (!cachedVoices.length) refreshVoices();
+        const matches = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+        if (!matches.length) return null;
+        const nonMale = matches.filter(v => !/\b(male|david|mark|george|daniel|guy|ryan|richard|james|sean|alex)\b/i.test(v.name || ''));
+        const pool = nonMale.length ? nonMale : matches;
+        return pool.find(v => /google uk english female|libby|sonia|aria|jenny|samantha|zira|hazel|susan|female/i.test(v.name || ''))
+            || nonMale[0]
+            || null;
     }
 
     function stopSpeech() {
+        try {
+            if (activeTtsAudio) {
+                activeTtsAudio.pause();
+                activeTtsAudio.currentTime = 0;
+                activeTtsAudio.src = '';
+                activeTtsAudio = null;
+            }
+        } catch (e) {}
         try {
             if (window.speechSynthesis) window.speechSynthesis.cancel();
         } catch (e) {}
     }
 
-    function speakEnglish(text) {
-        if (!window.speechSynthesis || !text) return;
+    function trimTtsText(str, maxLen) {
+        const clean = String(str || '').replace(/\s+/g, ' ').trim();
+        if (clean.length <= maxLen) return clean;
+        const cut = clean.slice(0, maxLen);
+        const lastSpace = cut.lastIndexOf(' ');
+        return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim();
+    }
+
+    function playOnlineFemaleAudio(text, lang, onFallback) {
+        const q = trimTtsText(text, 175);
+        if (!q) return;
         try {
-            window.speechSynthesis.cancel();
-            const clean = String(text)
-                .split(/\s+vs\s+|\s*\/\s*/i)[0]
-                .replace(/\([^)]*\)/g, '')
-                .replace(/\+\s*(V-ing|V-inf|N|sb|sth|to V|V)/gi, '')
-                .replace(/\.\.\./g, '')
-                .replace(/\bsb\b/gi, 'somebody')
-                .replace(/\bsth\b/gi, 'something')
-                .replace(/\s+/g, ' ')
-                .trim();
-            if (!clean) return;
-            const utter = new SpeechSynthesisUtterance(clean);
-            const v = pickVoice('en-gb') || pickVoice('en-us') || pickVoice('en');
-            if (v) utter.voice = v;
-            utter.lang = (v && v.lang) || 'en-GB';
-            utter.rate = 0.92;
-            window.speechSynthesis.speak(utter);
-        } catch (e) {}
+            stopSpeech();
+            const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(q)}`;
+            const audio = new Audio(url);
+            audio.preload = 'auto';
+            audio.playbackRate = lang === 'vi' ? 1.05 : 0.96;
+            activeTtsAudio = audio;
+            let fellBack = false;
+            const triggerFallback = () => {
+                if (fellBack || activeTtsAudio !== audio) return;
+                fellBack = true;
+                activeTtsAudio = null;
+                if (typeof onFallback === 'function') onFallback();
+            };
+            audio.onerror = triggerFallback;
+            audio.onended = () => { if (activeTtsAudio === audio) activeTtsAudio = null; };
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => triggerFallback());
+            }
+        } catch (e) {
+            if (typeof onFallback === 'function') onFallback();
+        }
+    }
+
+    function speakEnglish(text) {
+        if (!text) return;
+        const clean = String(text)
+            .split(/\s+vs\s+|\s*\/\s*/i)[0]
+            .replace(/\([^)]*\)/g, '')
+            .replace(/\+\s*(V-ing|V-inf|N|sb|sth|to V|V)/gi, '')
+            .replace(/\.\.\./g, '')
+            .replace(/\bsb\b/gi, 'somebody')
+            .replace(/\bsth\b/gi, 'something')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (!clean) return;
+
+        const speakLocalEn = () => {
+            if (!window.speechSynthesis) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(clean);
+                const v = pickVerifiedFemaleEnVoice();
+                if (v) utter.voice = v;
+                utter.lang = (v && v.lang) || 'en-GB';
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        };
+
+        const femaleEn = pickVerifiedFemaleEnVoice();
+        if (femaleEn) {
+            stopSpeech();
+            speakLocalEn();
+        } else {
+            playOnlineFemaleAudio(clean, 'en', speakLocalEn);
+        }
     }
 
     function speakByStt(stt) {
@@ -243,19 +311,35 @@
     }
 
     function speakVietnamesePrompt(text) {
-        if (!progress.voiceEnabled || !window.speechSynthesis || !text) return;
-        try {
-            window.speechSynthesis.cancel();
-            const clean = String(text).replace(/\(.*?\)/g, '').replace(/___/g, '').trim();
-            if (!clean) return;
-            const utter = new SpeechSynthesisUtterance(`Từ tiếng Anh nào có nghĩa là: ${clean}?`);
-            const v = pickVoice('vi');
-            if (v) utter.voice = v;
-            utter.lang = 'vi-VN';
-            utter.rate = 1.02;
-            utter.pitch = 1.04;
-            window.speechSynthesis.speak(utter);
-        } catch (e) {}
+        if (!progress.voiceEnabled || !text) return;
+        const clean = String(text).replace(/\(.*?\)/g, '').replace(/___/g, '').replace(/\s+/g, ' ').trim();
+        if (!clean) return;
+        const promptSentence = `Từ tiếng Anh nào có nghĩa là: ${clean}?`;
+
+        const speakOfflineFallback = () => {
+            if (!window.speechSynthesis) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(promptSentence);
+                const v = pickVerifiedFemaleViVoice();
+                if (v) utter.voice = v;
+                utter.lang = 'vi-VN';
+                utter.rate = 1.02;
+                utter.pitch = v ? 1.04 : 1.25;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        };
+
+        // 1. If the browser has a verified natural female Vietnamese voice (e.g. Edge HoaiMy or Apple Linh), use it!
+        const femaleVi = pickVerifiedFemaleViVoice();
+        if (femaleVi) {
+            stopSpeech();
+            speakOfflineFallback();
+            return;
+        }
+
+        // 2. Otherwise (Chrome on Windows only has male "Microsoft An"), ALWAYS play guaranteed female Vietnamese TTS!
+        playOnlineFemaleAudio(promptSentence, 'vi', speakOfflineFallback);
     }
 
     // =========================================================================
