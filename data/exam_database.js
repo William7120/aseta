@@ -2395,7 +2395,7 @@ window.INITIAL_EXAMS = [
               "tri thức",
               "tự do dịch chuyển"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c1_2",
@@ -2407,7 +2407,7 @@ window.INITIAL_EXAMS = [
               "tài chính",
               "tăng nhanh"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c1_3",
@@ -2416,7 +2416,7 @@ window.INITIAL_EXAMS = [
               "tổ chức kinh tế toàn cầu",
               "hình thành và phát triển"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c1_4",
@@ -2425,7 +2425,7 @@ window.INITIAL_EXAMS = [
               "công ty đa quốc gia",
               "vai trò quan trọng"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c1_5",
@@ -2435,7 +2435,7 @@ window.INITIAL_EXAMS = [
               "sản xuất, kinh doanh",
               "rộng rãi"
             ],
-            "points": 2.0
+            "points": 2
           }
         ],
         "full_answer": "- Các dòng hàng hóa, dịch vụ, vốn, lao động và tri thức ngày càng được tự do dịch chuyển.\n- Các giao dịch quốc tế về thương mại, đầu tư và tài chính tăng nhanh.\n- Hình thành và phát triển các tổ chức kinh tế toàn cầu.\n- Các công ty đa quốc gia có vai trò quan trọng.\n- Các tiêu chuẩn toàn cầu được áp dụng ngày càng rộng rãi trong quá trình sản xuất, kinh doanh.",
@@ -2626,7 +2626,7 @@ window.INITIAL_EXAMS = [
               "nhiều thành viên",
               "tiếp tục mở rộng"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c3_2",
@@ -2637,7 +2637,7 @@ window.INITIAL_EXAMS = [
               "EEC",
               "6 quốc gia"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c3_3",
@@ -2648,7 +2648,7 @@ window.INITIAL_EXAMS = [
               "EC",
               "tiền thân"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c3_4",
@@ -2660,7 +2660,7 @@ window.INITIAL_EXAMS = [
               "Liên minh châu Âu",
               "EU"
             ],
-            "points": 2.0
+            "points": 2
           },
           {
             "id": "c3_5",
@@ -2673,7 +2673,7 @@ window.INITIAL_EXAMS = [
               "17,8%",
               "GDP toàn cầu"
             ],
-            "points": 2.0
+            "points": 2
           }
         ],
         "full_answer": "- EU là tổ chức khu vực có nhiều thành viên, diện tích và dân số lớn, đồng thời tiếp tục mở rộng.\n+ Năm 1957: Thành lập Cộng đồng Kinh tế châu Âu (EEC) với 6 quốc gia thành viên.\n+ Năm 1967: Hợp nhất các cộng đồng châu Âu thành Cộng đồng châu Âu (EC) – tiền thân của EU.\n+ Ngày 1/11/1993: Hiệp ước Ma-xtrích có hiệu lực, đánh dấu sự ra đời chính thức của Liên minh châu Âu (EU).\n+ Hiện nay: EU không ngừng mở rộng về số thành viên, diện tích, dân số và quy mô kinh tế. Năm 2021, EU có 27 quốc gia thành viên, chiếm khoảng 5,7% dân số và 17,8% GDP toàn cầu.",
@@ -2966,7 +2966,7 @@ window.INITIAL_EXAMS = [
               "mía",
               "cây ăn quả"
             ],
-            "points": 4.0
+            "points": 4
           },
           {
             "id": "c6_2",
@@ -2979,7 +2979,7 @@ window.INITIAL_EXAMS = [
               "A-ma-dôn",
               "ẩm ướt"
             ],
-            "points": 3.0
+            "points": 3
           },
           {
             "id": "c6_3",
@@ -2990,7 +2990,7 @@ window.INITIAL_EXAMS = [
               "bão nhiệt đới",
               "lũ lụt"
             ],
-            "points": 3.0
+            "points": 3
           }
         ],
         "full_answer": "- Thuận lợi:\nPhát triển nông nghiệp, đặc biệt là cây công nghiệp nhiệt đới (cao su, cà phê, mía,...) và cây ăn quả nhiệt đới (chuối, dứa, xoài,...).\n- Khó khăn:\n+ Một số nơi có khí hậu khắc nghiệt như hoang mạc A-ta-ca-ma rất khô hạn, phía tây đồng bằng A-ma-dôn quá ẩm ướt.\n+ Vùng biển Ca-ri-bê và dải đất Trung Mỹ thường xuyên chịu ảnh hưởng của bão nhiệt đới, lũ lụt.",
@@ -7925,1670 +7925,3187 @@ window.INITIAL_EXAMS = [
     ]
   },
   {
-    "id": "ta-vocab-unit1-2-3",
-    "title": "Tiếng Anh 11 - Khảo Sát Từ Vựng Trắc Nghiệm Unit 1, 2, 3",
+    "id": "ta-gs11-unit3-vocab",
+    "title": "Tiếng Anh 11 — Khảo Sát Trọn Bộ 48 Từ Vựng Unit 3: Cities of the Future",
     "subject": "Tiếng Anh",
     "grade": "11",
-    "duration": 25,
-    "description": "30 câu trắc nghiệm kiểm tra vốn từ vựng trọng tâm chủ đề Sức khỏe, Đô thị tương lai và Xã hội.",
-    "author": "English Department",
+    "duration": 35,
+    "description": "Trọn bộ 48 từ vựng Unit 3 (3A Cốt lõi, 3B Collocations & Phrasal Verbs, 3C Nhóm từ dễ nhầm) chuẩn đề cương mới Global Success 11. Có IPA, Word Form, Collocation & Ví dụ chi tiết.",
+    "author": "Global Success 11 — Tổng Hợp Từ Vựng Chính Thức",
     "questions": [
       {
         "id": 1,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"antibiotics\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 1)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"bài báo\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
         "options": [
-          "thuốc kháng sinh",
-          "tập squat, ngồi xổm đứng lên",
-          "cuộc triển lãm",
-          "sự ô nhiễm"
+          "neighbourhood",
+          "sense of community",
+          "article",
+          "urban centre"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>antibiotics</strong> (n): thuốc kháng sinh (Unit 1)"
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>article</strong> <span class=\"font-mono text-sky-500\">/ˈɑːtɪkl/</span> <em>((n))</em>: <strong>bài báo</strong>.<br><strong>Collocation:</strong> write / publish / read an article; a newspaper / magazine / online article; an article about / on sth. Lưu ý: 'article' còn là mạo từ trong ngữ pháp (a, an, the)..<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: write / publish / read an article; a newspaper / magazine / online article; an article about / on sth. Lưu ý: 'article' còn là mạo từ trong ngữ pháp (a, an, the)..<br><strong>Ví dụ:</strong> <em>She wrote an article about smart cities for the school magazine.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 2,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"work out\"</strong> (cụm từ) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 2)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>card reader</strong> <span class=\"font-mono text-xs opacity-75\">/ˈkɑːd ˌriːdə/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "tập thể dục",
-          "sự sáng tạo",
-          "chú ý đến",
-          "sự điều trị, phương pháp điều trị"
+          "làn đường dành cho xe đạp",
+          "điều kiện sống",
+          "khu dân cư (Mỹ: neighborhood)",
+          "thiết bị đọc thẻ"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>work out</strong> (cụm từ): tập thể dục (Unit 1)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>card reader</strong> <span class=\"font-mono text-sky-500\">/ˈkɑːd ˌriːdə/</span> <em>((n))</em>: <strong>thiết bị đọc thẻ</strong>.<br><strong>Word form:</strong> read (v) -&gt; reader (n) người đọc / thiết bị đọc; readable (adj) dễ đọc.<br><strong>Collocation:</strong> tap / swipe / insert a card on the card reader.<br><strong>Lưu ý:</strong> Word form: read (v) -&gt; reader (n) người đọc / thiết bị đọc; readable (adj) dễ đọc • Collocation &amp; lưu ý: tap / swipe / insert a card on the card reader.<br><strong>Ví dụ:</strong> <em>Passengers tap their cards on the card reader when they get on the bus.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 3,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"social\"</strong> (adj) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 3)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"người dân thành phố\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
         "options": [
-          "thông minh",
-          "thuộc xã hội",
-          "đặc điểm, đặc trưng",
-          "phương tiện cá nhân"
+          "city dweller",
+          "cycle path",
+          "private vehicle",
+          "article"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>social</strong> (adj): thuộc xã hội (Unit 2)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>city dweller</strong> <span class=\"font-mono text-sky-500\">/ˈsɪti ˈdwelə/</span> <em>((np))</em>: <strong>người dân thành phố</strong>.<br><strong>Word form:</strong> dwell (v) cư trú -&gt; dweller (n) -&gt; dwelling (n) nơi ở.<br><strong>Collocation:</strong> urban / rural dwellers; apartment dwellers; a high quality of life for city dwellers.<br><strong>Lưu ý:</strong> Word form: dwell (v) cư trú -&gt; dweller (n) -&gt; dwelling (n) nơi ở • Collocation &amp; lưu ý: urban / rural dwellers; apartment dwellers; a high quality of life for city dwellers.<br><strong>Ví dụ:</strong> <em>City dwellers often have limited access to green space.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 4,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"method\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 4)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>cycle path</strong> <span class=\"font-mono text-xs opacity-75\">/ˈsaɪkl pɑːθ/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "phương pháp",
-          "thích nghi với",
-          "thí sinh",
-          "có ý nghĩa lịch sử quan trọng"
+          "dấu chân carbon",
+          "làn đường dành cho xe đạp",
+          "vấn đề nhà ở",
+          "thiết bị đọc thẻ"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>method</strong> (n): phương pháp (Unit 2)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>cycle path</strong> <span class=\"font-mono text-sky-500\">/ˈsaɪkl pɑːθ/</span> <em>((n))</em>: <strong>làn đường dành cho xe đạp</strong>.<br><strong>Word form:</strong> cycle (v, n) -&gt; cyclist (n) người đi xe đạp; cycling (n) môn/việc đạp xe.<br><strong>Collocation:</strong> build / ride along a cycle path; a cycle lane; cycle to work / school.<br><strong>Lưu ý:</strong> Word form: cycle (v, n) -&gt; cyclist (n) người đi xe đạp; cycling (n) môn/việc đạp xe • Collocation &amp; lưu ý: build / ride along a cycle path; a cycle lane; cycle to work / school.<br><strong>Ví dụ:</strong> <em>The new cycle path connects the park to the city centre.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 5,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"hire\"</strong> (v) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 5)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"có hiệu quả (ít tốn thời gian, công sức, chi phí)\"</strong> <span class=\"text-xs opacity-75\">((adv))</span>",
         "options": [
-          "trước đó",
-          "noi gương, đi theo con đường của ai",
-          "thuê (người hoặc vật)",
-          "vai trò giới"
+          "city dweller",
+          "efficiently",
+          "quality of life",
+          "living conditions"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>hire</strong> (v): thuê (người hoặc vật) (Unit 2)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>efficiently</strong> <span class=\"font-mono text-sky-500\">/ɪˈfɪʃntli/</span> <em>((adv))</em>: <strong>có hiệu quả (ít tốn thời gian, công sức, chi phí)</strong>.<br><strong>Word form:</strong> efficient (adj) != inefficient; efficiency (n) hiệu suất; inefficiently (adv); energy-efficient (adj) tiết kiệm năng lượng.<br><strong>Collocation:</strong> work / operate / run / use sth efficiently; an efficient system / service.<br><strong>Lưu ý:</strong> Word form: efficient (adj) != inefficient; efficiency (n) hiệu suất; inefficiently (adv); energy-efficient (adj) tiết kiệm năng lượng • Collocation &amp; lưu ý: work / operate / run / use sth efficiently; an efficient system / service.<br><strong>Ví dụ:</strong> <em>Smart sensors help the city operate more efficiently.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 6,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"follow in someone's footsteps\"</strong> (cụm từ) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 6)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>high-rise</strong> <span class=\"font-mono text-xs opacity-75\">/ˈhaɪ raɪz/</span> <em>((adj, n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "có thể lặp lại",
-          "noi gương, đi theo con đường của ai",
-          "ngộ độc thực phẩm",
-          "cơ bắp"
+          "thân thiện với môi trường (= environmentally friendly)",
+          "cao tầng; toà nhà cao tầng",
+          "bền vững",
+          "đáng sống (Mỹ: livable)"
         ],
         "correct": "B",
         "correct_index": 1,
-        "explain": "<strong>follow in someone's footsteps</strong> (cụm từ): noi gương, đi theo con đường của ai (Unit 2)"
+        "explain": "<strong>high-rise</strong> <span class=\"font-mono text-sky-500\">/ˈhaɪ raɪz/</span> <em>((adj, n))</em>: <strong>cao tầng; toà nhà cao tầng</strong>.<br><strong>Collocation:</strong> a high-rise building / block / apartment; != low-rise (adj) thấp tầng.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: a high-rise building / block / apartment; != low-rise (adj) thấp tầng.<br><strong>Ví dụ:</strong> <em>I'm really impressed with the high-rise buildings in this model city.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 7,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"bacteria\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 7)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"cơ sở hạ tầng (không đếm được)\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
         "options": [
-          "vi trùng nhỏ bé",
-          "vi khuẩn (dạng số nhiều của bacterium)",
-          "chất lượng",
+          "cycle path",
+          "sensor",
+          "infrastructure",
+          "greenhouse gas emissions"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>infrastructure</strong> <span class=\"font-mono text-sky-500\">/ˈɪnfrəstrʌktʃə/</span> <em>((n))</em>: <strong>cơ sở hạ tầng (không đếm được)</strong>.<br><strong>Word form:</strong> infra- (bên dưới) + structure; infrastructural (adj, ít dùng).<br><strong>Collocation:</strong> modern / public / transport / digital infrastructure; invest in / build / upgrade infrastructure; infrastructure project.<br><strong>Lưu ý:</strong> Word form: infra- (bên dưới) + structure; infrastructural (adj, ít dùng) • Collocation &amp; lưu ý: modern / public / transport / digital infrastructure; invest in / build / upgrade infrastructure; infrastructure project.<br><strong>Ví dụ:</strong> <em>Building a good infrastructure is important for the country's economy.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 8)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>interact</strong> <span class=\"font-mono text-xs opacity-75\">/ˌɪntərˈækt/</span> <em>((v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "vận hành; (y học) phẫu thuật",
+          "pedestrian (người đi bộ); passenger (hành khách đi phương tiện); commuter (người đi làm đều đặn mỗi ngày)",
+          "thân thiện với môi trường (= environmentally friendly)",
           "tương tác"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>bacteria</strong> (n): vi khuẩn (dạng số nhiều của bacterium) (Unit 1)"
-      },
-      {
-        "id": 8,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"face-to-face interaction\"</strong> (cụm từ) có nghĩa là gì?",
-        "options": [
-          "mang đi, lấy đi",
-          "tương tác trực tiếp",
-          "thải ra",
-          "đường kính"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>face-to-face interaction</strong> (cụm từ): tương tác trực tiếp (Unit 3)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>interact</strong> <span class=\"font-mono text-sky-500\">/ˌɪntərˈækt/</span> <em>((v))</em>: <strong>tương tác</strong>.<br><strong>Word form:</strong> interaction (n); interactive (adj) có tính tương tác; interactively (adv).<br><strong>Collocation:</strong> interact with people / the environment; social interaction; interactive lessons.<br><strong>Lưu ý:</strong> Word form: interaction (n); interactive (adj) có tính tương tác; interactively (adv) • Collocation &amp; lưu ý: interact with people / the environment; social interaction; interactive lessons.<br><strong>Ví dụ:</strong> <em>Smart devices allow residents to interact with city services easily.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 9,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"repeat\"</strong> (v) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 9)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đáng sống (Mỹ: livable)\"</strong> <span class=\"text-xs opacity-75\">((adj))</span>",
         "options": [
-          "bị ô nhiễm",
-          "thiệt hại / làm hư hại",
-          "lặp lại",
-          "thuốc kháng sinh"
+          "eco-friendly",
+          "liveable",
+          "high-rise",
+          "sustainable"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>repeat</strong> (v): lặp lại (Unit 1)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>liveable</strong> <span class=\"font-mono text-sky-500\">/ˈlɪvəbl/</span> <em>((adj))</em>: <strong>đáng sống (Mỹ: livable)</strong>.<br><strong>Word form:</strong> live (v) -&gt; living (n, adj) -&gt; livelihood (n) kế sinh nhai; liveability (n) mức độ đáng sống.<br><strong>Collocation:</strong> a liveable city; make a city more liveable; the world's most liveable cities.<br><strong>Lưu ý:</strong> Word form: live (v) -&gt; living (n, adj) -&gt; livelihood (n) kế sinh nhai; liveability (n) mức độ đáng sống • Collocation &amp; lưu ý: a liveable city; make a city more liveable; the world's most liveable cities.<br><strong>Ví dụ:</strong> <em>Green spaces make future cities more liveable.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 10,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"skyscraper\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 10)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>neighbourhood</strong> <span class=\"font-mono text-xs opacity-75\">/ˈneɪbəhʊd/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "tòa nhà chọc trời",
-          "trước đó",
-          "lợi thế",
-          "phổ biến, chung"
+          "tăng dân số",
+          "thành phố thông minh",
+          "vấn đề nhà ở",
+          "khu dân cư (Mỹ: neighborhood)"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>skyscraper</strong> (n): tòa nhà chọc trời (Unit 3)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>neighbourhood</strong> <span class=\"font-mono text-sky-500\">/ˈneɪbəhʊd/</span> <em>((n))</em>: <strong>khu dân cư (Mỹ: neighborhood)</strong>.<br><strong>Word form:</strong> neighbour (n) hàng xóm; neighbouring (adj) lân cận.<br><strong>Collocation:</strong> a quiet / safe / friendly neighbourhood; in the neighbourhood; a neighbourhood park.<br><strong>Lưu ý:</strong> Word form: neighbour (n) hàng xóm; neighbouring (adj) lân cận • Collocation &amp; lưu ý: a quiet / safe / friendly neighbourhood; in the neighbourhood; a neighbourhood park.<br><strong>Ví dụ:</strong> <em>More cycle paths will be made available in all neighbourhoods.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 11,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"energetic\"</strong> (adj) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 11)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"vận hành; (y học) phẫu thuật\"</strong> <span class=\"text-xs opacity-75\">((v))</span>",
         "options": [
-          "có khả năng lây nhiễm",
-          "lịch sử",
-          "có phương pháp, có hệ thống",
-          "tràn đầy năng lượng"
+          "operate",
+          "high-rise",
+          "sensor",
+          "interact"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>energetic</strong> (adj): tràn đầy năng lượng (Unit 1)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>operate</strong> <span class=\"font-mono text-sky-500\">/ˈɒpəreɪt/</span> <em>((v))</em>: <strong>vận hành; (y học) phẫu thuật</strong>.<br><strong>Word form:</strong> operation (n); operator (n) người vận hành; operational (adj) đang hoạt động; operating system (n).<br><strong>Collocation:</strong> operate a machine / a system / a business; operate efficiently / smoothly; operate on sb (mổ cho ai); in operation (đang hoạt động).<br><strong>Lưu ý:</strong> Word form: operation (n); operator (n) người vận hành; operational (adj) đang hoạt động; operating system (n) • Collocation &amp; lưu ý: operate a machine / a system / a business; operate efficiently / smoothly; operate on sb (mổ cho ai); in operation (đang hoạt động).<br><strong>Ví dụ:</strong> <em>AI technologies help the city operate more efficiently.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 12,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"energy\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 12)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>pedestrian</strong> <span class=\"font-mono text-xs opacity-75\">/pəˈdestriən/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "năng lượng",
-          "tràn đầy năng lượng",
-          "nhãn thực phẩm",
-          "có ý nghĩa lịch sử quan trọng"
+          "toà nhà chọc trời",
+          "sự riêng tư (Mỹ hay đọc /ˈpraɪvəsi/)",
+          "cảm biến",
+          "người đi bộ"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>energy</strong> (n): năng lượng (Unit 1)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>pedestrian</strong> <span class=\"font-mono text-sky-500\">/pəˈdestriən/</span> <em>((n))</em>: <strong>người đi bộ</strong>.<br><strong>Word form:</strong> (adj) dùng làm định ngữ: pedestrian zone / crossing / bridge; pedestrian-friendly (adj) thân thiện với người đi bộ.<br><strong>Collocation:</strong> pedestrians and cyclists; a pedestrian zone / street.<br><strong>Lưu ý:</strong> Word form: (adj) dùng làm định ngữ: pedestrian zone / crossing / bridge; pedestrian-friendly (adj) thân thiện với người đi bộ • Collocation &amp; lưu ý: pedestrians and cyclists; a pedestrian zone / street.<br><strong>Ví dụ:</strong> <em>More pedestrian zones will be created for walking.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 13,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"press-up\"</strong> (cụm từ) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 13)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sự riêng tư (Mỹ hay đọc /ˈpraɪvəsi/)\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
         "options": [
-          "nhãn / dán nhãn",
-          "động tác chống đẩy",
-          "không thể dự đoán",
-          "giải quyết"
+          "privacy",
+          "green space(s)",
+          "population growth",
+          "biodiversity"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>press-up</strong> (cụm từ): động tác chống đẩy (Unit 1)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>privacy</strong> <span class=\"font-mono text-sky-500\">/ˈprɪvəsi/</span> <em>((n))</em>: <strong>sự riêng tư (Mỹ hay đọc /ˈpraɪvəsi/)</strong>.<br><strong>Word form:</strong> private (adj) riêng tư / tư nhân != public; privately (adv); privatise (v) tư nhân hoá; privatisation (n).<br><strong>Collocation:</strong> protect / respect / invade sb's privacy; invasion of privacy; the right to privacy; privacy settings / policy; in private (một mình, kín đáo).<br><strong>Lưu ý:</strong> Word form: private (adj) riêng tư / tư nhân != public; privately (adv); privatise (v) tư nhân hoá; privatisation (n) • Collocation &amp; lưu ý: protect / respect / invade sb's privacy; invasion of privacy; the right to privacy; privacy settings / policy; in private (một mình, kín đáo).<br><strong>Ví dụ:</strong> <em>Some people worry that cameras in smart cities invade their privacy.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 14,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"experienced\"</strong> (adj) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 14)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>roof garden</strong> <span class=\"font-mono text-xs opacity-75\">/ˈruːf ɡɑːdn/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "tuổi thọ kỳ vọng",
-          "giàu kinh nghiệm",
-          "môi trường xây dựng",
-          "cắt giảm"
+          "điều kiện sống",
+          "vườn trên sân thượng",
+          "khu dân cư (Mỹ: neighborhood)",
+          "đa dạng sinh học"
         ],
         "correct": "B",
         "correct_index": 1,
-        "explain": "<strong>experienced</strong> (adj): giàu kinh nghiệm (Unit 2)"
+        "explain": "<strong>roof garden</strong> <span class=\"font-mono text-sky-500\">/ˈruːf ɡɑːdn/</span> <em>((n))</em>: <strong>vườn trên sân thượng</strong>.<br><strong>Collocation:</strong> grow vegetables in a roof garden; rooftop farming; a green roof.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: grow vegetables in a roof garden; rooftop farming; a green roof.<br><strong>Ví dụ:</strong> <em>City dwellers can grow fresh vegetables in roof gardens.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 15,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"including\"</strong> (n / v) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 15)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"ý thức cộng đồng\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
         "options": [
-          "giao lưu, xã hội hóa",
-          "tính bền vững",
-          "nhận thấy / thông báo",
-          "bao gồm cả"
+          "traffic jam",
+          "sense of community",
+          "living conditions",
+          "private vehicle"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>including</strong> (n / v): bao gồm cả (Unit 2)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>sense of community</strong> <span class=\"font-mono text-sky-500\">/sens əv kəˈmjuːnəti/</span> <em>((np))</em>: <strong>ý thức cộng đồng</strong>.<br><strong>Word form:</strong> community (n); communal (adj) chung, của cộng đồng; commune (n) xã.<br><strong>Collocation:</strong> build / create / strengthen a (strong) sense of community. Mở rộng 'sense of + n': sense of humour (khiếu hài hước), sense of belonging (cảm giác thuộc về), sense of responsibility (tinh thần trách nhiệm), sense of direction (khả năng định hướng).<br><strong>Lưu ý:</strong> Word form: community (n); communal (adj) chung, của cộng đồng; commune (n) xã • Collocation &amp; lưu ý: build / create / strengthen a (strong) sense of community. Mở rộng 'sense of + n': sense of humour (khiếu hài hước), sense of belonging (cảm giác thuộc về), sense of responsibility (tinh thần trách nhiệm), sense of direction (khả năng định hướng).<br><strong>Ví dụ:</strong> <em>Community events help create a strong sense of community in the neighbourhood.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 16,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"greenhouse gas emissions\"</strong> (cụm từ) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 16)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>sensor</strong> <span class=\"font-mono text-xs opacity-75\">/ˈsensə/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "phát thải khí nhà kính",
-          "thu gom rác",
-          "giải quyết",
-          "sự thu gom, bộ sưu tập"
+          "không gian xanh",
+          "người dân thành phố",
+          "cảm biến",
+          "năng lượng tái tạo"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>greenhouse gas emissions</strong> (cụm từ): phát thải khí nhà kính (Unit 3)"
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>sensor</strong> <span class=\"font-mono text-sky-500\">/ˈsensə/</span> <em>((n))</em>: <strong>cảm biến</strong>.<br><strong>Word form:</strong> sense (v, n) giác quan; sensory (adj) thuộc giác quan; sensation (n) cảm giác.<br><strong>Collocation:</strong> a motion / light / temperature / smart sensor; sensor technology; install a sensor.<br><strong>Lưu ý:</strong> Word form: sense (v, n) giác quan; sensory (adj) thuộc giác quan; sensation (n) cảm giác • Collocation &amp; lưu ý: a motion / light / temperature / smart sensor; sensor technology; install a sensor.<br><strong>Ví dụ:</strong> <em>Sensors can inform waste collection teams when the bins are full.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 17,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"give up\"</strong> (cụm từ) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 17)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"toà nhà chọc trời\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
         "options": [
-          "tòa nhà chọc trời",
+          "skyscraper",
+          "renewable energy",
+          "sense of community",
+          "card reader"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>skyscraper</strong> <span class=\"font-mono text-sky-500\">/ˈskaɪskreɪpə/</span> <em>((n))</em>: <strong>toà nhà chọc trời</strong>.<br><strong>Word form:</strong> Cấu tạo: sky + scrape (cạo, chạm tới).<br><strong>Collocation:</strong> build / construct a skyscraper; a towering skyscraper; the skyline of skyscrapers; a green skyscraper.<br><strong>Lưu ý:</strong> Word form: Cấu tạo: sky + scrape (cạo, chạm tới) • Collocation &amp; lưu ý: build / construct a skyscraper; a towering skyscraper; the skyline of skyscrapers; a green skyscraper.<br><strong>Ví dụ:</strong> <em>Green skyscrapers will replace old blocks of flats in crowded urban centres.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 18)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>smart city</strong> <span class=\"font-mono text-xs opacity-75\">/ˈsmɑːt ˈsɪti/</span> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
           "đa dạng sinh học",
-          "từ bỏ",
-          "quyền riêng tư hạn chế"
+          "toà nhà chọc trời",
+          "thành phố thông minh",
+          "không gian xanh"
         ],
         "correct": "C",
         "correct_index": 2,
-        "explain": "<strong>give up</strong> (cụm từ): từ bỏ (Unit 1)"
-      },
-      {
-        "id": 18,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"provide better services\"</strong> (cụm từ) có nghĩa là gì?",
-        "options": [
-          "thân thiện với môi trường",
-          "cung cấp dịch vụ tốt hơn",
-          "kỹ năng ra quyết định",
-          "cảnh báo"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>provide better services</strong> (cụm từ): cung cấp dịch vụ tốt hơn (Unit 3)"
+        "explain": "<strong>smart city</strong> <span class=\"font-mono text-sky-500\">/ˈsmɑːt ˈsɪti/</span> <em>((np))</em>: <strong>thành phố thông minh</strong>.<br><strong>Word form:</strong> smart (adj) thông minh; smartly (adv); smartphone, smart home, smart device, smart technology.<br><strong>Collocation:</strong> a smart city project; smart city technology; live in a smart city.<br><strong>Lưu ý:</strong> Word form: smart (adj) thông minh; smartly (adv); smartphone, smart home, smart device, smart technology • Collocation &amp; lưu ý: a smart city project; smart city technology; live in a smart city.<br><strong>Ví dụ:</strong> <em>A smart city uses technology to provide services and solve problems.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 19,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"curious\"</strong> (adj) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 19)",
+        "topic_id": "u3_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"bền vững\"</strong> <span class=\"text-xs opacity-75\">((adj))</span>",
         "options": [
-          "tò mò",
-          "sự cân bằng / cân bằng",
-          "phát ra, tỏa ra",
-          "có phương pháp, có hệ thống"
+          "eco-friendly",
+          "high-rise",
+          "sustainable",
+          "liveable"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>curious</strong> (adj): tò mò (Unit 2)"
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>sustainable</strong> <span class=\"font-mono text-sky-500\">/səˈsteɪnəbl/</span> <em>((adj))</em>: <strong>bền vững</strong>.<br><strong>Word form:</strong> sustain (v) duy trì; sustainability (n); sustainably (adv); unsustainable (adj) không bền vững; sustained (adj) liên tục, kéo dài.<br><strong>Collocation:</strong> sustainable development / growth / energy / transport / lifestyle / tourism; environmentally sustainable.<br><strong>Lưu ý:</strong> Word form: sustain (v) duy trì; sustainability (n); sustainably (adv); unsustainable (adj) không bền vững; sustained (adj) liên tục, kéo dài • Collocation &amp; lưu ý: sustainable development / growth / energy / transport / lifestyle / tourism; environmentally sustainable.<br><strong>Ví dụ:</strong> <em>The cities of the future will be smarter and more sustainable.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
       },
       {
         "id": 20,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"urbanise\"</strong> (v) có nghĩa là gì?",
+        "topic": "Unit 3A — Từ Vựng Cốt Lõi (STT 20)",
+        "topic_id": "u3_core",
+        "question": "Từ / cụm từ <strong>urban centre</strong> <span class=\"font-mono text-xs opacity-75\">/ˈɜːbən ˈsentə/</span> <em>((np))</em> có nghĩa tiếng Việt là gì?",
         "options": [
+          "năng lượng tái tạo",
+          "khu đô thị, trung tâm đô thị",
+          "không gian xanh",
+          "vườn trên sân thượng"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>urban centre</strong> <span class=\"font-mono text-sky-500\">/ˈɜːbən ˈsentə/</span> <em>((np))</em>: <strong>khu đô thị, trung tâm đô thị</strong>.<br><strong>Word form:</strong> urban (adj) thuộc đô thị != rural; urbanise (v); urbanisation (n) đô thị hoá; suburban (adj) ngoại ô.<br><strong>Collocation:</strong> urban area / life / population / planning; urban sprawl (đô thị lan rộng); rural-urban migration.<br><strong>Lưu ý:</strong> Word form: urban (adj) thuộc đô thị != rural; urbanise (v); urbanisation (n) đô thị hoá; suburban (adj) ngoại ô • Collocation &amp; lưu ý: urban area / life / population / planning; urban sprawl (đô thị lan rộng); rural-urban migration.<br><strong>Ví dụ:</strong> <em>More people are moving away from the urban centres of large cities to the suburbs.</em><br><span class=\"text-xs opacity-75\">[Unit 3A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 21)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tắc đường\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "privacy",
+          "traffic jam",
+          "roof garden",
+          "biodiversity"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>traffic jam</strong>  <em>((np))</em>: <strong>tắc đường</strong>.<br><strong>Collocation:</strong> be stuck in a traffic jam; cause / reduce / ease traffic jams; heavy traffic; rush hour (giờ cao điểm).<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: be stuck in a traffic jam; cause / reduce / ease traffic jams; heavy traffic; rush hour (giờ cao điểm).<br><strong>Ví dụ:</strong> <em>There will be fewer traffic jams and less pollution.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 22)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>carbon footprint</strong> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "tăng dân số",
+          "thiết bị đọc thẻ",
+          "ý thức cộng đồng",
+          "dấu chân carbon"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>carbon footprint</strong>  <em>((np))</em>: <strong>dấu chân carbon</strong>.<br><strong>Collocation:</strong> reduce / cut / limit one's carbon footprint.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: reduce / cut / limit one's carbon footprint.<br><strong>Ví dụ:</strong> <em>Tall buildings can limit the carbon footprint of the built environment.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 23)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"không gian xanh\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "renewable energy",
+          "green space(s)",
+          "public transport",
+          "roof garden"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>green space(s)</strong>  <em>((np))</em>: <strong>không gian xanh</strong>.<br><strong>Collocation:</strong> provide / preserve green space.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: provide / preserve green space.<br><strong>Ví dụ:</strong> <em>The city has a lot of green space.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 24)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>public transport</strong> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "giao thông công cộng",
+          "bài báo",
+          "không gian xanh",
+          "khu đô thị, trung tâm đô thị"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>public transport</strong>  <em>((np))</em>: <strong>giao thông công cộng</strong>.<br><strong>Collocation:</strong> use / take public transport; an efficient public transport system.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: use / take public transport; an efficient public transport system.<br><strong>Ví dụ:</strong> <em>Most people will use public transport such as trams and electric buses.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 25)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"phương tiện cá nhân (ô tô, xe máy)\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "smart city",
+          "carbon footprint",
+          "private vehicle",
+          "sense of community"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>private vehicle</strong>  <em>((np))</em>: <strong>phương tiện cá nhân (ô tô, xe máy)</strong>.<br><strong>Collocation:</strong> không đếm được ở public transport; private vehicle đếm được.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: không đếm được ở public transport; private vehicle đếm được.<br><strong>Ví dụ:</strong> <em>Private vehicles are not allowed in the green city.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 26)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>eco-friendly</strong> <em>((adj))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "cao tầng; toà nhà cao tầng",
+          "đáng sống (Mỹ: livable)",
           "bền vững",
-          "niềm tin, sự tin tưởng",
-          "đô thị hóa",
-          "quần jean bó sát"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>urbanise</strong> (v): đô thị hóa (Unit 3)"
-      },
-      {
-        "id": 21,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"experiment\"</strong> (n) có nghĩa là gì?",
-        "options": [
-          "chú ý đến",
-          "cuộc thí nghiệm / thí nghiệm",
-          "thông minh",
-          "phương pháp"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>experiment</strong> (n): cuộc thí nghiệm / thí nghiệm (Unit 2)"
-      },
-      {
-        "id": 22,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"characterise\"</strong> (v) có nghĩa là gì?",
-        "options": [
-          "miêu tả đặc trưng",
-          "tế bào bị nhiễm",
-          "trước đó",
-          "xung đột, mâu thuẫn"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>characterise</strong> (v): miêu tả đặc trưng (Unit 3)"
-      },
-      {
-        "id": 23,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"socialize\"</strong> (n / v) có nghĩa là gì?",
-        "options": [
-          "giao lưu, xã hội hóa",
-          "dễ nhận thấy",
-          "thuộc sinh học",
-          "phát thải khí nhà kính"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>socialize</strong> (n / v): giao lưu, xã hội hóa (Unit 2)"
-      },
-      {
-        "id": 24,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"unhealthy\"</strong> (adj) có nghĩa là gì?",
-        "options": [
-          "vận hành trơn tru",
-          "bất lợi",
-          "người trụ cột kiếm tiền của gia đình",
-          "không lành mạnh"
+          "thân thiện với môi trường (= environmentally friendly)"
         ],
         "correct": "D",
         "correct_index": 3,
-        "explain": "<strong>unhealthy</strong> (adj): không lành mạnh (Unit 1)"
-      },
-      {
-        "id": 25,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"traditional view\"</strong> (cụm từ) có nghĩa là gì?",
-        "options": [
-          "quan điểm truyền thống",
-          "thu hút sự chú ý của ai",
-          "cân đối",
-          "tránh"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>traditional view</strong> (cụm từ): quan điểm truyền thống (Unit 2)"
-      },
-      {
-        "id": 26,
-        "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"native language\"</strong> (cụm từ) có nghĩa là gì?",
-        "options": [
-          "chia sẻ",
-          "đặc điểm, đặc trưng",
-          "ngôn ngữ mẹ đẻ",
-          "sự quan tâm / làm hứng thú"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>native language</strong> (cụm từ): ngôn ngữ mẹ đẻ (Unit 2)"
+        "explain": "<strong>eco-friendly</strong>  <em>((adj))</em>: <strong>thân thiện với môi trường (= environmentally friendly)</strong>.<br><strong>Collocation:</strong> eco-friendly products / transport.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: eco-friendly products / transport.<br><strong>Ví dụ:</strong> <em>Electric buses are eco-friendly.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 27,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"share\"</strong> (v) có nghĩa là gì?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 27)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"năng lượng tái tạo\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
         "options": [
-          "thuộc vận hành",
-          "sự dự đoán",
-          "năng động, tích cực",
-          "chia sẻ"
+          "quality of life",
+          "public transport",
+          "renewable energy",
+          "smart city"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>share</strong> (v): chia sẻ (Unit 2)"
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>renewable energy</strong>  <em>((np))</em>: <strong>năng lượng tái tạo</strong>.<br><strong>Collocation:</strong> use / switch to renewable energy.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: use / switch to renewable energy.<br><strong>Ví dụ:</strong> <em>Most cities will use renewable and clean energy.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 28,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"experience\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 28)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>biodiversity</strong> <em>((n))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "giao lưu, xã hội hóa",
-          "cảm thấy ấn tượng",
-          "kinh nghiệm / trải nghiệm",
-          "cuộc thi, sự cạnh tranh"
+          "đa dạng sinh học",
+          "toà nhà chọc trời",
+          "phương tiện cá nhân (ô tô, xe máy)",
+          "bài báo"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>experience</strong> (n): kinh nghiệm / trải nghiệm (Unit 2)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>biodiversity</strong>  <em>((n))</em>: <strong>đa dạng sinh học</strong>.<br><strong>Word form:</strong> diverse (adj), diversity (n), diversify (v) đa dạng hoá.<br><strong>Collocation:</strong> protect biodiversity.<br><strong>Lưu ý:</strong> Word form: diverse (adj), diversity (n), diversify (v) đa dạng hoá • Collocation &amp; lưu ý: protect biodiversity.<br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 29,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"individualism\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 29)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"chất lượng cuộc sống\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
         "options": [
-          "sức hút, điểm hấp dẫn",
-          "năng động, tích cực",
-          "chủ nghĩa cá nhân",
-          "bệnh lao"
+          "quality of life",
+          "card reader",
+          "city dweller",
+          "cycle path"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>individualism</strong> (n): chủ nghĩa cá nhân (Unit 2)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>quality of life</strong>  <em>((np))</em>: <strong>chất lượng cuộc sống</strong>.<br><strong>Collocation:</strong> improve / enhance quality of life; a high quality of life.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: improve / enhance quality of life; a high quality of life.<br><strong>Ví dụ:</strong> <em>Quality of life will be improved thanks to a cleaner environment.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 30,
         "type": "mcq",
-        "question": "Từ/cụm từ <strong>\"operation\"</strong> (n) có nghĩa là gì?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 30)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>greenhouse gas emissions</strong> <em>((np))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "hoạt động / sự vận hành",
-          "sức khỏe",
-          "sự riêng tư, quyền riêng tư",
-          "chống biến đổi khí hậu"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>operation</strong> (n): hoạt động / sự vận hành (Unit 3)"
-      }
-    ]
-  },
-  {
-    "id": "ta-de-01",
-    "title": "Tiếng Anh 11 - Đề Kiểm Tra Định Kỳ: Smart Cities & Future Life",
-    "subject": "Tiếng Anh",
-    "grade": "11",
-    "duration": 45,
-    "description": "Đề thi khảo sát định kỳ chuẩn cấu trúc thi tốt nghiệp THPT chủ đề Thành phố thông minh.",
-    "author": "Bộ Giáo Dục & Đào Tạo",
-    "questions": [
-      {
-        "id": 1,
-        "type": "mcq",
-        "question": "Building more ________ allows people to walk safely and reduces air pollution in the city centre.",
-        "options": [
-          "private vehicles",
-          "pedestrian zones",
-          "high-rise buildings",
-          "traffic congestion"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "pedestrian zones (khu phố đi bộ) cho phép người dân đi bộ an toàn và giảm ô nhiễm."
-      },
-      {
-        "id": 2,
-        "type": "mcq",
-        "question": "Modern ________ such as smart bridges, underground trains, and renewable power grids requires huge investment from the government.",
-        "options": [
-          "infrastructure",
-          "biodiversity",
-          "exhibition",
-          "privacy"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "infrastructure (cơ sở hạ tầng) bao gồm cầu cống, đường sắt ngầm, lưới điện..."
-      },
-      {
-        "id": 3,
-        "type": "mcq",
-        "question": "Switching from fossil fuels to renewable energy is an effective way to reduce a city’s carbon ________.",
-        "options": [
-          "emission",
-          "pollutant",
-          "footprint",
-          "environment"
+          "sự riêng tư (Mỹ hay đọc /ˈpraɪvəsi/)",
+          "đa dạng sinh học",
+          "khí thải nhà kính",
+          "người dân thành phố"
         ],
         "correct": "C",
         "correct_index": 2,
-        "explain": "carbon footprint (dấu chân carbon) là cụm từ chỉ lượng phát thải khí nhà kính."
-      },
-      {
-        "id": 4,
-        "type": "mcq",
-        "question": "Many older residents worry that installing security cameras everywhere may lead to a loss of personal ________.",
-        "options": [
-          "sustainability",
-          "architecture",
-          "liveability",
-          "privacy"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "personal privacy (sự riêng tư cá nhân)."
-      },
-      {
-        "id": 5,
-        "type": "mcq",
-        "question": "Most urban planners ________ that green roofs and underground farms will play a vital role in feeding future populations.",
-        "options": [
-          "believe",
-          "are believing",
-          "believes",
-          "have believed"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "believe là stative verb (động từ chỉ niềm tin/nhận thức), không chia ở thì tiếp diễn."
-      },
-      {
-        "id": 6,
-        "type": "mcq",
-        "question": "Thanks to advanced noise-cancelling technology, the new underground trains ________ much smoother and quieter than the old ones.",
-        "options": [
-          "are sounding",
-          "sound",
-          "sounds",
-          "sounding"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "sound là linking verb chỉ cảm giác, chủ ngữ số nhiều 'trains' đi với sound nguyên mẫu."
-      },
-      {
-        "id": 7,
-        "type": "mcq",
-        "question": "The organic strawberries grown in our school’s rooftop garden ________ delicious. Would you like to try one?",
-        "options": [
-          "are tasting",
-          "tastes",
-          "taste",
-          "is tasting"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "taste là linking verb (vị ngon), strawberries số nhiều -> taste."
-      },
-      {
-        "id": 8,
-        "type": "mcq",
-        "question": "The city council decided to ________ the historical opera house to preserve its colonial architecture.",
-        "options": [
-          "demolish",
-          "renovate",
-          "generate",
-          "expand"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "renovate (trùng tu, cải tạo) to preserve architecture (bảo tồn kiến trúc)."
-      },
-      {
-        "id": 9,
-        "type": "mcq",
-        "question": "Autonomous electric buses are designed to ________ traffic flow and reduce human errors during rush hours.",
-        "options": [
-          "worsen",
-          "delay",
-          "optimize",
-          "prevent"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "optimize (tối ưu hóa) lưu lượng giao thông."
-      },
-      {
-        "id": 10,
-        "type": "mcq",
-        "question": "Experts strongly ________ parents ________ the danger of overusing smartphones in poorly lit rooms.",
-        "options": [
-          "warn / of",
-          "accuse / of",
-          "congratulate / on",
-          "blame / for"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "Cấu trúc warn somebody of/about something (cảnh báo ai về điều gì)."
-      },
-      {
-        "id": 11,
-        "type": "mcq",
-        "question": "Smart sensors help the municipal authority monitor and react ________ environmental crises promptly.",
-        "options": [
-          "to",
-          "with",
-          "on",
-          "about"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "Cấu trúc react to something (phản ứng với điều gì)."
-      },
-      {
-        "id": 12,
-        "type": "mcq",
-        "question": "The mayor ________ that the new sky train system will be completely operational by the end of this year.",
-        "options": [
-          "is assuring",
-          "assured",
-          "was assured",
-          "has been assuring"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "assured: vị thị trưởng đã khẳng định/cam đoan."
-      },
-      {
-        "id": 13,
-        "type": "mcq",
-        "question": "After months of rigorous safety tests, the city committee finally gave the ________ for the pilot flying taxi route.",
-        "options": [
-          "red tape",
-          "blue print",
-          "green light",
-          "yellow fever"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "Idiom 'give the green light' nghĩa là bật đèn xanh / cho phép tiến hành."
-      },
-      {
-        "id": 14,
-        "type": "mcq",
-        "question": "Mark: \"Do you think our city will be carbon-neutral by 2050?\" - David: \"________. With solar roads and wind towers, we can certainly achieve it.\"",
-        "options": [
-          "I couldn't agree more",
-          "I doubt that",
-          "That's completely untrue",
-          "You must be kidding"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "I couldn't agree more (Tôi hoàn toàn đồng ý với bạn)."
-      },
-      {
-        "id": 15,
-        "type": "mcq",
-        "question": "Which of the following has the underlined part pronounced differently? A. gen<u>e</u>rate B. pr<u>e</u>serve C. <u>e</u>lectric D. <u>e</u>cology",
-        "options": [
-          "generate",
-          "preserve",
-          "electric",
-          "ecology"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "generate phát âm là /e/, các từ còn lại phát âm là /i/ hoặc /ɪ/."
-      }
-    ]
-  },
-  {
-    "id": "ta-unit4-vocab-40",
-    "title": "Tiếng Anh 11 - Bài Học & Khảo Sát Trọn Bộ 67 Từ Vựng Unit 4: ASEAN and Vietnam",
-    "subject": "Tiếng Anh",
-    "grade": "11",
-    "duration": 45,
-    "description": "Bộ 67 câu trắc nghiệm bao quát trọn vẹn toàn bộ 67 từ vựng Unit 4: ASEAN and Vietnam (Global Success 11) theo tài liệu đề cương chính thức của trường THPT Trần Văn Giàu. Đầy đủ ngữ nghĩa, từ loại, dạng từ, collocations và ghi chú làm bài.",
-    "author": "Tổ Tiếng Anh THPT Trần Văn Giàu",
-    "questions": [
-      {
-        "id": 1,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 1)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Many high school students ______ at local charity organizations during summer.\"</em><br><span class=\"text-xs text-slate-400\">(Nhiều học sinh cấp 3 làm tình nguyện tại các tổ chức từ thiện địa phương vào mùa hè.)</span>",
-        "options": [
-          "volunteer",
-          "contribution",
-          "development",
-          "representative"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>volunteer / volunteering / voluntary</strong> ((n; v)) mang nghĩa: <strong>tình nguyện viên / làm tình nguyện (voluntary: tình nguyện, tự nguyện; trái nghĩa: compulsory, mandatory - bắt buộc)</strong>. voluntary (adj) >< compulsory, mandatory (adj: bắt buộc); volunteering (n): hoạt động tình nguyện. Ví dụ: <em>Many high school students volunteer at local charity organizations during summer.</em> (Nhiều học sinh cấp 3 làm tình nguyện tại các tổ chức từ thiện địa phương vào mùa hè.)"
-      },
-      {
-        "id": 2,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 2)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"take part in\"</strong> (v.phr) có nghĩa là: <em>\"tham gia\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"training workshop\": buổi hội thảo tập huấn, đào tạo kỹ năng",
-          "\"take part in\": tham gia (= join in = participate in = engage in) (take part in = join in = participate in = engage in (+ V-ing / Noun))",
-          "\"take place\": diễn ra (có kế hoạch trước; = happen = occur)",
-          "\"make arrangements\": sắp xếp, chuẩn bị trước các kế hoạch (= prepare, organize)"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>take part in / join in / participate in</strong> (v.phr) mang nghĩa: <strong>tham gia (= join in = participate in = engage in)</strong>. take part in = join in = participate in = engage in (+ V-ing / Noun). Ví dụ: <em>Vietnam takes part in various cultural exchange programs across Southeast Asia.</em> (Việt Nam tham gia vào nhiều chương trình giao lưu văn hóa trên khắp Đông Nam Á.)"
-      },
-      {
-        "id": 3,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 3)",
-        "question": "Từ/cụm từ <strong>\"development / develop / developmental\"</strong> (n) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Mục tiêu",
-          "Đề xuất",
-          "Sự phát triển",
-          "Mối quan hệ"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>development / develop / developmental</strong> (n) mang nghĩa: <strong>sự phát triển (động từ: develop; tính từ: developmental)</strong>. develop (v) -> development (n) -> developmental (adj). Ví dụ: <em>Economic development is one of the top priorities of ASEAN member states.</em> (Phát triển kinh tế là một trong những ưu tiên hàng đầu của các quốc gia thành viên ASEAN.)"
-      },
-      {
-        "id": 4,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 4)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Our main ______ is to promote peace and stability in the region.\"</em><br><span class=\"text-xs text-slate-400\">(Mục tiêu chính của chúng tôi là thúc đẩy hòa bình và ổn định trong khu vực.)</span>",
-        "options": [
-          "contribution",
-          "presenter",
-          "region",
-          "goal"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>goal / aim</strong> (n) mang nghĩa: <strong>mục tiêu (= aim, objective, target)</strong>. achieve/set a goal; goal = aim (n). Ví dụ: <em>Our main goal is to promote peace and stability in the region.</em> (Mục tiêu chính của chúng tôi là thúc đẩy hòa bình và ổn định trong khu vực.)"
-      },
-      {
-        "id": 5,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 5)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"be qualified (for)\"</strong> (adj) có nghĩa là: <em>\"đủ tiêu chuẩn (cho)\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"be qualified (for)\": đủ tiêu chuẩn (cho), đủ điều kiện / năng lực (= be eligible for) (qualify (v) -> qualification (n: bằng cấp, tiêu chuẩn) -> qualified (adj))",
-          "\"grateful\": biết ơn, cảm kích (= thankful)",
-          "\"convenient\": thuận tiện, tiện lợi (danh từ: convenience; trái nghĩa: inconvenient)",
-          "\"well-organised\": được tổ chức tốt, sắp xếp chu đáo, có trật tự"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>be qualified (for) / qualify / qualification</strong> (adj) mang nghĩa: <strong>đủ tiêu chuẩn (cho), đủ điều kiện / năng lực (= be eligible for)</strong>. qualify (v) -> qualification (n: bằng cấp, tiêu chuẩn) -> qualified (adj). Ví dụ: <em>Candidates must be qualified for the ASEAN youth leadership exchange program.</em> (Các ứng viên phải có đủ điều kiện và tiêu chuẩn tham gia chương trình giao lưu lãnh đạo trẻ ASEAN.)"
-      },
-      {
-        "id": 6,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 6)",
-        "question": "Từ/cụm từ <strong>\"suggest + V-ing\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Sắp xếp, chuẩn bị",
-          "Gợi ý làm gì",
-          "Phá vỡ sự ngại ngùng",
-          "Tham gia"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>suggest + V-ing</strong> (v.phr) mang nghĩa: <strong>gợi ý, đề xuất làm gì (theo sau là V-ing hoặc that + S + (should) + V-inf)</strong>. suggest + V-ing; suggest that S + (should) V-inf; suggestion (n). Ví dụ: <em>The teacher suggested organizing a cultural exchange exhibition next week.</em> (Cô giáo đã gợi ý tổ chức một buổi triển lãm giao lưu văn hóa vào tuần tới.)"
-      },
-      {
-        "id": 7,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 7)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The presenter ______ed the audience for listening attentively.\"</em><br><span class=\"text-xs text-slate-400\">(Người thuyết trình đã cảm ơn khán giả vì đã chăm chú lắng nghe.)</span>",
-        "options": [
-          "cultural exchange",
-          "suggest + V-ing",
-          "thank sb for V-ing",
-          "understand different cultures"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>thank sb for V-ing</strong> (v.phr) mang nghĩa: <strong>cảm ơn ai đó vì đã làm gì</strong>. thank someone for doing something; thankful (adj) to sb for sth. Ví dụ: <em>The presenter thanked the audience for listening attentively.</em> (Người thuyết trình đã cảm ơn khán giả vì đã chăm chú lắng nghe.)"
-      },
-      {
-        "id": 8,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 8)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"community\"</strong> (n) có nghĩa là: <em>\"cộng đồng\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"volunteer\": tình nguyện viên / làm tình nguyện (voluntary: tình nguyện, tự nguyện; trái nghĩa: compulsory, mandatory - bắt buộc)",
-          "\"participant\": người tham gia, người tham dự (sự tham gia: participation)",
-          "\"ability\": khả năng (trái nghĩa: inability: sự không có khả năng; disability: khuyết tật)",
-          "\"community\": cộng đồng (tính từ: communal: thuộc về cộng đồng, chung) (communal (adj): thuộc cộng đồng, công cộng; community work: công tác cộng đồng)"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>community / communal</strong> (n) mang nghĩa: <strong>cộng đồng (tính từ: communal: thuộc về cộng đồng, chung)</strong>. communal (adj): thuộc cộng đồng, công cộng; community work: công tác cộng đồng. Ví dụ: <em>The ASEAN Community was established to bring Southeast Asian nations closer.</em> (Cộng đồng ASEAN được thành lập nhằm đưa các quốc gia Đông Nam Á lại gần nhau hơn.)"
-      },
-      {
-        "id": 9,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 9)",
-        "question": "Từ/cụm từ <strong>\"be keen on / interested in / fond of\"</strong> (phr.v) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Yêu thích, say mê",
-          "Tham gia",
-          "Diễn ra",
-          "Xây dựng cộng đồng"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>be keen on / interested in / fond of</strong> (phr.v) mang nghĩa: <strong>yêu thích, say mê (= be interested in = be fond of = excited about)</strong>. be keen on = be interested in = be fond of = be keen on (+ V-ing/Noun); keenness (n). Ví dụ: <em>She is keen on learning about diverse ASEAN cultural traditions.</em> (Cô ấy rất say mê tìm hiểu các truyền thống văn hóa đa dạng của ASEAN.)"
-      },
-      {
-        "id": 10,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 10)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The success of the project ______s on close cooperation among all members.\"</em><br><span class=\"text-xs text-slate-400\">(Thành công của dự án phụ thuộc vào sự hợp tác chặt chẽ giữa tất cả các thành viên.)</span>",
-        "options": [
-          "take part in",
-          "depend on",
-          "create shared values",
-          "put effort into"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>depend on / dependent / dependence</strong> (phr.v) mang nghĩa: <strong>phụ thuộc vào (= rely on; tính từ: dependent; danh từ: dependence; trái nghĩa: independent from/of)</strong>. depend on/upon; dependent (adj); dependence (n) >< independent from/of (adj). Ví dụ: <em>The success of the project depends on close cooperation among all members.</em> (Thành công của dự án phụ thuộc vào sự hợp tác chặt chẽ giữa tất cả các thành viên.)"
-      },
-      {
-        "id": 11,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 11)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"leadership skills\"</strong> (n.phr) có nghĩa là: <em>\"kỹ năng lãnh đạo\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"make friends with\": kết bạn với ai đó (= befriend)",
-          "\"create shared values\": tạo ra những giá trị chung, giá trị cùng chia sẻ",
-          "\"leadership skills\": kỹ năng lãnh đạo (lead (v) -> leader (n: người lãnh đạo) -> leadership (n: năng lực lãnh đạo))",
-          "\"thank sb for V-ing\": cảm ơn ai đó vì đã làm gì"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>leadership skills</strong> (n.phr) mang nghĩa: <strong>kỹ năng lãnh đạo</strong>. lead (v) -> leader (n: người lãnh đạo) -> leadership (n: năng lực lãnh đạo). Ví dụ: <em>Participating in youth forums helps students build valuable leadership skills.</em> (Tham gia diễn đàn thanh niên giúp học sinh xây dựng kỹ năng lãnh đạo quý báu.)"
-      },
-      {
-        "id": 12,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 12)",
-        "question": "Từ/cụm từ <strong>\"contribution / contribute to / contributor\"</strong> (n) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Đề xuất",
-          "Khu vực",
-          "Tình nguyện viên, làm tình nguyện",
-          "Sự đóng góp"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>contribution / contribute to / contributor</strong> (n) mang nghĩa: <strong>sự đóng góp (động từ: contribute to; danh từ chỉ người: contributor; cụm từ: make contribution to)</strong>. make a contribution to = contribute to (v); contributor (n: người đóng góp). Ví dụ: <em>Vietnam has made significant contributions to the prosperity of the region.</em> (Việt Nam đã có những đóng góp to lớn vào sự thịnh vượng của khu vực.)"
-      },
-      {
-        "id": 13,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 13)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Cultural exchange programs strengthen friendly relations among ASEAN countries.\"</em><br><span class=\"text-xs text-slate-400\">(Các chương trình giao lưu văn hóa củng cố mối quan hệ hữu nghị giữa các nước ASEAN.)</span>",
-        "options": [
-          "cultural exchange",
-          "take part in",
-          "managed to (+ V-inf)",
-          "be confident speakers"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>cultural exchange</strong> (n.phr) mang nghĩa: <strong>giao lưu văn hoá</strong>. culture (n) -> cultural (adj); cultural exchange: giao lưu văn hóa. Ví dụ: <em>Cultural exchange programs strengthen friendly relations among ASEAN countries.</em> (Các chương trình giao lưu văn hóa củng cố mối quan hệ hữu nghị giữa các nước ASEAN.)"
-      },
-      {
-        "id": 14,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 14)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"current issues\"</strong> (n.phr) có nghĩa là: <em>\"các vấn đề hiện tại\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"training workshop\": buổi hội thảo tập huấn, đào tạo kỹ năng",
-          "\"current issues\": các vấn đề hiện nay, thời sự (current (adj: hiện hành, hiện tại); issue (n: vấn đề, đề tài))",
-          "\"be confident speakers\": tự tin khi nói trước mọi người, diễn giả tự tin trước đám đông",
-          "\"take place\": diễn ra (có kế hoạch trước; = happen = occur)"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>current issues</strong> (n.phr) mang nghĩa: <strong>các vấn đề hiện nay, thời sự</strong>. current (adj: hiện hành, hiện tại); issue (n: vấn đề, đề tài). Ví dụ: <em>ASEAN summits always focus on discussing urgent current issues.</em> (Các hội nghị thượng đỉnh ASEAN luôn tập trung thảo luận các vấn đề thời sự cấp bách.)"
-      },
-      {
-        "id": 15,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 15)",
-        "question": "Từ/cụm từ <strong>\"climate change\"</strong> (n.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Kỹ năng thực hành",
-          "Phụ thuộc vào",
-          "Biến đổi khí hậu",
-          "Đưa ra giải pháp"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>climate change</strong> (n.phr) mang nghĩa: <strong>biến đổi khí hậu toàn cầu</strong>. fight/combat climate change; global warming. Ví dụ: <em>Climate change poses a serious threat to agriculture in the Mekong Delta.</em> (Biến đổi khí hậu gây ra mối đe dọa nghiêm trọng cho nông nghiệp Đồng bằng sông Cửu Long.)"
-      },
-      {
-        "id": 16,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 16)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Online conferences make it ______ for delegates to connect without traveling.\"</em><br><span class=\"text-xs text-slate-400\">(Các hội nghị trực tuyến giúp đại biểu kết nối thuận tiện mà không cần di chuyển.)</span>",
-        "options": [
-          "be qualified (for)",
-          "various",
-          "eye-opening",
-          "convenient"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>convenient / convenience</strong> (adj) mang nghĩa: <strong>thuận tiện, tiện lợi (danh từ: convenience; trái nghĩa: inconvenient)</strong>. convenience (n: sự thuận tiện) >< inconvenience; convenient (adj) >< inconvenient. Ví dụ: <em>Online conferences make it convenient for delegates to connect without traveling.</em> (Các hội nghị trực tuyến giúp đại biểu kết nối thuận tiện mà không cần di chuyển.)"
-      },
-      {
-        "id": 17,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 17)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"ability\"</strong> (n) có nghĩa là: <em>\"khả năng / có khả năng\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"ability\": khả năng (trái nghĩa: inability: sự không có khả năng; disability: khuyết tật) (able (adj) -> ability (n) >< inability (n); disability (n: sự khuyết tật))",
-          "\"community\": cộng đồng (tính từ: communal: thuộc về cộng đồng, chung)",
-          "\"goal\": mục tiêu (= aim, objective, target)",
-          "\"equality\": sự bình đẳng (phó từ: equally; tính từ: equal to)"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>ability / inability / disability</strong> (n) mang nghĩa: <strong>khả năng (trái nghĩa: inability: sự không có khả năng; disability: khuyết tật)</strong>. able (adj) -> ability (n) >< inability (n); disability (n: sự khuyết tật). Ví dụ: <em>He proved his ability to lead diverse multinational teams effectively.</em> (Anh ấy đã chứng minh khả năng lãnh đạo các đội ngũ đa quốc gia một cách hiệu quả.)"
-      },
-      {
-        "id": 18,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 18)",
-        "question": "Từ/cụm từ <strong>\"managed to (+ V-inf)\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Kỹ năng thực hành",
-          "Xoay xở thành công để làm gì",
-          "Biến đổi khí hậu",
-          "Phá vỡ sự ngại ngùng"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>managed to (+ V-inf)</strong> (v.phr) mang nghĩa: <strong>đã xoay xở thành công để làm gì (= succeed in V-ing)</strong>. manage to do sth = succeed in doing sth; management (n). Ví dụ: <em>Despite the heavy traffic, the delegation managed to arrive at the summit on time.</em> (Dù kẹt xe dữ dội, đoàn đại biểu đã xoay xở đến hội nghị thượng đỉnh đúng giờ.)"
-      },
-      {
-        "id": 19,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 19)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"ASEAN nations strive to ______ a comprehensive agreement on environmental protection.\"</em><br><span class=\"text-xs text-slate-400\">(Các quốc gia ASEAN nỗ lực đạt được thỏa thuận toàn diện về bảo vệ môi trường.)</span>",
-        "options": [
-          "host",
-          "contribute",
-          "reach",
-          "represent"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>reach</strong> (v) mang nghĩa: <strong>đạt được, chạm tới (= achieve, attain)</strong>. reach an agreement / compromise / consensus (đạt được thỏa thuận/đồng thuận). Ví dụ: <em>ASEAN nations strive to reach a comprehensive agreement on environmental protection.</em> (Các quốc gia ASEAN nỗ lực đạt được thỏa thuận toàn diện về bảo vệ môi trường.)"
-      },
-      {
-        "id": 20,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 20)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"aim\"</strong> ((n; v)) có nghĩa là: <em>\"mục tiêu, nhắm đến\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"represent\": đại diện cho, tượng trưng cho",
-          "\"host\": chủ nhà, người đăng cai (n) / đăng cai tổ chức (v)",
-          "\"present\": thuyết trình, trình bày trước đám đông (động từ phát âm là /prɪˈzent/)",
-          "\"aim\": mục tiêu / nhắm đến, hướng tới (= goal, purpose; aim at / aim to do sth) (aim to do sth / aim at V-ing; take aim at; with the aim of)"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>aim</strong> ((n; v)) mang nghĩa: <strong>mục tiêu / nhắm đến, hướng tới (= goal, purpose; aim at / aim to do sth)</strong>. aim to do sth / aim at V-ing; take aim at; with the aim of. Ví dụ: <em>The campaign aims to raise young people's awareness of regional cooperation.</em> (Chiến dịch nhắm đến việc nâng cao nhận thức của giới trẻ về hợp tác khu vực.)"
-      },
-      {
-        "id": 21,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 21)",
-        "question": "Từ/cụm từ <strong>\"various / diverse\"</strong> (adj) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Đa dạng, nhiều loại khác nhau",
-          "Đủ tiêu chuẩn (cho)",
-          "Được đánh giá cao",
-          "Được phát trực tiếp"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>various / diverse</strong> (adj) mang nghĩa: <strong>đa dạng, nhiều loại khác nhau (= diverse)</strong>. various = diverse (adj); vary (v: thay đổi, biến đổi). Ví dụ: <em>Youth delegates from various Asian nations gathered in Hanoi for the workshop.</em> (Các đại biểu thanh niên từ nhiều quốc gia châu Á khác nhau đã tụ họp tại Hà Nội.)"
-      },
-      {
-        "id": 22,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 22)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The festival features a wide ______ of traditional dishes and costumes.\"</em><br><span class=\"text-xs text-slate-400\">(Lễ hội giới thiệu rất nhiều món ăn và trang phục truyền thống đa dạng.)</span>",
-        "options": [
-          "equality",
-          "variety",
-          "proposal",
-          "goal"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>variety / a variety of / diversity</strong> (n) mang nghĩa: <strong>sự đa dạng (= diversity; a variety of + danh từ số nhiều)</strong>. a variety of + Ns = a wide range of + Ns; diversity (n). Ví dụ: <em>The festival features a wide variety of traditional dishes and costumes.</em> (Lễ hội giới thiệu rất nhiều món ăn và trang phục truyền thống đa dạng.)"
-      },
-      {
-        "id": 23,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 23)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"participant\"</strong> (n) có nghĩa là: <em>\"người tham gia\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"development\": sự phát triển (động từ: develop; tính từ: developmental)",
-          "\"equality\": sự bình đẳng (phó từ: equally; tính từ: equal to)",
-          "\"participant\": người tham gia, người tham dự (sự tham gia: participation) (participate in (v) -> participant (n: người tham gia) -> participation (n: sự tham gia))",
-          "\"presentation\": bài thuyết trình, phần trình bày"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>participant / participation</strong> (n) mang nghĩa: <strong>người tham gia, người tham dự (sự tham gia: participation)</strong>. participate in (v) -> participant (n: người tham gia) -> participation (n: sự tham gia). Ví dụ: <em>Every participant in the forum received a certificate of completion.</em> (Mỗi người tham gia diễn đàn đều nhận được chứng chỉ hoàn thành.)"
-      },
-      {
-        "id": 24,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 24)",
-        "question": "Từ/cụm từ <strong>\"take place / happen / occur\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Đưa ra giải pháp",
-          "Kỹ năng thực hành",
-          "Nâng cao nhận thức",
-          "Diễn ra"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>take place / happen / occur</strong> (v.phr) mang nghĩa: <strong>diễn ra (có kế hoạch trước; = happen = occur)</strong>. take place (có kế hoạch) >< happen / occur (tự nhiên, bất ngờ). Ví dụ: <em>The next ASEAN summit will take place in Vientiane, Laos.</em> (Hội nghị thượng đỉnh ASEAN tiếp theo sẽ diễn ra tại Viêng Chăn, Lào.)"
-      },
-      {
-        "id": 25,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 25)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The opening ceremony of the ASEAN festival was ______ worldwide.\"</em><br><span class=\"text-xs text-slate-400\">(Lễ khai mạc lễ hội ASEAN đã được phát trực tiếp trên toàn thế giới.)</span>",
-        "options": [
-          "live-streamed",
-          "appreciated",
-          "grateful",
-          "pleased"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>live-streamed</strong> (adj/v) mang nghĩa: <strong>được truyền hình trực tiếp, phát trực tuyến qua mạng</strong>. live stream (v, n); live-streamed (quá khứ/phân từ/adj). Ví dụ: <em>The opening ceremony of the ASEAN festival was live-streamed worldwide.</em> (Lễ khai mạc lễ hội ASEAN đã được phát trực tiếp trên toàn thế giới.)"
-      },
-      {
-        "id": 26,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 26)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"raise awareness of\"</strong> (v.phr) có nghĩa là: <em>\"nâng cao nhận thức\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"break the ice\": phá vỡ sự ngại ngùng, xóa tan bầu không khí e dè ban đầu",
-          "\"raise awareness of\": nâng cao nhận thức về một vấn đề (raise awareness of / about sth; aware (adj) -> awareness (n))",
-          "\"offer solution\": đưa ra giải pháp, đề xuất cách xử lý vấn đề",
-          "\"understand different cultures\": thấu hiểu và tôn trọng sự đa dạng của các nền văn hóa khác nhau"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>raise awareness of</strong> (v.phr) mang nghĩa: <strong>nâng cao nhận thức về một vấn đề</strong>. raise awareness of / about sth; aware (adj) -> awareness (n). Ví dụ: <em>The youth campaign successfully raised public awareness of wildlife protection.</em> (Chiến dịch thanh niên đã nâng cao nhận thức cộng đồng thành công về bảo vệ động vật hoang dã.)"
-      },
-      {
-        "id": 27,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 27)",
-        "question": "Từ/cụm từ <strong>\"promote / promotion\"</strong> (v) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Đạt được",
-          "Đại diện",
-          "Thúc đẩy, quảng bá",
-          "Chủ nhà, đăng cai, tổ chức"
-        ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>promote / promotion</strong> (v) mang nghĩa: <strong>thúc đẩy, phát triển, quảng bá (danh từ: promotion)</strong>. promote (v) -> promotion (n: sự thúc đẩy / quảng bá / thăng chức). Ví dụ: <em>Member states work together to promote regional tourism and economic trade.</em> (Các nước thành viên hợp tác cùng nhau để thúc đẩy du lịch khu vực và thương mại kinh tế.)"
-      },
-      {
-        "id": 28,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 28)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Youth exchanges help ______ mutual understanding between countries.\"</em><br><span class=\"text-xs text-slate-400\">(Giao lưu thanh niên giúp củng cố sự hiểu biết lẫn nhau giữa các quốc gia.)</span>",
-        "options": [
-          "represent",
-          "promote",
-          "discuss",
-          "strengthen"
-        ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>strengthen / strong / strength</strong> (v) mang nghĩa: <strong>củng cố, làm cho mạnh mẽ hơn (tính từ: strong; danh từ: strength)</strong>. strong (adj) -> strength (n: sức mạnh) -> strengthen (v: củng cố). Ví dụ: <em>Youth exchanges help strengthen mutual understanding between countries.</em> (Giao lưu thanh niên giúp củng cố sự hiểu biết lẫn nhau giữa các quốc gia.)"
-      },
-      {
-        "id": 29,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 29)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"relation\"</strong> (n) có nghĩa là: <em>\"mối quan hệ\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
-        "options": [
-          "\"relation\": mối quan hệ (quốc tế/chính trị: relation; giữa người với người hoặc người với sự vật: relationship) (diplomatic relations (quan hệ ngoại giao); relationship (n: mối quan hệ cá nhân/gắn kết))",
-          "\"compliment\": lời khen ngợi (n) / khen ngợi (v) (= praise)",
-          "\"contribution\": sự đóng góp (động từ: contribute to; danh từ chỉ người: contributor; cụm từ: make contribution to)",
-          "\"community\": cộng đồng (tính từ: communal: thuộc về cộng đồng, chung)"
-        ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>relation / relationship</strong> (n) mang nghĩa: <strong>mối quan hệ (quốc tế/chính trị: relation; giữa người với người hoặc người với sự vật: relationship)</strong>. diplomatic relations (quan hệ ngoại giao); relationship (n: mối quan hệ cá nhân/gắn kết). Ví dụ: <em>Diplomatic relations between Vietnam and other ASEAN countries have flourished.</em> (Quan hệ ngoại giao giữa Việt Nam và các nước ASEAN khác đã phát triển rực rỡ.)"
-      },
-      {
-        "id": 30,
-        "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 30)",
-        "question": "Từ/cụm từ <strong>\"represent\"</strong> (v) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
-        "options": [
-          "Mục tiêu, nhắm đến",
-          "Đại diện",
-          "Thúc đẩy, quảng bá",
-          "Trân trọng, đánh giá cao"
-        ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>represent</strong> (v) mang nghĩa: <strong>đại diện cho, tượng trưng cho</strong>. represent (v) -> representative (n: người đại diện; adj: tiêu biểu). Ví dụ: <em>Two outstanding students were chosen to represent Vietnam at the summit.</em> (Hai học sinh xuất sắc đã được chọn để đại diện cho Việt Nam tại hội nghị thượng đỉnh.)"
+        "explain": "<strong>greenhouse gas emissions</strong>  <em>((np))</em>: <strong>khí thải nhà kính</strong>.<br><strong>Collocation:</strong> reduce / produce greenhouse gas emissions (học kĩ ở Unit 5).<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: reduce / produce greenhouse gas emissions (học kĩ ở Unit 5).<br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 31,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 31)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Official ______s from 10 ASEAN countries signed the historic declaration.\"</em><br><span class=\"text-xs text-slate-400\">(Các đại diện chính thức từ 10 quốc gia ASEAN đã ký kết tuyên bố lịch sử.)</span>",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 31)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"vấn đề nhà ở\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
         "options": [
-          "presentation",
-          "community",
-          "representative",
-          "proposal"
+          "housing problems",
+          "urban centre",
+          "roof garden",
+          "sense of community"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>representative</strong> (n) mang nghĩa: <strong>người đại diện, đại biểu</strong>. representative (n: người đại diện; adj: mang tính đại diện). Ví dụ: <em>Official representatives from 10 ASEAN countries signed the historic declaration.</em> (Các đại diện chính thức từ 10 quốc gia ASEAN đã ký kết tuyên bố lịch sử.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>housing problems</strong>  <em>((np))</em>: <strong>vấn đề nhà ở</strong>.<br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 32,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 32)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"eye-opening\"</strong> (adj) có nghĩa là: <em>\"mở mang tầm mắt\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 32)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>living conditions</strong> <em>((np))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "\"grateful\": biết ơn, cảm kích (= thankful)",
-          "\"pleased\": hài lòng, vui lòng (= happy, satisfied)",
-          "\"well-organised\": được tổ chức tốt, sắp xếp chu đáo, có trật tự",
-          "\"eye-opening\": mở mang tầm mắt, bất ngờ và khai sáng (an eye-opening experience (trải nghiệm mở rộng tầm hiểu biết))"
+          "điều kiện sống",
+          "cơ sở hạ tầng (không đếm được)",
+          "tăng dân số",
+          "phương tiện cá nhân (ô tô, xe máy)"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>eye-opening</strong> (adj) mang nghĩa: <strong>mở mang tầm mắt, bất ngờ và khai sáng</strong>. an eye-opening experience (trải nghiệm mở rộng tầm hiểu biết). Ví dụ: <em>Visiting cultural heritage sites across ASEAN was an eye-opening experience.</em> (Đến thăm các di sản văn hóa trên khắp ASEAN là một trải nghiệm mở mang tầm mắt.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>living conditions</strong>  <em>((np))</em>: <strong>điều kiện sống</strong>.<br><strong>Ví dụ:</strong> <em>AI technologies will improve living conditions.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 33,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 33)",
-        "question": "Từ/cụm từ <strong>\"opportunity\"</strong> (n) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 33)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tăng dân số\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
         "options": [
-          "Cơ hội",
-          "Khả năng / có khả năng",
-          "Sự bình đẳng",
-          "Sự phát triển"
+          "population growth",
+          "green space(s)",
+          "traffic jam",
+          "city dweller"
         ],
         "correct": "A",
         "correct_index": 0,
-        "explain": "<strong>opportunity</strong> (n) mang nghĩa: <strong>cơ hội, thời cơ thuận lợi (= chance)</strong>. seize/take/have an opportunity (nắm bắt/tận dụng cơ hội). Ví dụ: <em>Studying abroad provides students with great opportunities to broaden their minds.</em> (Du học đem lại cho học sinh những cơ hội tuyệt vời để mở rộng tư duy.)"
+        "explain": "<strong>population growth</strong>  <em>((np))</em>: <strong>tăng dân số</strong>.<br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 34,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 34)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Gender ______ is essential for sustainable social and economic progress.\"</em><br><span class=\"text-xs text-slate-400\">(Bình đẳng giới là yếu tố thiết yếu cho sự tiến bộ xã hội và kinh tế bền vững.)</span>",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 34)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>cope with</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "presenter",
-          "equality",
-          "compliment",
-          "ability"
+          "tắt (!= turn on)",
+          "đối phó, xoay xở (= deal with, handle)",
+          "xem xung quanh",
+          "nhường chỗ cho"
         ],
         "correct": "B",
         "correct_index": 1,
-        "explain": "<strong>equality / equally / equal to</strong> (n) mang nghĩa: <strong>sự bình đẳng (phó từ: equally; tính từ: equal to)</strong>. equal (adj) -> equally (adv) -> equality (n: sự bình đẳng) >< inequality. Ví dụ: <em>Gender equality is essential for sustainable social and economic progress.</em> (Bình đẳng giới là yếu tố thiết yếu cho sự tiến bộ xã hội và kinh tế bền vững.)"
+        "explain": "<strong>cope with</strong>  <em>((phr.v))</em>: <strong>đối phó, xoay xở (= deal with, handle)</strong>.<br><strong>Collocation:</strong> cope with a growing population / stress.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: cope with a growing population / stress.<br><strong>Ví dụ:</strong> <em>Cities must become smarter to cope with a growing population.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 35,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 35)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"have community work experience\"</strong> (v.phr) có nghĩa là: <em>\"có kinh nghiệm làm công tác cộng đồng\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 35)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tắt (!= turn on)\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
         "options": [
-          "\"create bonds with sb\": tạo dựng sự gắn kết, mối liên kết thân thiết với ai đó",
-          "\"be confident speakers\": tự tin khi nói trước mọi người, diễn giả tự tin trước đám đông",
-          "\"have community work experience\": có kinh nghiệm thực tế làm công tác cộng đồng / hoạt động xã hội (community work experience: kinh nghiệm hoạt động tình nguyện cộng đồng)",
-          "\"depend on\": phụ thuộc vào (= rely on; tính từ: dependent; danh từ: dependence; trái nghĩa: independent from/of)"
+          "turn off",
+          "be made up of",
+          "cope with",
+          "I'm not sure whether... / Perhaps / Maybe... / I doubt if..."
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>have community work experience</strong> (v.phr) mang nghĩa: <strong>có kinh nghiệm thực tế làm công tác cộng đồng / hoạt động xã hội</strong>. community work experience: kinh nghiệm hoạt động tình nguyện cộng đồng. Ví dụ: <em>Volunteers who have community work experience are highly preferred.</em> (Những tình nguyện viên có kinh nghiệm làm công tác cộng đồng được ưu tiên rất cao.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>turn off</strong>  <em>((phr.v))</em>: <strong>tắt (!= turn on)</strong>.<br><strong>Collocation:</strong> Cũng có: switch off, turn down = vặn nhỏ, turn up = vặn to.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: Cũng có: switch off, turn down = vặn nhỏ, turn up = vặn to.<br><strong>Ví dụ:</strong> <em>Street lights can turn off when the streets are empty.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 36,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 36)",
-        "question": "Từ/cụm từ <strong>\"be confident speakers\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 36)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>move out of / move away from</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "Hiểu các nền văn hóa khác nhau",
-          "Kết bạn với",
-          "Phụ thuộc vào",
-          "Tự tin khi nói trước mọi người"
+          "chuyển ra khỏi",
+          "ấn tượng với",
+          "xem xung quanh",
+          "được tạo thành từ"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>be confident speakers</strong> (v.phr) mang nghĩa: <strong>tự tin khi nói trước mọi người, diễn giả tự tin trước đám đông</strong>. confident (adj: tự tin) -> confidence (n: sự tự tin); public speaking. Ví dụ: <em>Debate clubs train young students to be confident speakers in public.</em> (Các câu lạc bộ tranh biện rèn luyện học sinh trẻ trở thành những người nói tự tin trước đám đông.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>move out of / move away from</strong>  <em>((phr.v))</em>: <strong>chuyển ra khỏi</strong>.<br><strong>Collocation:</strong> != move into / move to.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: != move into / move to.<br><strong>Ví dụ:</strong> <em>We are thinking of moving out of the city.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 37,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 37)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Students need to ______ to collaborate successfully on projects.\"</em><br><span class=\"text-xs text-slate-400\">(Học sinh cần có kỹ năng làm việc nhóm để cộng tác thành công trong các dự án.)</span>",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 37)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"nhường chỗ cho\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
         "options": [
-          "have teamwork skills",
-          "be confident speakers",
-          "thank sb for V-ing",
-          "training workshop"
+          "move out of / move away from",
+          "I'm sure / certain that... / There's no doubt that... / Definitely",
+          "cope with",
+          "make room for"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>have teamwork skills</strong> (v.phr) mang nghĩa: <strong>có kỹ năng làm việc nhóm hiệu quả</strong>. teamwork (n: làm việc nhóm) -> teamwork skills: kỹ năng phối hợp đồng đội. Ví dụ: <em>Students need to have teamwork skills to collaborate successfully on projects.</em> (Học sinh cần có kỹ năng làm việc nhóm để cộng tác thành công trong các dự án.)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>make room for</strong>  <em>((phr.v))</em>: <strong>nhường chỗ cho</strong>.<br><strong>Ví dụ:</strong> <em>Making room for biodiversity and nature can be done in various ways.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 38,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 38)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"practical skills\"</strong> (n.phr) có nghĩa là: <em>\"kỹ năng thực hành\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 38)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>take a look around</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "\"be keen on\": yêu thích, say mê (= be interested in = be fond of = excited about)",
-          "\"practical skills\": kỹ năng thực tế, thực hành ứng dụng (practice (n, v) -> practical (adj: thực tế, thực hành))",
-          "\"climate change\": biến đổi khí hậu toàn cầu",
-          "\"make friends with\": kết bạn với ai đó (= befriend)"
+          "xem xung quanh",
+          "tắt (!= turn on)",
+          "được tạo thành từ",
+          "nhường chỗ cho"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>practical skills</strong> (n.phr) mang nghĩa: <strong>kỹ năng thực tế, thực hành ứng dụng</strong>. practice (n, v) -> practical (adj: thực tế, thực hành). Ví dụ: <em>Vocational schools equip students with practical skills for the modern job market.</em> (Các trường dạy nghề trang bị cho học sinh những kỹ năng thực hành cho thị trường việc làm hiện đại.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>take a look around</strong>  <em>((phr.v))</em>: <strong>xem xung quanh</strong>.<br><strong>Ví dụ:</strong> <em>Please take a look around and feel free to ask me any questions.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 39,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 39)",
-        "question": "Từ/cụm từ <strong>\"understand different cultures\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 39)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"ấn tượng với\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
         "options": [
-          "Hội thảo tập huấn",
-          "Có kỹ năng làm việc nhóm",
-          "Hiểu các nền văn hóa khác nhau",
-          "Nỗ lực, dồn nỗ lực vào"
+          "be made up of",
+          "I'm sure / certain that... / There's no doubt that... / Definitely",
+          "make room for",
+          "be impressed with / by"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>understand different cultures</strong> (v.phr) mang nghĩa: <strong>thấu hiểu và tôn trọng sự đa dạng của các nền văn hóa khác nhau</strong>. culture (n: văn hóa) -> different cultures: các nền văn hóa đa dạng. Ví dụ: <em>International exchanges help youths understand different cultures and make friends.</em> (Giao lưu quốc tế giúp thanh thiếu niên thấu hiểu các nền văn hóa khác nhau và kết bạn.)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>be impressed with / by</strong>  <em>((phr))</em>: <strong>ấn tượng với</strong>.<br><strong>Ví dụ:</strong> <em>I'm really impressed with the high-rise buildings.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 40,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 40)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The committee met this morning to discuss issues and ______ practical solutions.\"</em><br><span class=\"text-xs text-slate-400\">(Ủy ban đã họp sáng nay để thảo luận các vấn đề và đưa ra những giải pháp thiết thực.)</span>",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 40)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>be made up of</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "managed to (+ V-inf)",
-          "current issues",
-          "welcome event",
-          "offer solution"
+          "nhường chỗ cho",
+          "được tạo thành từ",
+          "chuyển ra khỏi",
+          "nói về sự chắc chắn (Everyday English)"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>offer solution</strong> (v.phr) mang nghĩa: <strong>đưa ra giải pháp, đề xuất cách xử lý vấn đề</strong>. solve (v: giải quyết) -> solution (n: giải pháp); offer a solution: đưa ra giải pháp. Ví dụ: <em>The committee met this morning to discuss issues and offer practical solutions.</em> (Ủy ban đã họp sáng nay để thảo luận các vấn đề và đưa ra những giải pháp thiết thực.)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>be made up of</strong>  <em>((phr.v))</em>: <strong>được tạo thành từ</strong>.<br><strong>Ví dụ:</strong> <em>More than fifty per cent of the city is made up of green areas.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 41,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 41)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"welcome event\"</strong> (n.phr) có nghĩa là: <em>\"sự kiện chào mừng\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 41)",
+        "topic_id": "u3_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"nói về sự chắc chắn (Everyday English)\"</strong> <span class=\"text-xs opacity-75\">((expr))</span>",
         "options": [
-          "\"welcome event\": sự kiện chào mừng, buổi lễ đón tiếp (sự chào mừng) (welcome (v, n, adj); welcome event: sự kiện / tiệc chào đón)",
-          "\"practical skills\": kỹ năng thực tế, thực hành ứng dụng",
-          "\"have community work experience\": có kinh nghiệm thực tế làm công tác cộng đồng / hoạt động xã hội",
-          "\"offer solution\": đưa ra giải pháp, đề xuất cách xử lý vấn đề"
+          "I'm sure / certain that... / There's no doubt that... / Definitely",
+          "be made up of",
+          "make room for",
+          "move out of / move away from"
         ],
         "correct": "A",
         "correct_index": 0,
-        "explain": "<strong>welcome event</strong> (n.phr) mang nghĩa: <strong>sự kiện chào mừng, buổi lễ đón tiếp (sự chào mừng)</strong>. welcome (v, n, adj); welcome event: sự kiện / tiệc chào đón. Ví dụ: <em>The school organized a warm welcome event for exchange students from Thailand.</em> (Nhà trường đã tổ chức một sự kiện chào mừng nồng nhiệt cho các bạn học sinh trao đổi đến từ Thái Lan.)"
+        "explain": "<strong>I'm sure / certain that... / There's no doubt that... / Definitely</strong>  <em>((expr))</em>: <strong>nói về sự chắc chắn (Everyday English)</strong>.<br><strong>Collocation:</strong> I'm sure / certain that...; There's no doubt that...; I'm convinced that...; Definitely / Certainly / Without a doubt.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: I'm sure / certain that...; There's no doubt that...; I'm convinced that...; Definitely / Certainly / Without a doubt.<br><strong>Ví dụ:</strong> <em>I'm sure that smart cities will reduce traffic jams.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 42,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 42)",
-        "question": "Từ/cụm từ <strong>\"make friends with\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 3B — Collocations & Phrasal Verbs (STT 42)",
+        "topic_id": "u3_ext",
+        "question": "Từ / cụm từ <strong>I'm not sure whether... / Perhaps / Maybe... / I doubt if...</strong> <em>((expr))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "Giao lưu văn hoá",
-          "Kết bạn với",
-          "Cảm ơn ai vì đã làm gì",
-          "Nâng cao nhận thức"
+          "nói về sự không chắc chắn (Everyday English)",
+          "xem xung quanh",
+          "tắt (!= turn on)",
+          "đối phó, xoay xở (= deal with, handle)"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>make friends with</strong> (v.phr) mang nghĩa: <strong>kết bạn với ai đó (= befriend)</strong>. make friends with sb (kết bạn với ai - luôn có 's' ở friends). Ví dụ: <em>It is easy to make friends with peers from different ASEAN nations.</em> (Rất dễ dàng để kết bạn với những bạn cùng trang lứa đến từ các quốc gia ASEAN khác nhau.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>I'm not sure whether... / Perhaps / Maybe... / I doubt if...</strong>  <em>((expr))</em>: <strong>nói về sự không chắc chắn (Everyday English)</strong>.<br><strong>Collocation:</strong> I'm not sure whether...; Perhaps / Maybe...; It might / may / could...; I doubt if...; I wonder if....<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: I'm not sure whether...; Perhaps / Maybe...; It might / may / could...; I doubt if...; I wonder if....<br><strong>Ví dụ:</strong> <em>Maybe our city will have more roof gardens, but I'm not certain.</em><br><span class=\"text-xs opacity-75\">[Unit 3B — Collocations &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 43,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 43)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Every member country strives to ______ to peace and economic prosperity.\"</em><br><span class=\"text-xs text-slate-400\">(Mỗi quốc gia thành viên đều nỗ lực đóng góp cho hòa bình và thịnh vượng kinh tế.)</span>",
+        "topic": "Unit 3C — Nhóm Từ Dễ Nhầm (Contrast) (STT 43)",
+        "topic_id": "u3_contrast",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"efficient: làm tốt tốn ít thời gian/chi phí (cách làm); effective: đạt kết quả mong muốn (kết quả)\"</strong> <span class=\"text-xs opacity-75\">((Contrast))</span>",
         "options": [
-          "aim",
-          "represent",
-          "contribute",
-          "promote"
+          "efficient vs effective",
+          "live vs alive vs living vs lively",
+          "operate vs run vs work vs function",
+          "sensible vs sensitive vs sensory vs sensor"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>contribute / contribute to</strong> (v) mang nghĩa: <strong>đóng góp, góp phần (thường đi với giới từ to)</strong>. contribute to + V-ing / N; contribution (n: sự đóng góp); contributor (n: người đóng góp). Ví dụ: <em>Every member country strives to contribute to peace and economic prosperity.</em> (Mỗi quốc gia thành viên đều nỗ lực đóng góp cho hòa bình và thịnh vượng kinh tế.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>efficient vs effective</strong>  <em>((Contrast))</em>: <strong>efficient: làm tốt tốn ít thời gian/chi phí (cách làm); effective: đạt kết quả mong muốn (kết quả)</strong>.<br><strong>Collocation:</strong> Mẹo nhớ: efficient -&gt; cách làm; effective -&gt; kết quả.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: Mẹo nhớ: efficient -&gt; cách làm; effective -&gt; kết quả.<br><strong>Ví dụ:</strong> <em>An efficient bus system saves time and fuel. | Daily exercise is an effective way to stay healthy.</em><br><span class=\"text-xs opacity-75\">[Unit 3C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 44,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 44)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"region\"</strong> (n) có nghĩa là: <em>\"khu vực\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 3C — Nhóm Từ Dễ Nhầm (Contrast) (STT 44)",
+        "topic_id": "u3_contrast",
+        "question": "Từ / cụm từ <strong>urban vs suburban vs rural / urban centre vs downtown</strong> <em>((Contrast))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "\"presentation\": bài thuyết trình, phần trình bày",
-          "\"development\": sự phát triển (động từ: develop; tính từ: developmental)",
-          "\"benefit\": lợi ích (n) / có lợi cho, mang lại lợi ích cho (v)",
-          "\"region\": khu vực, vùng miền (tính từ: regional) (region (n: khu vực) -> regional (adj: thuộc về khu vực))"
+          "urban (đô thị) - suburban (ngoại ô) - rural (nông thôn); city centre (Anh) = downtown (Mỹ); urbane (lịch thiệp)",
+          "pedestrian (người đi bộ); passenger (hành khách đi phương tiện); commuter (người đi làm đều đặn mỗi ngày)",
+          "sensible (hợp lý, biết điều); sensitive (nhạy cảm); sensory (thuộc giác quan); sensor (cảm biến)",
+          "live /lɪv/ (v: sống); live /laɪv/ (adj: trực tiếp); alive (còn sống, sau động từ); living (đang sống, trước N); lively (sôi động)"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>region / regional</strong> (n) mang nghĩa: <strong>khu vực, vùng miền (tính từ: regional)</strong>. region (n: khu vực) -> regional (adj: thuộc về khu vực). Ví dụ: <em>Southeast Asia is a dynamic region with rapid economic growth.</em> (Đông Nam Á là một khu vực năng động với tốc độ tăng trưởng kinh tế nhanh chóng.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>urban vs suburban vs rural / urban centre vs downtown</strong>  <em>((Contrast))</em>: <strong>urban (đô thị) - suburban (ngoại ô) - rural (nông thôn); city centre (Anh) = downtown (Mỹ); urbane (lịch thiệp)</strong>.<br><strong>Word form:</strong> urban != urbane /ɜːˈbeɪn/ (lịch thiệp, tao nhã).<br><strong>Collocation:</strong> urban centre = khu đô thị đông dân; city centre = trung tâm thành phố.<br><strong>Lưu ý:</strong> Word form: urban != urbane /ɜːˈbeɪn/ (lịch thiệp, tao nhã) • Collocation &amp; lưu ý: urban centre = khu đô thị đông dân; city centre = trung tâm thành phố.<br><strong>Ví dụ:</strong> <em>Urban life is faster than rural life. | an urbane gentleman</em><br><span class=\"text-xs opacity-75\">[Unit 3C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 45,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 45)",
-        "question": "Từ/cụm từ <strong>\"discuss\"</strong> (v) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 3C — Nhóm Từ Dễ Nhầm (Contrast) (STT 45)",
+        "topic_id": "u3_contrast",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"live /lɪv/ (v: sống); live /laɪv/ (adj: trực tiếp); alive (còn sống, sau động từ); living (đang sống, trước N); lively (sôi động)\"</strong> <span class=\"text-xs opacity-75\">((Contrast))</span>",
         "options": [
-          "Thảo luận",
-          "Chủ nhà, đăng cai, tổ chức",
-          "Thúc đẩy, quảng bá",
-          "Trân trọng, đánh giá cao"
+          "sensible vs sensitive vs sensory vs sensor",
+          "pedestrian vs passenger vs commuter",
+          "live vs alive vs living vs lively",
+          "urban vs suburban vs rural / urban centre vs downtown"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>discuss</strong> (v) mang nghĩa: <strong>thảo luận, bàn luận về điều gì (không dùng 'discuss about')</strong>. discuss sth (không dùng discuss about); discuss (v) -> discussion (n). Ví dụ: <em>Ministers gathered to discuss urgent environmental and educational issues.</em> (Các bộ trưởng đã tập trung để thảo luận các vấn đề cấp bách về môi trường và giáo dục.)"
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>live vs alive vs living vs lively</strong>  <em>((Contrast))</em>: <strong>live /lɪv/ (v: sống); live /laɪv/ (adj: trực tiếp); alive (còn sống, sau động từ); living (đang sống, trước N); lively (sôi động)</strong>.<br><strong>Collocation:</strong> a live concert; Is the old tree still alive?; living things / earn a living; a lively city centre.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: a live concert; Is the old tree still alive?; living things / earn a living; a lively city centre.<br><strong>Ví dụ:</strong> <em>I live near the park. | Is the old tree still alive? | a lively city centre</em><br><span class=\"text-xs opacity-75\">[Unit 3C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 46,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 46)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The panel ______ on youth employment attracted hundreds of attendees.\"</em><br><span class=\"text-xs text-slate-400\">(Cuộc thảo luận bàn tròn về việc làm cho thanh niên đã thu hút hàng trăm người tham dự.)</span>",
+        "topic": "Unit 3C — Nhóm Từ Dễ Nhầm (Contrast) (STT 46)",
+        "topic_id": "u3_contrast",
+        "question": "Từ / cụm từ <strong>sensible vs sensitive vs sensory vs sensor</strong> <em>((Contrast))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "opportunity",
-          "discussion",
-          "development",
-          "benefit"
+          "pedestrian (người đi bộ); passenger (hành khách đi phương tiện); commuter (người đi làm đều đặn mỗi ngày)",
+          "operate (vận hành máy/hệ thống); run (điều hành công ty/chạy máy); work (máy hoạt động được); function (hoạt động theo chức năng)",
+          "sensible (hợp lý, biết điều); sensitive (nhạy cảm); sensory (thuộc giác quan); sensor (cảm biến)",
+          "urban (đô thị) - suburban (ngoại ô) - rural (nông thôn); city centre (Anh) = downtown (Mỹ); urbane (lịch thiệp)"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>discussion</strong> (n) mang nghĩa: <strong>cuộc thảo luận, buổi trao đổi bàn bạc</strong>. have a discussion with sb about sth; under discussion: đang được thảo luận. Ví dụ: <em>The panel discussion on youth employment attracted hundreds of attendees.</em> (Cuộc thảo luận bàn tròn về việc làm cho thanh niên đã thu hút hàng trăm người tham dự.)"
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>sensible vs sensitive vs sensory vs sensor</strong>  <em>((Contrast))</em>: <strong>sensible (hợp lý, biết điều); sensitive (nhạy cảm); sensory (thuộc giác quan); sensor (cảm biến)</strong>.<br><strong>Collocation:</strong> sensitive to sth; sensitive information; sensory organs; a motion sensor.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: sensitive to sth; sensitive information; sensory organs; a motion sensor.<br><strong>Ví dụ:</strong> <em>It's sensible to use public transport. | She is sensitive to noise.</em><br><span class=\"text-xs opacity-75\">[Unit 3C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 47,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 47)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"benefit\"</strong> ((n; v)) có nghĩa là: <em>\"lợi ích, có lợi cho\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 3C — Nhóm Từ Dễ Nhầm (Contrast) (STT 47)",
+        "topic_id": "u3_contrast",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"operate (vận hành máy/hệ thống); run (điều hành công ty/chạy máy); work (máy hoạt động được); function (hoạt động theo chức năng)\"</strong> <span class=\"text-xs opacity-75\">((Contrast))</span>",
         "options": [
-          "\"volunteer\": tình nguyện viên / làm tình nguyện (voluntary: tình nguyện, tự nguyện; trái nghĩa: compulsory, mandatory - bắt buộc)",
-          "\"ability\": khả năng (trái nghĩa: inability: sự không có khả năng; disability: khuyết tật)",
-          "\"benefit\": lợi ích (n) / có lợi cho, mang lại lợi ích cho (v) (benefit from sth (hưởng lợi từ); be of benefit to sb; beneficial (adj))",
-          "\"presentation\": bài thuyết trình, phần trình bày"
+          "operate vs run vs work vs function",
+          "pedestrian vs passenger vs commuter",
+          "efficient vs effective",
+          "sensible vs sensitive vs sensory vs sensor"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>benefit</strong> ((n; v)) mang nghĩa: <strong>lợi ích (n) / có lợi cho, mang lại lợi ích cho (v)</strong>. benefit from sth (hưởng lợi từ); be of benefit to sb; beneficial (adj). Ví dụ: <em>Visa-free travel across ASEAN brings huge benefits to international tourists.</em> (Chính sách miễn thị thực đi lại khắp ASEAN mang lại những lợi ích khổng lồ cho khách du lịch quốc tế.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>operate vs run vs work vs function</strong>  <em>((Contrast))</em>: <strong>operate (vận hành máy/hệ thống); run (điều hành công ty/chạy máy); work (máy hoạt động được); function (hoạt động theo chức năng)</strong>.<br><strong>Collocation:</strong> operate (trang trọng) vs work (đời thường) vs function (kĩ thuật).<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: operate (trang trọng) vs work (đời thường) vs function (kĩ thuật).<br><strong>Ví dụ:</strong> <em>The metro operates from 5 a.m. | She runs a small business. | The elevator isn't working.</em><br><span class=\"text-xs opacity-75\">[Unit 3C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 48,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 48)",
-        "question": "Từ/cụm từ <strong>\"beneficial\"</strong> (adj) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 3C — Nhóm Từ Dễ Nhầm (Contrast) (STT 48)",
+        "topic_id": "u3_contrast",
+        "question": "Từ / cụm từ <strong>pedestrian vs passenger vs commuter</strong> <em>((Contrast))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "Hài lòng",
-          "Cung cấp nhiều thông tin",
-          "Mở mang tầm mắt",
-          "Có lợi, hữu ích"
+          "pedestrian (người đi bộ); passenger (hành khách đi phương tiện); commuter (người đi làm đều đặn mỗi ngày)",
+          "live /lɪv/ (v: sống); live /laɪv/ (adj: trực tiếp); alive (còn sống, sau động từ); living (đang sống, trước N); lively (sôi động)",
+          "operate (vận hành máy/hệ thống); run (điều hành công ty/chạy máy); work (máy hoạt động được); function (hoạt động theo chức năng)",
+          "urban (đô thị) - suburban (ngoại ô) - rural (nông thôn); city centre (Anh) = downtown (Mỹ); urbane (lịch thiệp)"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>pedestrian vs passenger vs commuter</strong>  <em>((Contrast))</em>: <strong>pedestrian (người đi bộ); passenger (hành khách đi phương tiện); commuter (người đi làm đều đặn mỗi ngày)</strong>.<br><strong>Collocation:</strong> pedestrian zone; bus passengers; daily commuters.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: pedestrian zone; bus passengers; daily commuters.<br><strong>Ví dụ:</strong> <em>Pedestrians use the zone; passengers wait for the tram; commuters travel every morning.</em><br><span class=\"text-xs opacity-75\">[Unit 3C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
+      }
+    ]
+  },
+  {
+    "id": "ta-gs11-unit4-vocab",
+    "title": "Tiếng Anh 11 — Khảo Sát Trọn Bộ 68 Từ Vựng Unit 4: ASEAN and Viet Nam",
+    "subject": "Tiếng Anh",
+    "grade": "11",
+    "duration": 45,
+    "description": "Trọn bộ 68 từ vựng Unit 4 (4A Cốt lõi, 4B Mở rộng ASEAN & Phrasal Verbs, 4C Nhóm từ dễ nhầm) chuẩn đề cương mới Global Success 11. Đầy đủ giải thích & phát âm.",
+    "author": "Global Success 11 — Tổng Hợp Từ Vựng Chính Thức",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 49)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"khả năng, năng lực\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "compliment",
+          "development",
+          "ability",
+          "relation"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>ability</strong> <span class=\"font-mono text-sky-500\">/əˈbɪləti/</span> <em>((n))</em>: <strong>khả năng, năng lực</strong>.<br><strong>Word form:</strong> able (adj) -&gt; ability (n) -&gt; enable (v) cho phép; unable (adj) -&gt; inability (n); disabled (adj) -&gt; disability (n) khuyết tật.<br><strong>Collocation:</strong> the ability to do sth; have / show / develop the ability to ....<br><strong>Lưu ý:</strong> Word form: able (adj) -&gt; ability (n) -&gt; enable (v) cho phép; unable (adj) -&gt; inability (n); disabled (adj) -&gt; disability (n) khuyết tật • Collocation &amp; lưu ý: the ability to do sth; have / show / develop the ability to ....<br><strong>Ví dụ:</strong> <em>Volunteers need the ability to work well in teams.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 50)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>apply (for)</strong> <span class=\"font-mono text-xs opacity-75\">/əˈplaɪ fɔː/</span> <em>((v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "đủ tiêu chuẩn, đủ khả năng",
+          "đề xuất; cầu hôn",
+          "xin việc, ứng cử, nộp đơn",
+          "hỗ trợ"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>apply (for)</strong> <span class=\"font-mono text-sky-500\">/əˈplaɪ fɔː/</span> <em>((v))</em>: <strong>xin việc, ứng cử, nộp đơn</strong>.<br><strong>Word form:</strong> application (n) đơn xin; applicant (n) ứng viên; applied (adj) ứng dụng; applicable (adj) có thể áp dụng.<br><strong>Collocation:</strong> apply for a job / a scholarship / a visa / a place at university; apply online; fill in / submit an application form.<br><strong>Lưu ý:</strong> Word form: application (n) đơn xin; applicant (n) ứng viên; applied (adj) ứng dụng; applicable (adj) có thể áp dụng • Collocation &amp; lưu ý: apply for a job / a scholarship / a visa / a place at university; apply online; fill in / submit an application form.<br><strong>Ví dụ:</strong> <em>It is more convenient for students to apply for ASEAN scholarships online.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 51)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"trân trọng, cảm kích\"</strong> <span class=\"text-xs opacity-75\">((v))</span>",
+        "options": [
+          "support",
+          "appreciate",
+          "represent",
+          "live-stream"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>appreciate</strong> <span class=\"font-mono text-sky-500\">/əˈpriːʃieɪt/</span> <em>((v))</em>: <strong>trân trọng, cảm kích</strong>.<br><strong>Word form:</strong> appreciation (n) sự cảm kích; appreciative (adj); appreciated (adj) được trân trọng.<br><strong>Collocation:</strong> = be grateful (for) / thankful; be pleased with sth / to do sth; appreciate + N / V-ing.<br><strong>Lưu ý:</strong> Word form: appreciation (n) sự cảm kích; appreciative (adj); appreciated (adj) được trân trọng • Collocation &amp; lưu ý: = be grateful (for) / thankful; be pleased with sth / to do sth; appreciate + N / V-ing.<br><strong>Ví dụ:</strong> <em>Your help is greatly appreciated. I am grateful to you for your kind support.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 52)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>benefit</strong> <span class=\"font-mono text-xs opacity-75\">/ˈbenɪfɪt/</span> <em>((n, v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sự bình đẳng",
+          "hội nghị thượng đỉnh",
+          "vùng, khu vực",
+          "lợi ích; có lợi, được lợi"
         ],
         "correct": "D",
         "correct_index": 3,
-        "explain": "<strong>beneficial</strong> (adj) mang nghĩa: <strong>có lợi, hữu ích, mang lại điều tốt (= advantageous, helpful)</strong>. beneficial to / for sth (có lợi cho); benefit (n, v). Ví dụ: <em>Cultural exchange is extremely beneficial to mutual understanding.</em> (Giao lưu văn hóa vô cùng có lợi cho sự hiểu biết lẫn nhau.)"
+        "explain": "<strong>benefit</strong> <span class=\"font-mono text-sky-500\">/ˈbenɪfɪt/</span> <em>((n, v))</em>: <strong>lợi ích; có lợi, được lợi</strong>.<br><strong>Word form:</strong> beneficial (adj) có lợi; beneficiary (n) người hưởng lợi.<br><strong>Collocation:</strong> benefit from sth; the benefits of sth; be beneficial to / for sb.<br><strong>Lưu ý:</strong> Word form: beneficial (adj) có lợi; beneficiary (n) người hưởng lợi • Collocation &amp; lưu ý: benefit from sth; the benefits of sth; be beneficial to / for sb.<br><strong>Ví dụ:</strong> <em>Students can benefit a lot from cultural exchanges.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 53)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"lễ kỉ niệm, lễ tổ chức\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "host",
+          "prosperity",
+          "celebration",
+          "ASEAN"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>celebration</strong> <span class=\"font-mono text-sky-500\">/ˌselɪˈbreɪʃn/</span> <em>((n))</em>: <strong>lễ kỉ niệm, lễ tổ chức</strong>.<br><strong>Word form:</strong> celebrate (v); celebrated (adj) nổi tiếng; celebrity (n) người nổi tiếng; celebratory (adj).<br><strong>Collocation:</strong> hold / organise a celebration; in celebration of sth; celebrate an anniversary / a birthday; Tet celebrations; a welcome event / party.<br><strong>Lưu ý:</strong> Word form: celebrate (v); celebrated (adj) nổi tiếng; celebrity (n) người nổi tiếng; celebratory (adj) • Collocation &amp; lưu ý: hold / organise a celebration; in celebration of sth; celebrate an anniversary / a birthday; Tet celebrations; a welcome event / party.<br><strong>Ví dụ:</strong> <em>The 55th anniversary celebration of ASEAN took place in many member countries.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 54)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>community</strong> <span class=\"font-mono text-xs opacity-75\">/kəˈmjuːnəti/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "cơ hội",
+          "người đại diện",
+          "hoà bình",
+          "cộng đồng"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>community</strong> <span class=\"font-mono text-sky-500\">/kəˈmjuːnəti/</span> <em>((n))</em>: <strong>cộng đồng</strong>.<br><strong>Word form:</strong> communal (adj) chung; commune (n) xã; communicate (v) giao tiếp (cùng gốc, khác nghĩa).<br><strong>Collocation:</strong> the local / international / ASEAN community; community service / centre / spirit; a sense of community; build a community; have community work experience.<br><strong>Lưu ý:</strong> Word form: communal (adj) chung; commune (n) xã; communicate (v) giao tiếp (cùng gốc, khác nghĩa) • Collocation &amp; lưu ý: the local / international / ASEAN community; community service / centre / spirit; a sense of community; build a community; have community work experience.<br><strong>Ví dụ:</strong> <em>The ASEAN Community aims to bring people in the region closer together.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 55)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"lời khen; khen\"</strong> <span class=\"text-xs opacity-75\">((n, v))</span>",
+        "options": [
+          "unity",
+          "compliment",
+          "relation",
+          "variety"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>compliment</strong> <span class=\"font-mono text-sky-500\">/ˈkɒmplɪmənt/</span> <em>((n, v))</em>: <strong>lời khen; khen</strong>.<br><strong>Word form:</strong> complimentary (adj) khen ngợi; miễn phí (a complimentary ticket).<br><strong>Collocation:</strong> pay sb a compliment; receive / accept a compliment; compliment sb on sth; compliment sb on an informative / well-organised presentation. Dễ nhầm: compliment != complement.<br><strong>Lưu ý:</strong> Word form: complimentary (adj) khen ngợi; miễn phí (a complimentary ticket) • Collocation &amp; lưu ý: pay sb a compliment; receive / accept a compliment; compliment sb on sth; compliment sb on an informative / well-organised presentation. Dễ nhầm: compliment != complement.<br><strong>Ví dụ:</strong> <em>The visitors complimented us on our hospitality.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 56)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>contribution</strong> <span class=\"font-mono text-xs opacity-75\">/ˌkɒntrɪˈbjuːʃn/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nước thành viên",
+          "sự đóng góp, cống hiến",
+          "chủ nhà; đăng cai, tổ chức",
+          "hội nghị"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>contribution</strong> <span class=\"font-mono text-sky-500\">/ˌkɒntrɪˈbjuːʃn/</span> <em>((n))</em>: <strong>sự đóng góp, cống hiến</strong>.<br><strong>Word form:</strong> contribute (v) đóng góp; contributor (n) người đóng góp.<br><strong>Collocation:</strong> make a (major / valuable / significant) contribution to sth; contribute to peace / success / a fund; contribute to + V-ing (to là giới từ).<br><strong>Lưu ý:</strong> Word form: contribute (v) đóng góp; contributor (n) người đóng góp • Collocation &amp; lưu ý: make a (major / valuable / significant) contribution to sth; contribute to peace / success / a fund; contribute to + V-ing (to là giới từ).<br><strong>Ví dụ:</strong> <em>ASEAN has made a major contribution to peace in the region.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 57)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"thuận tiện, tiện lợi\"</strong> <span class=\"text-xs opacity-75\">((adj))</span>",
+        "options": [
+          "current",
+          "convenient",
+          "eye-opening",
+          "strengthen"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>convenient</strong> <span class=\"font-mono text-sky-500\">/kənˈviːniənt/</span> <em>((adj))</em>: <strong>thuận tiện, tiện lợi</strong>.<br><strong>Word form:</strong> convenience (n) sự tiện lợi; conveniently (adv); inconvenient (adj) bất tiện.<br><strong>Collocation:</strong> It is convenient (for sb) to do sth (không dùng I am convenient).<br><strong>Lưu ý:</strong> Word form: convenience (n) sự tiện lợi; conveniently (adv); inconvenient (adj) bất tiện • Collocation &amp; lưu ý: It is convenient (for sb) to do sth (không dùng I am convenient).<br><strong>Ví dụ:</strong> <em>It is convenient to apply for ASEAN scholarships online.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 58)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>cultural exchange</strong> <span class=\"font-mono text-xs opacity-75\">/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/</span> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "cơ hội",
+          "sự trao đổi văn hoá",
+          "cộng đồng",
+          "lời khen; khen"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>cultural exchange</strong> <span class=\"font-mono text-sky-500\">/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/</span> <em>((np))</em>: <strong>sự trao đổi văn hoá</strong>.<br><strong>Word form:</strong> culture (n) -&gt; cultural (adj) -&gt; culturally (adv); multicultural (adj) đa văn hoá; exchange (v, n).<br><strong>Collocation:</strong> a cultural exchange programme; exchange students; exchange ideas / information / views; in exchange for sth; understand different cultures.<br><strong>Lưu ý:</strong> Word form: culture (n) -&gt; cultural (adj) -&gt; culturally (adv); multicultural (adj) đa văn hoá; exchange (v, n) • Collocation &amp; lưu ý: a cultural exchange programme; exchange students; exchange ideas / information / views; in exchange for sth; understand different cultures.<br><strong>Ví dụ:</strong> <em>A cultural exchange is the best way for young people to understand other countries' values and ideas.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 59)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"hiện tại, đương đại; (n) dòng (điện, nước, không khí)\"</strong> <span class=\"text-xs opacity-75\">((adj))</span>",
+        "options": [
+          "volunteer",
+          "current",
+          "eye-opening",
+          "convenient"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>current</strong> <span class=\"font-mono text-sky-500\">/ˈkʌrənt/</span> <em>((adj))</em>: <strong>hiện tại, đương đại; (n) dòng (điện, nước, không khí)</strong>.<br><strong>Word form:</strong> currently (adv) hiện nay; currency (n) tiền tệ.<br><strong>Collocation:</strong> current issues / affairs / events / situation / trends; the current president; current issues such as climate change, gender equality.<br><strong>Lưu ý:</strong> Word form: currently (adv) hiện nay; currency (n) tiền tệ • Collocation &amp; lưu ý: current issues / affairs / events / situation / trends; the current president; current issues such as climate change, gender equality.<br><strong>Ví dụ:</strong> <em>The meeting will discuss current issues such as climate change and pollution.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 60)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>development</strong> <span class=\"font-mono text-xs opacity-75\">/dɪˈveləpmənt/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "bài thuyết trình",
+          "hoà bình",
+          "vùng, khu vực",
+          "sự phát triển"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>development</strong> <span class=\"font-mono text-sky-500\">/dɪˈveləpmənt/</span> <em>((n))</em>: <strong>sự phát triển</strong>.<br><strong>Word form:</strong> develop (v); developer (n); developed / developing (adj); underdeveloped (adj); developmental (adj).<br><strong>Collocation:</strong> economic / sustainable / youth development; research and development (R&amp;D); the latest developments; a developing country.<br><strong>Lưu ý:</strong> Word form: develop (v); developer (n); developed / developing (adj); underdeveloped (adj); developmental (adj) • Collocation &amp; lưu ý: economic / sustainable / youth development; research and development (R&amp;D); the latest developments; a developing country.<br><strong>Ví dụ:</strong> <em>Young volunteers play an important role in the development of the region.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 61)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sự bình đẳng\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "equality",
+          "ability",
+          "prosperity",
+          "benefit"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>equality</strong> <span class=\"font-mono text-sky-500\">/iˈkwɒləti/</span> <em>((n))</em>: <strong>sự bình đẳng</strong>.<br><strong>Word form:</strong> equal (adj, v) bằng, ngang bằng; equally (adv); != inequality (n) sự bất bình đẳng.<br><strong>Collocation:</strong> gender equality; promote equality; equal rights; be equal to sth.<br><strong>Lưu ý:</strong> Word form: equal (adj, v) bằng, ngang bằng; equally (adv); != inequality (n) sự bất bình đẳng • Collocation &amp; lưu ý: gender equality; promote equality; equal rights; be equal to sth.<br><strong>Ví dụ:</strong> <em>The workshop discussed gender equality in the region.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 62)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>eye-opening</strong> <span class=\"font-mono text-xs opacity-75\">/ˈaɪ əʊpənɪŋ/</span> <em>((adj))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "thuận tiện, tiện lợi",
+          "hiện tại, đương đại; (n) dòng (điện, nước, không khí)",
+          "mở mang tầm mắt",
+          "apply for (xin việc/học bổng); apply to (nộp đơn vào nơi/tổ chức); apply sth to sth (áp dụng)"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>eye-opening</strong> <span class=\"font-mono text-sky-500\">/ˈaɪ əʊpənɪŋ/</span> <em>((adj))</em>: <strong>mở mang tầm mắt</strong>.<br><strong>Word form:</strong> eye-opener (n) điều làm sáng mắt ra; open sb's eyes to sth (v).<br><strong>Collocation:</strong> an eye-opening experience / trip / documentary / report.<br><strong>Lưu ý:</strong> Word form: eye-opener (n) điều làm sáng mắt ra; open sb's eyes to sth (v) • Collocation &amp; lưu ý: an eye-opening experience / trip / documentary / report.<br><strong>Ví dụ:</strong> <em>The exchange trip to Thailand was an eye-opening experience for her.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 63)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"mục tiêu\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "member state / country",
+          "politics",
+          "goal",
+          "ability"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>goal</strong> <span class=\"font-mono text-sky-500\">/ɡəʊl/</span> <em>((n))</em>: <strong>mục tiêu</strong>.<br><strong>Word form:</strong> aim (n, v) mục tiêu; nhằm mục đích.<br><strong>Collocation:</strong> = aim / objective / target; set / achieve / reach a goal; aim to do sth; aim at sth.<br><strong>Lưu ý:</strong> Word form: aim (n, v) mục tiêu; nhằm mục đích • Collocation &amp; lưu ý: = aim / objective / target; set / achieve / reach a goal; aim to do sth; aim at sth.<br><strong>Ví dụ:</strong> <em>The main goal of the programme is to promote youth volunteering.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 64)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>honour</strong> <span class=\"font-mono text-xs opacity-75\">/ˈɒnə/</span> <em>((v, n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "tình nguyện; tình nguyện viên",
+          "thể hiện sự kính trọng; vinh dự (Mỹ: honor)",
+          "xin việc, ứng cử, nộp đơn",
+          "hỗ trợ"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>honour</strong> <span class=\"font-mono text-sky-500\">/ˈɒnə/</span> <em>((v, n))</em>: <strong>thể hiện sự kính trọng; vinh dự (Mỹ: honor)</strong>.<br><strong>Word form:</strong> honourable (adj) đáng kính; honorary (adj) danh dự; honours (n pl).<br><strong>Collocation:</strong> honour a promise / commitment / agreement; in honour of sb; It's an honour to do sth; be honoured to do sth.<br><strong>Lưu ý:</strong> Word form: honourable (adj) đáng kính; honorary (adj) danh dự; honours (n pl) • Collocation &amp; lưu ý: honour a promise / commitment / agreement; in honour of sb; It's an honour to do sth; be honoured to do sth.<br><strong>Ví dụ:</strong> <em>We organised a concert to honour the volunteers.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 65)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"vấn đề (được bàn luận); (v) ban hành, phát hành\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "presentation",
+          "representative",
+          "issue",
+          "ability"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>issue</strong> <span class=\"font-mono text-sky-500\">/ˈɪʃuː/</span> <em>((n))</em>: <strong>vấn đề (được bàn luận); (v) ban hành, phát hành</strong>.<br><strong>Word form:</strong> discuss sth (không discuss about) -&gt; discussion (n).<br><strong>Collocation:</strong> raise / discuss / address / tackle an issue; a social / environmental / key / controversial issue; issue a statement / a visa / a warning; offer / find a solution to an issue.<br><strong>Lưu ý:</strong> Word form: discuss sth (không discuss about) -&gt; discussion (n) • Collocation &amp; lưu ý: raise / discuss / address / tackle an issue; a social / environmental / key / controversial issue; issue a statement / a visa / a warning; offer / find a solution to an issue.<br><strong>Ví dụ:</strong> <em>ASEAN leaders discussed several important issues at the summit.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 66)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>leadership skills</strong> <span class=\"font-mono text-xs opacity-75\">/ˈliːdəʃɪp skɪlz/</span> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sự đóng góp, cống hiến",
+          "kĩ năng lãnh đạo",
+          "hội nghị",
+          "chính trị"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>leadership skills</strong> <span class=\"font-mono text-sky-500\">/ˈliːdəʃɪp skɪlz/</span> <em>((np))</em>: <strong>kĩ năng lãnh đạo</strong>.<br><strong>Word form:</strong> lead (v) -&gt; leader (n) -&gt; leadership (n); leading (adj); skill (n) -&gt; skilled (adj) != unskilled; skilful (adj) khéo léo.<br><strong>Collocation:</strong> develop / improve / show leadership skills; communication / teamwork / problem-solving / interpersonal skills; practical skills; be confident speakers.<br><strong>Lưu ý:</strong> Word form: lead (v) -&gt; leader (n) -&gt; leadership (n); leading (adj); skill (n) -&gt; skilled (adj) != unskilled; skilful (adj) khéo léo • Collocation &amp; lưu ý: develop / improve / show leadership skills; communication / teamwork / problem-solving / interpersonal skills; practical skills; be confident speakers.<br><strong>Ví dụ:</strong> <em>Communicating with people and managing teamwork well are important leadership skills.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 67)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"phát sóng trực tuyến (livestream)\"</strong> <span class=\"text-xs opacity-75\">((v))</span>",
+        "options": [
+          "qualify",
+          "promote",
+          "live-stream",
+          "honour"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>live-stream</strong> <span class=\"font-mono text-sky-500\">/ˈlaɪv striːm/</span> <em>((v))</em>: <strong>phát sóng trực tuyến (livestream)</strong>.<br><strong>Word form:</strong> live (adj) trực tiếp; stream (v, n); streaming (n); live-streamed.<br><strong>Collocation:</strong> live-stream an event / a concert / a ceremony; watch a live stream; a live-stream event.<br><strong>Lưu ý:</strong> Word form: live (adj) trực tiếp; stream (v, n); streaming (n); live-streamed • Collocation &amp; lưu ý: live-stream an event / a concert / a ceremony; watch a live stream; a live-stream event.<br><strong>Ví dụ:</strong> <em>The opening ceremony was live-streamed on social media.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 68)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>opportunity</strong> <span class=\"font-mono text-xs opacity-75\">/ˌɒpəˈtjuːnəti/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "mối quan hệ (giữa các nước, các sự việc)",
+          "cơ hội",
+          "sự bình đẳng",
+          "lời / bản đề xuất"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>opportunity</strong> <span class=\"font-mono text-sky-500\">/ˌɒpəˈtjuːnəti/</span> <em>((n))</em>: <strong>cơ hội</strong>.<br><strong>Collocation:</strong> = chance; have / get / take / miss an opportunity; an opportunity to do sth; make friends with sb.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: = chance; have / get / take / miss an opportunity; an opportunity to do sth; make friends with sb.<br><strong>Ví dụ:</strong> <em>The camp gives students an opportunity to make friends with young people from other countries.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 69)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"chính trị\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "community",
+          "relation",
+          "politics",
+          "host"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>politics</strong> <span class=\"font-mono text-sky-500\">/ˈpɒlətɪks/</span> <em>((n))</em>: <strong>chính trị</strong>.<br><strong>Word form:</strong> political (adj); politically (adv); politician (n) chính trị gia; policy (n) chính sách (khác politics).<br><strong>Collocation:</strong> go into politics; a political party / system / leader; politics and economics. Politics đi với động từ số ít.<br><strong>Lưu ý:</strong> Word form: political (adj); politically (adv); politician (n) chính trị gia; policy (n) chính sách (khác politics) • Collocation &amp; lưu ý: go into politics; a political party / system / leader; politics and economics. Politics đi với động từ số ít.<br><strong>Ví dụ:</strong> <em>Many young people are interested in politics.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 70)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>presentation</strong> <span class=\"font-mono text-xs opacity-75\">/ˌpreznˈteɪʃn/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "lời / bản đề xuất",
+          "sự phát triển",
+          "bài thuyết trình",
+          "cộng đồng"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>presentation</strong> <span class=\"font-mono text-sky-500\">/ˌpreznˈteɪʃn/</span> <em>((n))</em>: <strong>bài thuyết trình</strong>.<br><strong>Word form:</strong> present (v) /prɪˈzent/ trình bày; presenter (n) người thuyết trình. Trọng âm: preSENT (v) - PREsent (n, adj).<br><strong>Collocation:</strong> give / make a presentation; an informative / well-organised presentation; put (a lot of) effort into sth.<br><strong>Lưu ý:</strong> Word form: present (v) /prɪˈzent/ trình bày; presenter (n) người thuyết trình. Trọng âm: preSENT (v) - PREsent (n, adj) • Collocation &amp; lưu ý: give / make a presentation; an informative / well-organised presentation; put (a lot of) effort into sth.<br><strong>Ví dụ:</strong> <em>Your presentation was really informative and well-organised.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 71)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"thúc đẩy, khuyến mại, quảng bá; thăng chức\"</strong> <span class=\"text-xs opacity-75\">((v))</span>",
+        "options": [
+          "appreciate",
+          "promote",
+          "honour",
+          "support"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>promote</strong> <span class=\"font-mono text-sky-500\">/prəˈməʊt/</span> <em>((v))</em>: <strong>thúc đẩy, khuyến mại, quảng bá; thăng chức</strong>.<br><strong>Word form:</strong> promotion (n) sự thăng tiến / khuyến mãi; promotional (adj); promoter (n).<br><strong>Collocation:</strong> promote peace / understanding / tourism / a product / a healthy lifestyle; be promoted to manager.<br><strong>Lưu ý:</strong> Word form: promotion (n) sự thăng tiến / khuyến mãi; promotional (adj); promoter (n) • Collocation &amp; lưu ý: promote peace / understanding / tourism / a product / a healthy lifestyle; be promoted to manager.<br><strong>Ví dụ:</strong> <em>The programme aims to promote understanding among young people in ASEAN.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 72)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>proposal</strong> <span class=\"font-mono text-xs opacity-75\">/prəˈpəʊzl/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "khả năng, năng lực",
+          "sự hợp tác",
+          "lời / bản đề xuất",
+          "hoà bình"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>proposal</strong> <span class=\"font-mono text-sky-500\">/prəˈpəʊzl/</span> <em>((n))</em>: <strong>lời / bản đề xuất</strong>.<br><strong>Word form:</strong> propose (v) -&gt; proposal (n).<br><strong>Collocation:</strong> make / submit / accept / reject / put forward a proposal; a business / project proposal.<br><strong>Lưu ý:</strong> Word form: propose (v) -&gt; proposal (n) • Collocation &amp; lưu ý: make / submit / accept / reject / put forward a proposal; a business / project proposal.<br><strong>Ví dụ:</strong> <em>The committee accepted our proposal to organise a youth camp.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 73)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đề xuất; cầu hôn\"</strong> <span class=\"text-xs opacity-75\">((v))</span>",
+        "options": [
+          "represent",
+          "promote",
+          "propose",
+          "apply (for)"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>propose</strong> <span class=\"font-mono text-sky-500\">/prəˈpəʊz/</span> <em>((v))</em>: <strong>đề xuất; cầu hôn</strong>.<br><strong>Word form:</strong> proposal (n); proposer (n).<br><strong>Collocation:</strong> propose a plan / solution / toast; propose that + S (+ should) V; propose doing / to do sth.<br><strong>Lưu ý:</strong> Word form: proposal (n); proposer (n) • Collocation &amp; lưu ý: propose a plan / solution / toast; propose that + S (+ should) V; propose doing / to do sth.<br><strong>Ví dụ:</strong> <em>She proposed setting up a youth volunteer club.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 74)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>qualify</strong> <span class=\"font-mono text-xs opacity-75\">/ˈkwɒlɪfaɪ/</span> <em>((v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "thúc đẩy, khuyến mại, quảng bá; thăng chức",
+          "tình nguyện; tình nguyện viên",
+          "đủ tiêu chuẩn, đủ khả năng",
+          "đề xuất; cầu hôn"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>qualify</strong> <span class=\"font-mono text-sky-500\">/ˈkwɒlɪfaɪ/</span> <em>((v))</em>: <strong>đủ tiêu chuẩn, đủ khả năng</strong>.<br><strong>Word form:</strong> qualified (adj) đủ trình độ != unqualified; qualification (n) bằng cấp, trình độ.<br><strong>Collocation:</strong> qualify for a scholarship / the final; qualify as a doctor; be qualified for the job; relevant qualifications.<br><strong>Lưu ý:</strong> Word form: qualified (adj) đủ trình độ != unqualified; qualification (n) bằng cấp, trình độ • Collocation &amp; lưu ý: qualify for a scholarship / the final; qualify as a doctor; be qualified for the job; relevant qualifications.<br><strong>Ví dụ:</strong> <em>Applicants must be aged 18-30 to qualify for the programme.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 27,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 75)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"vùng, khu vực\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "cooperation",
+          "prosperity",
+          "presentation",
+          "region"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>region</strong> <span class=\"font-mono text-sky-500\">/ˈriːdʒən/</span> <em>((n))</em>: <strong>vùng, khu vực</strong>.<br><strong>Word form:</strong> regional (adj); regionally (adv).<br><strong>Collocation:</strong> the Southeast Asian / Asia-Pacific region; in the region; regional cooperation / security / market.<br><strong>Lưu ý:</strong> Word form: regional (adj); regionally (adv) • Collocation &amp; lưu ý: the Southeast Asian / Asia-Pacific region; in the region; regional cooperation / security / market.<br><strong>Ví dụ:</strong> <em>ASEAN has made a major contribution to peace in the region.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 28,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 76)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>relation</strong> <span class=\"font-mono text-xs opacity-75\">/rɪˈleɪʃn/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nước thành viên",
+          "mối quan hệ (giữa các nước, các sự việc)",
+          "sự đóng góp, cống hiến",
+          "lễ kỉ niệm, lễ tổ chức"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>relation</strong> <span class=\"font-mono text-sky-500\">/rɪˈleɪʃn/</span> <em>((n))</em>: <strong>mối quan hệ (giữa các nước, các sự việc)</strong>.<br><strong>Word form:</strong> relate (v) liên quan; related (adj); relationship (n); relative (n, adj); relatively (adv).<br><strong>Collocation:</strong> international / diplomatic / public relations (PR); in relation to; improve / strengthen relations between A and B; relate to sth.<br><strong>Lưu ý:</strong> Word form: relate (v) liên quan; related (adj); relationship (n); relative (n, adj); relatively (adv) • Collocation &amp; lưu ý: international / diplomatic / public relations (PR); in relation to; improve / strengthen relations between A and B; relate to sth.<br><strong>Ví dụ:</strong> <em>Viet Nam wants to strengthen relations with other ASEAN members.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 29,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 77)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đại diện, tượng trưng\"</strong> <span class=\"text-xs opacity-75\">((v))</span>",
+        "options": [
+          "strengthen",
+          "represent",
+          "apply (for)",
+          "appreciate"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>represent</strong> <span class=\"font-mono text-sky-500\">/ˌreprɪˈzent/</span> <em>((v))</em>: <strong>đại diện, tượng trưng</strong>.<br><strong>Word form:</strong> representative (n, adj); representation (n); misrepresent (v) trình bày sai.<br><strong>Collocation:</strong> represent one's country / school at an event; the flag represents unity.<br><strong>Lưu ý:</strong> Word form: representative (n, adj); representation (n); misrepresent (v) trình bày sai • Collocation &amp; lưu ý: represent one's country / school at an event; the flag represents unity.<br><strong>Ví dụ:</strong> <em>Each country sends two students to represent it at the youth summit.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 30,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 78)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>representative</strong> <span class=\"font-mono text-xs opacity-75\">/ˌreprɪˈzentətɪv/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "người đại diện",
+          "học bổng",
+          "sự trao đổi văn hoá",
+          "mối quan hệ (giữa các nước, các sự việc)"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>representative</strong> <span class=\"font-mono text-sky-500\">/ˌreprɪˈzentətɪv/</span> <em>((n))</em>: <strong>người đại diện</strong>.<br><strong>Collocation:</strong> a student / sales / official representative; representative of / for sb.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: a student / sales / official representative; representative of / for sb.<br><strong>Ví dụ:</strong> <em>A representative from each ASEAN country attended the meeting.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 31,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 79)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tăng cường, đẩy mạnh\"</strong> <span class=\"text-xs opacity-75\">((v))</span>",
+        "options": [
+          "apply (for)",
+          "appreciate",
+          "strengthen",
+          "propose"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>strengthen</strong> <span class=\"font-mono text-sky-500\">/ˈstreŋkθən/</span> <em>((v))</em>: <strong>tăng cường, đẩy mạnh</strong>.<br><strong>Word form:</strong> strong (adj) -&gt; strength (n) -&gt; strengthen (v); strongly (adv); != weaken (v).<br><strong>Collocation:</strong> strengthen relations / ties / cooperation / friendship / muscles / the economy.<br><strong>Lưu ý:</strong> Word form: strong (adj) -&gt; strength (n) -&gt; strengthen (v); strongly (adv); != weaken (v) • Collocation &amp; lưu ý: strengthen relations / ties / cooperation / friendship / muscles / the economy.<br><strong>Ví dụ:</strong> <em>Cultural exchange helps strengthen the friendship between young people.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 32,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 80)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>support</strong> <span class=\"font-mono text-xs opacity-75\">/səˈpɔːt/</span> <em>((v, n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "hỗ trợ",
+          "tình nguyện; tình nguyện viên",
+          "tăng cường, đẩy mạnh",
+          "đề xuất; cầu hôn"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>support</strong> <span class=\"font-mono text-sky-500\">/səˈpɔːt/</span> <em>((v, n))</em>: <strong>hỗ trợ</strong>.<br><strong>Word form:</strong> supporter (n); supportive (adj) ủng hộ, hay giúp đỡ; support system (n).<br><strong>Collocation:</strong> give / provide / show support; moral / financial / emotional support; in support of sth; support sb in doing sth.<br><strong>Lưu ý:</strong> Word form: supporter (n); supportive (adj) ủng hộ, hay giúp đỡ; support system (n) • Collocation &amp; lưu ý: give / provide / show support; moral / financial / emotional support; in support of sth; support sb in doing sth.<br><strong>Ví dụ:</strong> <em>ASEAN supports young people in developing leadership skills.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 33,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 81)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tham gia\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "take part (in)",
+          "give back to",
+          "depend on",
+          "be keen on = be interested in = be fond of"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>take part (in)</strong> <span class=\"font-mono text-sky-500\">/ˌteɪk ˈpɑːt ɪn/</span> <em>((phr.v))</em>: <strong>tham gia</strong>.<br><strong>Word form:</strong> participate (v) in; participant (n); participation (n).<br><strong>Collocation:</strong> take part in a competition / discussion / project / volunteer activity; = join in / participate in / engage in.<br><strong>Lưu ý:</strong> Word form: participate (v) in; participant (n); participation (n) • Collocation &amp; lưu ý: take part in a competition / discussion / project / volunteer activity; = join in / participate in / engage in.<br><strong>Ví dụ:</strong> <em>Maria can't forget the conference she took part in last year.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 34,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 82)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>variety</strong> <span class=\"font-mono text-xs opacity-75\">/vəˈraɪəti/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "hoà bình",
+          "sự trao đổi văn hoá",
+          "lời khen; khen",
+          "sự đa dạng, nhiều loại"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>variety</strong> <span class=\"font-mono text-sky-500\">/vəˈraɪəti/</span> <em>((n))</em>: <strong>sự đa dạng, nhiều loại</strong>.<br><strong>Word form:</strong> vary (v); various (adj) = diverse (adj) đa dạng; diversity (n) sự đa dạng.<br><strong>Collocation:</strong> a variety of + N số nhiều; cultural diversity; unity in diversity.<br><strong>Lưu ý:</strong> Word form: vary (v); various (adj) = diverse (adj) đa dạng; diversity (n) sự đa dạng • Collocation &amp; lưu ý: a variety of + N số nhiều; cultural diversity; unity in diversity.<br><strong>Ví dụ:</strong> <em>ASEAN member states have a variety of cultures and languages.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 35,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 83)",
+        "topic_id": "u4_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tình nguyện; tình nguyện viên\"</strong> <span class=\"text-xs opacity-75\">((v, n))</span>",
+        "options": [
+          "support",
+          "honour",
+          "volunteer",
+          "apply (for)"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>volunteer</strong> <span class=\"font-mono text-sky-500\">/ˌvɒlənˈtɪə/</span> <em>((v, n))</em>: <strong>tình nguyện; tình nguyện viên</strong>.<br><strong>Word form:</strong> voluntary (adj) tự nguyện != compulsory = mandatory (bắt buộc); voluntarily (adv); volunteering (n).<br><strong>Collocation:</strong> volunteer work; volunteer for / at an organisation; volunteer to do sth; do voluntary work.<br><strong>Lưu ý:</strong> Word form: voluntary (adj) tự nguyện != compulsory = mandatory (bắt buộc); voluntarily (adv); volunteering (n) • Collocation &amp; lưu ý: volunteer work; volunteer for / at an organisation; volunteer to do sth; do voluntary work.<br><strong>Ví dụ:</strong> <em>Thousands of young people volunteer for ASEAN programmes every year.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 36,
+        "type": "mcq",
+        "topic": "Unit 4A — Từ Vựng Cốt Lõi (STT 84)",
+        "topic_id": "u4_core",
+        "question": "Từ / cụm từ <strong>youth</strong> <span class=\"font-mono text-xs opacity-75\">/juːθ/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sự trao đổi văn hoá",
+          "sự đa dạng, nhiều loại",
+          "tuổi trẻ; giới trẻ",
+          "sự đóng góp, cống hiến"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>youth</strong> <span class=\"font-mono text-sky-500\">/juːθ/</span> <em>((n))</em>: <strong>tuổi trẻ; giới trẻ</strong>.<br><strong>Word form:</strong> youthful (adj) trẻ trung; youth = tuổi trẻ (không đếm được); the youth = giới trẻ.<br><strong>Collocation:</strong> a youth programme / club / camp / organisation; youth unemployment; in one's youth.<br><strong>Lưu ý:</strong> Word form: youthful (adj) trẻ trung; youth = tuổi trẻ (không đếm được); the youth = giới trẻ • Collocation &amp; lưu ý: a youth programme / club / camp / organisation; youth unemployment; in one's youth.<br><strong>Ví dụ:</strong> <em>The ASEAN Youth Volunteers Programme gives young people a chance to serve their communities.</em><br><span class=\"text-xs opacity-75\">[Unit 4A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 37,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 85)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"Hiệp hội các quốc gia Đông Nam Á\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "unity",
+          "representative",
+          "summit",
+          "ASEAN"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>ASEAN (Association of Southeast Asian Nations)</strong>  <em>((n))</em>: <strong>Hiệp hội các quốc gia Đông Nam Á</strong>.<br><strong>Collocation:</strong> ASEAN member states; join ASEAN.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: ASEAN member states; join ASEAN.<br><strong>Ví dụ:</strong> <em>Viet Nam joined ASEAN in 1995.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 38,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 86)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>member state / country</strong> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "vấn đề (được bàn luận); (v) ban hành, phát hành",
+          "tuổi trẻ; giới trẻ",
+          "lợi ích; có lợi, được lợi",
+          "nước thành viên"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>member state / country</strong>  <em>((np))</em>: <strong>nước thành viên</strong>.<br><strong>Collocation:</strong> ASEAN member states / countries.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: ASEAN member states / countries.<br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 39,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 87)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"hội nghị thượng đỉnh\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "benefit",
+          "summit",
+          "presentation",
+          "proposal"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>summit</strong> <span class=\"font-mono text-sky-500\">/ˈsʌmɪt/</span> <em>((n))</em>: <strong>hội nghị thượng đỉnh</strong>.<br><strong>Collocation:</strong> hold / attend a summit; ASEAN summit.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: hold / attend a summit; ASEAN summit.<br><strong>Ví dụ:</strong> <em>The summit was held in Ha Noi.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 40,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 88)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>scholarship</strong> <span class=\"font-mono text-xs opacity-75\">/ˈskɒləʃɪp/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sự đóng góp, cống hiến",
+          "sự bình đẳng",
+          "lời / bản đề xuất",
+          "học bổng"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>scholarship</strong> <span class=\"font-mono text-sky-500\">/ˈskɒləʃɪp/</span> <em>((n))</em>: <strong>học bổng</strong>.<br><strong>Collocation:</strong> win / receive / apply for a scholarship.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: win / receive / apply for a scholarship.<br><strong>Ví dụ:</strong> <em>She applied for an ASEAN scholarship.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 41,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 89)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"buổi hội thảo thực hành\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "benefit",
+          "workshop",
+          "conference",
+          "region"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>workshop</strong> <span class=\"font-mono text-sky-500\">/ˈwɜːkʃɒp/</span> <em>((n))</em>: <strong>buổi hội thảo thực hành</strong>.<br><strong>Collocation:</strong> training workshop (buổi tập huấn); attend / hold a workshop.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: training workshop (buổi tập huấn); attend / hold a workshop.<br><strong>Ví dụ:</strong> <em>The workshop was very useful.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 42,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 90)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>conference</strong> <span class=\"font-mono text-xs opacity-75\">/ˈkɒnfərəns/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "hội nghị",
+          "sự trao đổi văn hoá",
+          "kĩ năng lãnh đạo",
+          "cộng đồng"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>conference</strong> <span class=\"font-mono text-sky-500\">/ˈkɒnfərəns/</span> <em>((n))</em>: <strong>hội nghị</strong>.<br><strong>Collocation:</strong> attend / hold a conference.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: attend / hold a conference.<br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 43,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 91)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sự hợp tác\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "conference",
+          "cooperation",
+          "cultural exchange",
+          "development"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>cooperation</strong> <span class=\"font-mono text-sky-500\">/kəʊˌɒpəˈreɪʃn/</span> <em>((n))</em>: <strong>sự hợp tác</strong>.<br><strong>Word form:</strong> cooperate (v) with sb; cooperative (adj).<br><strong>Collocation:</strong> regional cooperation; strengthen cooperation.<br><strong>Lưu ý:</strong> Word form: cooperate (v) with sb; cooperative (adj) • Collocation &amp; lưu ý: regional cooperation; strengthen cooperation.<br><strong>Ví dụ:</strong> <em>Regional cooperation brings peace.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 44,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 92)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>unity</strong> <span class=\"font-mono text-xs opacity-75\">/ˈjuːnəti/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "mối quan hệ (giữa các nước, các sự việc)",
+          "sự đoàn kết",
+          "nước thành viên",
+          "lợi ích; có lợi, được lợi"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>unity</strong> <span class=\"font-mono text-sky-500\">/ˈjuːnəti/</span> <em>((n))</em>: <strong>sự đoàn kết</strong>.<br><strong>Word form:</strong> unite (v); united (adj).<br><strong>Collocation:</strong> unity in diversity (đoàn kết trong đa dạng).<br><strong>Lưu ý:</strong> Word form: unite (v); united (adj) • Collocation &amp; lưu ý: unity in diversity (đoàn kết trong đa dạng).<br><strong>Ví dụ:</strong> <em>ASEAN promotes unity in diversity.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 45,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 93)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"hoà bình\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "celebration",
+          "presentation",
+          "peace",
+          "compliment"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>peace</strong> <span class=\"font-mono text-sky-500\">/piːs/</span> <em>((n))</em>: <strong>hoà bình</strong>.<br><strong>Word form:</strong> peaceful (adj); peacefully (adv); peacekeeping.<br><strong>Collocation:</strong> maintain / promote / keep peace; peace and prosperity.<br><strong>Lưu ý:</strong> Word form: peaceful (adj); peacefully (adv); peacekeeping • Collocation &amp; lưu ý: maintain / promote / keep peace; peace and prosperity.<br><strong>Ví dụ:</strong> <em>We want to maintain peace in the region.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 46,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 94)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>host</strong> <span class=\"font-mono text-xs opacity-75\">/həʊst/</span> <em>((n, v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "cơ hội",
+          "chính trị",
+          "chủ nhà; đăng cai, tổ chức",
+          "vùng, khu vực"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>host</strong> <span class=\"font-mono text-sky-500\">/həʊst/</span> <em>((n, v))</em>: <strong>chủ nhà; đăng cai, tổ chức</strong>.<br><strong>Collocation:</strong> host a summit / an event; a host family / country.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: host a summit / an event; a host family / country.<br><strong>Ví dụ:</strong> <em>Our school will host a welcome event for the ASEAN students.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 47,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 95)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sự thịnh vượng, giàu có\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "member state / country",
+          "celebration",
+          "prosperity",
+          "representative"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>prosperity</strong> <span class=\"font-mono text-sky-500\">/prɒˈsperəti/</span> <em>((n))</em>: <strong>sự thịnh vượng, giàu có</strong>.<br><strong>Word form:</strong> prosperous (adj) thịnh vượng; prosper (v) = thrive.<br><strong>Collocation:</strong> peace and prosperity.<br><strong>Lưu ý:</strong> Word form: prosperous (adj) thịnh vượng; prosper (v) = thrive • Collocation &amp; lưu ý: peace and prosperity.<br><strong>Ví dụ:</strong> <em>ASEAN works for peace and prosperity in the region.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
+      },
+      {
+        "id": 48,
+        "type": "mcq",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 96)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>set up</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "diễn ra",
+          "phụ thuộc vào",
+          "thành lập",
+          "tiến hành, thực hiện"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>set up</strong>  <em>((phr.v))</em>: <strong>thành lập</strong>.<br><strong>Collocation:</strong> set up a youth programme / a club.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: set up a youth programme / a club.<br><strong>Ví dụ:</strong> <em>They set up a youth programme.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 49,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 49)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Vietnam successfully ______ed the 31st SEA Games with great enthusiasm.\"</em><br><span class=\"text-xs text-slate-400\">(Việt Nam đã đăng cai tổ chức thành công SEA Games 31 với sự hưởng ứng nhiệt tình to lớn.)</span>",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 97)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đăng ký tham gia\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
         "options": [
-          "host",
-          "promote",
-          "reach",
-          "appreciate"
+          "look forward to + V-ing",
+          "sign up for",
+          "set up",
+          "bring ... together"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>host</strong> ((n; v)) mang nghĩa: <strong>chủ nhà, người đăng cai (n) / đăng cai tổ chức (v)</strong>. host country (nước chủ nhà); host an event (đăng cai tổ chức sự kiện). Ví dụ: <em>Vietnam successfully hosted the 31st SEA Games with great enthusiasm.</em> (Việt Nam đã đăng cai tổ chức thành công SEA Games 31 với sự hưởng ứng nhiệt tình to lớn.)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>sign up for</strong>  <em>((phr.v))</em>: <strong>đăng ký tham gia</strong>.<br><strong>Collocation:</strong> sign up for a volunteer programme.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: sign up for a volunteer programme.<br><strong>Ví dụ:</strong> <em>He signed up for a volunteer programme.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 50,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 50)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"proposal\"</strong> (n) có nghĩa là: <em>\"đề xuất\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 98)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>bring ... together</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "\"representative\": người đại diện, đại biểu",
-          "\"proposal\": bản đề xuất, sự đề xuất (động từ: propose) (propose (v: đề xuất, cầu hôn) -> proposal (n: bản đề xuất))",
-          "\"presentation\": bài thuyết trình, phần trình bày",
-          "\"goal\": mục tiêu (= aim, objective, target)"
+          "xoay xở (làm được việc khó)",
+          "gắn kết",
+          "đền đáp, đóng góp lại cho",
+          "cảm ơn ai vì đã làm gì"
         ],
         "correct": "B",
         "correct_index": 1,
-        "explain": "<strong>proposal / propose</strong> (n) mang nghĩa: <strong>bản đề xuất, sự đề xuất (động từ: propose)</strong>. propose (v: đề xuất, cầu hôn) -> proposal (n: bản đề xuất). Ví dụ: <em>The committee submitted an innovative proposal to reduce plastic waste.</em> (Ủy ban đã đệ trình một bản đề xuất sáng tạo nhằm giảm thiểu rác thải nhựa.)"
+        "explain": "<strong>bring ... together</strong>  <em>((phr.v))</em>: <strong>gắn kết</strong>.<br><strong>Collocation:</strong> bring young people / communities together.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: bring young people / communities together.<br><strong>Ví dụ:</strong> <em>Sports bring young people together.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 51,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 51)",
-        "question": "Từ/cụm từ <strong>\"break the ice\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 99)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tham gia, dính líu\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
         "options": [
-          "Tạo ra những giá trị chung",
-          "Kết bạn với",
-          "Phá vỡ sự ngại ngùng",
-          "Hội thảo tập huấn"
+          "raise awareness of",
+          "manage to + V",
+          "sign up for",
+          "get involved in"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>break the ice</strong> (v.phr) mang nghĩa: <strong>phá vỡ sự ngại ngùng, xóa tan bầu không khí e dè ban đầu</strong>. break the ice (thành ngữ: phá vỡ sự xa lạ, ngại ngùng ban đầu); ice-breaker (trò chơi mở đầu). Ví dụ: <em>The host played a funny game to break the ice among international students.</em> (Người dẫn chương trình đã chơi một trò chơi vui nhộn để phá vỡ sự ngại ngùng giữa các bạn học sinh quốc tế.)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>get involved in</strong>  <em>((phr.v))</em>: <strong>tham gia, dính líu</strong>.<br><strong>Collocation:</strong> get involved in community projects.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: get involved in community projects.<br><strong>Ví dụ:</strong> <em>Young people should get involved in community projects.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 52,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 52)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Volunteering together helps youths ______ strong bonds with each other.\"</em><br><span class=\"text-xs text-slate-400\">(Cùng làm tình nguyện giúp thanh niên tạo dựng sự gắn kết bền chặt với nhau.)</span>",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 100)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>give back to</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "suggest + V-ing",
-          "cultural exchange",
-          "thank sb for V-ing",
-          "create bonds with sb"
+          "nâng cao nhận thức về",
+          "sắp xếp, chuẩn bị",
+          "tham gia",
+          "đền đáp, đóng góp lại cho"
         ],
         "correct": "D",
         "correct_index": 3,
-        "explain": "<strong>create bonds with sb</strong> (v.phr) mang nghĩa: <strong>tạo dựng sự gắn kết, mối liên kết thân thiết với ai đó</strong>. create bonds with someone (tạo dựng mối dây gắn kết bền chặt với ai). Ví dụ: <em>Volunteering together helps youths create strong bonds with each other.</em> (Cùng làm tình nguyện giúp thanh niên tạo dựng sự gắn kết bền chặt với nhau.)"
+        "explain": "<strong>give back to</strong>  <em>((phr.v))</em>: <strong>đền đáp, đóng góp lại cho</strong>.<br><strong>Collocation:</strong> give back to the community.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: give back to the community.<br><strong>Ví dụ:</strong> <em>Volunteers give back to the community.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 53,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 53)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"create shared values\"</strong> (v.phr) có nghĩa là: <em>\"tạo ra những giá trị chung\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 101)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"mong chờ\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
         "options": [
-          "\"create shared values\": tạo ra những giá trị chung, giá trị cùng chia sẻ (shared values: những giá trị chung, cùng sẻ chia)",
-          "\"thank sb for V-ing\": cảm ơn ai đó vì đã làm gì",
-          "\"understand different cultures\": thấu hiểu và tôn trọng sự đa dạng của các nền văn hóa khác nhau",
-          "\"make arrangements\": sắp xếp, chuẩn bị trước các kế hoạch (= prepare, organize)"
+          "look forward to + V-ing",
+          "sign up for",
+          "get involved in",
+          "depend on"
         ],
         "correct": "A",
         "correct_index": 0,
-        "explain": "<strong>create shared values</strong> (v.phr) mang nghĩa: <strong>tạo ra những giá trị chung, giá trị cùng chia sẻ</strong>. shared values: những giá trị chung, cùng sẻ chia. Ví dụ: <em>Collaborative educational initiatives create shared values for all ASEAN partners.</em> (Các sáng kiến giáo dục hợp tác tạo ra những giá trị chung cho tất cả các đối tác ASEAN.)"
+        "explain": "<strong>look forward to + V-ing</strong>  <em>((phr.v))</em>: <strong>mong chờ</strong>.<br><strong>Collocation:</strong> look forward to + N / V-ing.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: look forward to + N / V-ing.<br><strong>Ví dụ:</strong> <em>I'm looking forward to joining the programme.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 54,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 54)",
-        "question": "Từ/cụm từ <strong>\"build a community\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 102)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>carry out</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "Kỹ năng lãnh đạo",
-          "Xây dựng cộng đồng",
-          "Hội thảo tập huấn",
-          "Biến đổi khí hậu"
+          "phá vỡ không khí ngại ngùng",
+          "tiến hành, thực hiện",
+          "cảm ơn ai vì đã làm gì",
+          "mong chờ"
         ],
         "correct": "B",
         "correct_index": 1,
-        "explain": "<strong>build a community</strong> (v.phr) mang nghĩa: <strong>xây dựng cộng đồng vững mạnh và gắn bó</strong>. build / develop / foster a community (xây dựng, phát triển cộng đồng). Ví dụ: <em>All member countries are working hard together to build a peaceful ASEAN community.</em> (Tất cả các quốc gia thành viên đang nỗ lực cùng nhau xây dựng một cộng đồng ASEAN hòa bình.)"
+        "explain": "<strong>carry out</strong>  <em>((phr.v))</em>: <strong>tiến hành, thực hiện</strong>.<br><strong>Collocation:</strong> carry out a survey / research / project.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: carry out a survey / research / project.<br><strong>Ví dụ:</strong> <em>They carried out a survey.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 55,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 55)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The ______ equipped volunteers with essential emergency first-aid skills.\"</em><br><span class=\"text-xs text-slate-400\">(Buổi hội thảo tập huấn đã trang bị cho tình nguyện viên các kỹ năng sơ cứu khẩn cấp thiết yếu.)</span>",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 103)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"phụ thuộc vào\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
         "options": [
-          "managed to (+ V-inf)",
-          "make friends with",
-          "training workshop",
-          "understand different cultures"
+          "depend on",
+          "give back to",
+          "manage to + V",
+          "thank sb for + V-ing"
         ],
-        "correct": "C",
-        "correct_index": 2,
-        "explain": "<strong>training workshop</strong> (n.phr) mang nghĩa: <strong>buổi hội thảo tập huấn, đào tạo kỹ năng</strong>. training (n: đào tạo) + workshop (n: hội thảo thực hành). Ví dụ: <em>The training workshop equipped volunteers with essential emergency first-aid skills.</em> (Buổi hội thảo tập huấn đã trang bị cho tình nguyện viên các kỹ năng sơ cứu khẩn cấp thiết yếu.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>depend on</strong>  <em>((phr.v))</em>: <strong>phụ thuộc vào</strong>.<br><strong>Word form:</strong> dependent (adj) on != independent of / from; (in)dependence (n).<br><strong>Collocation:</strong> = rely on.<br><strong>Lưu ý:</strong> Word form: dependent (adj) on != independent of / from; (in)dependence (n) • Collocation &amp; lưu ý: = rely on.<br><strong>Ví dụ:</strong> <em>Being qualified depends on the themes for the year.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 56,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 56)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"make arrangements\"</strong> (v.phr) có nghĩa là: <em>\"sắp xếp, chuẩn bị\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 104)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>take place</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "\"be confident speakers\": tự tin khi nói trước mọi người, diễn giả tự tin trước đám đông",
-          "\"create shared values\": tạo ra những giá trị chung, giá trị cùng chia sẻ",
-          "\"offer solution\": đưa ra giải pháp, đề xuất cách xử lý vấn đề",
-          "\"make arrangements\": sắp xếp, chuẩn bị trước các kế hoạch (= prepare, organize) (arrange (v) -> make arrangements for sth (chuẩn bị, thu xếp cho việc gì))"
+          "diễn ra",
+          "thành lập",
+          "tạo sự gắn kết với ai / tạo giá trị chung",
+          "đền đáp, đóng góp lại cho"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>make arrangements</strong> (v.phr) mang nghĩa: <strong>sắp xếp, chuẩn bị trước các kế hoạch (= prepare, organize)</strong>. arrange (v) -> make arrangements for sth (chuẩn bị, thu xếp cho việc gì). Ví dụ: <em>The school made careful arrangements for the international delegates' accommodation.</em> (Nhà trường đã sắp xếp, chuẩn bị chu đáo chỗ ở cho các đại biểu quốc tế.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>take place</strong>  <em>((phr.v))</em>: <strong>diễn ra</strong>.<br><strong>Collocation:</strong> = happen / occur; không dùng ở bị động.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: = happen / occur; không dùng ở bị động.<br><strong>Ví dụ:</strong> <em>The youth camp takes place in Da Nang every summer.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 57,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 57)",
-        "question": "Từ/cụm từ <strong>\"appreciate\"</strong> (v) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 105)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"nâng cao nhận thức về\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
         "options": [
-          "Trân trọng, đánh giá cao",
-          "Chủ nhà, đăng cai, tổ chức",
-          "Đóng góp",
-          "Củng cố, tăng cường"
+          "raise awareness of",
+          "take part (in)",
+          "thank sb for + V-ing",
+          "depend on"
         ],
         "correct": "A",
         "correct_index": 0,
-        "explain": "<strong>appreciate</strong> (v) mang nghĩa: <strong>trân trọng, đánh giá cao, biết ơn sự giúp đỡ (= value, admire)</strong>. appreciate (v: trân trọng) -> appreciation (n: sự cảm kích) -> appreciative (adj). Ví dụ: <em>We deeply appreciate all the hard work contributed by the young volunteers.</em> (Chúng tôi vô cùng trân trọng tất cả những nỗ lực làm việc do các bạn tình nguyện viên trẻ đóng góp.)"
+        "explain": "<strong>raise awareness of</strong>  <em>((phr))</em>: <strong>nâng cao nhận thức về</strong>.<br><strong>Word form:</strong> aware (adj) of -&gt; awareness (n) != unaware.<br><strong>Collocation:</strong> raise public awareness of sth.<br><strong>Lưu ý:</strong> Word form: aware (adj) of -&gt; awareness (n) != unaware • Collocation &amp; lưu ý: raise public awareness of sth.<br><strong>Ví dụ:</strong> <em>The tour aims to raise awareness of ASEAN.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 58,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 58)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Your kind assistance during the seminar is greatly ______ by the whole team.\"</em><br><span class=\"text-xs text-slate-400\">(Sự hỗ trợ nhiệt tình của bạn trong buổi hội thảo được toàn đội vô cùng trân trọng đánh giá cao.)</span>",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 106)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>manage to + V</strong> <em>((phr))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "convenient",
-          "appreciated",
-          "grateful",
-          "informative"
+          "xoay xở (làm được việc khó)",
+          "tiến hành, thực hiện",
+          "tham gia",
+          "thích thú, hào hứng với (+ N / V-ing)"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>appreciated</strong> (adj) mang nghĩa: <strong>được đánh giá cao, được trân trọng, được biết ơn</strong>. be greatly appreciated (được trân trọng, đánh giá rất cao). Ví dụ: <em>Your kind assistance during the seminar is greatly appreciated by the whole team.</em> (Sự hỗ trợ nhiệt tình của bạn trong buổi hội thảo được toàn đội vô cùng trân trọng đánh giá cao.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>manage to + V</strong>  <em>((phr))</em>: <strong>xoay xở (làm được việc khó)</strong>.<br><strong>Collocation:</strong> manage to do (không dùng manage doing).<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: manage to do (không dùng manage doing).<br><strong>Ví dụ:</strong> <em>She managed to finish the project on time.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 59,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 59)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"grateful\"</strong> (adj) có nghĩa là: <em>\"biết ơn\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 107)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sắp xếp, chuẩn bị\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
         "options": [
-          "\"live-streamed\": được truyền hình trực tiếp, phát trực tuyến qua mạng",
-          "\"beneficial\": có lợi, hữu ích, mang lại điều tốt (= advantageous, helpful)",
-          "\"grateful\": biết ơn, cảm kích (= thankful) (be grateful to sb for sth (biết ơn ai vì điều gì); gratitude (n: lòng biết ơn))",
-          "\"appreciated\": được đánh giá cao, được trân trọng, được biết ơn"
+          "give back to",
+          "set up",
+          "make arrangements (for)",
+          "break the ice"
         ],
         "correct": "C",
         "correct_index": 2,
-        "explain": "<strong>grateful</strong> (adj) mang nghĩa: <strong>biết ơn, cảm kích (= thankful)</strong>. be grateful to sb for sth (biết ơn ai vì điều gì); gratitude (n: lòng biết ơn). Ví dụ: <em>I am truly grateful to my teacher for encouraging me to participate in the contest.</em> (Tôi thực sự biết ơn cô giáo vì đã khuyến khích tôi tham gia cuộc thi.)"
+        "explain": "<strong>make arrangements (for)</strong>  <em>((phr))</em>: <strong>sắp xếp, chuẩn bị</strong>.<br><strong>Collocation:</strong> make arrangements for sth / to do sth.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: make arrangements for sth / to do sth.<br><strong>Ví dụ:</strong> <em>We made arrangements for the welcome event.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 60,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 60)",
-        "question": "Từ/cụm từ <strong>\"pleased\"</strong> (adj) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 108)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>break the ice</strong> <em>((idiom))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "Cung cấp nhiều thông tin",
-          "Được đánh giá cao",
-          "Thuận tiện",
-          "Hài lòng"
+          "tham gia, dính líu",
+          "nâng cao nhận thức về",
+          "đền đáp, đóng góp lại cho",
+          "phá vỡ không khí ngại ngùng"
         ],
         "correct": "D",
         "correct_index": 3,
-        "explain": "<strong>pleased</strong> (adj) mang nghĩa: <strong>hài lòng, vui lòng (= happy, satisfied)</strong>. be pleased with sth (hài lòng với cái gì); please (v) -> pleasant (adj) -> pleasure (n). Ví dụ: <em>The organizers were very pleased with the enthusiastic participation of the students.</em> (Ban tổ chức rất hài lòng với sự tham gia nhiệt tình của các bạn học sinh.)"
+        "explain": "<strong>break the ice</strong>  <em>((idiom))</em>: <strong>phá vỡ không khí ngại ngùng</strong>.<br><strong>Word form:</strong> icebreaker (n) trò chơi làm quen.<br><strong>Collocation:</strong> break the ice on the first day.<br><strong>Lưu ý:</strong> Word form: icebreaker (n) trò chơi làm quen • Collocation &amp; lưu ý: break the ice on the first day.<br><strong>Ví dụ:</strong> <em>Folk games helped us break the ice on the first day.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 61,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 61)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"Each group will ______ their research project on ASEAN biodiversity.\"</em><br><span class=\"text-xs text-slate-400\">(Mỗi nhóm sẽ thuyết trình đề án nghiên cứu của mình về đa dạng sinh học ASEAN.)</span>",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 109)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tạo sự gắn kết với ai / tạo giá trị chung\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
         "options": [
-          "present",
-          "represent",
-          "host",
-          "appreciate"
+          "give back to",
+          "create bonds with sb / create shared values",
+          "thank sb for + V-ing",
+          "take part (in)"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>present</strong> (v) mang nghĩa: <strong>thuyết trình, trình bày trước đám đông (động từ phát âm là /prɪˈzent/)</strong>. present (v: /prɪˈzent/ thuyết trình) >< present (n/adj: /ˈpreznt/ món quà, hiện tại). Ví dụ: <em>Each group will present their research project on ASEAN biodiversity.</em> (Mỗi nhóm sẽ thuyết trình đề án nghiên cứu của mình về đa dạng sinh học ASEAN.)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>create bonds with sb / create shared values</strong>  <em>((phr))</em>: <strong>tạo sự gắn kết với ai / tạo giá trị chung</strong>.<br><strong>Word form:</strong> bond (n, v); share (v) -&gt; shared (adj).<br><strong>Collocation:</strong> create strong bonds with each other.<br><strong>Lưu ý:</strong> Word form: bond (n, v); share (v) -&gt; shared (adj) • Collocation &amp; lưu ý: create strong bonds with each other.<br><strong>Ví dụ:</strong> <em>Cultural exchanges help young people create bonds with each other.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 62,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 62)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"presentation\"</strong> (n) có nghĩa là: <em>\"bài thuyết trình\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 110)",
+        "topic_id": "u4_ext",
+        "question": "Từ / cụm từ <strong>thank sb for + V-ing</strong> <em>((phr))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "\"volunteer\": tình nguyện viên / làm tình nguyện (voluntary: tình nguyện, tự nguyện; trái nghĩa: compulsory, mandatory - bắt buộc)",
-          "\"presentation\": bài thuyết trình, phần trình bày (give / make a presentation on sth (thực hiện một bài thuyết trình về cái gì))",
-          "\"relation\": mối quan hệ (quốc tế/chính trị: relation; giữa người với người hoặc người với sự vật: relationship)",
-          "\"goal\": mục tiêu (= aim, objective, target)"
+          "sắp xếp, chuẩn bị",
+          "tiến hành, thực hiện",
+          "cảm ơn ai vì đã làm gì",
+          "gắn kết"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>presentation</strong> (n) mang nghĩa: <strong>bài thuyết trình, phần trình bày</strong>. give / make a presentation on sth (thực hiện một bài thuyết trình về cái gì). Ví dụ: <em>Her presentation on green cities won the first prize in the school competition.</em> (Bài thuyết trình của cô ấy về các thành phố xanh đã đoạt giải nhất trong cuộc thi của trường.)"
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>thank sb for + V-ing</strong>  <em>((phr))</em>: <strong>cảm ơn ai vì đã làm gì</strong>.<br><strong>Collocation:</strong> thank sb for doing sth.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: thank sb for doing sth.<br><strong>Ví dụ:</strong> <em>Thank you for inviting me to the workshop.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 63,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 63)",
-        "question": "Từ/cụm từ <strong>\"presenter\"</strong> (n) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 4B — Mở Rộng ASEAN & Phrasal Verbs (STT 111)",
+        "topic_id": "u4_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"thích thú, hào hứng với (+ N / V-ing)\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
         "options": [
-          "Tình nguyện viên, làm tình nguyện",
-          "Bài thuyết trình",
-          "Người thuyết trình",
-          "Cộng đồng"
+          "bring ... together",
+          "look forward to + V-ing",
+          "be keen on = be interested in = be fond of",
+          "get involved in"
         ],
         "correct": "C",
         "correct_index": 2,
-        "explain": "<strong>presenter</strong> (n) mang nghĩa: <strong>người thuyết trình, người dẫn chương trình</strong>. presenter (n: người thuyết trình / MC dẫn chương trình). Ví dụ: <em>The keynote presenter gave an inspiring speech on ASEAN cultural preservation.</em> (Người thuyết trình chính đã có một bài phát biểu đầy cảm hứng về bảo tồn văn hóa ASEAN.)"
+        "explain": "<strong>be keen on = be interested in = be fond of</strong>  <em>((phr))</em>: <strong>thích thú, hào hứng với (+ N / V-ing)</strong>.<br><strong>Word form:</strong> keenness (n).<br><strong>Collocation:</strong> = be excited about (+ N / V-ing).<br><strong>Lưu ý:</strong> Word form: keenness (n) • Collocation &amp; lưu ý: = be excited about (+ N / V-ing).<br><strong>Ví dụ:</strong> <em>Mai is keen on learning about ASEAN cultures.</em><br><span class=\"text-xs opacity-75\">[Unit 4B — Mở Rộng ASEAN &amp; Phrasal Verbs]</span>"
       },
       {
         "id": 64,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 64)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The lecture was very ______ and helped us understand ASEAN trade policies better.\"</em><br><span class=\"text-xs text-slate-400\">(Bài giảng cung cấp rất nhiều thông tin bổ ích và giúp chúng tôi hiểu rõ hơn chính sách thương mại ASEAN.)</span>",
+        "topic": "Unit 4C — Nhóm Từ Dễ Nhầm (Contrast) (STT 112)",
+        "topic_id": "u4_contrast",
+        "question": "Từ / cụm từ <strong>compliment vs complement</strong> <span class=\"font-mono text-xs opacity-75\">/ˈkɒmplɪmənt/</span> <em>((Contrast))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "various",
-          "live-streamed",
-          "convenient",
-          "informative"
+          "compliment: lời khen; complement: phần bổ sung, bổ ngữ",
+          "suggest: gợi ý (+ V-ing); propose: đề xuất trang trọng / cầu hôn; offer: chủ động đề nghị giúp (+ to V)",
+          "eye-opening: mở mang tầm mắt; eye-catching: thu hút ánh nhìn, bắt mắt",
+          "apply for (xin việc/học bổng); apply to (nộp đơn vào nơi/tổ chức); apply sth to sth (áp dụng)"
         ],
-        "correct": "D",
-        "correct_index": 3,
-        "explain": "<strong>informative</strong> (adj) mang nghĩa: <strong>cung cấp nhiều thông tin bổ ích, hữu ích (= instructive, revealing)</strong>. inform (v) -> information (n) -> informative (adj: nhiều thông tin hữu ích). Ví dụ: <em>The lecture was very informative and helped us understand ASEAN trade policies better.</em> (Bài giảng cung cấp rất nhiều thông tin bổ ích và giúp chúng tôi hiểu rõ hơn chính sách thương mại ASEAN.)"
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>compliment vs complement</strong> <span class=\"font-mono text-sky-500\">/ˈkɒmplɪmənt/</span> <em>((Contrast))</em>: <strong>compliment: lời khen; complement: phần bổ sung, bổ ngữ</strong>.<br><strong>Word form:</strong> complimentary (khen; miễn phí) vs complementary (bổ sung cho nhau).<br><strong>Collocation:</strong> Mẹo nhớ: complIment có I = khen (I like it); complEment có E = bổ sung (Extra).<br><strong>Lưu ý:</strong> Word form: complimentary (khen; miễn phí) vs complementary (bổ sung cho nhau) • Collocation &amp; lưu ý: Mẹo nhớ: complIment có I = khen (I like it); complEment có E = bổ sung (Extra).<br><strong>Ví dụ:</strong> <em>She paid me a compliment on my presentation. | complementary skills</em><br><span class=\"text-xs opacity-75\">[Unit 4C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 65,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 65)",
-        "question": "Trong đề cương Unit 4, từ <strong>\"well-organised\"</strong> (adj) có nghĩa là: <em>\"được tổ chức tốt\"</em>. Ghi chú cấu trúc/từ vựng nào sau đây là <strong>CHÍNH XÁC</strong>?",
+        "topic": "Unit 4C — Nhóm Từ Dễ Nhầm (Contrast) (STT 113)",
+        "topic_id": "u4_contrast",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"apply for (xin việc/học bổng); apply to (nộp đơn vào nơi/tổ chức); apply sth to sth (áp dụng)\"</strong> <span class=\"text-xs opacity-75\">((Contrast))</span>",
         "options": [
-          "\"well-organised\": được tổ chức tốt, sắp xếp chu đáo, có trật tự (organise (v) -> organisation (n) -> well-organised (adj: có tổ chức tốt))",
-          "\"be qualified (for)\": đủ tiêu chuẩn (cho), đủ điều kiện / năng lực (= be eligible for)",
-          "\"appreciated\": được đánh giá cao, được trân trọng, được biết ơn",
-          "\"live-streamed\": được truyền hình trực tiếp, phát trực tuyến qua mạng"
+          "relation vs relationship vs relative",
+          "apply for vs apply to vs apply ... to",
+          "compliment vs complement",
+          "propose vs suggest vs offer"
         ],
-        "correct": "A",
-        "correct_index": 0,
-        "explain": "<strong>well-organised</strong> (adj) mang nghĩa: <strong>được tổ chức tốt, sắp xếp chu đáo, có trật tự</strong>. organise (v) -> organisation (n) -> well-organised (adj: có tổ chức tốt). Ví dụ: <em>The youth festival was well-organised, and all activities ran smoothly on schedule.</em> (Lễ hội thanh niên được tổ chức rất tốt và mọi hoạt động đều diễn ra suôn sẻ theo đúng lịch trình.)"
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>apply for vs apply to vs apply ... to</strong>  <em>((Contrast))</em>: <strong>apply for (xin việc/học bổng); apply to (nộp đơn vào nơi/tổ chức); apply sth to sth (áp dụng)</strong>.<br><strong>Collocation:</strong> apply to a university for a scholarship; apply the rule to every case.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: apply to a university for a scholarship; apply the rule to every case.<br><strong>Ví dụ:</strong> <em>She applied to the university for a scholarship.</em><br><span class=\"text-xs opacity-75\">[Unit 4C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 66,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 66)",
-        "question": "Từ/cụm từ <strong>\"put effort into\"</strong> (v.phr) mang ý nghĩa là gì trong Unit 4: ASEAN and Vietnam?",
+        "topic": "Unit 4C — Nhóm Từ Dễ Nhầm (Contrast) (STT 114)",
+        "topic_id": "u4_contrast",
+        "question": "Từ / cụm từ <strong>propose vs suggest vs offer</strong> <em>((Contrast))</em> có nghĩa tiếng Việt là gì?",
         "options": [
-          "Có kỹ năng làm việc nhóm",
-          "Nỗ lực, dồn nỗ lực vào",
-          "Diễn ra",
-          "Nâng cao nhận thức"
+          "relation(s): quan hệ quốc gia/tổ chức; relationship: quan hệ cá nhân/tình cảm; relative: họ hàng",
+          "compliment: lời khen; complement: phần bổ sung, bổ ngữ",
+          "apply for (xin việc/học bổng); apply to (nộp đơn vào nơi/tổ chức); apply sth to sth (áp dụng)",
+          "suggest: gợi ý (+ V-ing); propose: đề xuất trang trọng / cầu hôn; offer: chủ động đề nghị giúp (+ to V)"
         ],
-        "correct": "B",
-        "correct_index": 1,
-        "explain": "<strong>put effort into</strong> (v.phr) mang nghĩa: <strong>nỗ lực, dồn tâm huyết và sức lực vào làm việc gì</strong>. put effort into + V-ing / N (dồn nỗ lực vào việc gì); make an effort to do sth. Ví dụ: <em>The students put a lot of effort into preparing for the ASEAN speech contest.</em> (Các bạn học sinh đã dồn rất nhiều nỗ lực vào việc chuẩn bị cho cuộc thi hùng biện ASEAN.)"
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>propose vs suggest vs offer</strong>  <em>((Contrast))</em>: <strong>suggest: gợi ý (+ V-ing); propose: đề xuất trang trọng / cầu hôn; offer: chủ động đề nghị giúp (+ to V)</strong>.<br><strong>Word form:</strong> proposal (đề xuất chính thức) vs suggestion (gợi ý thông thường).<br><strong>Collocation:</strong> suggest + V-ing (không suggest sb to do); offer + to V.<br><strong>Lưu ý:</strong> Word form: proposal (đề xuất chính thức) vs suggestion (gợi ý thông thường) • Collocation &amp; lưu ý: suggest + V-ing (không suggest sb to do); offer + to V.<br><strong>Ví dụ:</strong> <em>She suggested going by bus. | He proposed to set up a club. | They offered to help.</em><br><span class=\"text-xs opacity-75\">[Unit 4C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
       },
       {
         "id": 67,
         "type": "mcq",
-        "topic": "Unit 4: ASEAN and Vietnam (STT 67)",
-        "question": "Chọn từ/cụm từ thích hợp nhất để hoàn thành câu sau: <em>\"The teacher gave the student a warm ______ on her excellent essay.\"</em><br><span class=\"text-xs text-slate-400\">(Cô giáo đã dành cho bạn học sinh một lời khen ấm áp vì bài viết luận xuất sắc của bạn.)</span>",
+        "topic": "Unit 4C — Nhóm Từ Dễ Nhầm (Contrast) (STT 115)",
+        "topic_id": "u4_contrast",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"relation(s): quan hệ quốc gia/tổ chức; relationship: quan hệ cá nhân/tình cảm; relative: họ hàng\"</strong> <span class=\"text-xs opacity-75\">((Contrast))</span>",
         "options": [
-          "presenter",
-          "benefit",
-          "compliment",
-          "equality"
+          "compliment vs complement",
+          "relation vs relationship vs relative",
+          "apply for vs apply to vs apply ... to",
+          "eye-opening vs eye-catching"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>relation vs relationship vs relative</strong>  <em>((Contrast))</em>: <strong>relation(s): quan hệ quốc gia/tổ chức; relationship: quan hệ cá nhân/tình cảm; relative: họ hàng</strong>.<br><strong>Collocation:</strong> diplomatic relations; a close relationship; a relative of mine.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: diplomatic relations; a close relationship; a relative of mine.<br><strong>Ví dụ:</strong> <em>diplomatic relations; a close relationship; a relative of mine.</em><br><span class=\"text-xs opacity-75\">[Unit 4C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
+      },
+      {
+        "id": 68,
+        "type": "mcq",
+        "topic": "Unit 4C — Nhóm Từ Dễ Nhầm (Contrast) (STT 116)",
+        "topic_id": "u4_contrast",
+        "question": "Từ / cụm từ <strong>eye-opening vs eye-catching</strong> <em>((Contrast))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "apply for (xin việc/học bổng); apply to (nộp đơn vào nơi/tổ chức); apply sth to sth (áp dụng)",
+          "eye-opening: mở mang tầm mắt; eye-catching: thu hút ánh nhìn, bắt mắt",
+          "compliment: lời khen; complement: phần bổ sung, bổ ngữ",
+          "suggest: gợi ý (+ V-ing); propose: đề xuất trang trọng / cầu hôn; offer: chủ động đề nghị giúp (+ to V)"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>eye-opening vs eye-catching</strong>  <em>((Contrast))</em>: <strong>eye-opening: mở mang tầm mắt; eye-catching: thu hút ánh nhìn, bắt mắt</strong>.<br><strong>Collocation:</strong> an eye-opening trip; an eye-catching poster.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: an eye-opening trip; an eye-catching poster.<br><strong>Ví dụ:</strong> <em>An eye-opening trip; an eye-catching poster.</em><br><span class=\"text-xs opacity-75\">[Unit 4C — Nhóm Từ Dễ Nhầm (Contrast)]</span>"
+      }
+    ]
+  },
+  {
+    "id": "ta-gs11-unit5-vocab",
+    "title": "Tiếng Anh 11 — Khảo Sát Trọn Bộ 81 Từ Vựng Unit 5: Global Warming",
+    "subject": "Tiếng Anh",
+    "grade": "11",
+    "duration": 50,
+    "description": "Trọn bộ 81 từ vựng Unit 5 (5A Cốt lõi, 5B Thiên tai & Năng lượng xanh, 5C Phrasal Verbs & Nguyên nhân – Kết quả) chuẩn đề cương mới Global Success 11.",
+    "author": "Global Success 11 — Tổng Hợp Từ Vựng Chính Thức",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 117)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"khí quyển; bầu không khí\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "fossil fuel",
+          "atmosphere",
+          "soot",
+          "farming"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>atmosphere</strong> <span class=\"font-mono text-sky-500\">/ˈætməsfɪə/</span> <em>((n))</em>: <strong>khí quyển; bầu không khí</strong>.<br><strong>Word form:</strong> atmospheric (adj).<br><strong>Collocation:</strong> the Earth's atmosphere; pollute / enter the atmosphere; release gases into the atmosphere; a friendly / relaxed atmosphere.<br><strong>Lưu ý:</strong> Word form: atmospheric (adj) • Collocation &amp; lưu ý: the Earth's atmosphere; pollute / enter the atmosphere; release gases into the atmosphere; a friendly / relaxed atmosphere.<br><strong>Ví dụ:</strong> <em>The burning of coal and gas has increased the amount of CO2 in the atmosphere.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 118)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>balance</strong> <span class=\"font-mono text-xs opacity-75\">/ˈbæləns/</span> <em>((n, v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sự cân bằng; giữ thăng bằng",
+          "than đá (không đếm được)",
+          "sự phá rừng",
+          "nhà kính"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>balance</strong> <span class=\"font-mono text-sky-500\">/ˈbæləns/</span> <em>((n, v))</em>: <strong>sự cân bằng; giữ thăng bằng</strong>.<br><strong>Word form:</strong> balanced (adj) cân bằng != unbalanced; imbalance (n) sự mất cân bằng.<br><strong>Collocation:</strong> keep / lose / restore the balance; the balance of nature / the ecosystem; work-life balance; a balanced diet; on balance.<br><strong>Lưu ý:</strong> Word form: balanced (adj) cân bằng != unbalanced; imbalance (n) sự mất cân bằng • Collocation &amp; lưu ý: keep / lose / restore the balance; the balance of nature / the ecosystem; work-life balance; a balanced diet; on balance.<br><strong>Ví dụ:</strong> <em>Global warming is destroying the balance of the ecosystem.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 119)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"khí cacbonic (CO2)\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "carbon dioxide",
+          "flood",
+          "emission",
+          "cause"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>carbon dioxide</strong> <span class=\"font-mono text-sky-500\">/ˌkɑːbən daɪˈɒksaɪd/</span> <em>((n))</em>: <strong>khí cacbonic (CO2)</strong>.<br><strong>Word form:</strong> carbon (n); carbonated (adj) có ga; carbon dioxide emissions.<br><strong>Collocation:</strong> release / produce / absorb carbon dioxide; reduce CO2 emissions; carbon footprint; store / remove CO2 from the atmosphere.<br><strong>Lưu ý:</strong> Word form: carbon (n); carbonated (adj) có ga; carbon dioxide emissions • Collocation &amp; lưu ý: release / produce / absorb carbon dioxide; reduce CO2 emissions; carbon footprint; store / remove CO2 from the atmosphere.<br><strong>Ví dụ:</strong> <em>Burning fossil fuels releases carbon dioxide into the atmosphere.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 120)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>cause</strong> <span class=\"font-mono text-xs opacity-75\">/kɔːz/</span> <em>((n, v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sông băng",
+          "nghề nông",
+          "sự phát thải; khí thải",
+          "nguyên nhân; gây ra"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>cause</strong> <span class=\"font-mono text-sky-500\">/kɔːz/</span> <em>((n, v))</em>: <strong>nguyên nhân; gây ra</strong>.<br><strong>Collocation:</strong> the main cause of sth; cause sth / cause sb to do sth; (v) = lead to / result in / bring about; (n) != effect / consequence.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: the main cause of sth; cause sth / cause sb to do sth; (v) = lead to / result in / bring about; (n) != effect / consequence.<br><strong>Ví dụ:</strong> <em>Burning fossil fuels is the main cause of global warming.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 121)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"than đá (không đếm được)\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "deforestation",
+          "coal",
+          "emission",
+          "sea level"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>coal</strong> <span class=\"font-mono text-sky-500\">/kəʊl/</span> <em>((n))</em>: <strong>than đá (không đếm được)</strong>.<br><strong>Word form:</strong> coal mine (n) mỏ than; coal miner (n); charcoal (n) than củi.<br><strong>Collocation:</strong> burn / mine coal; coal-fired power plant (nhà máy nhiệt điện than); a lump of coal.<br><strong>Lưu ý:</strong> Word form: coal mine (n) mỏ than; coal miner (n); charcoal (n) than củi • Collocation &amp; lưu ý: burn / mine coal; coal-fired power plant (nhà máy nhiệt điện than); a lump of coal.<br><strong>Ví dụ:</strong> <em>Her grandpa suffers from ill health after many years of working in the coal industry.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 122)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>consequence</strong> <span class=\"font-mono text-xs opacity-75\">/ˈkɒnsɪkwəns/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "hậu quả, kết quả (thường tiêu cực)",
+          "nguyên nhân; gây ra",
+          "nghề nông",
+          "khí cacbonic (CO2)"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>consequence</strong> <span class=\"font-mono text-sky-500\">/ˈkɒnsɪkwəns/</span> <em>((n))</em>: <strong>hậu quả, kết quả (thường tiêu cực)</strong>.<br><strong>Word form:</strong> consequent (adj); consequently (adv) do đó; consequential (adj).<br><strong>Collocation:</strong> serious / dire / disastrous / far-reaching / unintended consequences; face / suffer / bear the consequences; as a consequence (of sth).<br><strong>Lưu ý:</strong> Word form: consequent (adj); consequently (adv) do đó; consequential (adj) • Collocation &amp; lưu ý: serious / dire / disastrous / far-reaching / unintended consequences; face / suffer / bear the consequences; as a consequence (of sth).<br><strong>Ví dụ:</strong> <em>Rising sea levels are one of the serious consequences of global warming.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 123)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"chặt, đốn (cây); giảm bớt\"</strong> <span class=\"text-xs opacity-75\">((phr v))</span>",
+        "options": [
+          "be linked to",
+          "refer to",
+          "B is caused by / results from / is due to / because of / owing to A",
+          "cut down"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>cut down</strong> <span class=\"font-mono text-sky-500\">/ˌkʌt ˈdaʊn/</span> <em>((phr v))</em>: <strong>chặt, đốn (cây); giảm bớt</strong>.<br><strong>Collocation:</strong> Cấu trúc: cut down trees (chặt cây); cut down on sth (giảm, cắt giảm): cut down on plastic, sugar, energy use.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: Cấu trúc: cut down trees (chặt cây); cut down on sth (giảm, cắt giảm): cut down on plastic, sugar, energy use.<br><strong>Ví dụ:</strong> <em>Farmers have cut down large areas of forest to make farmland.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 124)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>deforestation</strong> <span class=\"font-mono text-xs opacity-75\">/ˌdiːˌfɒrɪˈsteɪʃn/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sự phá rừng",
+          "nghề nông",
+          "môi trường sống (của động thực vật)",
+          "khí cacbonic (CO2)"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>deforestation</strong> <span class=\"font-mono text-sky-500\">/ˌdiːˌfɒrɪˈsteɪʃn/</span> <em>((n))</em>: <strong>sự phá rừng</strong>.<br><strong>Word form:</strong> forest (n) -&gt; deforest (v) -&gt; deforestation (n); forestry (n) lâm nghiệp; reforestation / afforestation (n) trồng lại / trồng mới rừng.<br><strong>Collocation:</strong> cause / prevent / tackle / stop deforestation; rainforest deforestation; illegal logging.<br><strong>Lưu ý:</strong> Word form: forest (n) -&gt; deforest (v) -&gt; deforestation (n); forestry (n) lâm nghiệp; reforestation / afforestation (n) trồng lại / trồng mới rừng • Collocation &amp; lưu ý: cause / prevent / tackle / stop deforestation; rainforest deforestation; illegal logging.<br><strong>Ví dụ:</strong> <em>Deforestation reduces the number of trees that absorb carbon dioxide.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 125)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"ảnh hưởng, tác động\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "balance",
+          "effect",
+          "greenhouse gas / greenhouse effect",
+          "farming"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>effect</strong> <span class=\"font-mono text-sky-500\">/ɪˈfekt/</span> <em>((n))</em>: <strong>ảnh hưởng, tác động</strong>.<br><strong>Word form:</strong> effective (adj) hiệu quả != ineffective; effectively (adv); affect (v) ảnh hưởng đến.<br><strong>Collocation:</strong> have an effect on sth; the effects of global warming; an effective way to do sth. Dễ nhầm: affect sth (không affect on); effect (n) != affect (v).<br><strong>Lưu ý:</strong> Word form: effective (adj) hiệu quả != ineffective; effectively (adv); affect (v) ảnh hưởng đến • Collocation &amp; lưu ý: have an effect on sth; the effects of global warming; an effective way to do sth. Dễ nhầm: affect sth (không affect on); effect (n) != affect (v).<br><strong>Ví dụ:</strong> <em>Global warming has serious effects on farming.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 126)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>emission</strong> <span class=\"font-mono text-xs opacity-75\">/ɪˈmɪʃn/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "mực nước biển",
+          "ảnh hưởng, tác động",
+          "sự tái chế",
+          "sự phát thải; khí thải"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>emission</strong> <span class=\"font-mono text-sky-500\">/ɪˈmɪʃn/</span> <em>((n))</em>: <strong>sự phát thải; khí thải</strong>.<br><strong>Word form:</strong> emit (v) /ɪˈmɪt/ phát ra (emitted, emitting).<br><strong>Collocation:</strong> greenhouse gas / CO2 / carbon emissions; reduce / cut / limit emissions; exhaust (vehicle) emissions; zero emissions; be required to cut emissions.<br><strong>Lưu ý:</strong> Word form: emit (v) /ɪˈmɪt/ phát ra (emitted, emitting) • Collocation &amp; lưu ý: greenhouse gas / CO2 / carbon emissions; reduce / cut / limit emissions; exhaust (vehicle) emissions; zero emissions; be required to cut emissions.<br><strong>Ví dụ:</strong> <em>Electric buses and trains produce less greenhouse gas emissions.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 127)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"môi trường\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "human activity",
+          "environment",
+          "ozone layer",
+          "emission"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>environment</strong> <span class=\"font-mono text-sky-500\">/ɪnˈvaɪrənmənt/</span> <em>((n))</em>: <strong>môi trường</strong>.<br><strong>Word form:</strong> environmental (adj); environmentally (adv); environmentalist (n) nhà môi trường học; environmentally friendly (adj).<br><strong>Collocation:</strong> protect / damage / harm / pollute / preserve the environment; the natural / working / learning environment.<br><strong>Lưu ý:</strong> Word form: environmental (adj); environmentally (adv); environmentalist (n) nhà môi trường học; environmentally friendly (adj) • Collocation &amp; lưu ý: protect / damage / harm / pollute / preserve the environment; the natural / working / learning environment.<br><strong>Ví dụ:</strong> <em>Green cities are designed to reduce their negative impact on the environment.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 128)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>farming</strong> <span class=\"font-mono text-xs opacity-75\">/ˈfɑːmɪŋ/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nghề nông",
+          "đợt nắng nóng",
+          "sự tái chế",
+          "hậu quả, kết quả (thường tiêu cực)"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>farming</strong> <span class=\"font-mono text-sky-500\">/ˈfɑːmɪŋ/</span> <em>((n))</em>: <strong>nghề nông</strong>.<br><strong>Word form:</strong> farm (n, v) -&gt; farmer (n) -&gt; farming (n); agriculture (n) nông nghiệp; produce (v) -&gt; product (n) -&gt; production (n) -&gt; productive (adj); farm produce (n) nông sản.<br><strong>Collocation:</strong> organic / intensive / sustainable / crop / livestock / fish farming; rooftop farming; farm animals; grow crops; crop waste; raise farm animals.<br><strong>Lưu ý:</strong> Word form: farm (n, v) -&gt; farmer (n) -&gt; farming (n); agriculture (n) nông nghiệp; produce (v) -&gt; product (n) -&gt; production (n) -&gt; productive (adj); farm produce (n) nông sản • Collocation &amp; lưu ý: organic / intensive / sustainable / crop / livestock / fish farming; rooftop farming; farm animals; grow crops; crop waste; raise farm animals.<br><strong>Ví dụ:</strong> <em>Modern farming methods can release a lot of methane.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 129)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đất chăn nuôi / trồng trọt\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "recycling",
+          "solar panel",
+          "farmland",
+          "greenhouse gas / greenhouse effect"
         ],
         "correct": "C",
         "correct_index": 2,
-        "explain": "<strong>compliment</strong> ((n; v)) mang nghĩa: <strong>lời khen ngợi (n) / khen ngợi (v) (= praise)</strong>. pay sb a compliment (khen ngợi ai); compliment sb on sth (khen ai về điều gì). Ví dụ: <em>The teacher gave the student a warm compliment on her excellent essay.</em> (Cô giáo đã dành cho bạn học sinh một lời khen ấm áp vì bài viết luận xuất sắc của bạn.)"
+        "explain": "<strong>farmland</strong> <span class=\"font-mono text-sky-500\">/ˈfɑːmlænd/</span> <em>((n))</em>: <strong>đất chăn nuôi / trồng trọt</strong>.<br><strong>Collocation:</strong> fertile / agricultural farmland; convert forest into farmland; lose farmland to cities.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: fertile / agricultural farmland; convert forest into farmland; lose farmland to cities.<br><strong>Ví dụ:</strong> <em>Large areas of forest have been cleared for farmland.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 130)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>fossil fuel</strong> <span class=\"font-mono text-xs opacity-75\">/ˈfɒsl ˌfjuːəl/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nhà kính",
+          "điện mặt trời / điện gió / thuỷ điện",
+          "nhiên liệu hoá thạch (than, dầu mỏ, khí tự nhiên)",
+          "hậu quả, kết quả (thường tiêu cực)"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>fossil fuel</strong> <span class=\"font-mono text-sky-500\">/ˈfɒsl ˌfjuːəl/</span> <em>((n))</em>: <strong>nhiên liệu hoá thạch (than, dầu mỏ, khí tự nhiên)</strong>.<br><strong>Word form:</strong> fossil (n) hoá thạch; fuel (n, v) nhiên liệu; refuel (v); rely on (v) -&gt; reliable (adj) != unreliable; reliance (n).<br><strong>Collocation:</strong> burn / use / depend on / rely on / phase out fossil fuels; fossil fuel emissions; replace fossil fuels with renewable energy.<br><strong>Lưu ý:</strong> Word form: fossil (n) hoá thạch; fuel (n, v) nhiên liệu; refuel (v); rely on (v) -&gt; reliable (adj) != unreliable; reliance (n) • Collocation &amp; lưu ý: burn / use / depend on / rely on / phase out fossil fuels; fossil fuel emissions; replace fossil fuels with renewable energy.<br><strong>Ví dụ:</strong> <em>The burning of fossil fuels like coal and gas has led to an increase in the amount of CO2 in the atmosphere.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 131)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sự nóng lên toàn cầu\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "storm / hurricane / typhoon",
+          "global warming",
+          "soil",
+          "ice cap / polar ice cap"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>global warming</strong> <span class=\"font-mono text-sky-500\">/ˌɡləʊbl ˈwɔːmɪŋ/</span> <em>((n))</em>: <strong>sự nóng lên toàn cầu</strong>.<br><strong>Word form:</strong> global (adj) toàn cầu; globe (n); globalisation (n); warm (adj, v) -&gt; warming (n); warn (v) cảnh báo (khác nghĩa!) -&gt; warning (n).<br><strong>Collocation:</strong> combat / tackle / fight / reverse global warming; contribute to / cause global warming; the effects of global warming; limit / slow down / speed up global warming.<br><strong>Lưu ý:</strong> Word form: global (adj) toàn cầu; globe (n); globalisation (n); warm (adj, v) -&gt; warming (n); warn (v) cảnh báo (khác nghĩa!) -&gt; warning (n) • Collocation &amp; lưu ý: combat / tackle / fight / reverse global warming; contribute to / cause global warming; the effects of global warming; limit / slow down / speed up global warming.<br><strong>Ví dụ:</strong> <em>Human activities are the main cause of global warming. Global warming refers to the increase in the earth's temperature.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 132)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>heat-trapping</strong> <span class=\"font-mono text-xs opacity-75\">/ˈhiːt ˌtræpɪŋ/</span> <em>((adj))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "tái tạo",
+          "giữ nhiệt",
+          "tuyệt chủng",
+          "rác, chất thải; lãng phí"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>heat-trapping</strong> <span class=\"font-mono text-sky-500\">/ˈhiːt ˌtræpɪŋ/</span> <em>((adj))</em>: <strong>giữ nhiệt</strong>.<br><strong>Word form:</strong> trap (v) giữ lại, mắc bẫy (trapped, trapping); cấu trúc noun + V-ing -&gt; adj: heat-trapping, time-consuming, energy-saving, record-breaking, methane-catching.<br><strong>Collocation:</strong> heat-trapping gases (= greenhouse gases); be trapped in / inside sth.<br><strong>Lưu ý:</strong> Word form: trap (v) giữ lại, mắc bẫy (trapped, trapping); cấu trúc noun + V-ing -&gt; adj: heat-trapping, time-consuming, energy-saving, record-breaking, methane-catching • Collocation &amp; lưu ý: heat-trapping gases (= greenhouse gases); be trapped in / inside sth.<br><strong>Ví dụ:</strong> <em>Heat-trapping gases keep the Earth warmer than it would otherwise be.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 133)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"hoạt động của con người\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "human activity",
+          "sea level",
+          "farming",
+          "greenhouse"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>human activity</strong> <span class=\"font-mono text-sky-500\">/ˈhjuːmən ækˈtɪvəti/</span> <em>((np))</em>: <strong>hoạt động của con người</strong>.<br><strong>Word form:</strong> human (adj, n); humanity (n) nhân loại; humane (adj) nhân đạo; activity (n) -&gt; active (adj) -&gt; activist (n) nhà hoạt động; industry (n) -&gt; industrial (adj).<br><strong>Collocation:</strong> human activities; industrial / economic / outdoor / criminal activity; an environmental activist.<br><strong>Lưu ý:</strong> Word form: human (adj, n); humanity (n) nhân loại; humane (adj) nhân đạo; activity (n) -&gt; active (adj) -&gt; activist (n) nhà hoạt động; industry (n) -&gt; industrial (adj) • Collocation &amp; lưu ý: human activities; industrial / economic / outdoor / criminal activity; an environmental activist.<br><strong>Ví dụ:</strong> <em>Human activities such as burning coal and cutting down forests increase greenhouse gases.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 134)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>impact</strong> <span class=\"font-mono text-xs opacity-75\">/ˈɪmpækt/</span> <em>((n, v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "sự cân bằng; giữ thăng bằng",
+          "nhựa dùng một lần",
+          "tác động, ảnh hưởng",
+          "nguyên nhân; gây ra"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>impact</strong> <span class=\"font-mono text-sky-500\">/ˈɪmpækt/</span> <em>((n, v))</em>: <strong>tác động, ảnh hưởng</strong>.<br><strong>Word form:</strong> impactful (adj) có sức ảnh hưởng lớn.<br><strong>Collocation:</strong> Trọng âm: IMpact (n); imPACT (v) /ɪmˈpækt/. have a (positive / negative / major / huge) impact on sth; impact on = effect on / influence on.<br><strong>Lưu ý:</strong> Word form: impactful (adj) có sức ảnh hưởng lớn • Collocation &amp; lưu ý: Trọng âm: IMpact (n); imPACT (v) /ɪmˈpækt/. have a (positive / negative / major / huge) impact on sth; impact on = effect on / influence on.<br><strong>Ví dụ:</strong> <em>Plastic waste has a serious impact on marine life.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 135)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tờ rơi\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "human activity",
+          "cause",
+          "drought",
+          "leaflet"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>leaflet</strong> <span class=\"font-mono text-sky-500\">/ˈliːflət/</span> <em>((n))</em>: <strong>tờ rơi</strong>.<br><strong>Collocation:</strong> hand out / give out / distribute / design a leaflet; an information leaflet.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: hand out / give out / distribute / design a leaflet; an information leaflet.<br><strong>Ví dụ:</strong> <em>Students handed out leaflets about reducing plastic waste.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 136)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>methane</strong> <span class=\"font-mono text-xs opacity-75\">/ˈmiːθeɪn/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nghề nông",
+          "biến đổi khí hậu",
+          "khí mêtan (CH4)",
+          "khí nhà kính / hiệu ứng nhà kính"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>methane</strong> <span class=\"font-mono text-sky-500\">/ˈmiːθeɪn/</span> <em>((n))</em>: <strong>khí mêtan (CH4)</strong>.<br><strong>Word form:</strong> bacteria (n, số nhiều; số ít: bacterium).<br><strong>Collocation:</strong> methane emissions; release methane; methane from livestock / rice fields / landfills; methane-catching face masks; be responsible for; break down waste.<br><strong>Lưu ý:</strong> Word form: bacteria (n, số nhiều; số ít: bacterium) • Collocation &amp; lưu ý: methane emissions; release methane; methane from livestock / rice fields / landfills; methane-catching face masks; be responsible for; break down waste.<br><strong>Ví dụ:</strong> <em>Methane is a strong heat-trapping gas released by farming and waste.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 137)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"chất gây ô nhiễm\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "emission",
+          "pollutant",
+          "ozone layer",
+          "drought"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>pollutant</strong> <span class=\"font-mono text-sky-500\">/pəˈluːtənt/</span> <em>((n))</em>: <strong>chất gây ô nhiễm</strong>.<br><strong>Word form:</strong> pollute (v) -&gt; pollution (n) -&gt; polluter (n) -&gt; polluted (adj) != unpolluted.<br><strong>Collocation:</strong> = contaminant (n); air / water / soil / noise / light pollution; release / emit pollutants; harmful pollutants / harmful substances.<br><strong>Lưu ý:</strong> Word form: pollute (v) -&gt; pollution (n) -&gt; polluter (n) -&gt; polluted (adj) != unpolluted • Collocation &amp; lưu ý: = contaminant (n); air / water / soil / noise / light pollution; release / emit pollutants; harmful pollutants / harmful substances.<br><strong>Ví dụ:</strong> <em>Factories release dangerous pollutants into the air.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 138)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>release</strong> <span class=\"font-mono text-xs opacity-75\">/rɪˈliːs/</span> <em>((v, n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "tái chế / tái sử dụng / giảm thiểu (nguyên tắc 3R)",
+          "tan chảy",
+          "thoát ra, phát thải; thả ra; phát hành",
+          "môi trường"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>release</strong> <span class=\"font-mono text-sky-500\">/rɪˈliːs/</span> <em>((v, n))</em>: <strong>thoát ra, phát thải; thả ra; phát hành</strong>.<br><strong>Collocation:</strong> release gases / carbon dioxide / toxins; release a film / an album / a statement; release a prisoner; release tension; a press release; release sth into the atmosphere.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: release gases / carbon dioxide / toxins; release a film / an album / a statement; release a prisoner; release tension; a press release; release sth into the atmosphere.<br><strong>Ví dụ:</strong> <em>Governments need to limit the amount of greenhouse gases that is released into the air.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 139)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tái tạo\"</strong> <span class=\"text-xs opacity-75\">((adj))</span>",
+        "options": [
+          "waste",
+          "extinct",
+          "renewable",
+          "heat-trapping"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>renewable</strong> <span class=\"font-mono text-sky-500\">/rɪˈnjuːəbl/</span> <em>((adj))</em>: <strong>tái tạo</strong>.<br><strong>Word form:</strong> renew (v) làm mới, gia hạn; renewal (n); renewables (n pl); non-renewable (adj) không tái tạo.<br><strong>Collocation:</strong> renewable energy / resources / sources; wind / solar / hydro power; switch to renewable energy; renew a passport / a contract.<br><strong>Lưu ý:</strong> Word form: renew (v) làm mới, gia hạn; renewal (n); renewables (n pl); non-renewable (adj) không tái tạo • Collocation &amp; lưu ý: renewable energy / resources / sources; wind / solar / hydro power; switch to renewable energy; renew a passport / a contract.<br><strong>Ví dụ:</strong> <em>Wind and sunlight are examples of renewable sources of energy.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 140)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>sea level</strong> <span class=\"font-mono text-xs opacity-75\">/ˈsiː levl/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nhựa dùng một lần",
+          "khí cacbonic (CO2)",
+          "mực nước biển",
+          "than đá (không đếm được)"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>sea level</strong> <span class=\"font-mono text-sky-500\">/ˈsiː levl/</span> <em>((n))</em>: <strong>mực nước biển</strong>.<br><strong>Collocation:</strong> sea level rise; rising sea levels; above / below sea level; global sea levels.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: sea level rise; rising sea levels; above / below sea level; global sea levels.<br><strong>Ví dụ:</strong> <em>Melting ice causes sea levels to rise.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 141)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đất trồng\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "leaflet",
+          "soil",
+          "storm / hurricane / typhoon",
+          "soot"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>soil</strong> <span class=\"font-mono text-sky-500\">/sɔɪl/</span> <em>((n))</em>: <strong>đất trồng</strong>.<br><strong>Collocation:</strong> fertile / rich / poor / dry soil; soil erosion (xói mòn đất); soil pollution; improve soil quality.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: fertile / rich / poor / dry soil; soil erosion (xói mòn đất); soil pollution; improve soil quality.<br><strong>Ví dụ:</strong> <em>Deforestation can lead to soil erosion.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 142)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>soot</strong> <span class=\"font-mono text-xs opacity-75\">/sʊt/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "đất chăn nuôi / trồng trọt",
+          "môi trường",
+          "tác động, ảnh hưởng",
+          "mồ hóng, muội than"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>soot</strong> <span class=\"font-mono text-sky-500\">/sʊt/</span> <em>((n))</em>: <strong>mồ hóng, muội than</strong>.<br><strong>Collocation:</strong> cover sth with soot; black soot; soot from factories / coal stoves / vehicles; soot and dust; indoor stoves, open fires, coal-burning stoves.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: cover sth with soot; black soot; soot from factories / coal stoves / vehicles; soot and dust; indoor stoves, open fires, coal-burning stoves.<br><strong>Ví dụ:</strong> <em>Soot released from burning coal makes the air dirty.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 27,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 143)",
+        "topic_id": "u5_core",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"nhiệt độ\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "ice cap / polar ice cap",
+          "ozone layer",
+          "balance",
+          "temperature"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>temperature</strong> <span class=\"font-mono text-sky-500\">/ˈtemprətʃə/</span> <em>((n))</em>: <strong>nhiệt độ</strong>.<br><strong>Collocation:</strong> high / low / average / global temperature; temperatures rise / fall / drop / soar / plunge; take sb's temperature; raise (ngoại động từ) the temperature != temperatures rise (nội động từ).<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: high / low / average / global temperature; temperatures rise / fall / drop / soar / plunge; take sb's temperature; raise (ngoại động từ) the temperature != temperatures rise (nội động từ).<br><strong>Ví dụ:</strong> <em>The Earth's average temperature has risen by about 1.1 °C since the late 1800s.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 28,
+        "type": "mcq",
+        "topic": "Unit 5A — Từ Vựng Cốt Lõi (STT 144)",
+        "topic_id": "u5_core",
+        "question": "Từ / cụm từ <strong>waste</strong> <span class=\"font-mono text-xs opacity-75\">/weɪst/</span> <em>((n, v, adj))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "tái tạo",
+          "rác, chất thải; lãng phí",
+          "tuyệt chủng",
+          "giữ nhiệt"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>waste</strong> <span class=\"font-mono text-sky-500\">/weɪst/</span> <em>((n, v, adj))</em>: <strong>rác, chất thải; lãng phí</strong>.<br><strong>Word form:</strong> wasteful (adj) lãng phí; wastage (n); waste (v) lãng phí.<br><strong>Collocation:</strong> household / food / plastic / industrial / solid / radioactive waste; waste management / disposal; reduce / recycle waste; send waste to landfill.<br><strong>Lưu ý:</strong> Word form: wasteful (adj) lãng phí; wastage (n); waste (v) lãng phí • Collocation &amp; lưu ý: household / food / plastic / industrial / solid / radioactive waste; waste management / disposal; reduce / recycle waste; send waste to landfill.<br><strong>Ví dụ:</strong> <em>The world produces more than two billion tonnes of solid waste every year.</em><br><span class=\"text-xs opacity-75\">[Unit 5A — Từ Vựng Cốt Lõi]</span>"
+      },
+      {
+        "id": 29,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 145)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"biến đổi khí hậu\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "methane",
+          "emission",
+          "climate change",
+          "extreme weather"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>climate change</strong>  <em>((np))</em>: <strong>biến đổi khí hậu</strong>.<br><strong>Word form:</strong> climate (n) khí hậu; annual (adj) hằng năm -&gt; annually (adv).<br><strong>Collocation:</strong> combat / tackle climate change; the effects / impacts of climate change; an annual climate change conference.<br><strong>Lưu ý:</strong> Word form: climate (n) khí hậu; annual (adj) hằng năm -&gt; annually (adv) • Collocation &amp; lưu ý: combat / tackle climate change; the effects / impacts of climate change; an annual climate change conference.<br><strong>Ví dụ:</strong> <em>Climate change affects farming.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 30,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 146)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>greenhouse gas / greenhouse effect</strong> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nhiệt độ",
+          "khí nhà kính / hiệu ứng nhà kính",
+          "khí quyển; bầu không khí",
+          "khí mêtan (CH4)"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>greenhouse gas / greenhouse effect</strong>  <em>((np))</em>: <strong>khí nhà kính / hiệu ứng nhà kính</strong>.<br><strong>Collocation:</strong> CO2, CH4 (methane), N2O; certain gases (một số loại khí nhất định).<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: CO2, CH4 (methane), N2O; certain gases (một số loại khí nhất định).<br><strong>Ví dụ:</strong> <em>Greenhouse gases trap the sun's heat.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 31,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 147)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"thời tiết cực đoan\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "ice cap / polar ice cap",
+          "deforestation",
+          "extreme weather",
+          "storm / hurricane / typhoon"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>extreme weather</strong>  <em>((np))</em>: <strong>thời tiết cực đoan</strong>.<br><strong>Ví dụ:</strong> <em>Extreme weather is becoming more common.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 32,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 148)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>drought</strong> <span class=\"font-mono text-xs opacity-75\">/draʊt/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nhiên liệu hoá thạch (than, dầu mỏ, khí tự nhiên)",
+          "hạn hán",
+          "nghề nông",
+          "đợt nắng nóng"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>drought</strong> <span class=\"font-mono text-sky-500\">/draʊt/</span> <em>((n))</em>: <strong>hạn hán</strong>.<br><strong>Collocation:</strong> severe / prolonged drought.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: severe / prolonged drought.<br><strong>Ví dụ:</strong> <em>Severe droughts destroy crops and cause water shortages.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 33,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 149)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"lũ lụt; làm ngập lụt\"</strong> <span class=\"text-xs opacity-75\">((n, v))</span>",
+        "options": [
+          "fossil fuel",
+          "flood",
+          "single-use plastic",
+          "glacier"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>flood</strong> <span class=\"font-mono text-sky-500\">/flʌd/</span> <em>((n, v))</em>: <strong>lũ lụt; làm ngập lụt</strong>.<br><strong>Word form:</strong> flooding (n).<br><strong>Collocation:</strong> be flooded; flash flood; severe flooding.<br><strong>Lưu ý:</strong> Word form: flooding (n) • Collocation &amp; lưu ý: be flooded; flash flood; severe flooding.<br><strong>Ví dụ:</strong> <em>Heavy rain caused severe flooding in coastal areas.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 34,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 150)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>heatwave</strong> <span class=\"font-mono text-xs opacity-75\">/ˈhiːtweɪv/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "lũ lụt; làm ngập lụt",
+          "than đá (không đếm được)",
+          "nhiệt độ",
+          "đợt nắng nóng"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>heatwave</strong> <span class=\"font-mono text-sky-500\">/ˈhiːtweɪv/</span> <em>((n))</em>: <strong>đợt nắng nóng</strong>.<br><strong>Collocation:</strong> extreme heatwave; suffer from a heatwave.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: extreme heatwave; suffer from a heatwave.<br><strong>Ví dụ:</strong> <em>Many European cities experienced record heatwaves this summer.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 35,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 151)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"bão / bão nhiệt đới / cuồng phong\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "endangered species",
+          "storm / hurricane / typhoon",
+          "atmosphere",
+          "carbon dioxide"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>storm / hurricane / typhoon</strong> <span class=\"font-mono text-sky-500\">/stɔːm/</span> <em>((n))</em>: <strong>bão / bão nhiệt đới / cuồng phong</strong>.<br><strong>Word form:</strong> stormy (adj).<br><strong>Collocation:</strong> tropical storm; devastating hurricane / typhoon.<br><strong>Lưu ý:</strong> Word form: stormy (adj) • Collocation &amp; lưu ý: tropical storm; devastating hurricane / typhoon.<br><strong>Ví dụ:</strong> <em>Global warming makes storms and typhoons more frequent.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 36,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 152)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>melt</strong> <span class=\"font-mono text-xs opacity-75\">/melt/</span> <em>((v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "chịu đựng, bị (hậu quả, bệnh...)",
+          "thoát ra, phát thải; thả ra; phát hành",
+          "tan chảy",
+          "tái chế / tái sử dụng / giảm thiểu (nguyên tắc 3R)"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>melt</strong> <span class=\"font-mono text-sky-500\">/melt/</span> <em>((v))</em>: <strong>tan chảy</strong>.<br><strong>Word form:</strong> melting (adj, n).<br><strong>Collocation:</strong> melting ice caps / glaciers.<br><strong>Lưu ý:</strong> Word form: melting (adj, n) • Collocation &amp; lưu ý: melting ice caps / glaciers.<br><strong>Ví dụ:</strong> <em>Melting ice caps raise sea levels.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 37,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 153)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sông băng\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "impact",
+          "glacier",
+          "balance",
+          "emission"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>glacier</strong> <span class=\"font-mono text-sky-500\">/ˈɡlæsiə/</span> <em>((n))</em>: <strong>sông băng</strong>.<br><strong>Collocation:</strong> melting glaciers.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: melting glaciers.<br><strong>Ví dụ:</strong> <em>Mountain glaciers are melting faster than ever.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 38,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 154)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>ice cap / polar ice cap</strong> <span class=\"font-mono text-xs opacity-75\">/ˈaɪs kæp/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nghề nông",
+          "khí nhà kính / hiệu ứng nhà kính",
+          "chỏm băng / băng ở hai cực",
+          "hạn hán"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>ice cap / polar ice cap</strong> <span class=\"font-mono text-sky-500\">/ˈaɪs kæp/</span> <em>((n))</em>: <strong>chỏm băng / băng ở hai cực</strong>.<br><strong>Collocation:</strong> melting polar ice caps.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: melting polar ice caps.<br><strong>Ví dụ:</strong> <em>Melting polar ice caps threaten coastal cities.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 39,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 155)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"môi trường sống (của động thực vật)\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "farming",
+          "farmland",
+          "habitat",
+          "ice cap / polar ice cap"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>habitat</strong> <span class=\"font-mono text-sky-500\">/ˈhæbɪtæt/</span> <em>((n))</em>: <strong>môi trường sống (của động thực vật)</strong>.<br><strong>Word form:</strong> destroy (v) -&gt; destruction (n) -&gt; destructive (adj).<br><strong>Collocation:</strong> lose / destroy a natural habitat; habitat loss.<br><strong>Lưu ý:</strong> Word form: destroy (v) -&gt; destruction (n) -&gt; destructive (adj) • Collocation &amp; lưu ý: lose / destroy a natural habitat; habitat loss.<br><strong>Ví dụ:</strong> <em>Deforestation destroys animal habitats.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 40,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 156)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>endangered species</strong> <span class=\"font-mono text-xs opacity-75\">/ɪnˈdeɪndʒəd ˈspiːʃiːz/</span> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "loài có nguy cơ tuyệt chủng",
+          "khí cacbonic (CO2)",
+          "nhà kính",
+          "tấm pin mặt trời"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>endangered species</strong> <span class=\"font-mono text-sky-500\">/ɪnˈdeɪndʒəd ˈspiːʃiːz/</span> <em>((np))</em>: <strong>loài có nguy cơ tuyệt chủng</strong>.<br><strong>Word form:</strong> endanger (v) -&gt; endangered (adj).<br><strong>Collocation:</strong> protect endangered species.<br><strong>Lưu ý:</strong> Word form: endanger (v) -&gt; endangered (adj) • Collocation &amp; lưu ý: protect endangered species.<br><strong>Ví dụ:</strong> <em>Climate change puts many endangered species at risk.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 41,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 157)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tuyệt chủng\"</strong> <span class=\"text-xs opacity-75\">((adj))</span>",
+        "options": [
+          "waste",
+          "extinct",
+          "heat-trapping",
+          "renewable"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>extinct</strong> <span class=\"font-mono text-sky-500\">/ɪkˈstɪŋkt/</span> <em>((adj))</em>: <strong>tuyệt chủng</strong>.<br><strong>Word form:</strong> extinction (n) sự tuyệt chủng.<br><strong>Collocation:</strong> become / go extinct; face extinction.<br><strong>Lưu ý:</strong> Word form: extinction (n) sự tuyệt chủng • Collocation &amp; lưu ý: become / go extinct; face extinction.<br><strong>Ví dụ:</strong> <em>Many wildlife species could become extinct due to habitat loss.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 42,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 158)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>greenhouse</strong> <span class=\"font-mono text-xs opacity-75\">/ˈɡriːnhaʊs/</span> <em>((n))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "nhà kính",
+          "đợt nắng nóng",
+          "tấm pin mặt trời",
+          "khí mêtan (CH4)"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>greenhouse</strong> <span class=\"font-mono text-sky-500\">/ˈɡriːnhaʊs/</span> <em>((n))</em>: <strong>nhà kính</strong>.<br><strong>Collocation:</strong> greenhouse gases; greenhouse effect.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: greenhouse gases; greenhouse effect.<br><strong>Ví dụ:</strong> <em>Farmers grow vegetables in a greenhouse during winter.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 43,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 159)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tầng ôzôn\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "heatwave",
+          "deforestation",
+          "impact",
+          "ozone layer"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>ozone layer</strong> <span class=\"font-mono text-sky-500\">/ˈəʊzəʊn ˈleɪə/</span> <em>((np))</em>: <strong>tầng ôzôn</strong>.<br><strong>Collocation:</strong> protect the ozone layer; ozone layer depletion.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: protect the ozone layer; ozone layer depletion.<br><strong>Ví dụ:</strong> <em>The ozone layer protects Earth from harmful UV rays.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 44,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 160)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>solar / wind / hydro power</strong> <span class=\"font-mono text-xs opacity-75\">/ˈsəʊlə ˈpaʊə/</span> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "than đá (không đếm được)",
+          "chất gây ô nhiễm",
+          "điện mặt trời / điện gió / thuỷ điện",
+          "nhựa dùng một lần"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>solar / wind / hydro power</strong> <span class=\"font-mono text-sky-500\">/ˈsəʊlə ˈpaʊə/</span> <em>((np))</em>: <strong>điện mặt trời / điện gió / thuỷ điện</strong>.<br><strong>Collocation:</strong> clean / renewable energy sources.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: clean / renewable energy sources.<br><strong>Ví dụ:</strong> <em>Solar power is a clean energy source.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 45,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 161)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tấm pin mặt trời\"</strong> <span class=\"text-xs opacity-75\">((np))</span>",
+        "options": [
+          "flood",
+          "balance",
+          "ozone layer",
+          "solar panel"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>solar panel</strong> <span class=\"font-mono text-sky-500\">/ˈsəʊlə ˈpænl/</span> <em>((np))</em>: <strong>tấm pin mặt trời</strong>.<br><strong>Collocation:</strong> install / put in solar panels.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: install / put in solar panels.<br><strong>Ví dụ:</strong> <em>Many families install solar panels on their roofs.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 46,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 162)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>recycle / reuse / reduce (3R)</strong> <span class=\"font-mono text-xs opacity-75\">/ˌriːˈsaɪkl/</span> <em>((v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "thoát ra, phát thải; thả ra; phát hành",
+          "tan chảy",
+          "nghề nông",
+          "tái chế / tái sử dụng / giảm thiểu (nguyên tắc 3R)"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>recycle / reuse / reduce (3R)</strong> <span class=\"font-mono text-sky-500\">/ˌriːˈsaɪkl/</span> <em>((v))</em>: <strong>tái chế / tái sử dụng / giảm thiểu (nguyên tắc 3R)</strong>.<br><strong>Word form:</strong> recycling (n); recyclable (adj); reusable (adj).<br><strong>Collocation:</strong> reduce, reuse and recycle.<br><strong>Lưu ý:</strong> Word form: recycling (n); recyclable (adj); reusable (adj) • Collocation &amp; lưu ý: reduce, reuse and recycle.<br><strong>Ví dụ:</strong> <em>We should reduce, reuse and recycle.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 47,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 163)",
+        "topic_id": "u5_ext",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"sự tái chế\"</strong> <span class=\"text-xs opacity-75\">((n))</span>",
+        "options": [
+          "pollutant",
+          "greenhouse",
+          "deforestation",
+          "recycling"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>recycling</strong> <span class=\"font-mono text-sky-500\">/ˌriːˈsaɪklɪŋ/</span> <em>((n))</em>: <strong>sự tái chế</strong>.<br><strong>Word form:</strong> recycled (adj) đã tái chế.<br><strong>Collocation:</strong> recycled materials (vật liệu tái chế); recycling bin.<br><strong>Lưu ý:</strong> Word form: recycled (adj) đã tái chế • Collocation &amp; lưu ý: recycled materials (vật liệu tái chế); recycling bin.<br><strong>Ví dụ:</strong> <em>Recycling helps reduce solid waste in landfills.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 48,
+        "type": "mcq",
+        "topic": "Unit 5B — Thiên Tai & Năng Lượng Xanh (STT 164)",
+        "topic_id": "u5_ext",
+        "question": "Từ / cụm từ <strong>single-use plastic</strong> <span class=\"font-mono text-xs opacity-75\">/ˌsɪŋɡl ˈjuːs ˈplæstɪk/</span> <em>((np))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "khí mêtan (CH4)",
+          "nhựa dùng một lần",
+          "khí nhà kính / hiệu ứng nhà kính",
+          "khí cacbonic (CO2)"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>single-use plastic</strong> <span class=\"font-mono text-sky-500\">/ˌsɪŋɡl ˈjuːs ˈplæstɪk/</span> <em>((np))</em>: <strong>nhựa dùng một lần</strong>.<br><strong>Collocation:</strong> ban / cut down on single-use plastic.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: ban / cut down on single-use plastic.<br><strong>Ví dụ:</strong> <em>Students are encouraged to avoid single-use plastic bottles.</em><br><span class=\"text-xs opacity-75\">[Unit 5B — Thiên Tai &amp; Năng Lượng Xanh]</span>"
+      },
+      {
+        "id": 49,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 165)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"giảm bớt / chặt (cây)\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "use up",
+          "put in",
+          "pick up litter",
+          "cut down (on)"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>cut down (on)</strong>  <em>((phr.v))</em>: <strong>giảm bớt / chặt (cây)</strong>.<br><strong>Collocation:</strong> cut down on energy use; cut down trees.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: cut down on energy use; cut down trees.<br><strong>Ví dụ:</strong> <em>We need to cut down on energy use and stop cutting down trees.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 50,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 166)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>give off</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "thải ra, toả ra (khí, mùi, nhiệt)",
+          "giảm bớt / chặt (cây)",
+          "phân huỷ / hỏng hóc",
+          "phản ứng, đáp lại"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>give off</strong>  <em>((phr.v))</em>: <strong>thải ra, toả ra (khí, mùi, nhiệt)</strong>.<br><strong>Collocation:</strong> give off harmful gases / heat.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: give off harmful gases / heat.<br><strong>Ví dụ:</strong> <em>Cars give off harmful gases.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 51,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 167)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"dùng hết, tiêu thụ cạn\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "switch to",
+          "refer to",
+          "use up",
+          "build up"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>use up</strong>  <em>((phr.v))</em>: <strong>dùng hết, tiêu thụ cạn</strong>.<br><strong>Collocation:</strong> use up natural resources / fossil fuels.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: use up natural resources / fossil fuels.<br><strong>Ví dụ:</strong> <em>We are using up natural resources too quickly.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 52,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 168)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>run out (of)</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "tích tụ, tăng dần lên",
+          "chặt, đốn (cây); giảm bớt",
+          "cung cấp cho ai cái gì",
+          "cạn kiệt, hết sạch"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>run out (of)</strong>  <em>((phr.v))</em>: <strong>cạn kiệt, hết sạch</strong>.<br><strong>Collocation:</strong> run out of fossil fuels / water.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: run out of fossil fuels / water.<br><strong>Ví dụ:</strong> <em>The world is running out of fossil fuels.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 53,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 169)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"vứt đi\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "throw away",
+          "add sth to",
+          "switch to",
+          "build up"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>throw away</strong>  <em>((phr.v))</em>: <strong>vứt đi</strong>.<br><strong>Collocation:</strong> throw away plastic bottles / food.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: throw away plastic bottles / food.<br><strong>Ví dụ:</strong> <em>Don't throw away plastic bottles; recycle them.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 54,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 170)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>switch to</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "chảy ra",
+          "chuyển sang",
+          "liên từ chỉ kết quả (vì vậy, do đó, kết quả là)",
+          "tuyệt chủng, biến mất"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>switch to</strong>  <em>((phr.v))</em>: <strong>chuyển sang</strong>.<br><strong>Collocation:</strong> switch to renewable energy / electric cars.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: switch to renewable energy / electric cars.<br><strong>Ví dụ:</strong> <em>Countries should switch to renewable energy.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 55,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 171)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"loại bỏ dần\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "phase out",
+          "refer to",
+          "A causes / leads to / results in / contributes to / brings about B",
+          "use up"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>phase out</strong>  <em>((phr.v))</em>: <strong>loại bỏ dần</strong>.<br><strong>Collocation:</strong> phase out coal power / fossil fuels.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: phase out coal power / fossil fuels.<br><strong>Ví dụ:</strong> <em>Many nations plan to phase out coal power.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 56,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 172)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>break down</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "đề cập đến; dùng để chỉ",
+          "phân huỷ / hỏng hóc",
+          "loại bỏ dần",
+          "nhắc nhở, làm nhớ lại"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>break down</strong>  <em>((phr.v))</em>: <strong>phân huỷ / hỏng hóc</strong>.<br><strong>Collocation:</strong> break down waste / plastic.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: break down waste / plastic.<br><strong>Ví dụ:</strong> <em>Plastic takes hundreds of years to break down.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 57,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 173)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"tích tụ, tăng dần lên\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "build up",
+          "remind sb of sth / to do sth",
+          "die out",
+          "worry about / think about"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>build up</strong>  <em>((phr.v))</em>: <strong>tích tụ, tăng dần lên</strong>.<br><strong>Collocation:</strong> CO2 builds up in the atmosphere.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: CO2 builds up in the atmosphere.<br><strong>Ví dụ:</strong> <em>Carbon dioxide builds up in the atmosphere.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 58,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 174)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>die out</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "tích tụ, tăng dần lên",
+          "dẫn đến",
+          "tuyệt chủng, biến mất",
+          "đẩy nhanh, tăng tốc"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>die out</strong>  <em>((phr.v))</em>: <strong>tuyệt chủng, biến mất</strong>.<br><strong>Collocation:</strong> = become extinct.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: = become extinct.<br><strong>Ví dụ:</strong> <em>Many species may die out.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 59,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 175)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"huỷ diệt hoàn toàn\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "run out (of)",
+          "remind sb of sth / to do sth",
+          "therefore / consequently / as a result / so / thus",
+          "wipe out"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>wipe out</strong>  <em>((phr.v))</em>: <strong>huỷ diệt hoàn toàn</strong>.<br><strong>Collocation:</strong> wipe out villages / species.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: wipe out villages / species.<br><strong>Ví dụ:</strong> <em>Floods wiped out whole villages.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 60,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 176)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>pick up litter</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "chặt, đốn (cây); giảm bớt",
+          "phân huỷ / hỏng hóc",
+          "nhặt rác",
+          "chảy ra"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>pick up litter</strong>  <em>((phr.v))</em>: <strong>nhặt rác</strong>.<br><strong>Collocation:</strong> pick up litter in the park / beach.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: pick up litter in the park / beach.<br><strong>Ví dụ:</strong> <em>Volunteers picked up litter along the beach.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 61,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 177)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"dập lửa\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "refer to",
+          "put out a fire",
+          "die out",
+          "put in"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>put out a fire</strong>  <em>((phr.v))</em>: <strong>dập lửa</strong>.<br><strong>Collocation:</strong> put out a forest fire.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: put out a forest fire.<br><strong>Ví dụ:</strong> <em>Firefighters worked hard to put out the forest fire.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 62,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 178)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>remind sb of sth / to do sth</strong> <em>((phr))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "liên từ chỉ kết quả (vì vậy, do đó, kết quả là)",
+          "làm nóng; nóng lên",
+          "kết hợp với",
+          "nhắc nhở, làm nhớ lại"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>remind sb of sth / to do sth</strong>  <em>((phr))</em>: <strong>nhắc nhở, làm nhớ lại</strong>.<br><strong>Collocation:</strong> remind people to save energy.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: remind people to save energy.<br><strong>Ví dụ:</strong> <em>The leaflet reminds people to save energy.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 63,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 179)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đề cập đến; dùng để chỉ\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "put in",
+          "throw away",
+          "refer to",
+          "use up"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>refer to</strong>  <em>((phr.v))</em>: <strong>đề cập đến; dùng để chỉ</strong>.<br><strong>Collocation:</strong> refer to sth.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: refer to sth.<br><strong>Ví dụ:</strong> <em>Global warming refers to the increase in the earth's temperature.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 64,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 180)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>lead to</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "dẫn đến",
+          "nhặt rác",
+          "liên từ chỉ kết quả (vì vậy, do đó, kết quả là)",
+          "dập lửa"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>lead to</strong>  <em>((phr.v))</em>: <strong>dẫn đến</strong>.<br><strong>Collocation:</strong> = cause / result in; lead to + N / V-ing.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: = cause / result in; lead to + N / V-ing.<br><strong>Ví dụ:</strong> <em>Deforestation leads to more CO2 in the atmosphere.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 65,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 181)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"có liên quan đến\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
+        "options": [
+          "put in",
+          "be linked to",
+          "cut down",
+          "remind sb of sth / to do sth"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>be linked to</strong>  <em>((phr))</em>: <strong>có liên quan đến</strong>.<br><strong>Collocation:</strong> link A to B; a link between A and B.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: link A to B; a link between A and B.<br><strong>Ví dụ:</strong> <em>Extreme weather is linked to global warming.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 66,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 182)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>add sth to</strong> <em>((phr))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "chảy ra",
+          "nhặt rác",
+          "diễn đạt Kết quả <- Nguyên nhân",
+          "thêm cái gì vào; add to = làm tăng thêm"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>add sth to</strong>  <em>((phr))</em>: <strong>thêm cái gì vào; add to = làm tăng thêm</strong>.<br><strong>Collocation:</strong> add CO2 to the atmosphere.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: add CO2 to the atmosphere.<br><strong>Ví dụ:</strong> <em>Burning coal adds CO2 to the atmosphere.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 67,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 183)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"đẩy nhanh, tăng tốc\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "throw away",
+          "flow out",
+          "A causes / leads to / results in / contributes to / brings about B",
+          "speed up"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>speed up</strong>  <em>((phr.v))</em>: <strong>đẩy nhanh, tăng tốc</strong>.<br><strong>Collocation:</strong> != slow down.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: != slow down.<br><strong>Ví dụ:</strong> <em>Rising temperatures speed up the melting of ice.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 68,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 184)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>heat up</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "kêu gọi; đòi hỏi",
+          "tuyệt chủng, biến mất",
+          "đẩy nhanh, tăng tốc",
+          "làm nóng; nóng lên"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>heat up</strong>  <em>((phr.v))</em>: <strong>làm nóng; nóng lên</strong>.<br><strong>Collocation:</strong> the planet is heating up.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: the planet is heating up.<br><strong>Ví dụ:</strong> <em>The planet is heating up.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 69,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 185)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"chảy ra\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "wipe out",
+          "cut down",
+          "suffer from",
+          "flow out"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>flow out</strong>  <em>((phr.v))</em>: <strong>chảy ra</strong>.<br><strong>Collocation:</strong> flow out into the sea.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: flow out into the sea.<br><strong>Ví dụ:</strong> <em>Oil flowed out into the sea.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 70,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 186)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>suffer from</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "thải ra, toả ra (khí, mùi, nhiệt)",
+          "chịu đựng, bị (hậu quả, bệnh...)",
+          "chuyển sang",
+          "thống nhất về"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>suffer from</strong>  <em>((phr.v))</em>: <strong>chịu đựng, bị (hậu quả, bệnh...)</strong>.<br><strong>Word form:</strong> suffering (n) sự đau khổ.<br><strong>Collocation:</strong> suffer from floods / droughts / ill health.<br><strong>Lưu ý:</strong> Word form: suffering (n) sự đau khổ • Collocation &amp; lưu ý: suffer from floods / droughts / ill health.<br><strong>Ví dụ:</strong> <em>Many areas suffer from floods and droughts.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 71,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 187)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"lo lắng về / nghĩ về, cân nhắc\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "phase out",
+          "worry about / think about",
+          "throw away",
+          "use up"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>worry about / think about</strong>  <em>((phr.v))</em>: <strong>lo lắng về / nghĩ về, cân nhắc</strong>.<br><strong>Collocation:</strong> be worried about; think about doing sth.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: be worried about; think about doing sth.<br><strong>Ví dụ:</strong> <em>Young people worry about the future of the planet.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 72,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 188)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>agree on</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "kêu gọi; đòi hỏi",
+          "nhắc nhở, làm nhớ lại",
+          "đề cập đến; dùng để chỉ",
+          "thống nhất về"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>agree on</strong>  <em>((phr.v))</em>: <strong>thống nhất về</strong>.<br><strong>Collocation:</strong> agree on sth; agree with sb; agree to do sth.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: agree on sth; agree with sb; agree to do sth.<br><strong>Ví dụ:</strong> <em>Countries agreed on new targets at the conference.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 73,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 189)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"kết hợp với\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
+        "options": [
+          "give off",
+          "wipe out",
+          "die out",
+          "combine (A) with (B)"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>combine (A) with (B)</strong>  <em>((phr))</em>: <strong>kết hợp với</strong>.<br><strong>Word form:</strong> combination (n) sự kết hợp.<br><strong>Collocation:</strong> combine A with B.<br><strong>Lưu ý:</strong> Word form: combination (n) sự kết hợp • Collocation &amp; lưu ý: combine A with B.<br><strong>Ví dụ:</strong> <em>Soot combines with dust to make the air dirtier.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 74,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 190)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>call for</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "chặt, đốn (cây); giảm bớt",
+          "kêu gọi; đòi hỏi",
+          "tích tụ, tăng dần lên",
+          "dùng hết, tiêu thụ cạn"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>call for</strong>  <em>((phr.v))</em>: <strong>kêu gọi; đòi hỏi</strong>.<br><strong>Collocation:</strong> call for action / a ban on sth.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: call for action / a ban on sth.<br><strong>Ví dụ:</strong> <em>Scientists call for urgent action on climate change.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 75,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 191)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"phản ứng, đáp lại\"</strong> <span class=\"text-xs opacity-75\">((phr.v))</span>",
+        "options": [
+          "be linked to",
+          "die out",
+          "respond to",
+          "wipe out"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>respond to</strong>  <em>((phr.v))</em>: <strong>phản ứng, đáp lại</strong>.<br><strong>Word form:</strong> response (n) -&gt; in response to sth.<br><strong>Collocation:</strong> respond to warnings / climate change.<br><strong>Lưu ý:</strong> Word form: response (n) -&gt; in response to sth • Collocation &amp; lưu ý: respond to warnings / climate change.<br><strong>Ví dụ:</strong> <em>Governments must respond to the warnings quickly.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 76,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 192)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>put in</strong> <em>((phr.v))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "huỷ diệt hoàn toàn",
+          "kêu gọi; đòi hỏi",
+          "nhặt rác",
+          "lắp đặt; bỏ vào (công sức)"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>put in</strong>  <em>((phr.v))</em>: <strong>lắp đặt; bỏ vào (công sức)</strong>.<br><strong>Collocation:</strong> put in solar panels; put in effort.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: put in solar panels; put in effort.<br><strong>Ví dụ:</strong> <em>We put in solar panels to save energy.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 77,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 193)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"cung cấp cho ai cái gì\"</strong> <span class=\"text-xs opacity-75\">((phr))</span>",
+        "options": [
+          "provide sb with sth",
+          "run out (of)",
+          "be linked to",
+          "remind sb of sth / to do sth"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>provide sb with sth</strong>  <em>((phr))</em>: <strong>cung cấp cho ai cái gì</strong>.<br><strong>Collocation:</strong> = provide sth for / to sb.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: = provide sth for / to sb.<br><strong>Ví dụ:</strong> <em>Forests provide animals with food and shelter.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 78,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 194)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>intend to / be intended to</strong> <em>((phr))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "chặt, đốn (cây); giảm bớt",
+          "lo lắng về / nghĩ về, cân nhắc",
+          "phân huỷ / hỏng hóc",
+          "định làm / nhằm mục đích"
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "<strong>intend to / be intended to</strong>  <em>((phr))</em>: <strong>định làm / nhằm mục đích</strong>.<br><strong>Word form:</strong> intention (n) ý định.<br><strong>Collocation:</strong> = aim to / be designed to.<br><strong>Lưu ý:</strong> Word form: intention (n) ý định • Collocation &amp; lưu ý: = aim to / be designed to.<br><strong>Ví dụ:</strong> <em>The masks are intended to reduce methane emissions.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 79,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 195)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"diễn đạt Nguyên nhân -&gt; Kết quả\"</strong> <span class=\"text-xs opacity-75\">((expr))</span>",
+        "options": [
+          "refer to",
+          "A causes / leads to / results in / contributes to / brings about B",
+          "put out a fire",
+          "build up"
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "<strong>A causes / leads to / results in / contributes to / brings about B</strong>  <em>((expr))</em>: <strong>diễn đạt Nguyên nhân -&gt; Kết quả</strong>.<br><strong>Collocation:</strong> Mẫu câu diễn đạt nguyên nhân gây ra kết quả.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: Mẫu câu diễn đạt nguyên nhân gây ra kết quả.<br><strong>Ví dụ:</strong> <em>Burning fossil fuels leads to more CO2.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 80,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 196)",
+        "topic_id": "u5_phrasal",
+        "question": "Từ / cụm từ <strong>B is caused by / results from / is due to / because of / owing to A</strong> <em>((expr))</em> có nghĩa tiếng Việt là gì?",
+        "options": [
+          "diễn đạt Kết quả <- Nguyên nhân",
+          "huỷ diệt hoàn toàn",
+          "vứt đi",
+          "phản ứng, đáp lại"
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "<strong>B is caused by / results from / is due to / because of / owing to A</strong>  <em>((expr))</em>: <strong>diễn đạt Kết quả &lt;- Nguyên nhân</strong>.<br><strong>Collocation:</strong> Mẫu câu diễn đạt kết quả do nguyên nhân nào đó.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: Mẫu câu diễn đạt kết quả do nguyên nhân nào đó.<br><strong>Ví dụ:</strong> <em>Sea levels are rising because of melting ice.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
+      },
+      {
+        "id": 81,
+        "type": "mcq",
+        "topic": "Unit 5C — Phrasal Verbs & Nguyên Nhân – Kết Quả (STT 197)",
+        "topic_id": "u5_phrasal",
+        "question": "Chọn từ / cụm từ tiếng Anh đúng nhất cho nghĩa sau: <strong>\"liên từ chỉ kết quả (vì vậy, do đó, kết quả là)\"</strong> <span class=\"text-xs opacity-75\">((conj))</span>",
+        "options": [
+          "call for",
+          "run out (of)",
+          "therefore / consequently / as a result / so / thus",
+          "die out"
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "<strong>therefore / consequently / as a result / so / thus</strong>  <em>((conj))</em>: <strong>liên từ chỉ kết quả (vì vậy, do đó, kết quả là)</strong>.<br><strong>Collocation:</strong> Liên từ nối nguyên nhân – kết quả.<br><strong>Lưu ý:</strong> Collocation &amp; lưu ý: Liên từ nối nguyên nhân – kết quả.<br><strong>Ví dụ:</strong> <em>CO2 is increasing; as a result, temperatures are rising.</em><br><span class=\"text-xs opacity-75\">[Unit 5C — Phrasal Verbs &amp; Nguyên Nhân – Kết Quả]</span>"
       }
     ]
   }
