@@ -676,41 +676,36 @@
             document.body.style.overflow = 'hidden';
             modal = document.createElement('div');
             modal.id = 'vocabHubModal';
-            modal.className = 'fixed inset-0 z-[130] bg-slate-950/75 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4';
+            modal.className = 'aseta-modal-backdrop fixed inset-0 z-[130] bg-slate-950/75 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-4';
             modal.onclick = (e) => { if (e.target === modal) closeModal(); };
             modal.innerHTML = `
-                <div class="relative w-full max-w-5xl max-h-[94vh] bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-white/10 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+                <div class="aseta-modal-panel relative w-full max-w-5xl max-h-[96vh] sm:max-h-[94vh] bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
                     <!-- Floating Mini Toast Host -->
                     <div id="vhToastHost" class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-30"></div>
 
-                    <!-- Top Header -->
-                    <div class="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-slate-900/90 flex items-center justify-between gap-3 shrink-0">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shrink-0">
-                                <svg class="w-6 h-6 rounded-full overflow-hidden ring-1 ring-white/30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#012169"/><path d="M0 0L64 64M64 0L0 64" stroke="#FFF" stroke-width="11"/><path d="M0 0L64 64M64 0L0 64" stroke="#C8102E" stroke-width="6"/><path d="M32 0V64M0 32H64" stroke="#FFF" stroke-width="18"/><path d="M32 0V64M0 32H64" stroke="#C8102E" stroke-width="10"/></svg>
+                    <!-- Streamlined Compact Header -->
+                    <div class="px-3.5 py-2.5 sm:px-5 sm:py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50/95 dark:bg-slate-900/95 flex items-center justify-between gap-2.5 shrink-0">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-sm shrink-0">
+                                <svg class="w-5 h-5 rounded-full overflow-hidden ring-1 ring-white/30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#012169"/><path d="M0 0L64 64M64 0L0 64" stroke="#FFF" stroke-width="11"/><path d="M0 0L64 64M64 0L0 64" stroke="#C8102E" stroke-width="6"/><path d="M32 0V64M0 32H64" stroke="#FFF" stroke-width="18"/><path d="M32 0V64M0 32H64" stroke="#C8102E" stroke-width="10"/></svg>
                             </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white truncate">
-                                        Global Success 11 — 197 Từ Vựng (Units 3, 4, 5)
-                                    </h3>
-                                    <span id="vhHeaderMasteryPill" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"></span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                                    Chia 9 chủ đề dễ học • Cô Khảo Bài FULL &amp; Theo Chủ Đề
-                                </p>
+                            <div class="min-w-0 flex items-center gap-2 flex-wrap">
+                                <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white truncate">
+                                    Từ Vựng Anh 11 (197 từ)
+                                </h3>
+                                <span id="vhHeaderMasteryPill" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0"></span>
                             </div>
                         </div>
                         <button type="button" onclick="window.VocabHub.close()"
-                                class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center font-black text-sm cursor-pointer transition-colors shrink-0"
+                                class="aseta-tap-btn w-10 h-10 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center font-black text-base cursor-pointer shrink-0"
                                 title="Đóng (Esc)">✕</button>
                     </div>
 
-                    <!-- Navigation Tabs -->
-                    <div id="vhTabsBar" class="px-3 sm:px-5 py-2 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 flex items-center gap-1.5 overflow-x-auto vh-tabs-scroll shrink-0"></div>
+                    <!-- Streamlined Navigation Tabs -->
+                    <div id="vhTabsBar" class="px-3 sm:px-5 py-2 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 flex items-center gap-1.5 overflow-x-auto aseta-chip-strip shrink-0"></div>
 
                     <!-- Dynamic Body -->
-                    <div id="vhBody" class="flex-1 overflow-y-auto p-3.5 sm:p-5 bg-slate-50/70 dark:bg-slate-950"></div>
+                    <div id="vhBody" class="flex-1 overflow-y-auto p-3 sm:p-4 bg-slate-50/70 dark:bg-slate-950"></div>
                 </div>
             `;
             document.body.appendChild(modal);
@@ -751,7 +746,7 @@
                 : 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
             return `
                 <button type="button" onclick="window.VocabHub.switchTab('${t.id}')"
-                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 ${cls}">
+                        class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0 ${cls}">
                     <span>${t.icon}</span><span>${t.label}</span>
                 </button>
             `;
@@ -792,23 +787,21 @@
         `;
 
         return `
-            <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 flex flex-col gap-2.5 mb-4 shadow-xs">
+            <div class="p-2.5 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center gap-2 mb-3 shadow-xs">
                 ${includeUnitChips ? `
-                <div class="flex items-center gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 overflow-x-auto aseta-chip-strip shrink-0">
                     ${chip('all', `🔥 FULL (${totalAll})`, 'bg-gradient-to-r from-rose-600 to-pink-600 text-white border-rose-600 shadow-xs')}
-                    ${chip('unit3', `🏙️ Unit 3 (${u3Count})`, 'bg-sky-600 text-white border-sky-600')}
-                    ${chip('unit4', `🌏 Unit 4 (${u4Count})`, 'bg-emerald-600 text-white border-emerald-600')}
-                    ${chip('unit5', `🌡️ Unit 5 (${u5Count})`, 'bg-amber-500 text-slate-950 border-amber-500')}
-                    ${mCount > 0 ? chip('mistakes', `⚠️ Hay sai (${mCount})`, 'bg-orange-600 text-white border-orange-600') : ''}
+                    ${chip('unit3', `🏙️ U3 (${u3Count})`, 'bg-sky-600 text-white border-sky-600')}
+                    ${chip('unit4', `🌏 U4 (${u4Count})`, 'bg-emerald-600 text-white border-emerald-600')}
+                    ${chip('unit5', `🌡️ U5 (${u5Count})`, 'bg-amber-500 text-slate-950 border-amber-500')}
+                    ${mCount > 0 ? chip('mistakes', `⚠️ Sai (${mCount})`, 'bg-orange-600 text-white border-orange-600') : ''}
                     ${sCount > 0 ? chip('starred', `⭐ Sao (${sCount})`, 'bg-yellow-500 text-slate-950 border-yellow-500') : ''}
                 </div>` : ''}
-                <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">Phạm vi học:</span>
-                    <select onchange="window.VocabHub.${onChangeFnName}(this.value)"
-                            class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        ${optionsHtml}
-                    </select>
-                </div>
+                <select onchange="window.VocabHub.${onChangeFnName}(this.value)"
+                        aria-label="Chọn phạm vi từ vựng"
+                        class="flex-1 min-w-0 px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+                    ${optionsHtml}
+                </select>
             </div>
         `;
     }
@@ -821,28 +814,29 @@
         const all = getAllVocab();
         const masteredSet = new Set(progress.mastered);
 
-        return topics.map(t => {
+        return topics.map((t, idx) => {
             const items = all.filter(x => x.topicId === t.id);
             const done = items.filter(x => masteredSet.has(x.stt)).length;
             const pct = items.length ? Math.round((done / items.length) * 100) : 0;
             const savedOral = progress.oralSessions[t.id];
             const hasResume = savedOral && Array.isArray(savedOral.remainingIds) && savedOral.remainingIds.length > 0 && (savedOral.masteredIds || []).length > 0;
-            const previewWords = items.slice(0, 4).map(x => x.primaryWord).join(' • ');
+            const previewWords = items.slice(0, 3).map(x => x.primaryWord).join(' • ');
 
             return `
-                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-white/10 hover:border-blue-400 dark:hover:border-sky-400/50 transition-all shadow-xs flex flex-col justify-between gap-3">
+                <div style="animation-delay:${Math.min(idx * 35, 220)}ms"
+                     class="aseta-stagger-card aseta-spring-card p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 hover:border-blue-400 dark:hover:border-sky-400/50 shadow-xs flex flex-col justify-between gap-3">
                     <div>
-                        <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 border"
                                      style="background:${t.color}18; border-color:${t.color}40;">
                                     ${t.icon}
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="text-[10px] font-black uppercase tracking-wider" style="color:${t.color}">
+                                    <div class="text-[10px] font-black uppercase tracking-wider truncate" style="color:${t.color}">
                                         ${esc(t.unitTitle)}
                                     </div>
-                                    <h4 class="text-sm font-black text-slate-900 dark:text-white leading-snug">
+                                    <h4 class="text-sm font-black text-slate-900 dark:text-white leading-tight truncate">
                                         ${esc(t.title)}
                                     </h4>
                                 </div>
@@ -851,37 +845,37 @@
                                 ${items.length} từ
                             </span>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-snug line-clamp-2">
                             ${esc(t.desc)}
                         </p>
-                        <div class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
-                            ${esc(previewWords)}${items.length > 4 ? '…' : ''}
+                        <div class="mt-1.5 text-[11px] font-mono text-slate-400 truncate">
+                            ${esc(previewWords)}${items.length > 3 ? '…' : ''}
                         </div>
                     </div>
 
-                    <div class="space-y-2.5">
+                    <div class="space-y-2">
                         <div>
                             <div class="flex items-center justify-between text-[11px] font-bold mb-1">
-                                <span class="text-slate-500 dark:text-slate-400">Tiến độ thuộc</span>
+                                <span class="text-slate-500 dark:text-slate-400">Đã thuộc</span>
                                 <span class="${pct === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}">${done}/${items.length} (${pct}%)</span>
                             </div>
                             <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                                <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${pct === 100 ? '#10b981' : t.color};"></div>
+                                <div class="aseta-progress-fill h-full rounded-full" style="width:${pct}%; background:${pct === 100 ? '#10b981' : t.color};"></div>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-3 gap-1.5">
                             <button type="button" onclick="window.VocabHub.openTopic('${t.id}', 'oral')"
-                                    class="px-2 py-2 rounded-xl text-[11px] font-black bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white cursor-pointer transition-colors flex items-center justify-center gap-1 shadow-xs">
-                                <span>👩‍🏫</span><span>${hasResume ? 'Khảo tiếp' : 'Cô Khảo'}</span>
+                                    class="aseta-tap-btn px-2 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white cursor-pointer flex items-center justify-center gap-1 shadow-xs">
+                                <span>👩‍🏫</span><span>${hasResume ? 'Tiếp' : 'Khảo'}</span>
                             </button>
                             <button type="button" onclick="window.VocabHub.openTopic('${t.id}', 'flashcards')"
-                                    class="px-2 py-2 rounded-xl text-[11px] font-extrabold bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 cursor-pointer transition-colors flex items-center justify-center gap-1">
-                                <span>🎴</span><span>Thẻ 3D</span>
+                                    class="aseta-tap-btn px-2 py-2.5 rounded-xl text-xs font-extrabold bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 cursor-pointer flex items-center justify-center gap-1">
+                                <span>🎴</span><span>Thẻ</span>
                             </button>
                             <button type="button" onclick="window.VocabHub.openTopic('${t.id}', 'list')"
-                                    class="px-2 py-2 rounded-xl text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 cursor-pointer transition-colors flex items-center justify-center gap-1">
-                                <span>📖</span><span>Học từ</span>
+                                    class="aseta-tap-btn px-2 py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 cursor-pointer flex items-center justify-center gap-1">
+                                <span>📖</span><span>Từ</span>
                             </button>
                         </div>
                     </div>
@@ -1120,7 +1114,7 @@
             : 'bg-rose-500/12 border-rose-500/35 text-rose-800 dark:text-rose-200';
 
         return `
-            <div class="mt-4 p-4 rounded-2xl border ${bannerCls} space-y-2.5">
+            <div class="explain-box-anim mt-3.5 p-4 rounded-2xl border ${bannerCls} space-y-2.5">
                 <div class="flex items-start justify-between gap-2 flex-wrap">
                     <div class="min-w-0">
                         <div class="text-xs font-black uppercase tracking-wider">
@@ -1248,13 +1242,13 @@
                         let statusIcon = '';
                         if (oralState.answered) {
                             if (isTarget) {
-                                btnCls = 'bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-100 ring-2 ring-emerald-500/35';
+                                btnCls = 'aseta-answer-pop bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-100 ring-2 ring-emerald-500/35';
                                 badgeCls = 'bg-emerald-600 text-white';
-                                statusIcon = '<span class="ml-auto text-sm shrink-0">✅</span>';
+                                statusIcon = '<span class="ml-auto text-base shrink-0">✅</span>';
                             } else if (isPicked) {
-                                btnCls = 'bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-100 ring-2 ring-rose-500/30';
+                                btnCls = 'aseta-wrong-shake bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-100 ring-2 ring-rose-500/30';
                                 badgeCls = 'bg-rose-600 text-white';
-                                statusIcon = '<span class="ml-auto text-sm shrink-0">❌</span>';
+                                statusIcon = '<span class="ml-auto text-base shrink-0">❌</span>';
                             } else {
                                 btnCls = 'bg-slate-100/70 dark:bg-slate-900/40 border-slate-200 dark:border-white/5 text-slate-400 dark:text-slate-500 opacity-60';
                             }
@@ -1262,10 +1256,10 @@
                         return `
                             <button type="button" ${oralState.answered ? 'disabled' : ''}
                                     onclick="window.VocabHub.oralChooseMcq(${opt.stt})"
-                                    class="p-3.5 rounded-2xl border-2 text-left transition-colors cursor-pointer flex items-center gap-3 ${btnCls}">
-                                <span class="w-7 h-7 rounded-lg ${badgeCls} font-black text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+                                    class="aseta-spring-card p-3.5 sm:p-4 min-h-[60px] rounded-2xl border-2 text-left cursor-pointer flex items-center gap-3 ${btnCls}">
+                                <span class="w-8 h-8 rounded-xl ${badgeCls} font-black text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
                                 <div class="min-w-0 flex-1">
-                                    <div class="font-black text-sm leading-snug break-words">${esc(opt.primaryWord)}</div>
+                                    <div class="font-black text-sm sm:text-[15px] leading-snug break-words">${esc(opt.primaryWord)}</div>
                                     <div class="text-[11px] opacity-75 font-mono truncate">${esc(opt.ipa || opt.type)}</div>
                                 </div>
                                 ${statusIcon}
@@ -1354,71 +1348,68 @@
         body.innerHTML = `
             ${renderScopeSelectBar('setOralScope', true)}
 
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-white/10 mb-4 space-y-2.5 shadow-xs">
+            <!-- Unified Compact Mode + Controls + Progress Strip -->
+            <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 mb-3 space-y-2 shadow-xs">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-1.5 flex-wrap">
+                    <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
                         ${modeBtn('mcq', '🎯 Trắc nghiệm')}
-                        ${modeBtn('type', '⌨️ Tự gõ từ')}
+                        ${modeBtn('type', '⌨️ Tự gõ')}
                         ${modeBtn('self', '🃏 Tự khảo')}
                     </div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
+                    <div class="flex items-center gap-1.5">
                         <button type="button" onclick="window.VocabHub.toggleAutoAdvance()"
-                                class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer ${progress.autoAdvance
+                                class="aseta-tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer ${progress.autoAdvance
                                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
                                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10'}"
-                                title="Tự động sang câu tiếp sau 1 giây khi trả lời đúng">
-                            ${progress.autoAdvance ? '⚡ Tự chuyển: Bật' : '⚡ Tự chuyển: Tắt'}
+                                title="Tự chuyển câu sau 1 giây khi trả lời đúng">
+                            ⚡<span class="hidden sm:inline"> ${progress.autoAdvance ? 'Tự chuyển: Bật' : 'Tự chuyển'}</span>
                         </button>
                         <button type="button" onclick="window.VocabHub.toggleVoice()"
-                                class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer ${progress.voiceEnabled
+                                class="aseta-tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer ${progress.voiceEnabled
                                     ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30'
-                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-white/10'}">
-                            ${progress.voiceEnabled ? '🔊 Giọng cô: Bật' : '🔇 Giọng cô: Tắt'}
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-white/10'}"
+                                title="Bật / Tắt giọng đọc cô giáo">
+                            ${progress.voiceEnabled ? '🔊' : '🔇'}<span class="hidden sm:inline"> ${progress.voiceEnabled ? 'Giọng nữ' : 'Tắt tiếng'}</span>
                         </button>
                         <button type="button" onclick="window.VocabHub.restartOral()"
-                                class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-600 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 cursor-pointer">
-                            🔄 Khảo lại
+                                class="aseta-tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-600 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 cursor-pointer"
+                                title="Khảo lại từ đầu">
+                            🔄<span class="hidden sm:inline"> Khảo lại</span>
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <div class="flex items-center justify-between text-xs font-bold mb-1 flex-wrap gap-1">
-                        <span class="text-slate-700 dark:text-slate-200">
-                            ${scopeInfo.icon} <strong>${esc(scopeInfo.short)}</strong> — Đã thuộc <strong class="text-emerald-600 dark:text-emerald-400">${doneCount}/${totalInScope}</strong> (${pct}%) • Còn <strong>${remainingCount}</strong> câu
+                    <div class="flex items-center justify-between text-[11px] sm:text-xs font-bold mb-1 gap-2">
+                        <span class="text-slate-700 dark:text-slate-200 truncate">
+                            ${scopeInfo.icon} <strong>${doneCount}/${totalInScope}</strong> (${pct}%) • Còn <strong>${remainingCount}</strong>
                         </span>
-                        <span class="text-[11px] text-slate-500 dark:text-slate-400">
-                            🔥 Chuỗi: <strong class="text-amber-600 dark:text-amber-400">${oralState.streak}</strong> • 💾 Tự lưu
+                        <span class="text-slate-500 dark:text-slate-400 shrink-0">
+                            🔥 <strong class="text-amber-600 dark:text-amber-400">${oralState.streak}</strong> • 💾 Tự lưu
                         </span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                        <div class="h-full rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-emerald-500 transition-all" style="width:${pct}%"></div>
+                        <div class="aseta-progress-fill h-full rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-emerald-500" style="width:${pct}%"></div>
                     </div>
                 </div>
             </div>
 
-            <div class="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-md">
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-600 flex items-center justify-center text-2xl shadow-md shrink-0">
-                            👩‍🏫
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-xs font-black text-rose-600 dark:text-rose-400 uppercase tracking-wider">Cô giáo hỏi bài</span>
-                                ${topic ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${topic.icon} ${esc(topic.shortTitle)}</span>` : ''}
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/12 text-indigo-700 dark:text-indigo-300">${esc(item.type)}</span>
-                            </div>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Chọn hoặc gõ từ tiếng Anh tương ứng với nghĩa sau:</p>
-                        </div>
+            <!-- Streamlined Teacher Question Card -->
+            <div class="aseta-panel-enter p-3.5 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-md">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-rose-500 to-pink-600 flex items-center justify-center text-base shadow-sm shrink-0">👩‍🏫</span>
+                        <span class="text-xs font-black text-rose-600 dark:text-rose-400 uppercase tracking-wider">Cô hỏi</span>
+                        ${topic ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${topic.icon} ${esc(topic.shortTitle)}</span>` : ''}
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/12 text-indigo-700 dark:text-indigo-300">${esc(fmtType(item.type))}</span>
                     </div>
                     <button type="button" onclick="window.VocabHub.replayTeacherVoice()"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/12 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/25 cursor-pointer shrink-0">
+                            class="aseta-tap-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/12 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/25 cursor-pointer shrink-0">
                         🔊 Đọc lại
                     </button>
                 </div>
 
-                <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-rose-50 via-pink-50/70 to-indigo-50/60 dark:from-rose-950/35 dark:via-slate-900 dark:to-indigo-950/35 border border-rose-200/80 dark:border-rose-500/25 text-center">
+                <div class="mt-3 p-3.5 sm:p-5 rounded-2xl bg-gradient-to-br from-rose-50 via-pink-50/70 to-indigo-50/60 dark:from-rose-950/35 dark:via-slate-900 dark:to-indigo-950/35 border border-rose-200/80 dark:border-rose-500/25 text-center">
                     <div class="text-base sm:text-2xl font-black text-slate-900 dark:text-white leading-snug break-words">
                         “${esc(cleanPrompt)}”
                     </div>
@@ -1603,12 +1594,12 @@
             const isSel = matchState.selected && matchState.selected.uid === c.uid;
             const isWrong = matchState.wrongPair && matchState.wrongPair.includes(c.uid);
             let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-900 dark:text-slate-100 hover:border-blue-400';
-            if (c.matched) cls = 'bg-emerald-500/15 border-emerald-500/35 text-emerald-700 dark:text-emerald-300 opacity-40 pointer-events-none';
-            else if (isWrong) cls = 'bg-rose-500/20 border-rose-500 text-rose-700 dark:text-rose-200';
-            else if (isSel) cls = 'bg-blue-600 border-blue-600 text-white shadow-md';
+            if (c.matched) cls = 'aseta-answer-pop bg-emerald-500/15 border-emerald-500/35 text-emerald-700 dark:text-emerald-300 opacity-40 pointer-events-none';
+            else if (isWrong) cls = 'aseta-wrong-shake bg-rose-500/20 border-rose-500 text-rose-700 dark:text-rose-200';
+            else if (isSel) cls = 'bg-blue-600 border-blue-600 text-white shadow-md scale-[1.02]';
             return `
                 <button type="button" onclick="window.VocabHub.matchPick('${c.uid}')"
-                        class="p-3 min-h-[84px] rounded-2xl border-2 text-center transition-colors cursor-pointer flex flex-col items-center justify-center gap-1 ${cls}">
+                        class="aseta-spring-card p-3 min-h-[84px] rounded-2xl border-2 text-center cursor-pointer flex flex-col items-center justify-center gap-1 ${cls}">
                     <span class="text-[10px] font-black uppercase opacity-70">${c.side === 'en' ? 'EN' : 'VI'}</span>
                     <span class="text-xs sm:text-sm font-extrabold leading-snug break-words">${esc(c.text)}</span>
                 </button>
@@ -1699,7 +1690,7 @@
 
         body.innerHTML = `
             ${renderScopeSelectBar('setSpellScope', true)}
-            <div class="max-w-2xl mx-auto p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-md space-y-4">
+            <div class="aseta-panel-enter max-w-2xl mx-auto p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-md space-y-4">
                 <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
                     <span>Câu ${spellState.index + 1}/${spellState.items.length}</span>
                     <span>Điểm: <strong class="text-emerald-600 dark:text-emerald-400">${spellState.score}</strong> • 🔥 ${spellState.streak}</span>
@@ -1802,7 +1793,7 @@
         const letters = ['A', 'B', 'C', 'D'];
         body.innerHTML = `
             ${renderScopeSelectBar('setQuizScope', true)}
-            <div class="max-w-2xl mx-auto p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-md space-y-4">
+            <div class="aseta-panel-enter max-w-2xl mx-auto p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-md space-y-4">
                 <div class="flex items-center justify-between text-xs font-bold text-slate-500">
                     <span>Câu ${quizState.index + 1}/${quizState.items.length}</span>
                     <span>Đúng: <strong class="text-emerald-600 dark:text-emerald-400">${quizState.score}</strong></span>
@@ -1822,13 +1813,13 @@
                         let cls = 'bg-white dark:bg-slate-950 border-slate-200 dark:border-white/10 hover:border-blue-400';
                         let mark = '';
                         if (quizState.answered) {
-                            if (isCorrect) { cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200'; mark = '<span class="ml-auto">✅</span>'; }
-                            else if (idx === quizState.selectedIdx) { cls = 'bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200'; mark = '<span class="ml-auto">❌</span>'; }
+                            if (isCorrect) { cls = 'aseta-answer-pop bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200'; mark = '<span class="ml-auto">✅</span>'; }
+                            else if (idx === quizState.selectedIdx) { cls = 'aseta-wrong-shake bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200'; mark = '<span class="ml-auto">❌</span>'; }
                             else cls = 'opacity-55 border-slate-200 dark:border-white/5';
                         }
                         return `
                             <button type="button" ${quizState.answered ? 'disabled' : ''} onclick="window.VocabHub.quizChoose(${idx})"
-                                    class="w-full p-3.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold flex items-center gap-3 cursor-pointer ${cls}">
+                                    class="aseta-spring-card w-full p-3.5 sm:p-4 min-h-[56px] rounded-2xl border-2 text-left text-xs sm:text-sm font-bold flex items-center gap-3 cursor-pointer ${cls}">
                                 <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-black text-xs shrink-0">${letters[idx]}</span>
                                 <span class="flex-1 break-words">${esc(opt.primaryMeaning)}</span>
                                 ${mark}
