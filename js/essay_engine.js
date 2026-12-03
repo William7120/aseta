@@ -1035,15 +1035,15 @@ window.EssayEngine = (function() {
                 <div class="p-5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h4 class="font-extrabold text-slate-900 dark:text-white text-sm">
-                            Sẵn sàng thử thách phản xạ nhận dạng biểu đồ?
+                            Sẵn sàng luyện Trắc nghiệm &amp; Đúng/Sai Địa Lí 11 Cuối Kì I?
                         </h4>
-                        <p class="text-xs text-slate-400 mt-0.5">
-                            Làm ngay bộ 10 câu trắc nghiệm thực chiến để kiểm tra khả năng chọn dạng biểu đồ chỉ trong 10 giây!
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Làm ngay trọn bộ 52 câu trắc nghiệm + 2 câu Đúng/Sai để chốt trọn điểm môn Địa Lí CK1!
                         </p>
                     </div>
 
-                    <button type="button" onclick="AzotaApp.startExam('dia-11-nhan-dang-bieu-do', 'practice')" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 to-blue-700 text-white shadow-md hover:from-sky-500 hover:to-blue-600 transition-all cursor-pointer shrink-0">
-                        🚀 Luyện Tập 10 Câu Biểu Đồ ➔
+                    <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-full', 'practice')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 to-blue-700 text-white shadow-md hover:from-sky-500 hover:to-blue-600 transition-all cursor-pointer shrink-0">
+                        🚀 Luyện Full 54 Câu Địa CK1 ➔
                     </button>
                 </div>
 

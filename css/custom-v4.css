@@ -2619,6 +2619,62 @@ mark {
   display: flex;
 }
 
+/* Expanded Single Question Card (Spacious & Easy Reading) */
+.exam-single-expanded .exam-opt-clean {
+  min-height: 82px;
+  padding: 18px 20px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  border-radius: 20px;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .exam-single-expanded .exam-opt-clean {
+    min-height: 96px;
+    padding: 20px 22px;
+    font-size: 16px;
+  }
+}
+
+.exam-single-expanded .exam-opt-letter {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* Crisp Light Mode for Exam Options */
+html:not(.dark) .exam-opt-clean {
+  background: rgba(248, 250, 252, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+}
+html:not(.dark) .exam-opt-clean:hover {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.5);
+  color: #0f172a;
+  box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.16);
+}
+html:not(.dark) .exam-opt-letter {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+html:not(.dark) .exam-opt-clean.selected {
+  background: rgba(2, 132, 199, 0.1) !important;
+  color: #0c4a6e !important;
+}
+html:not(.dark) .exam-opt-clean.practice-correct {
+  background: rgba(16, 185, 129, 0.13) !important;
+  color: #064e3b !important;
+}
+html:not(.dark) .exam-opt-clean.practice-wrong {
+  background: rgba(244, 63, 94, 0.12) !important;
+  color: #881337 !important;
+}
+
 /* Palette Button Grid V2 */
 .palette-btn-v2 {
   position: relative;
@@ -3757,7 +3813,26 @@ html[data-perf-no-anim="true"] .aseta-progress-fill::after {
   display: none;
 }
 
-/* Crisp Light Mode Exam Cards & True/False High Contrast */
+/* Crisp Light Mode Exam Cards, Sticky Header & True/False High Contrast */
+html:not(.dark) #examView > div.sticky {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: #dbe3ee !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.1) !important;
+}
+html:not(.dark) #examView > div.sticky #examHeaderTitle {
+  color: #0f172a !important;
+}
+html:not(.dark) #examView > div.sticky #toggleLayoutBtn,
+html:not(.dark) #examView > div.sticky .liquid-btn {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+html:not(.dark) #examView > div.sticky .bg-slate-800\/80 {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
 html:not(.dark) .exam-clean-card,
 html:not(.dark) #examView .exam-clean-card {
   background: #ffffff !important;
@@ -3773,6 +3848,49 @@ html:not(.dark) #examView .exam-clean-card .text-white {
 html:not(.dark) #examView .exam-clean-card .bg-emerald-500,
 html:not(.dark) #examView .exam-clean-card .bg-rose-500,
 html:not(.dark) #examView .exam-clean-card .bg-sky-500,
-html:not(.dark) #examView .exam-clean-card .bg-blue-600 {
+html:not(.dark) #examView .exam-clean-card .bg-sky-600,
+html:not(.dark) #examView .exam-clean-card .bg-blue-600,
+html:not(.dark) #examView .exam-clean-card .from-sky-500,
+html:not(.dark) #examView .exam-clean-card .from-emerald-500 {
   color: #ffffff !important;
+}
+html:not(.dark) #examView .exam-clean-card .from-sky-500 *,
+html:not(.dark) #examView .exam-clean-card .from-emerald-500 * {
+  color: #ffffff !important;
+}
+html:not(.dark) #examView .exam-clean-card .bg-white\/5 {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+html:not(.dark) #examView .exam-clean-card .border-white\/10,
+html:not(.dark) #examView .exam-clean-card .border-white\/5 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Right Online Users Rail — Seamless Dark Glass & Crisp Light Surface */
+html.dark #asetaOnlineRail,
+html.dark #asetaOnlineMobileDrawer [data-online-drawer-panel] {
+  background: rgba(9, 13, 22, 0.94) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.09) !important;
+  color: #e2e8f0 !important;
+}
+html.dark #asetaOnlineRail > div:last-child,
+html.dark #asetaOnlineMobileDrawer [data-online-drawer-panel] > div:last-child {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+html.dark #asetaOnlineRail .aseta-online-user-row,
+html.dark #asetaOnlineMobileDrawer .aseta-online-user-row {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+html.dark #asetaOnlineRail .aseta-online-user-row.border-emerald-500\/25,
+html.dark #asetaOnlineMobileDrawer .aseta-online-user-row.border-emerald-500\/25 {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+html:not(.dark) #asetaOnlineRail,
+html:not(.dark) #asetaOnlineMobileDrawer [data-online-drawer-panel] {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-left: 1px solid rgba(15, 23, 42, 0.08) !important;
 }

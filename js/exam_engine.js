@@ -666,7 +666,7 @@ window.ExamEngine = (function() {
 
         const card = document.createElement("div");
         card.id = `q-card-${q.id}`;
-        card.className = `exam-clean-card p-6 sm:p-8 relative transition-all duration-300 ${animate ? 'card-slide-in' : ''}`;
+        card.className = `exam-clean-card exam-single-expanded p-6 sm:p-8 lg:p-10 min-h-[540px] lg:min-h-[620px] flex flex-col justify-between relative transition-all duration-300 ${animate ? 'card-slide-in' : ''}`;
 
         let innerContent = "";
         if (q.type === "mcq") {
@@ -736,59 +736,61 @@ window.ExamEngine = (function() {
         const showExplain = isPractice && selected;
 
         return `
-            <!-- Top Card Header (Exact reference Fig 2) -->
-            <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-3.5 py-1.5 rounded-full text-xs font-black bg-sky-500/20 text-sky-400 border border-sky-400/30">
-                        CÂU ${qNum} / ${total}
-                    </span>
-                    <span class="text-xs text-slate-400 hidden sm:inline-block">Nhấn phím [A] [B] [C] [D] hoặc click chọn</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="ExamEngine.toggleFlag(${q.id})" class="card-flag-btn text-xs font-bold px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${isFlagged ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'}">
-                        <span>${isFlagged ? '★' : '☆'}</span>
-                        <span class="hidden sm:inline-block">${isFlagged ? 'Đã gắn cờ' : 'Gắn cờ'}</span>
-                        <span class="text-[10px] text-slate-400 font-mono hidden sm:inline">(F)</span>
-                    </button>
-                </div>
-            </div>
-
-            ${stimulusHTML}
-
-            <!-- Question Text -->
-            <div class="text-base sm:text-lg lg:text-xl text-white font-extrabold leading-relaxed mb-6">
-                ${q.question}
-            </div>
-
-            <!-- 2x2 Options Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-7">
-                ${optionsHTML}
-            </div>
-
-            <!-- Explanation box (Practice mode) -->
-            ${isPractice ? `
-                <div id="explain-box-${q.id}" class="${showExplain ? '' : 'hidden'} mt-4 p-4.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-100 text-xs sm:text-sm explain-box-anim">
-                    <div class="font-black flex items-center gap-2 text-emerald-400 mb-1.5">
-                        <span class="text-base">💡</span> <span>Phân Tích & Lời Giải Chi Tiết:</span>
+            <div class="flex-1 flex flex-col">
+                <!-- Top Card Header -->
+                <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-sky-500/20 text-sky-400 border border-sky-400/30">
+                            CÂU ${qNum} / ${total}
+                        </span>
+                        <span class="text-xs sm:text-sm text-slate-400 hidden sm:inline-block">Nhấn phím [A] [B] [C] [D] hoặc click chọn</span>
                     </div>
-                    <div class="leading-relaxed font-medium">${q.explain || 'Xem lại kiến thức trọng tâm bài học.'}</div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="ExamEngine.toggleFlag(${q.id})" class="aseta-tap-btn card-flag-btn text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${isFlagged ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'}">
+                            <span>${isFlagged ? '★' : '☆'}</span>
+                            <span class="hidden sm:inline-block">${isFlagged ? 'Đã gắn cờ' : 'Gắn cờ'}</span>
+                            <span class="text-[10px] text-slate-400 font-mono hidden sm:inline">(F)</span>
+                        </button>
+                    </div>
                 </div>
-            ` : ''}
 
-            <!-- Bottom Navigation buttons -->
-            <div class="flex items-center justify-between gap-3 pt-6 mt-4 border-t border-white/10">
-                <button type="button" onclick="ExamEngine.prevQuestion()" ${state.currentIndex === 0 ? 'disabled class="opacity-40 cursor-not-allowed"' : 'class="cursor-pointer hover:bg-white/10"'} class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 transition-all flex items-center gap-2">
-                    <span>←</span> Câu trước <span class="text-[10px] text-slate-400 font-mono hidden sm:inline">(←)</span>
+                ${stimulusHTML}
+
+                <!-- Question Text (Expanded for effortless reading) -->
+                <div class="text-lg sm:text-xl lg:text-[23px] text-white font-extrabold leading-relaxed mb-7 lg:mb-9">
+                    ${q.question}
+                </div>
+
+                <!-- 2x2 Options Grid (Expanded hit targets) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 mb-6">
+                    ${optionsHTML}
+                </div>
+
+                <!-- Explanation box (Practice mode) -->
+                ${isPractice ? `
+                    <div id="explain-box-${q.id}" class="${showExplain ? '' : 'hidden'} mt-3 p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-100 text-sm sm:text-base explain-box-anim">
+                        <div class="font-black flex items-center gap-2 text-emerald-400 mb-1.5">
+                            <span class="text-lg">💡</span> <span>Phân Tích &amp; Lời Giải Chi Tiết:</span>
+                        </div>
+                        <div class="leading-relaxed font-medium">${q.explain || 'Xem lại kiến thức trọng tâm bài học.'}</div>
+                    </div>
+                ` : ''}
+            </div>
+
+            <!-- Bottom Navigation buttons anchored cleanly at bottom -->
+            <div class="flex items-center justify-between gap-3 pt-6 mt-auto border-t border-white/10">
+                <button type="button" onclick="ExamEngine.prevQuestion()" ${state.currentIndex === 0 ? 'disabled' : ''} class="aseta-tap-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 transition-all flex items-center gap-2 ${state.currentIndex === 0 ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-white/10'}">
+                    <span>←</span> Câu trước <span class="text-[11px] text-slate-400 font-mono hidden sm:inline">(←)</span>
                 </button>
 
                 <div class="flex items-center gap-2.5">
                     ${qNum === total ? `
-                        <button type="button" onclick="ExamEngine.submitExam()" class="px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg transition-all cursor-pointer flex items-center gap-2">
+                        <button type="button" onclick="ExamEngine.submitExam()" class="aseta-tap-btn px-7 py-3 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg transition-all cursor-pointer flex items-center gap-2">
                             <span>✓</span> Nộp bài thi
                         </button>
                     ` : `
-                        <button type="button" onclick="ExamEngine.nextQuestion()" class="px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-500/30 transition-all cursor-pointer flex items-center gap-2">
-                            <span>Câu tiếp theo</span> <span>→</span> <span class="text-[10px] text-sky-200 font-mono hidden sm:inline">(→)</span>
+                        <button type="button" onclick="ExamEngine.nextQuestion()" class="aseta-tap-btn px-7 py-3 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-500/30 transition-all cursor-pointer flex items-center gap-2">
+                            <span>Câu tiếp theo</span> <span>→</span> <span class="text-[11px] text-sky-200 font-mono hidden sm:inline">(→)</span>
                         </button>
                     `}
                 </div>
@@ -805,15 +807,15 @@ window.ExamEngine = (function() {
         items.forEach(sub => {
             const userChoice = userTF[sub.sub];
             subHTML += `
-                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 flex-1">
+                <div class="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                    <div class="text-sm sm:text-base lg:text-[17px] font-semibold text-slate-800 dark:text-slate-100 leading-relaxed flex-1">
                         <strong class="text-sky-500 font-black mr-2">${sub.sub})</strong> ${sub.text}
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0 self-end sm:self-center">
-                        <button type="button" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'Đ')" class="px-4 py-2 rounded-xl text-xs font-black border-2 transition-all cursor-pointer ${userChoice === 'Đ' ? 'bg-sky-600 text-white border-sky-600 shadow-md ring-2 ring-sky-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200'}">
+                        <button type="button" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'Đ')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all cursor-pointer ${userChoice === 'Đ' ? 'bg-sky-600 text-white border-sky-600 shadow-md ring-2 ring-sky-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200'}">
                             ĐÚNG
                         </button>
-                        <button type="button" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'S')" class="px-4 py-2 rounded-xl text-xs font-black border-2 transition-all cursor-pointer ${userChoice === 'S' ? 'bg-rose-600 text-white border-rose-600 shadow-md ring-2 ring-rose-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200'}">
+                        <button type="button" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'S')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all cursor-pointer ${userChoice === 'S' ? 'bg-rose-600 text-white border-rose-600 shadow-md ring-2 ring-rose-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200'}">
                             SAI
                         </button>
                     </div>
@@ -822,23 +824,31 @@ window.ExamEngine = (function() {
         });
 
         return `
-            <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200/60 dark:border-slate-700/60">
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-black bg-amber-500/15 text-amber-500 border border-amber-500/30">
-                    CÂU ${qNum} / ${total} (Đúng / Sai 4 ý)
-                </span>
-                <button type="button" onclick="ExamEngine.toggleFlag(${q.id})" class="text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer ${isFlagged ? 'bg-amber-500/20 text-amber-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}">
-                    🚩 Đánh dấu xem lại
-                </button>
+            <div class="flex-1 flex flex-col">
+                <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-700/60">
+                    <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-500 border border-amber-500/30">
+                        CÂU ${qNum} / ${total} (Đúng / Sai 4 ý)
+                    </span>
+                    <button type="button" onclick="ExamEngine.toggleFlag(${q.id})" class="aseta-tap-btn text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer ${isFlagged ? 'bg-amber-500/20 text-amber-500 border border-amber-500/40' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}">
+                        🚩 ${isFlagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
+                    </button>
+                </div>
+                <div class="text-lg sm:text-xl lg:text-[22px] text-slate-900 dark:text-white font-extrabold leading-relaxed mb-6">${q.question}</div>
+                <div class="space-y-3.5 mb-6">${subHTML}</div>
             </div>
-            <div class="text-lg sm:text-xl text-slate-900 dark:text-white font-bold mb-5">${q.question}</div>
-            <div class="space-y-3 mb-6">${subHTML}</div>
-            <div class="flex items-center justify-between gap-3 pt-6 mt-4 border-t border-slate-200/60 dark:border-slate-700/60">
-                <button type="button" onclick="ExamEngine.prevQuestion()" ${state.currentIndex === 0 ? 'disabled class="opacity-40 cursor-not-allowed"' : 'class="cursor-pointer"'} class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <div class="flex items-center justify-between gap-3 pt-6 mt-auto border-t border-slate-200/60 dark:border-slate-700/60">
+                <button type="button" onclick="ExamEngine.prevQuestion()" ${state.currentIndex === 0 ? 'disabled' : ''} class="aseta-tap-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ${state.currentIndex === 0 ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700'}">
                     ← Câu trước
                 </button>
-                <button type="button" onclick="ExamEngine.nextQuestion()" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-sky-600 text-white">
-                    Câu tiếp theo →
-                </button>
+                ${qNum === total ? `
+                    <button type="button" onclick="ExamEngine.submitExam()" class="aseta-tap-btn px-7 py-3 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg cursor-pointer">
+                        ✓ Nộp bài thi
+                    </button>
+                ` : `
+                    <button type="button" onclick="ExamEngine.nextQuestion()" class="aseta-tap-btn px-7 py-3 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg cursor-pointer">
+                        Câu tiếp theo →
+                    </button>
+                `}
             </div>
         `;
     }

@@ -99,7 +99,7 @@
     <script src="js/performance_engine.js?v=20261128_1"></script>
 
     <!-- Custom OS & Animated Dock CSS (New Cache-Busted File) -->
-    <link rel="stylesheet" href="css/custom-v4.css?v=20261203_1">
+    <link rel="stylesheet" href="css/custom-v4.css?v=20261203_3">
 
     <!-- Critical AuthGate & Icon Alignment Styles (Immediate In-Memory Render) -->
     <style>
@@ -706,6 +706,17 @@
                         ⛶
                     </button>
 
+                    <!-- Mobile / Tablet Online Users Pill (On >= xl, desktop right rail is docked live) -->
+                    <button type="button"
+                            id="navbarOnlinePill"
+                            onclick="window.AsetaOnlinePresence && window.AsetaOnlinePresence.toggleMobileDrawer()"
+                            title="Xem thành viên đang Online"
+                            class="xl:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-extrabold cursor-pointer shrink-0 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span id="navbarOnlineCount">1</span>
+                        <span class="hidden sm:inline text-[11px]">Online</span>
+                    </button>
+
                     <!-- User Account Pill Button -->
                     <div id="explorerUserAccountPill" onclick="AzotaApp.handleProfileClick()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-white/5 transition-all cursor-pointer group shrink-0" title="Bấm để chỉnh sửa hồ sơ & biệt danh">
                         <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-sky-500 text-white flex items-center justify-center font-bold text-xs shrink-0" id="userAvatarPill">
@@ -722,6 +733,8 @@
                 </div>
             </header>
 
+            <!-- Workspace Body: Main Content + Right Online Users Rail -->
+            <div class="flex-1 flex min-w-0 relative">
             <!-- Main Content Canvas (Spacious, Fluid Dashboard) -->
             <main id="appMainContent" class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
 
@@ -1017,16 +1030,16 @@
                         </div>
                     </div>
 
-                    <!-- Two Columns Layout (Question Box Left + Palette Sidebar Right) -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full">
+                    <!-- Two Columns Layout (Expanded Question Box Left + Palette Sidebar Right) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch w-full">
                         
-                        <!-- Left Column: Question Card Container -->
-                        <div class="lg:col-span-8 xl:col-span-8 space-y-4" id="examQuestionsList">
+                        <!-- Left Column: Expanded Question Card Container -->
+                        <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4" id="examQuestionsList">
                             <!-- Populated dynamically by ExamEngine.renderSingleQuestion() or ExamEngine.renderFullListQuestions() -->
                         </div>
 
                         <!-- Right Column: Bảng Điều Hướng Sticky Palette -->
-                        <div class="lg:col-span-4 xl:col-span-4 palette-sidebar">
+                        <div class="lg:col-span-4 xl:col-span-3 palette-sidebar">
                             <div class="exam-clean-card p-5 space-y-4 sticky top-36">
                                 
                                 <!-- Palette Header -->
@@ -1480,6 +1493,21 @@
                 </section>
 
             </main>
+
+            <!-- RIGHT ONLINE USERS RAIL (Desktop >= xl, directly below top-right Account/Logout) -->
+            <aside id="asetaOnlineRail"
+                   aria-label="Thành viên đang online"
+                   class="hidden xl:flex flex-col xl:w-[232px] shrink-0 sticky top-16 h-[calc(100vh-4rem)] bg-white/80 dark:bg-[#090d16]/88 backdrop-blur-xl border-l border-slate-200/80 dark:border-white/10 transition-[width] duration-200 z-20 select-none">
+                <!-- Populated dynamically by AsetaOnlinePresence.render() -->
+            </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile / Tablet Online Users Slide-over Drawer -->
+    <div id="asetaOnlineMobileDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-xs" onclick="if(event.target===this && window.AsetaOnlinePresence){window.AsetaOnlinePresence.toggleMobileDrawer(false);}">
+        <div data-online-drawer-panel class="w-[272px] max-w-[85vw] h-full bg-white dark:bg-[#0b101d] border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col">
+            <!-- Populated dynamically by AsetaOnlinePresence.render() -->
         </div>
     </div>
 
@@ -2116,12 +2144,13 @@
 
     <!-- SCRIPTS -->
     <script src="data/english_vocab_full.js?v=20261129_1"></script>
-    <script src="data/exam_database.js?v=20261203_2"></script>
+    <script src="data/exam_database.js?v=20261203_3"></script>
     <script src="js/audio_helper.js"></script>
     <script src="js/smart_parser.js"></script>
     <script src="js/progress_cloud_engine.js?v=20261128_1"></script>
-    <script src="js/exam_engine.js?v=20261129_1"></script>
-    <script src="js/essay_engine.js?v=20261203_2"></script>
+    <script src="js/online_presence_engine.js?v=20261203_3"></script>
+    <script src="js/exam_engine.js?v=20261203_3"></script>
+    <script src="js/essay_engine.js?v=20261203_3"></script>
     <script src="js/dock.js"></script>
     <script src="js/solution_engine.js?v=20261127_1"></script>
     <script src="js/timetable_engine.js?v=6"></script>
@@ -2131,7 +2160,7 @@
     <script src="js/exam_schedule_engine.js?v=8"></script>
     <script src="js/dashboard_hub_engine.js?v=20261129_4"></script>
     <script src="js/class11a7_journal_engine.js?v=10"></script>
-    <script src="js/app-v4.js?v=20261203_2"></script>
+    <script src="js/app-v4.js?v=20261203_3"></script>
 
     <!-- DIRECT INLINE RUNTIME FAIL-SAFE FOR file:/// BROWSER CACHE & 3D TILT EFFECT -->
     <script>
@@ -2206,6 +2235,9 @@
             // Bulletproof Logout trigger - always transitions to 3D login screen immediately
             var origLogout = window.AuthGate.logout;
             window.AuthGate.logout = function() {
+                if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.onLogout === "function") {
+                    try { window.AsetaOnlinePresence.onLogout(); } catch(e) {}
+                }
                 try {
                     localStorage.removeItem("azota_session_active_3d");
                     sessionStorage.removeItem("azota_session_active_3d");

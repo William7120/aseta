@@ -973,6 +973,11 @@ window.AzotaApp = (function() {
                 // Always land on Dashboard first after login
                 showView("dashboard", true);
 
+                // Broadcast live online status to cloud presence rail
+                if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.onLogin === "function") {
+                    window.AsetaOnlinePresence.onLogin();
+                }
+
                 // Audio & confetti (respects user graphics setting)
                 if (window.AudioHelper) {
                     if (window.AudioHelper.playSuccess) window.AudioHelper.playSuccess();
@@ -1003,6 +1008,12 @@ window.AzotaApp = (function() {
         },
 
         logout: function() {
+            const prevAcc = (typeof AccountManager !== "undefined" && AccountManager.getCurrentAccount)
+                ? AccountManager.getCurrentAccount()
+                : null;
+            if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.onLogout === "function") {
+                try { window.AsetaOnlinePresence.onLogout(prevAcc); } catch (e) {}
+            }
             try {
                 const ls = this.getStorage(false);
                 const ss = this.getStorage(true);
@@ -1501,13 +1512,13 @@ window.AzotaApp = (function() {
             badgeBg: "bg-emerald-500 text-slate-950",
             lineBg: "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]",
             progressTextColor: "text-emerald-400 font-bold",
-            defaultProgress: 0,
-            defaultFiles: 0,
-            defaultQuestions: 0,
+            defaultProgress: 100,
+            defaultFiles: 1,
+            defaultQuestions: 5,
             colorClass: "from-emerald-500 via-teal-600 to-green-600",
             bgLight: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-            description: "Thư viện học tự luận 11: Flashcard 3D, Active Recall & Chấm điểm AI.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            description: "Thư mục riêng học Tự Luận 11: Môn Địa Lí 11 (5 câu CK1), Flashcard Mật Mã 10s, Active Recall & Chấm AI.",
+            tags: ["📁 Môn Địa Lí 11", "🔥 5 Câu CK1", "Mật Mã 10s"]
         }
     ];
 
@@ -1913,6 +1924,10 @@ window.AzotaApp = (function() {
             window.AzotaDock.setActiveApp(viewId);
         }
 
+        if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.updateActivity === "function") {
+            window.AsetaOnlinePresence.updateActivity(viewId);
+        }
+
         // Auto close mobile drawer on navigation
         toggleSidebar(false);
 
@@ -2219,12 +2234,11 @@ window.AzotaApp = (function() {
             id: "tuluan",
             subjectName: "Hoc_Tu_Luan",
             title: "Học Tự Luận",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "📁 1 thư mục môn • Địa Lí 11 (5 câu CK1)",
             category: "tuluan",
             art: "verdant",
             sheets: [
-                { id: "tl-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "verdant", isEmpty: true },
-                { id: "tl-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "dia-11-ck1-tu-luan", name: "📁 Địa Lí 11: 5 Câu Tự Luận CK1", meta: "5 câu • Mật mã 10s", art: "verdant", isEssay: true }
             ]
         }
     ];
@@ -2273,7 +2287,7 @@ window.AzotaApp = (function() {
                     <button type="button" 
                             class="gf-sheet ${isArt ? 'gf-sheet--art' : ''}" 
                             style="--gf-depth: ${depth}; --gf-slot: ${slot}; --gf-jx: ${jx}px; --gf-jr: ${jr}deg;"
-                            onclick="event.stopPropagation(); ${sheet.isEmpty ? ('AzotaApp.openFileExplorer(\'' + (subjectData.subjectName || subjectData.id) + '\')') : (sheet.isEssay ? 'AzotaApp.openEssayStudy(\'dia-11-tu-luan\')' : 'AzotaApp.startExam(\'' + sheet.id + '\', \'practice\')')};"
+                            onclick="event.stopPropagation(); ${sheet.isEmpty ? ('AzotaApp.openFileExplorer(\'' + (subjectData.subjectName || subjectData.id) + '\')') : (sheet.isEssay ? ('AzotaApp.openEssayStudy(\'' + sheet.id + '\')') : 'AzotaApp.startExam(\'' + sheet.id + '\', \'practice\')')};"
                             title="👉 Bấm để vào làm ngay: ${sheet.name}">
                         ${isArt ? '<div class="gf-sheet-art-bg ' + artClass + '"></div>' : ''}
                         <div class="gf-sheet-head">
@@ -2404,6 +2418,14 @@ window.AzotaApp = (function() {
                 crumbBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30";
             }
             renderExplorerTimetable(contentArea);
+        } else if (currentExplorerFolder === 'Hoc_Tu_Luan' || currentExplorerFolder === 'Học Tự Luận') {
+            updateActiveAppName("Học Tự Luận — Thư Mục Môn Địa Lí");
+            if (crumbEl) crumbEl.textContent = "Học Tự Luận";
+            if (crumbBadge) {
+                crumbBadge.textContent = "1 thư mục • 5 câu CK1";
+                crumbBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 border border-emerald-500/30";
+            }
+            renderExplorerHocTuLuan(contentArea);
         } else if (currentExplorerFolder === 'leaderboard') {
             if (crumbEl) crumbEl.textContent = "Bảng Xếp Hạng & Đua Top";
             if (crumbBadge) {
@@ -3032,26 +3054,29 @@ window.AzotaApp = (function() {
         const grid = document.createElement("div");
         grid.className = "grid grid-cols-1 lg:grid-cols-2 gap-5";
 
-        // Card 0: Địa Lí 11 — 5 Câu Tự Luận Cuối Kì I (MỚI NHẤT — HỌC VÀO SIÊU NHANH)
+        // Card 1: Thư Mục Môn Địa Lí 11 — 5 Câu Tự Luận Cuối Kì I (Học Nhanh)
         const diaCk1Card = document.createElement("div");
-        diaCk1Card.className = "aseta-spring-card p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-rose-500/12 via-amber-500/8 to-teal-500/12 border-2 border-rose-500/50 hover:border-rose-500/80 shadow-xl space-y-4";
+        diaCk1Card.className = "aseta-spring-card p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-emerald-500/12 via-teal-500/8 to-cyan-500/12 border-2 border-emerald-500/50 hover:border-emerald-500/85 shadow-xl space-y-4";
         diaCk1Card.innerHTML = `
             <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 via-orange-500 to-amber-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-rose-500/25 shrink-0">
-                        🔥
+                    <div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/25 shrink-0">
+                        🌍
                     </div>
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white uppercase tracking-wider">
-                                Mới Nhất • Cuối Kì I
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white uppercase tracking-wider">
+                                📁 Thư Mục Môn Địa Lí
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white uppercase tracking-wider">
+                                Cuối Kì I
                             </span>
                             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300">
                                 5 Câu Trọng Tâm
                             </span>
                         </div>
-                        <h4 class="text-lg font-black text-slate-900 dark:text-white mt-1">
-                            Địa Lí 11 — 5 Câu Tự Luận Cuối Kì I (Học Nhanh)
+                        <h4 class="text-lg font-black text-slate-900 dark:text-white mt-1.5">
+                            Môn Địa Lí 11 — 5 Câu Tự Luận Cuối Kì I
                         </h4>
                     </div>
                 </div>
@@ -3061,95 +3086,30 @@ window.AzotaApp = (function() {
                 Chuẩn 100% ảnh đề cương CK1: (1) Kinh tế Đông Nam Á, (2) Mục tiêu ASEAN, (3) Vị thế kinh tế EU, (4) Vị trí địa lí ĐNA, (5) Dân cư ĐNA. Kèm <strong>Mật mã nhớ 10 giây</strong>, Điền khuyết từ khóa, Nghe đọc giọng nữ &amp; Chấm AI!
             </p>
 
-            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-rose-500/20">
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'flashcard')" class="aseta-tap-btn p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-rose-600 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-emerald-500/20">
+                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'flashcard')" class="aseta-tap-btn p-3 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
                     <div class="text-xs font-black flex items-center gap-1.5"><span>🃏</span> Flashcard + Mật Mã</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-rose-100 mt-0.5">Nhớ khung 4 chữ trong 10 giây</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-emerald-100 mt-0.5">Nhớ khung 4 chữ trong 10 giây</div>
                 </button>
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'cloze')" class="aseta-tap-btn p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-teal-600 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
+                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'cloze')" class="aseta-tap-btn p-3 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-teal-600 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
                     <div class="text-xs font-black flex items-center gap-1.5"><span>✏️</span> Che Khuyết Từ Khóa</div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-teal-100 mt-0.5">Điền số liệu 17,8% / 31% / G7</div>
                 </button>
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'write')" class="aseta-tap-btn p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-indigo-600 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
+                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'write')" class="aseta-tap-btn p-3 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-indigo-600 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
                     <div class="text-xs font-black flex items-center gap-1.5"><span>🤖</span> Tự Viết &amp; Chấm AI</div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-indigo-100 mt-0.5">Kiểm tra thiếu ý nào theo barem</div>
                 </button>
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'chart')" class="aseta-tap-btn p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-amber-500 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
+                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'chart')" class="aseta-tap-btn p-3 rounded-xl bg-white/85 dark:bg-slate-800/85 hover:bg-amber-500 hover:text-white border border-slate-200 dark:border-slate-700 text-left cursor-pointer group">
                     <div class="text-xs font-black flex items-center gap-1.5"><span>📊</span> Bí Kíp Biểu Đồ</div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-amber-100 mt-0.5">Nhận dạng Tròn, Miền, Cột, Đường</div>
                 </button>
             </div>
 
-            <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'flashcard')" class="aseta-tap-btn w-full py-3 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 text-white shadow-lg shadow-rose-500/25 hover:from-rose-500 hover:to-amber-400 cursor-pointer flex items-center justify-center gap-2">
-                <span>🚀</span> Học Ngay 5 Câu Tự Luận Cuối Kì I
+            <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'flashcard')" class="aseta-tap-btn w-full py-3 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 text-white shadow-lg shadow-emerald-500/25 hover:from-emerald-500 hover:to-cyan-500 cursor-pointer flex items-center justify-center gap-2">
+                <span>🚀</span> Mở Thư Mục Địa Lí 11 — Học Ngay 5 Câu CK1
             </button>
         `;
         grid.appendChild(diaCk1Card);
-
-        // Card 1: Địa Lí 11 Giữa Kì I (Archive)
-        const diaCard = document.createElement("div");
-        diaCard.className = "p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-cyan-500/10 border-2 border-emerald-500/40 hover:border-emerald-500/70 transition-all shadow-xl space-y-4";
-        diaCard.innerHTML = `
-            <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/25 shrink-0">
-                        🌍
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white uppercase tracking-wider">
-                                Sẵn Sàng Học
-                            </span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">
-                                Lớp 11
-                            </span>
-                            <span class="text-xs text-slate-400">6 câu tự luận + Biểu đồ</span>
-                        </div>
-                        <h4 class="text-lg font-black text-slate-900 dark:text-white mt-1">
-                            Môn Địa Lí 11 — Tự Luận Cấp Tốc
-                        </h4>
-                    </div>
-                </div>
-            </div>
-
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Đầy đủ 6 câu trọng tâm theo đúng ảnh chụp đề cương: Toàn cầu hoá kinh tế (biểu hiện & hệ quả), Mỹ Latinh (dân cư & khí hậu), Quy mô Liên minh Châu Âu (EU), 4 vấn đề an ninh toàn cầu & bí kíp nhận dạng 4 dạng biểu đồ.
-            </p>
-
-            <!-- 4 Quick Mode Buttons -->
-            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-emerald-500/20">
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-tu-luan', 'flashcard')" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-emerald-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-left transition-all cursor-pointer group">
-                    <div class="text-xs font-black flex items-center gap-1.5">
-                        <span>🃏</span> Flashcard 3D
-                    </div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-emerald-100 mt-0.5">Lật thẻ học thuộc nhanh</div>
-                </button>
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-tu-luan', 'cloze')" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-teal-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-teal-500 text-left transition-all cursor-pointer group">
-                    <div class="text-xs font-black flex items-center gap-1.5">
-                        <span>✏️</span> Che Khuyết Từ Khóa
-                    </div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-teal-100 mt-0.5">Active Recall điền từ</div>
-                </button>
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-tu-luan', 'write')" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-cyan-600 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-cyan-600 text-left transition-all cursor-pointer group">
-                    <div class="text-xs font-black flex items-center gap-1.5">
-                        <span>🤖</span> Tự Viết & Chấm AI
-                    </div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-cyan-100 mt-0.5">So khớp từ khóa thang 10</div>
-                </button>
-                <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-tu-luan', 'chart')" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-amber-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition-all cursor-pointer group">
-                    <div class="text-xs font-black flex items-center gap-1.5">
-                        <span>📊</span> Bí Kíp Biểu Đồ
-                    </div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-amber-100 mt-0.5">Mẹo từ khóa Tròn, Miền, Cột, Đường</div>
-                </button>
-            </div>
-
-            <!-- Big Action Button -->
-            <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-tu-luan')" class="w-full py-3 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-lg shadow-emerald-500/25 hover:from-emerald-400 hover:to-cyan-500 transition-all cursor-pointer flex items-center justify-center gap-2">
-                <span>🚀</span> Vào Học Tự Luận Môn Địa Lí 11
-            </button>
-        `;
-        grid.appendChild(diaCard);
 
         // Placeholder cards for other subjects
         const placeholderSubjects = [
@@ -3294,7 +3254,7 @@ window.AzotaApp = (function() {
                     <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-dna', 'practice')" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer">🌏 Đông Nam Á (26 câu)</button>
                     <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-asean', 'practice')" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer">🤝 ASEAN (17 câu)</button>
                     <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-tf', 'practice')" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400/95 hover:bg-amber-300 text-slate-950 cursor-pointer">✅ Đúng / Sai (8 ý)</button>
-                    <button type="button" onclick="AzotaApp.openEssayStudy('dia-11-ck1-tu-luan', 'flashcard')" class="aseta-tap-btn ml-auto px-3 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/40 shadow-sm cursor-pointer">📝 Học 5 Câu Tự Luận CK1 ➔</button>
+                    <button type="button" onclick="AzotaApp.openFileExplorer('Hoc_Tu_Luan')" class="aseta-tap-btn ml-auto px-3 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 shadow-sm cursor-pointer">📁 Sang Mục Tự Luận (Địa Lí) ➔</button>
                 </div>
             `;
             container.appendChild(ck1Hero);
@@ -3603,14 +3563,14 @@ window.AzotaApp = (function() {
 
             const qCount = exam.questions ? exam.questions.length : 0;
             const isChude4 = (exam.id === "th-11-chude-4");
-            const isFull64 = (exam.id === "dia-11-full-64");
+            const isFullCk1 = (exam.id === "dia-11-ck1-full");
 
             card.innerHTML = `
                 <div>
                     <div class="flex items-center justify-between gap-1.5 mb-2">
                         <div class="flex items-center gap-1.5 flex-wrap">
                             ${isChude4 ? '<span class="px-2 py-0.2 rounded-md text-[10px] font-black bg-rose-500 text-white shadow-sm">TRỌN BỘ 56 CÂU</span>' : ''}
-                            ${isFull64 ? '<span class="px-2 py-0.2 rounded-md text-[10px] font-black bg-teal-600 text-white shadow-sm">FULL 64 CÂU</span>' : ''}
+                            ${isFullCk1 ? '<span class="px-2 py-0.2 rounded-md text-[10px] font-black bg-teal-600 text-white shadow-sm">FULL 54 CÂU CK1</span>' : ''}
                             <span class="px-2 py-0.2 rounded-md text-[10px] font-black ${getSubjectBadge(exam.subject)}">
                                 ${exam.subject}
                             </span>
@@ -3640,7 +3600,7 @@ window.AzotaApp = (function() {
                         <span>⏱️ ${exam.duration > 0 ? exam.duration + ' phút' : 'Tự do'}</span>
                     </div>
 
-                    ${(exam.isEssay || exam.id === 'dia-11-tu-luan') ? `
+                    ${(exam.isEssay || (exam.id && exam.id.includes('tu-luan'))) ? `
                         <div class="space-y-1.5">
                             <button type="button" onclick="AzotaApp.openEssayStudy('${exam.id}')" class="w-full py-1.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600 text-white shadow-sm hover:from-emerald-400 hover:to-green-500 transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 whitespace-nowrap">
                                 <span>📝</span> Học Tự Luận Siêu Tốc (AI)
@@ -3700,6 +3660,9 @@ window.AzotaApp = (function() {
         });
         showView("exam");
         updateActiveAppName(exam.title);
+        if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.updateActivity === "function") {
+            window.AsetaOnlinePresence.updateActivity("exam", "Làm đề: " + (exam.subject || exam.title));
+        }
     }
 
     function launchFullTinHoc(mode = "practice") {
