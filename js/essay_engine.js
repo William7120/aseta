@@ -26,25 +26,36 @@ window.EssayEngine = (function() {
 
     function init(examData) {
         if (!examData) {
-            // Find dia-11-tu-luan in INITIAL_EXAMS or allExams
             const all = window.INITIAL_EXAMS || [];
-            examData = all.find(e => e.id === "dia-11-tu-luan") || all[0];
+            examData = all.find(e => e.id === "dia-11-ck1-tu-luan") || all.find(e => e.id === "dia-11-tu-luan") || all[0];
         }
 
+        stopSpeech();
         state.exam = examData;
         state.questions = (examData && examData.questions) ? examData.questions : [];
         state.currentIndex = 0;
         state.subMode = "flashcard";
         state.isFlipped = false;
+        state.clozeRevealed = {};
+        state.gradingResults = {};
 
         loadMastery();
+        const hdrTitle = document.getElementById("essayViewHeaderTitle");
+        if (hdrTitle && state.exam && state.exam.title) {
+            hdrTitle.textContent = state.exam.title;
+        }
         render();
         setupShortcuts();
     }
 
+    function getMasteryStorageKey() {
+        const examId = (state.exam && state.exam.id) ? state.exam.id : "dia-11-tu-luan";
+        return examId === "dia-11-tu-luan" ? "azota_essay_mastery" : `azota_essay_mastery_${examId}`;
+    }
+
     function loadMastery() {
         try {
-            state.mastery = JSON.parse(localStorage.getItem("azota_essay_mastery") || "{}");
+            state.mastery = JSON.parse(localStorage.getItem(getMasteryStorageKey()) || "{}");
         } catch (e) {
             state.mastery = {};
         }
@@ -52,7 +63,7 @@ window.EssayEngine = (function() {
 
     function saveMastery() {
         try {
-            localStorage.setItem("azota_essay_mastery", JSON.stringify(state.mastery));
+            localStorage.setItem(getMasteryStorageKey(), JSON.stringify(state.mastery));
         } catch (e) {}
     }
 
@@ -110,6 +121,15 @@ window.EssayEngine = (function() {
 
         if (status === 'mastered') {
             if (window.AudioHelper) window.AudioHelper.playCorrect();
+            try {
+                if (window.AsetaProgressCloud && typeof window.AsetaProgressCloud.recordActivity === 'function') {
+                    window.AsetaProgressCloud.recordActivity({
+                        type: 'essay',
+                        points: 10,
+                        label: `Thuộc Tự luận: ${q.short_question || ('Câu ' + q.id)}`
+                    });
+                }
+            } catch (_) {}
             if (window.confetti) {
                 window.confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
             }
@@ -157,55 +177,129 @@ window.EssayEngine = (function() {
     }
 
     // ==========================================
-    // TEXT TO SPEECH (VOICE ENGINE)
+    // TEXT TO SPEECH (100% GIỌNG NỮ TIẾNG VIỆT ĐỌC BÀI TỰ LUẬN)
     // ==========================================
+    let activeEssayAudio = null;
+    let speechSeqToken = 0;
+
+    function pickFemaleViVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const vi = voices.filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
+        const nonMale = vi.filter(v => !/\b(an|namminh|nam\s*minh|minh|nam|male)\b/i.test(v.name || ''));
+        return nonMale.find(v => /hoaimy|hoài\s*my|linh|mai|lan|huong|female|nữ/i.test(v.name || '')) || null;
+    }
+
+    function splitIntoChunks(text, maxLen = 165) {
+        const clean = String(text || '')
+            .replace(/<[^>]*>?/gm, ' ')
+            .replace(/[•→]/g, '. ')
+            .replace(/^\s*[-+]\s*/gm, '')
+            .replace(/\n+/g, '. ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (!clean) return [];
+        const parts = clean.split(/(?<=[.!?;:])\s+/);
+        const chunks = [];
+        for (const p of parts) {
+            if (p.length <= maxLen) {
+                if (p.trim()) chunks.push(p.trim());
+            } else {
+                const words = p.split(/\s+/);
+                let cur = '';
+                for (const w of words) {
+                    if ((cur + ' ' + w).trim().length > maxLen) {
+                        if (cur.trim()) chunks.push(cur.trim());
+                        cur = w;
+                    } else {
+                        cur = (cur + ' ' + w).trim();
+                    }
+                }
+                if (cur.trim()) chunks.push(cur.trim());
+            }
+        }
+        return chunks;
+    }
+
     function speakText(text) {
-        if (!('speechSynthesis' in window)) {
-            alert("Trình duyệt của bạn không hỗ trợ tính năng đọc văn bản.");
-            return;
-        }
-
         if (state.isSpeechPlaying) {
-            window.speechSynthesis.cancel();
-            state.isSpeechPlaying = false;
-            updateSpeechBtnUI(false);
+            stopSpeech();
+            return;
+        }
+        stopSpeech();
+        const chunks = splitIntoChunks(text, 165);
+        if (!chunks.length) return;
+
+        const token = ++speechSeqToken;
+        state.isSpeechPlaying = true;
+        updateSpeechBtnUI(true);
+
+        const femaleLocal = pickFemaleViVoice();
+        if (femaleLocal && ('speechSynthesis' in window)) {
+            const utter = new SpeechSynthesisUtterance(chunks.join('. '));
+            utter.voice = femaleLocal;
+            utter.lang = 'vi-VN';
+            utter.rate = 0.96;
+            utter.onend = () => { if (token === speechSeqToken) { state.isSpeechPlaying = false; updateSpeechBtnUI(false); } };
+            utter.onerror = () => { if (token === speechSeqToken) { state.isSpeechPlaying = false; updateSpeechBtnUI(false); } };
+            window.speechSynthesis.speak(utter);
             return;
         }
 
-        window.speechSynthesis.cancel(); // Stop any pending
-        const cleanText = text.replace(/<[^>]*>?/gm, '').replace(/[-+*•]/g, ' ').trim();
-        const utterance = new SpeechSynthesisUtterance(cleanText);
-        utterance.lang = "vi-VN";
-        utterance.rate = 0.95; // Clear and steady
-        utterance.pitch = 1.0;
-
-        // Try to find Vietnamese voice
-        const voices = window.speechSynthesis.getVoices();
-        const viVoice = voices.find(v => v.lang.includes("vi") || v.lang.includes("VN"));
-        if (viVoice) utterance.voice = viVoice;
-
-        utterance.onstart = () => {
-            state.isSpeechPlaying = true;
-            updateSpeechBtnUI(true);
+        // Play chunks sequentially using Google Female Vietnamese TTS audio stream
+        let idx = 0;
+        const playNext = () => {
+            if (token !== speechSeqToken || idx >= chunks.length) {
+                if (token === speechSeqToken) {
+                    state.isSpeechPlaying = false;
+                    updateSpeechBtnUI(false);
+                }
+                return;
+            }
+            const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${encodeURIComponent(chunks[idx])}`;
+            const audio = new Audio(url);
+            audio.playbackRate = 1.02;
+            activeEssayAudio = audio;
+            audio.onended = () => {
+                if (token !== speechSeqToken) return;
+                idx++;
+                playNext();
+            };
+            audio.onerror = () => {
+                if (token !== speechSeqToken) return;
+                // Fallback to browser TTS if offline
+                if ('speechSynthesis' in window) {
+                    const u = new SpeechSynthesisUtterance(chunks.slice(idx).join('. '));
+                    u.lang = 'vi-VN';
+                    u.rate = 0.96;
+                    u.pitch = 1.2;
+                    u.onend = () => { if (token === speechSeqToken) { state.isSpeechPlaying = false; updateSpeechBtnUI(false); } };
+                    window.speechSynthesis.speak(u);
+                } else {
+                    state.isSpeechPlaying = false;
+                    updateSpeechBtnUI(false);
+                }
+            };
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') p.catch(() => audio.onerror());
         };
-        utterance.onend = () => {
-            state.isSpeechPlaying = false;
-            updateSpeechBtnUI(false);
-        };
-        utterance.onerror = () => {
-            state.isSpeechPlaying = false;
-            updateSpeechBtnUI(false);
-        };
-
-        window.speechSynthesis.speak(utterance);
+        playNext();
     }
 
     function stopSpeech() {
+        speechSeqToken++;
+        try {
+            if (activeEssayAudio) {
+                activeEssayAudio.pause();
+                activeEssayAudio.src = '';
+                activeEssayAudio = null;
+            }
+        } catch (e) {}
         if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            state.isSpeechPlaying = false;
-            updateSpeechBtnUI(false);
+            try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+        state.isSpeechPlaying = false;
+        updateSpeechBtnUI(false);
     }
 
     function speakCurrent() {

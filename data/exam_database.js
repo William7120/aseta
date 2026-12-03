@@ -1,5 +1,547 @@
 window.INITIAL_EXAMS = [
   {
+    "id": "dia-11-ck1-tu-luan",
+    "title": "Địa Lí 11 — 5 Câu Tự Luận Cuối Kì I (Học Vào Siêu Nhanh)",
+    "subject": "Học Tự Luận",
+    "grade": "11",
+    "duration": 30,
+    "description": "Trọn bộ 5 câu Tự luận Cuối Kì I Địa Lí 11 (Kinh tế Đông Nam Á, Mục tiêu ASEAN, Vị thế EU, Vị trí địa lí ĐNA, Dân cư ĐNA) tích hợp Mẹo nhớ 10 giây, Flashcard 3D, Điền khuyết từ khóa, Nghe đọc giọng nữ & Chấm AI.",
+    "author": "Tổ Địa Lí 11 — Tự Luận Cuối Kì I (2026–2027)",
+    "questions": [
+      {
+        "id": 1,
+        "type": "essay",
+        "category": "Kinh Tế Đông Nam Á (Biết)",
+        "question": "Câu 1 (Biết): Trình bày tình hình phát triển kinh tế chung của khu vực Đông Nam Á.",
+        "short_question": "Tình hình phát triển kinh tế chung ĐNA",
+        "target_points": 4,
+        "mnemonic": "🧠 Mật mã 4 chữ: \"TĂNG – CHUYỂN – LỆCH – LỢI\"\n1. TĂNG: GDP tăng khá nhanh, quy mô nhỏ, năng động bậc nhất thế giới.\n2. CHUYỂN: Chuyển dịch CNH–HĐH; một số nước → kinh tế tri thức, đẩy mạnh R&D.\n3. LỆCH: Trình độ giữa các nước còn chênh lệch, nhiều thách thức.\n4. LỢI: Tận dụng lợi thế (vị trí, tự nhiên, tài nguyên, lao động) + chính sách + thu hút FDI.",
+        "keywords": [
+          "GDP tăng khá nhanh",
+          "quy mô còn nhỏ",
+          "năng động bậc nhất thế giới",
+          "công nghiệp hoá – hiện đại hoá",
+          "kinh tế tri thức",
+          "nghiên cứu và phát triển",
+          "chênh lệch",
+          "thách thức",
+          "vị trí",
+          "tài nguyên",
+          "lao động",
+          "chính sách",
+          "đầu tư nước ngoài"
+        ],
+        "criteria": [
+          {
+            "id": "ck1_c1_1",
+            "text": "GDP tăng khá nhanh nhưng quy mô còn nhỏ, là một trong những nền kinh tế năng động bậc nhất thế giới.",
+            "keywords": [
+              "gdp",
+              "tăng khá nhanh",
+              "quy mô còn nhỏ",
+              "năng động"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c1_2",
+            "text": "Cơ cấu kinh tế chuyển dịch theo hướng công nghiệp hoá – hiện đại hoá; một số nước hướng tới kinh tế tri thức, đẩy mạnh nghiên cứu và phát triển.",
+            "keywords": [
+              "cơ cấu kinh tế",
+              "công nghiệp hóa",
+              "hiện đại hóa",
+              "kinh tế tri thức",
+              "nghiên cứu và phát triển"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c1_3",
+            "text": "Trình độ phát triển giữa các nước còn chênh lệch, nhiều thách thức.",
+            "keywords": [
+              "trình độ phát triển",
+              "chênh lệch",
+              "thách thức"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c1_4",
+            "text": "Tận dụng lợi thế vị trí, tự nhiên, tài nguyên, lao động; chính sách phù hợp; thu hút vốn đầu tư nước ngoài.",
+            "keywords": [
+              "vị trí",
+              "tự nhiên",
+              "tài nguyên",
+              "lao động",
+              "chính sách",
+              "đầu tư nước ngoài"
+            ],
+            "points": 2.5
+          }
+        ],
+        "full_answer": "- GDP tăng khá nhanh nhưng quy mô còn nhỏ, là một trong những nền kinh tế năng động bậc nhất thế giới.\n- Cơ cấu kinh tế chuyển dịch theo hướng công nghiệp hoá – hiện đại hoá; một số nước hướng tới kinh tế tri thức, đẩy mạnh nghiên cứu và phát triển.\n- Trình độ phát triển giữa các nước còn chênh lệch, nhiều thách thức.\n- Tận dụng lợi thế vị trí, tự nhiên, tài nguyên, lao động; chính sách phù hợp; thu hút vốn đầu tư nước ngoài.",
+        "full_answer_html": "<ul class=\"space-y-2.5 text-sm\">\n                <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">1.</span><span><mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">GDP tăng khá nhanh</mark> nhưng <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">quy mô còn nhỏ</mark>, là một trong những nền kinh tế <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">năng động bậc nhất thế giới</mark>.</span></li>\n                <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">2.</span><span>Cơ cấu kinh tế chuyển dịch theo hướng <mark class=\"px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold border border-sky-500/40\">công nghiệp hoá – hiện đại hoá</mark>; một số nước hướng tới <mark class=\"px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold border border-purple-500/40\">kinh tế tri thức</mark>, đẩy mạnh nghiên cứu và phát triển.</span></li>\n                <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">3.</span><span>Trình độ phát triển giữa các nước còn <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">chênh lệch</mark>, nhiều thách thức.</span></li>\n                <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">4.</span><span>Tận dụng lợi thế <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">vị trí, tự nhiên, tài nguyên, lao động</mark>; chính sách phù hợp; <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">thu hút vốn đầu tư nước ngoài</mark>.</span></li>\n            </ul>",
+        "cloze_items": [
+          {
+            "id": "ck1_cl1_1",
+            "before": "GDP ",
+            "blank": "tăng khá nhanh",
+            "after": " nhưng quy mô còn nhỏ, là một trong những nền kinh tế ",
+            "blank2": "năng động bậc nhất thế giới",
+            "after2": "."
+          },
+          {
+            "id": "ck1_cl1_2",
+            "before": "Cơ cấu kinh tế chuyển dịch theo hướng ",
+            "blank": "công nghiệp hoá – hiện đại hoá",
+            "after": "; một số nước hướng tới ",
+            "blank2": "kinh tế tri thức",
+            "after2": ", đẩy mạnh nghiên cứu và phát triển."
+          },
+          {
+            "id": "ck1_cl1_3",
+            "before": "Trình độ phát triển giữa các nước còn ",
+            "blank": "chênh lệch",
+            "after": ", nhiều thách thức."
+          },
+          {
+            "id": "ck1_cl1_4",
+            "before": "Tận dụng lợi thế ",
+            "blank": "vị trí, tự nhiên, tài nguyên, lao động",
+            "after": "; chính sách phù hợp; ",
+            "blank2": "thu hút vốn đầu tư nước ngoài",
+            "after2": "."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "type": "essay",
+        "category": "Mục Tiêu ASEAN (Biết)",
+        "question": "Câu 2 (Biết): Trình bày mục tiêu hoạt động của ASEAN.",
+        "short_question": "Mục tiêu hoạt động của ASEAN",
+        "target_points": 4,
+        "mnemonic": "🧠 Mật mã 4 bước: \"3 THÚC + 1 CHUNG\"\n1. Thúc KT–XH–VH: tăng trưởng kinh tế, tiến bộ xã hội, phát triển văn hoá, thu hẹp khoảng cách.\n2. Thúc HOÀ BÌNH–ỔN ĐỊNH: khu vực KHÔNG vũ khí hạt nhân & huỷ diệt hàng loạt.\n3. Thúc HỢP TÁC: hỗ trợ lẫn nhau (KT, VH, XH, GD, KH, HC) + hợp tác cùng có lợi với bên ngoài.\n4. Mục tiêu CHUNG: đoàn kết, hợp tác → \"Một tầm nhìn, Một Bản sắc, Một Cộng đồng\".",
+        "keywords": [
+          "tăng trưởng kinh tế",
+          "tiến bộ xã hội",
+          "phát triển văn hoá",
+          "thu hẹp khoảng cách",
+          "hoà bình, ổn định",
+          "không có vũ khí hạt nhân",
+          "vũ khí huỷ diệt hàng loạt",
+          "hợp tác, hỗ trợ lẫn nhau",
+          "hợp tác chặt chẽ, cùng có lợi",
+          "đoàn kết",
+          "an ninh",
+          "Một tầm nhìn, Một Bản sắc, Một Cộng đồng"
+        ],
+        "criteria": [
+          {
+            "id": "ck1_c2_1",
+            "text": "Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá, thu hẹp khoảng cách phát triển giữa các nước thành viên.",
+            "keywords": [
+              "tăng trưởng kinh tế",
+              "tiến bộ xã hội",
+              "văn hóa",
+              "thu hẹp khoảng cách"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c2_2",
+            "text": "Thúc đẩy hoà bình, ổn định trong khu vực, duy trì khu vực không có vũ khí hạt nhân và vũ khí huỷ diệt hàng loạt.",
+            "keywords": [
+              "hòa bình",
+              "ổn định",
+              "vũ khí hạt nhân",
+              "hủy diệt hàng loạt"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c2_3",
+            "text": "Thúc đẩy hợp tác, hỗ trợ lẫn nhau trong các lĩnh vực cùng quan tâm (KT, VH, XH, GD, KH, HC...); duy trì hợp tác chặt chẽ, cùng có lợi với các nước và tổ chức quốc tế khác.",
+            "keywords": [
+              "hợp tác",
+              "hỗ trợ lẫn nhau",
+              "cùng có lợi",
+              "tổ chức quốc tế"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c2_4",
+            "text": "Mục tiêu chung: đoàn kết, hợp tác vì một ASEAN hoà bình, an ninh, ổn định, cùng phát triển, hướng đến \"Một tầm nhìn, Một Bản sắc, Một Cộng đồng\".",
+            "keywords": [
+              "mục tiêu chung",
+              "đoàn kết",
+              "an ninh",
+              "một tầm nhìn",
+              "một bản sắc",
+              "một cộng đồng"
+            ],
+            "points": 2.5
+          }
+        ],
+        "full_answer": "- Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá, thu hẹp khoảng cách phát triển giữa các nước thành viên.\n- Thúc đẩy hoà bình, ổn định trong khu vực, duy trì khu vực không có vũ khí hạt nhân và vũ khí huỷ diệt hàng loạt.\n- Thúc đẩy hợp tác, hỗ trợ lẫn nhau trong các lĩnh vực cùng quan tâm (kinh tế, văn hoá, xã hội, giáo dục, khoa học, hành chính...). Duy trì hợp tác chặt chẽ, cùng có lợi giữa ASEAN với các nước và tổ chức quốc tế khác.\n→ Mục tiêu chung là đoàn kết, hợp tác vì một ASEAN hoà bình, an ninh, ổn định, cùng phát triển, hướng đến \"Một tầm nhìn, Một Bản sắc, Một Cộng đồng\".",
+        "full_answer_html": "<ul class=\"space-y-2.5 text-sm\">\n                <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">1.</span><span>Thúc đẩy <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá</mark>, <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">thu hẹp khoảng cách phát triển</mark> giữa các nước thành viên.</span></li>\n                <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">2.</span><span>Thúc đẩy <mark class=\"px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold border border-sky-500/40\">hoà bình, ổn định</mark> trong khu vực, duy trì khu vực <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">không có vũ khí hạt nhân và vũ khí huỷ diệt hàng loạt</mark>.</span></li>\n                <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">3.</span><span>Thúc đẩy <mark class=\"px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold border border-purple-500/40\">hợp tác, hỗ trợ lẫn nhau</mark> trong các lĩnh vực cùng quan tâm (kinh tế, văn hoá, xã hội, giáo dục, khoa học, hành chính…). Duy trì hợp tác chặt chẽ, <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">cùng có lợi</mark> giữa ASEAN với các nước và tổ chức quốc tế khác.</span></li>\n                <li class=\"flex items-start gap-2\"><span class=\"text-amber-500 font-black\">→</span><span><strong>Mục tiêu chung:</strong> <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">đoàn kết, hợp tác</mark> vì một ASEAN hoà bình, an ninh, ổn định, cùng phát triển, hướng đến <mark class=\"px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold border border-sky-500/40\">“Một tầm nhìn, Một Bản sắc, Một Cộng đồng”</mark>.</span></li>\n            </ul>",
+        "cloze_items": [
+          {
+            "id": "ck1_cl2_1",
+            "before": "Thúc đẩy ",
+            "blank": "tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá",
+            "after": ", ",
+            "blank2": "thu hẹp khoảng cách phát triển",
+            "after2": " giữa các nước thành viên."
+          },
+          {
+            "id": "ck1_cl2_2",
+            "before": "Thúc đẩy hoà bình, ổn định trong khu vực, duy trì khu vực ",
+            "blank": "không có vũ khí hạt nhân",
+            "after": " và ",
+            "blank2": "vũ khí huỷ diệt hàng loạt",
+            "after2": "."
+          },
+          {
+            "id": "ck1_cl2_3",
+            "before": "Thúc đẩy ",
+            "blank": "hợp tác, hỗ trợ lẫn nhau",
+            "after": " trong các lĩnh vực cùng quan tâm và duy trì hợp tác ",
+            "blank2": "chặt chẽ, cùng có lợi",
+            "after2": " với các nước và tổ chức quốc tế khác."
+          },
+          {
+            "id": "ck1_cl2_4",
+            "before": "→ Mục tiêu chung là ",
+            "blank": "đoàn kết, hợp tác",
+            "after": " vì một ASEAN hoà bình, an ninh, ổn định, cùng phát triển, hướng đến ",
+            "blank2": "Một tầm nhìn, Một Bản sắc, Một Cộng đồng",
+            "after2": "."
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "type": "essay",
+        "category": "Vị Thế Kinh Tế EU (Hiểu)",
+        "question": "Câu 3 (Hiểu): Hãy phân tích vị thế của EU trong nền kinh tế thế giới.",
+        "short_question": "Vị thế của EU trong nền kinh tế thế giới",
+        "target_points": 4,
+        "mnemonic": "🧠 Mật mã 3 số vàng + 3 trụ: \"17,8% – G7 – 31%\" (QUY MÔ – THƯƠNG MẠI – SẢN XUẤT)\n• Câu mở: EU là một trong những trung tâm kinh tế hàng đầu thế giới.\n1. QUY MÔ: 17,8% GDP toàn cầu (2021), GDP/người cao; Đức – Pháp – I-ta-li-a thuộc G7.\n2. THƯƠNG MẠI–TÀI CHÍNH: ~31% xuất khẩu toàn cầu, FDI ra nước ngoài & ODA lớn, nhiều trung tâm tài chính quốc tế.\n3. SẢN XUẤT HIỆN ĐẠI: chế tạo máy, hoá chất, hàng không–vũ trụ, hàng tiêu dùng (dược phẩm, máy bay, ô tô, máy công cụ).",
+        "keywords": [
+          "trung tâm kinh tế hàng đầu thế giới",
+          "17,8% GDP",
+          "2021",
+          "GDP/người cao",
+          "Đức, Pháp và I-ta-li-a",
+          "G7",
+          "31%",
+          "xuất khẩu",
+          "đầu tư ra nước ngoài",
+          "ODA",
+          "trung tâm tài chính quốc tế",
+          "chế tạo máy",
+          "hoá chất",
+          "hàng không – vũ trụ",
+          "dược phẩm",
+          "máy bay",
+          "ô tô",
+          "máy công cụ"
+        ],
+        "criteria": [
+          {
+            "id": "ck1_c3_0",
+            "text": "Khẳng định chung: EU là một trong những trung tâm kinh tế hàng đầu thế giới.",
+            "keywords": [
+              "trung tâm kinh tế hàng đầu"
+            ],
+            "points": 1
+          },
+          {
+            "id": "ck1_c3_1",
+            "text": "Quy mô kinh tế lớn: EU chiếm 17,8% GDP toàn cầu năm 2021, có GDP/người cao. Đức, Pháp và I-ta-li-a thuộc nhóm G7.",
+            "keywords": [
+              "17,8",
+              "gdp",
+              "đức",
+              "pháp",
+              "g7"
+            ],
+            "points": 3
+          },
+          {
+            "id": "ck1_c3_2",
+            "text": "Thương mại, đầu tư và tài chính phát triển: EU chiếm khoảng 31% giá trị xuất khẩu hàng hoá và dịch vụ toàn cầu, có vốn đầu tư ra nước ngoài và viện trợ ODA lớn, nhiều trung tâm tài chính quốc tế.",
+            "keywords": [
+              "31%",
+              "xuất khẩu",
+              "đầu tư ra nước ngoài",
+              "oda",
+              "tài chính quốc tế"
+            ],
+            "points": 3
+          },
+          {
+            "id": "ck1_c3_3",
+            "text": "Sản xuất hiện đại: EU dẫn đầu về chế tạo máy, hoá chất, hàng không – vũ trụ và hàng tiêu dùng; nhiều sản phẩm chiếm thị phần lớn như dược phẩm, máy bay, ô tô và máy công cụ.",
+            "keywords": [
+              "chế tạo máy",
+              "hóa chất",
+              "hàng không",
+              "dược phẩm",
+              "máy bay",
+              "ô tô",
+              "máy công cụ"
+            ],
+            "points": 3
+          }
+        ],
+        "full_answer": "EU là một trong những trung tâm kinh tế hàng đầu thế giới.\n- Quy mô kinh tế lớn: EU chiếm 17,8% GDP toàn cầu năm 2021, có GDP/người cao. Đức, Pháp và I-ta-li-a thuộc nhóm G7.\n- Thương mại, đầu tư và tài chính phát triển: EU chiếm khoảng 31% giá trị xuất khẩu hàng hoá và dịch vụ toàn cầu, có vốn đầu tư ra nước ngoài và viện trợ ODA lớn, nhiều trung tâm tài chính quốc tế.\n- Sản xuất hiện đại: EU dẫn đầu về chế tạo máy, hoá chất, hàng không – vũ trụ và hàng tiêu dùng; nhiều sản phẩm chiếm thị phần lớn như dược phẩm, máy bay, ô tô và máy công cụ.",
+        "full_answer_html": "<div class=\"space-y-2.5 text-sm\">\n                <div class=\"font-bold\"><mark class=\"px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold border border-sky-500/40\">EU là một trong những trung tâm kinh tế hàng đầu thế giới.</mark></div>\n                <ul class=\"space-y-2.5\">\n                    <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">1.</span><span><strong>Quy mô kinh tế lớn:</strong> EU chiếm <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">17,8% GDP toàn cầu năm 2021</mark>, có GDP/người cao. <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">Đức, Pháp và I-ta-li-a</mark> thuộc nhóm <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">G7</mark>.</span></li>\n                    <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">2.</span><span><strong>Thương mại, đầu tư và tài chính phát triển:</strong> EU chiếm khoảng <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">31% giá trị xuất khẩu</mark> hàng hoá và dịch vụ toàn cầu, có vốn đầu tư ra nước ngoài và viện trợ <mark class=\"px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold border border-purple-500/40\">ODA lớn</mark>, nhiều trung tâm tài chính quốc tế.</span></li>\n                    <li class=\"flex items-start gap-2\"><span class=\"text-emerald-500 font-black\">3.</span><span><strong>Sản xuất hiện đại:</strong> EU dẫn đầu về <mark class=\"px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold border border-sky-500/40\">chế tạo máy, hoá chất, hàng không – vũ trụ và hàng tiêu dùng</mark>; nhiều sản phẩm chiếm thị phần lớn như <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">dược phẩm, máy bay, ô tô và máy công cụ</mark>.</span></li>\n                </ul>\n            </div>",
+        "cloze_items": [
+          {
+            "id": "ck1_cl3_1",
+            "before": "Quy mô kinh tế lớn: EU chiếm ",
+            "blank": "17,8% GDP toàn cầu năm 2021",
+            "after": ", có GDP/người cao. Đức, Pháp và I-ta-li-a thuộc nhóm ",
+            "blank2": "G7",
+            "after2": "."
+          },
+          {
+            "id": "ck1_cl3_2",
+            "before": "Thương mại, đầu tư và tài chính phát triển: EU chiếm khoảng ",
+            "blank": "31% giá trị xuất khẩu",
+            "after": " toàn cầu, có vốn đầu tư ra nước ngoài và viện trợ ",
+            "blank2": "ODA lớn",
+            "after2": ", nhiều trung tâm tài chính quốc tế."
+          },
+          {
+            "id": "ck1_cl3_3",
+            "before": "Sản xuất hiện đại: EU dẫn đầu về ",
+            "blank": "chế tạo máy, hoá chất, hàng không – vũ trụ",
+            "after": " và hàng tiêu dùng; thị phần lớn về ",
+            "blank2": "dược phẩm, máy bay, ô tô và máy công cụ",
+            "after2": "."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "type": "essay",
+        "category": "Vị Trí Địa Lí ĐNA (Hiểu)",
+        "question": "Câu 4 (Hiểu): Trình bày ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đến sự phát triển kinh tế – xã hội của khu vực Đông Nam Á.",
+        "short_question": "Ảnh hưởng vị trí địa lí & lãnh thổ ĐNA",
+        "target_points": 4,
+        "mnemonic": "🧠 Mật mã 3 THUẬN – 2 KHÓ: \"TỰ NHIÊN – BIỂN – GIAO THOA | THIÊN TAI – CƯỜNG QUỐC\"\n• 3 Thuận lợi:\n  1. Đa dạng địa hình, khí hậu, động–thực vật, khoáng sản.\n  2. Phát triển ngành kinh tế biển.\n  3. Kinh tế năng động, văn hoá–xã hội đa dạng.\n• 2 Khó khăn:\n  1. Nhiều thiên tai.\n  2. Cạnh tranh ảnh hưởng giữa các cường quốc → ảnh hưởng bảo vệ chủ quyền & an ninh quốc gia.",
+        "keywords": [
+          "đa dạng về địa hình, khí hậu",
+          "động - thực vật",
+          "khoáng sản",
+          "kinh tế biển",
+          "năng động về kinh tế",
+          "đa dạng về văn hoá, xã hội",
+          "nhiều thiên tai",
+          "cạnh tranh ảnh hưởng",
+          "cường quốc thế giới",
+          "chủ quyền và an ninh quốc gia"
+        ],
+        "criteria": [
+          {
+            "id": "ck1_c4_1",
+            "text": "Thuận lợi 1: Góp phần tạo nên sự đa dạng về địa hình, khí hậu, hệ động – thực vật, khoáng sản,…",
+            "keywords": [
+              "địa hình",
+              "khí hậu",
+              "động",
+              "thực vật",
+              "khoáng sản"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c4_2",
+            "text": "Thuận lợi 2: Hầu hết các nước trong khu vực phát triển ngành kinh tế biển.",
+            "keywords": [
+              "kinh tế biển"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c4_3",
+            "text": "Thuận lợi 3: Tạo nên sự năng động về kinh tế, sự đa dạng về văn hoá, xã hội của khu vực.",
+            "keywords": [
+              "năng động về kinh tế",
+              "đa dạng về văn hóa",
+              "xã hội"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c4_4",
+            "text": "Khó khăn: Nhiều thiên tai và là nơi cạnh tranh ảnh hưởng giữa các cường quốc thế giới, ảnh hưởng trực tiếp đến việc bảo vệ chủ quyền và an ninh quốc gia.",
+            "keywords": [
+              "thiên tai",
+              "cạnh tranh ảnh hưởng",
+              "cường quốc",
+              "chủ quyền",
+              "an ninh quốc gia"
+            ],
+            "points": 2.5
+          }
+        ],
+        "full_answer": "- Thuận lợi:\n  + Góp phần tạo nên sự đa dạng về địa hình, khí hậu, hệ động – thực vật, khoáng sản,…\n  + Hầu hết các nước trong khu vực phát triển ngành kinh tế biển.\n  + Tạo nên sự năng động về kinh tế, sự đa dạng về văn hoá, xã hội của khu vực.\n- Khó khăn: nhiều thiên tai và là nơi cạnh tranh ảnh hưởng giữa các cường quốc thế giới, ảnh hưởng trực tiếp đến việc bảo vệ chủ quyền và an ninh quốc gia.",
+        "full_answer_html": "<div class=\"space-y-3 text-sm\">\n                <div>\n                    <div class=\"font-black text-emerald-600 dark:text-emerald-400 mb-1.5\">✅ Thuận lợi (3 ý):</div>\n                    <ul class=\"space-y-2 pl-2\">\n                        <li>+ Góp phần tạo nên sự <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">đa dạng về địa hình, khí hậu, hệ động – thực vật, khoáng sản</mark>,…</li>\n                        <li>+ Hầu hết các nước trong khu vực phát triển ngành <mark class=\"px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold border border-sky-500/40\">kinh tế biển</mark>.</li>\n                        <li>+ Tạo nên sự <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">năng động về kinh tế</mark>, sự <mark class=\"px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold border border-purple-500/40\">đa dạng về văn hoá, xã hội</mark> của khu vực.</li>\n                    </ul>\n                </div>\n                <div>\n                    <div class=\"font-black text-rose-600 dark:text-rose-400 mb-1\">⚠️ Khó khăn (2 ý):</div>\n                    <p class=\"pl-2\"><mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">Nhiều thiên tai</mark> và là nơi <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">cạnh tranh ảnh hưởng giữa các cường quốc thế giới</mark>, ảnh hưởng trực tiếp đến việc bảo vệ <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">chủ quyền và an ninh quốc gia</mark>.</p>\n                </div>\n            </div>",
+        "cloze_items": [
+          {
+            "id": "ck1_cl4_1",
+            "before": "Thuận lợi 1: Tạo sự đa dạng về ",
+            "blank": "địa hình, khí hậu, hệ động – thực vật, khoáng sản",
+            "after": ",…"
+          },
+          {
+            "id": "ck1_cl4_2",
+            "before": "Thuận lợi 2: Hầu hết các nước trong khu vực phát triển ngành ",
+            "blank": "kinh tế biển",
+            "after": "."
+          },
+          {
+            "id": "ck1_cl4_3",
+            "before": "Thuận lợi 3: Tạo sự ",
+            "blank": "năng động về kinh tế",
+            "after": ", sự ",
+            "blank2": "đa dạng về văn hoá, xã hội",
+            "after2": " của khu vực."
+          },
+          {
+            "id": "ck1_cl4_4",
+            "before": "Khó khăn: ",
+            "blank": "nhiều thiên tai",
+            "after": " và nơi ",
+            "blank2": "cạnh tranh ảnh hưởng giữa các cường quốc",
+            "after2": ", ảnh hưởng trực tiếp đến bảo vệ chủ quyền và an ninh quốc gia."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "type": "essay",
+        "category": "Dân Cư Đông Nam Á (Hiểu)",
+        "question": "Câu 5 (Hiểu): Trình bày tác động của đặc điểm dân cư đến sự phát triển kinh tế – xã hội của khu vực Đông Nam Á.",
+        "short_question": "Tác động của đặc điểm dân cư ĐNA",
+        "target_points": 5,
+        "mnemonic": "🧠 Mật mã: \"1 DẪN + 2 THUẬN + 4 KHÓ (ÉP – GIÀ – LỆCH – ĐÔ THỊ)\"\n• Câu dẫn: Đông – Trẻ – Mật độ cao – Phân bố không đều – Nhiều dân tộc – Đô thị hoá nhanh.\n• Thuận lợi: Lao động dồi dào + thị trường rộng lớn + đa dạng dân tộc → văn hoá phong phú, phát triển du lịch & kinh tế.\n• 4 Khó khăn:\n  1. ÉP: sức ép việc làm, giáo dục, y tế, an sinh xã hội.\n  2. GIÀ: xu hướng già hoá dân số tạo áp lực tương lai.\n  3. LỆCH: phân bố chưa hợp lí → hạn chế dùng lao động & khai thác tài nguyên.\n  4. ĐÔ THỊ: đô thị hoá nhanh → vấn đề giao thông, nhà ở, môi trường.",
+        "keywords": [
+          "dân số đông",
+          "cơ cấu dân số trẻ",
+          "mật độ dân số cao",
+          "phân bố không đều",
+          "nhiều dân tộc",
+          "đô thị hoá nhanh",
+          "lao động dồi dào",
+          "thị trường tiêu thụ rộng lớn",
+          "văn hoá phong phú",
+          "du lịch",
+          "sức ép về việc làm",
+          "giáo dục, y tế và an sinh xã hội",
+          "già hoá dân số",
+          "phân bố dân cư chưa hợp lí",
+          "khai thác tài nguyên",
+          "giao thông, nhà ở và môi trường"
+        ],
+        "criteria": [
+          {
+            "id": "ck1_c5_0",
+            "text": "Khái quát đặc điểm: Đông Nam Á có dân số đông, cơ cấu dân số trẻ, mật độ dân số cao, phân bố không đều, nhiều dân tộc và đô thị hoá nhanh.",
+            "keywords": [
+              "dân số đông",
+              "trẻ",
+              "mật độ",
+              "phân bố không đều",
+              "nhiều dân tộc",
+              "đô thị hóa nhanh"
+            ],
+            "points": 1.5
+          },
+          {
+            "id": "ck1_c5_1",
+            "text": "Thuận lợi: Nguồn lao động dồi dào, thị trường tiêu thụ rộng lớn; sự đa dạng dân tộc tạo nên nền văn hoá phong phú, thuận lợi phát triển du lịch và các hoạt động kinh tế.",
+            "keywords": [
+              "lao động dồi dào",
+              "thị trường tiêu thụ rộng lớn",
+              "văn hóa phong phú",
+              "du lịch"
+            ],
+            "points": 2.5
+          },
+          {
+            "id": "ck1_c5_2",
+            "text": "Khó khăn 1 & 2: Gây sức ép về việc làm, giáo dục, y tế và an sinh xã hội; xu hướng già hoá dân số tạo thêm áp lực trong tương lai.",
+            "keywords": [
+              "sức ép",
+              "việc làm",
+              "giáo dục",
+              "y tế",
+              "an sinh xã hội",
+              "già hóa dân số"
+            ],
+            "points": 3
+          },
+          {
+            "id": "ck1_c5_3",
+            "text": "Khó khăn 3 & 4: Phân bố dân cư chưa hợp lí làm hạn chế việc sử dụng lao động và khai thác tài nguyên; đô thị hoá nhanh gây nhiều vấn đề về giao thông, nhà ở và môi trường.",
+            "keywords": [
+              "phân bố",
+              "chưa hợp lí",
+              "khai thác tài nguyên",
+              "đô thị hóa nhanh",
+              "giao thông",
+              "nhà ở",
+              "môi trường"
+            ],
+            "points": 3
+          }
+        ],
+        "full_answer": "Đông Nam Á có dân số đông, cơ cấu dân số trẻ, mật độ dân số cao, phân bố không đều, nhiều dân tộc và đô thị hoá nhanh.\n- Thuận lợi: Nguồn lao động dồi dào, thị trường tiêu thụ rộng lớn; sự đa dạng dân tộc tạo nên nền văn hoá phong phú, thuận lợi phát triển du lịch và các hoạt động kinh tế.\n- Khó khăn:\n  + Gây sức ép về việc làm, giáo dục, y tế và an sinh xã hội;\n  + Xu hướng già hoá dân số cũng tạo thêm áp lực trong tương lai.\n  + Phân bố dân cư chưa hợp lí làm hạn chế việc sử dụng lao động và khai thác tài nguyên;\n  + Đô thị hoá nhanh gây ra nhiều vấn đề về giao thông, nhà ở và môi trường.",
+        "full_answer_html": "<div class=\"space-y-2.5 text-sm\">\n                <div class=\"p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs\">\n                    <strong>Khái quát:</strong> Đông Nam Á có <mark class=\"px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold border border-sky-500/40\">dân số đông, cơ cấu trẻ, mật độ cao, phân bố không đều, nhiều dân tộc và đô thị hoá nhanh</mark>.\n                </div>\n                <div>\n                    <strong class=\"text-emerald-600 dark:text-emerald-400\">✅ Thuận lợi:</strong> <mark class=\"px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/40\">Nguồn lao động dồi dào, thị trường tiêu thụ rộng lớn</mark>; sự đa dạng dân tộc tạo nên nền <mark class=\"px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold border border-purple-500/40\">văn hoá phong phú</mark>, thuận lợi phát triển <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">du lịch và các hoạt động kinh tế</mark>.\n                </div>\n                <div>\n                    <div class=\"font-black text-rose-600 dark:text-rose-400 mb-1\">⚠️ Khó khăn (4 ý):</div>\n                    <ul class=\"space-y-1.5 pl-2\">\n                        <li>+ Gây sức ép về <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">việc làm, giáo dục, y tế và an sinh xã hội</mark>;</li>\n                        <li>+ Xu hướng <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">già hoá dân số</mark> cũng tạo thêm áp lực trong tương lai.</li>\n                        <li>+ <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">Phân bố dân cư chưa hợp lí</mark> làm hạn chế việc sử dụng lao động và khai thác tài nguyên;</li>\n                        <li>+ <mark class=\"px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-300 font-bold border border-rose-500/40\">Đô thị hoá nhanh</mark> gây ra nhiều vấn đề về <mark class=\"px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-800 dark:text-amber-300 font-bold border border-amber-400/40\">giao thông, nhà ở và môi trường</mark>.</li>\n                    </ul>\n                </div>\n            </div>",
+        "cloze_items": [
+          {
+            "id": "ck1_cl5_1",
+            "before": "Thuận lợi: ",
+            "blank": "Nguồn lao động dồi dào, thị trường tiêu thụ rộng lớn",
+            "after": "; đa dạng dân tộc tạo văn hoá phong phú, phát triển ",
+            "blank2": "du lịch và các hoạt động kinh tế",
+            "after2": "."
+          },
+          {
+            "id": "ck1_cl5_2",
+            "before": "Khó khăn 1: Gây sức ép về ",
+            "blank": "việc làm, giáo dục, y tế và an sinh xã hội",
+            "after": "; xu hướng ",
+            "blank2": "già hoá dân số",
+            "after2": " tạo áp lực tương lai."
+          },
+          {
+            "id": "ck1_cl5_3",
+            "before": "Khó khăn 3: ",
+            "blank": "Phân bố dân cư chưa hợp lí",
+            "after": " làm hạn chế sử dụng lao động và ",
+            "blank2": "khai thác tài nguyên",
+            "after2": "."
+          },
+          {
+            "id": "ck1_cl5_4",
+            "before": "Khó khăn 4: ",
+            "blank": "Đô thị hoá nhanh",
+            "after": " gây nhiều vấn đề về ",
+            "blank2": "giao thông, nhà ở và môi trường",
+            "after2": "."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "dia-11-ck1-full",
     "title": "Địa Lí 11 — TRỌN BỘ ĐỀ CƯƠNG ÔN THI CUỐI KÌ I (52 Câu TN + 2 Câu Đúng/Sai)",
     "subject": "Địa Lí",
