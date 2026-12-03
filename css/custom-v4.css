@@ -3846,7 +3846,9 @@ html:not(.dark) #examView .exam-clean-card .text-white {
   color: #0f172a !important;
 }
 html:not(.dark) #examView .exam-clean-card .bg-emerald-500,
+html:not(.dark) #examView .exam-clean-card .bg-emerald-600,
 html:not(.dark) #examView .exam-clean-card .bg-rose-500,
+html:not(.dark) #examView .exam-clean-card .bg-rose-600,
 html:not(.dark) #examView .exam-clean-card .bg-sky-500,
 html:not(.dark) #examView .exam-clean-card .bg-sky-600,
 html:not(.dark) #examView .exam-clean-card .bg-blue-600,

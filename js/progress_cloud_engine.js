@@ -11,19 +11,116 @@
     const GIST_API_URL = "https://api.github.com/gists/589a26500953aa5bbd464b463c1cfd65";
     const GIST_FILE_NAME = "aseta_progress_v1.json";
     const LOCAL_CACHE_KEY = "aseta_progress_cloud_cache_v1";
+    const DIRTY_STORAGE_KEY = "aseta_progress_dirty_v1";
     const DEDUPE_STORAGE_KEY = "aseta_exp_dedupe_v1";
-    const LIVE_POLL_INTERVAL_MS = 5000;
+    const LIVE_POLL_INTERVAL_MS = 10000;
     const OFFICIAL_ACCOUNT_IDS = ["acc_ngocbinh", "acc_minhtri", "acc_tuanminh", "acc_thanhtruc", "acc_minhtrieu", "acc_vanthua"];
 
     let memoryState = null; // { version: 1, updatedAt: string, accounts: { [accId]: AccountProgress } }
     let dirtyAccounts = new Set();
     let isSyncing = false;
     let pendingPush = false;
+    let retryTimer = null;
+    let retryAttempt = 0;
+    let nextPushAllowedAt = 0;
     let lastKnownEtag = null;
     let lastKnownSignature = null;
     let livePollTimer = null;
-    let cloudStatus = "idle"; // 'idle' | 'syncing' | 'synced' | 'offline' | 'error'
+    let cloudStatus = "idle"; // 'idle' | 'syncing' | 'synced' | 'queued' | 'offline' | 'error'
     let hasSyncedOnce = false;
+
+    function loadDirtyFromStorage() {
+        try {
+            const raw = localStorage.getItem(DIRTY_STORAGE_KEY);
+            if (raw) {
+                const arr = JSON.parse(raw);
+                if (Array.isArray(arr)) {
+                    arr.forEach(id => {
+                        if (OFFICIAL_ACCOUNT_IDS.includes(id)) dirtyAccounts.add(id);
+                    });
+                }
+            }
+        } catch (_) {}
+    }
+
+    function persistDirtyToStorage() {
+        try {
+            localStorage.setItem(DIRTY_STORAGE_KEY, JSON.stringify(Array.from(dirtyAccounts)));
+        } catch (_) {}
+    }
+
+    function markAccountDirty(accId) {
+        if (!OFFICIAL_ACCOUNT_IDS.includes(accId)) return;
+        dirtyAccounts.add(accId);
+        persistDirtyToStorage();
+    }
+
+    function clearDirtyAccounts(ids) {
+        if (Array.isArray(ids)) {
+            ids.forEach(id => dirtyAccounts.delete(id));
+        } else {
+            dirtyAccounts.clear();
+        }
+        persistDirtyToStorage();
+    }
+
+    // Monotonic per-account merge: NEVER let a stale/older cloud record wipe out newer local exam progress!
+    function mergeAccountProgress(cloudRaw, localRaw) {
+        const c = normalizeAccountProgress(cloudRaw);
+        const l = normalizeAccountProgress(localRaw);
+
+        // Pick richer base record between cloud & local (higher doneCount or higher exp wins)
+        const localIsRicher = (l.doneCount > c.doneCount)
+            || (l.doneCount === c.doneCount && l.exp > c.exp);
+        const primary = localIsRicher ? l : c;
+        const secondary = localIsRicher ? c : l;
+
+        const mergedStreakDates = [...new Set([...(c.streakDates || []), ...(l.streakDates || [])])].sort().slice(-90);
+        const mergedBestStreak = Math.max(c.bestStreak || 0, l.bestStreak || 0, computeLongestRun(mergedStreakDates));
+
+        // Deduplicate recentExams by id (or examTitle + date)
+        const examMap = new Map();
+        [...(primary.recentExams || []), ...(secondary.recentExams || [])].forEach(ex => {
+            if (!ex) return;
+            const k = ex.id || `${ex.examTitle || ""}_${ex.date || ""}`;
+            if (!examMap.has(k)) examMap.set(k, ex);
+        });
+        const mergedRecentExams = Array.from(examMap.values())
+            .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+            .slice(0, 25);
+
+        const actMap = new Map();
+        [...(primary.recentActivities || []), ...(secondary.recentActivities || [])].forEach(act => {
+            if (!act) return;
+            const k = `${act.type || ""}_${act.at || ""}_${act.label || ""}`;
+            if (!actMap.has(k)) actMap.set(k, act);
+        });
+        const mergedActivities = Array.from(actMap.values())
+            .sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")))
+            .slice(0, 15);
+
+        const mergedExamExp = Math.max(c.examExp || 0, l.examExp || 0);
+        const mergedActivityExp = Math.max(c.activityExp || 0, l.activityExp || 0);
+        const mergedStreakBonus = Math.max(c.streakBonusExp || 0, l.streakBonusExp || 0);
+        const mergedExp = Math.max(c.exp || 0, l.exp || 0, mergedExamExp + mergedActivityExp + mergedStreakBonus);
+
+        const latestUpdatedAt = [c.updatedAt, l.updatedAt].filter(Boolean).sort().pop() || null;
+        const latestActiveAt = [c.lastActiveAt, l.lastActiveAt].filter(Boolean).sort().pop() || null;
+
+        return normalizeAccountProgress({
+            ...primary,
+            exp: mergedExp,
+            examExp: mergedExamExp,
+            activityExp: mergedActivityExp,
+            streakBonusExp: mergedStreakBonus,
+            streakDates: mergedStreakDates,
+            bestStreak: mergedBestStreak,
+            recentExams: mergedRecentExams,
+            recentActivities: mergedActivities,
+            lastActiveAt: latestActiveAt,
+            updatedAt: latestUpdatedAt
+        });
+    }
 
     function getSyncToken() {
         try {
@@ -306,8 +403,11 @@
                 el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span><span>Đang đồng bộ...</span>`;
                 el.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500 dark:text-amber-300 border border-amber-500/25";
             } else if (status === "synced") {
-                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>Cloud Live</span>`;
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Cloud Live</span>`;
                 el.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25";
+            } else if (status === "queued") {
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Chờ đẩy Cloud...</span>`;
+                el.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30";
             } else if (status === "offline" || status === "error") {
                 el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>Ngoại tuyến</span>`;
                 el.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-200/80 dark:bg-white/10 text-slate-500 dark:text-slate-400 border border-slate-300/60 dark:border-white/10";
@@ -360,18 +460,38 @@
         return { notModified: false, state: normalizeCloudState(parsed) };
     }
 
-    // Push ONLY dirty accounts merged on top of freshest cloud state
-    async function pushDirtyAccountsToCloud() {
+    function scheduleRetryPush(customDelayMs) {
+        if (retryTimer) clearTimeout(retryTimer);
+        const backoffSteps = [20000, 45000, 90000, 120000];
+        const delay = Math.max(
+            customDelayMs || backoffSteps[Math.min(retryAttempt, backoffSteps.length - 1)],
+            Math.max(0, nextPushAllowedAt - Date.now())
+        );
+        retryAttempt = Math.min(retryAttempt + 1, backoffSteps.length - 1);
+        retryTimer = setTimeout(() => {
+            retryTimer = null;
+            if (dirtyAccounts.size > 0 && !isSyncing) {
+                pushDirtyAccountsToCloud();
+            }
+        }, delay);
+    }
+
+    // Push ONLY dirty accounts merged monotonically on top of freshest cloud state
+    async function pushDirtyAccountsToCloud(forceIgnoreCooldown = false) {
         if (isSyncing) {
             pendingPush = true;
             return true;
         }
         if (dirtyAccounts.size === 0) return true;
+        if (!forceIgnoreCooldown && Date.now() < nextPushAllowedAt) {
+            updateSyncBadgeUI("queued");
+            scheduleRetryPush();
+            return false;
+        }
 
         isSyncing = true;
         updateSyncBadgeUI("syncing");
         const accountsToPush = Array.from(dirtyAccounts);
-        dirtyAccounts.clear();
 
         let ok = false;
         try {
@@ -389,10 +509,10 @@
                 baseCloud = normalizeCloudState(localSnapshot);
             }
 
-            // Overwrite ONLY the dirty account(s) we mutated locally
+            // Monotonically merge ONLY the dirty account(s) we mutated locally
             accountsToPush.forEach(accId => {
                 if (OFFICIAL_ACCOUNT_IDS.includes(accId) && localSnapshot.accounts[accId]) {
-                    baseCloud.accounts[accId] = normalizeAccountProgress(localSnapshot.accounts[accId]);
+                    baseCloud.accounts[accId] = mergeAccountProgress(baseCloud.accounts[accId], localSnapshot.accounts[accId]);
                 }
             });
             baseCloud.updatedAt = new Date().toISOString();
@@ -418,31 +538,138 @@
 
             if (res.ok) {
                 ok = true;
+                retryAttempt = 0;
+                nextPushAllowedAt = 0;
+                clearDirtyAccounts(accountsToPush);
                 lastKnownEtag = null;
                 lastKnownSignature = computeStateSignature(baseCloud);
                 saveLocalCache(baseCloud);
                 hasSyncedOnce = true;
                 updateSyncBadgeUI("synced");
             } else {
-                // Re-queue dirty accounts on failure
-                accountsToPush.forEach(id => dirtyAccounts.add(id));
-                updateSyncBadgeUI("error");
-                console.error("[AsetaProgressCloud] PATCH failed:", res.status);
+                // Keep dirty accounts persisted and schedule automatic retry!
+                accountsToPush.forEach(id => markAccountDirty(id));
+                const retryAfterSec = Number(res.headers.get("retry-after") || 0);
+                const cooldownMs = (res.status === 403 || res.status === 429)
+                    ? Math.max(60000, retryAfterSec * 1000)
+                    : 20000;
+                nextPushAllowedAt = Date.now() + cooldownMs;
+                updateSyncBadgeUI("queued");
+                console.warn("[AsetaProgressCloud] PATCH deferred (" + res.status + "), auto-retrying in " + Math.round(cooldownMs / 1000) + "s");
+                scheduleRetryPush(cooldownMs);
             }
         } catch (err) {
-            accountsToPush.forEach(id => dirtyAccounts.add(id));
+            accountsToPush.forEach(id => markAccountDirty(id));
             updateSyncBadgeUI("offline");
-            console.warn("[AsetaProgressCloud] Network error pushing progress:", err);
+            console.warn("[AsetaProgressCloud] Network error pushing progress, queued for retry:", err);
+            scheduleRetryPush(25000);
         } finally {
             isSyncing = false;
-            if (pendingPush || dirtyAccounts.size > 0) {
+            if (ok && (pendingPush || dirtyAccounts.size > 0)) {
                 pendingPush = false;
-                if (ok) {
-                    pushDirtyAccountsToCloud();
-                }
+                pushDirtyAccountsToCloud();
+            } else {
+                pendingPush = false;
             }
         }
         return ok;
+    }
+
+    // Self-healing reconciler: if this device has completed exams in localStorage['azota_exam_history']
+    // for the current user that never reached Cloud (e.g. during temporary rate limit), recover & push them!
+    function reconcileLocalExamHistoryForCurrentUser() {
+        const accId = getCurrentAccountIdSafe();
+        if (!accId) return false;
+        try {
+            const rawHist = localStorage.getItem("azota_exam_history");
+            if (!rawHist) return false;
+            const hist = JSON.parse(rawHist);
+            if (!Array.isArray(hist) || hist.length === 0) return false;
+
+            const currAcc = (window.AccountManager && window.AccountManager.getCurrentAccount)
+                ? window.AccountManager.getCurrentAccount()
+                : null;
+            const nickLower = (currAcc && currAcc.nickname) ? currAcc.nickname.toLowerCase() : "";
+
+            // Filter valid completed exams belonging strictly to this logged-in account
+            const myExams = hist.filter(h => {
+                if (!h) return false;
+                const answered = (Number(h.correctCount) || 0) + (Number(h.incorrectCount) || 0);
+                if (answered <= 0) return false;
+                if (h.accountId && h.accountId === accId) return true;
+                if (!h.accountId && nickLower && h.nickname && String(h.nickname).toLowerCase() === nickLower) return true;
+                return false;
+            });
+
+            if (myExams.length === 0) return false;
+
+            const state = loadLocalCache();
+            const acc = normalizeAccountProgress(state.accounts[accId]);
+
+            // Only recover when local device clearly has MORE completed exams than cloud record
+            if (myExams.length <= acc.doneCount) return false;
+
+            const missingCount = myExams.length - acc.doneCount;
+            // Take the newest `missingCount` exams not yet recorded in acc.recentExams
+            const existingDates = new Set((acc.recentExams || []).map(r => r && r.date).filter(Boolean));
+            const toRecover = myExams.filter(ex => !ex.date || !existingDates.has(ex.date)).slice(0, missingCount);
+            if (toRecover.length === 0) return false;
+
+            toRecover.forEach(ex => {
+                const score = Math.max(0, Math.min(10, Number(ex.score) || 0));
+                const totalQ = Number(ex.totalQuestions) || 0;
+                const accuracy = totalQ > 0
+                    ? Math.round(((Number(ex.correctCount) || 0) / totalQ) * 100)
+                    : Math.round(score * 10);
+                const baseExamExp = 20 + Math.round(score * 20);
+                const dayKey = getVietnamDateKey(ex.date ? new Date(ex.date) : new Date());
+
+                if (!acc.streakDates.includes(dayKey)) {
+                    acc.streakDates = [...acc.streakDates, dayKey].sort().slice(-90);
+                    acc.streakBonusExp += 25;
+                }
+                acc.examExp += baseExamExp;
+                acc.exp = acc.examExp + acc.activityExp + acc.streakBonusExp;
+                acc.doneCount += 1;
+                acc.totalScoreSum = Number((acc.totalScoreSum + score).toFixed(2));
+                acc.totalAccuracySum = Math.round(acc.totalAccuracySum + accuracy);
+                acc.gpa = Number((acc.totalScoreSum / acc.doneCount).toFixed(2));
+                acc.accuracy = Math.min(100, Math.max(0, Math.round(acc.totalAccuracySum / acc.doneCount)));
+
+                const subKey = detectSubjectBucket(ex.examTitle, ex.subject);
+                const prevSub = acc.subjectStats[subKey] || { doneCount: 0, totalScoreSum: 0, totalAccuracySum: 0, exp: 0 };
+                acc.subjectStats[subKey] = {
+                    doneCount: (prevSub.doneCount || 0) + 1,
+                    totalScoreSum: Number(((prevSub.totalScoreSum || 0) + score).toFixed(2)),
+                    totalAccuracySum: Math.round((prevSub.totalAccuracySum || 0) + accuracy),
+                    exp: (prevSub.exp || 0) + baseExamExp
+                };
+
+                acc.recentExams.unshift({
+                    id: ex.id || ("rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+                    examTitle: (ex.examTitle || "Bài thi trắc nghiệm").slice(0, 60),
+                    subject: ex.subject || subKey,
+                    score,
+                    accuracy,
+                    expEarned: baseExamExp,
+                    date: ex.date || new Date().toISOString()
+                });
+            });
+
+            acc.recentExams = acc.recentExams.slice(0, 25);
+            const streakInfo = computeStreakInfo(acc);
+            acc.bestStreak = Math.max(acc.bestStreak || 0, streakInfo.best);
+            acc.lastActiveAt = new Date().toISOString();
+            acc.updatedAt = acc.lastActiveAt;
+
+            state.accounts[accId] = acc;
+            state.updatedAt = acc.updatedAt;
+            saveLocalCache(state);
+            markAccountDirty(accId);
+            return true;
+        } catch (_) {
+            return false;
+        }
     }
 
     const AsetaProgressCloud = {
@@ -451,6 +678,7 @@
 
         init: function () {
             loadLocalCache();
+            loadDirtyFromStorage();
             // Clear legacy fake auto-streak localStorage keys so fake streaks never confuse UI
             try {
                 OFFICIAL_ACCOUNT_IDS.forEach(id => {
@@ -459,14 +687,24 @@
             } catch (_) {}
 
             this.startLiveSync();
-            this.syncFromCloud(false);
+            this.syncFromCloud(false).then(() => {
+                if (reconcileLocalExamHistoryForCurrentUser()) {
+                    notifyUiUpdated();
+                    pushDirtyAccountsToCloud();
+                } else if (dirtyAccounts.size > 0) {
+                    pushDirtyAccountsToCloud();
+                }
+            });
         },
 
         startLiveSync: function () {
             if (livePollTimer) return;
             livePollTimer = setInterval(() => {
-                if (document.hidden) return;
-                if (isSyncing || pendingPush || dirtyAccounts.size > 0) return;
+                if (document.hidden || isSyncing) return;
+                if (dirtyAccounts.size > 0 && Date.now() >= nextPushAllowedAt) {
+                    pushDirtyAccountsToCloud();
+                    return;
+                }
                 const dash = document.getElementById("dashboardView");
                 const lb = document.getElementById("explorerLiveLeaderboardRoot");
                 const dashOpen = dash && !dash.classList.contains("hidden");
@@ -478,41 +716,70 @@
             if (!window._asetaProgressVisBound) {
                 window._asetaProgressVisBound = true;
                 const onResume = () => {
-                    if (document.hidden || isSyncing || dirtyAccounts.size > 0) return;
+                    if (document.hidden || isSyncing) return;
+                    if (dirtyAccounts.size > 0 && Date.now() >= nextPushAllowedAt) {
+                        pushDirtyAccountsToCloud();
+                        return;
+                    }
                     const dash = document.getElementById("dashboardView");
-                    if (dash && !dash.classList.contains("hidden")) {
+                    const lb = document.getElementById("explorerLiveLeaderboardRoot");
+                    if ((dash && !dash.classList.contains("hidden")) || lb) {
                         this.syncFromCloud(true);
                     }
                 };
                 document.addEventListener("visibilitychange", onResume);
                 window.addEventListener("focus", onResume);
+                window.addEventListener("online", () => {
+                    if (dirtyAccounts.size > 0) pushDirtyAccountsToCloud(true);
+                    else this.syncFromCloud(false);
+                });
             }
         },
 
         syncFromCloud: async function (isBackgroundPoll = false) {
-            if (isSyncing || dirtyAccounts.size > 0) return false;
+            if (isSyncing) return false;
+            // If local edits are waiting to be pushed and cooldown passed, flush them (which also pulls freshest cloud!)
+            if (dirtyAccounts.size > 0 && Date.now() >= nextPushAllowedAt) {
+                return await pushDirtyAccountsToCloud();
+            }
             if (!isBackgroundPoll) updateSyncBadgeUI("syncing");
 
             try {
                 const res = await fetchCloudState(isBackgroundPoll);
-                if (dirtyAccounts.size > 0) return false; // Local write happened while awaiting
 
                 if (res.notModified) {
                     hasSyncedOnce = true;
-                    updateSyncBadgeUI("synced");
+                    updateSyncBadgeUI(dirtyAccounts.size > 0 ? "queued" : "synced");
                     return true;
                 }
 
-                const nextSig = computeStateSignature(res.state);
+                // Merge cloud state monotonically so local un-pushed exams are NEVER wiped back to 0!
+                const localSnap = loadLocalCache();
+                const mergedState = normalizeCloudState(res.state);
+                const curId = getCurrentAccountIdSafe();
+                if (curId && localSnap.accounts && localSnap.accounts[curId]) {
+                    const localAcc = normalizeAccountProgress(localSnap.accounts[curId]);
+                    const cloudAcc = normalizeAccountProgress(mergedState.accounts[curId]);
+                    if (localAcc.doneCount > cloudAcc.doneCount || localAcc.exp > cloudAcc.exp) {
+                        mergedState.accounts[curId] = mergeAccountProgress(cloudAcc, localAcc);
+                        markAccountDirty(curId);
+                    }
+                }
+
+                const nextSig = computeStateSignature(mergedState);
                 const changed = nextSig !== lastKnownSignature;
                 lastKnownSignature = nextSig;
-                saveLocalCache(res.state);
+                saveLocalCache(mergedState);
+                if (!isBackgroundPoll) {
+                    reconcileLocalExamHistoryForCurrentUser();
+                }
                 hasSyncedOnce = true;
-                updateSyncBadgeUI("synced");
+                updateSyncBadgeUI(dirtyAccounts.size > 0 ? "queued" : "synced");
 
-                // If the file did not exist yet on Gist, initialize it silently once so all clients share it
                 if (res.missingOnCloud) {
-                    OFFICIAL_ACCOUNT_IDS.forEach(id => dirtyAccounts.add(id));
+                    OFFICIAL_ACCOUNT_IDS.forEach(id => markAccountDirty(id));
+                    pushDirtyAccountsToCloud();
+                } else if (dirtyAccounts.size > 0 && Date.now() >= nextPushAllowedAt) {
                     pushDirtyAccountsToCloud();
                 }
 
@@ -530,12 +797,21 @@
         manualSync: async function () {
             if (window.AudioHelper && window.AudioHelper.playClick) window.AudioHelper.playClick();
             lastKnownEtag = null;
-            const ok = await this.syncFromCloud(false);
+            reconcileLocalExamHistoryForCurrentUser();
+            let ok = false;
+            if (dirtyAccounts.size > 0) {
+                ok = await pushDirtyAccountsToCloud(true);
+                if (ok) await this.syncFromCloud(false);
+            } else {
+                ok = await this.syncFromCloud(false);
+            }
             if (window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
                 window.SecurityGuard.showSecurityToast(
                     ok
                         ? "✅ Đã đồng bộ EXP, Day Streak & BXH thời gian thực!"
-                        : "⚠️ Không thể kết nối đám mây, đang dùng dữ liệu tạm."
+                        : (dirtyAccounts.size > 0
+                            ? "⏳ Đã lưu điểm trên máy — hệ thống đang tự đẩy lên Cloud ngay khi GitHub mở giới hạn."
+                            : "⚠️ Không thể kết nối đám mây, đang dùng dữ liệu tạm.")
                 );
             }
             return ok;
@@ -646,13 +922,13 @@
             state.accounts[accId] = acc;
             state.updatedAt = acc.updatedAt;
             saveLocalCache(state);
-            dirtyAccounts.add(accId);
+            markAccountDirty(accId);
 
             const totalGain = baseExamExp + streakBonus;
             showExpToast(totalGain, streakAdded, streakInfo.count, "Hoàn thành đề thi");
             notifyUiUpdated();
 
-            const synced = await pushDirtyAccountsToCloud();
+            const synced = await pushDirtyAccountsToCloud(true);
             notifyUiUpdated();
             return {
                 expEarned: totalGain,
@@ -712,7 +988,7 @@
             state.accounts[accId] = acc;
             state.updatedAt = acc.updatedAt;
             saveLocalCache(state);
-            dirtyAccounts.add(accId);
+            markAccountDirty(accId);
 
             const totalGain = rawExp + streakBonus;
             if (!opts.silent) {

@@ -169,7 +169,22 @@ window.ExamEngine = (function() {
             state.userAnswers[qId] = {};
         }
         state.userAnswers[qId][subLetter] = answerVal;
-        window.AudioHelper.playClick();
+
+        const q = state.questions.find(item => String(item.id) === String(qId));
+        if (state.mode === "practice" && q && Array.isArray(q.items)) {
+            const subItem = q.items.find(it => it.sub === subLetter);
+            if (subItem && subItem.ans) {
+                if (subItem.ans === answerVal) {
+                    if (window.AudioHelper && window.AudioHelper.playCorrect) window.AudioHelper.playCorrect();
+                } else {
+                    if (window.AudioHelper && window.AudioHelper.playIncorrect) window.AudioHelper.playIncorrect();
+                }
+            } else if (window.AudioHelper && window.AudioHelper.playClick) {
+                window.AudioHelper.playClick();
+            }
+        } else if (window.AudioHelper && window.AudioHelper.playClick) {
+            window.AudioHelper.playClick();
+        }
 
         updateTFCardUI(qId);
 
@@ -250,22 +265,18 @@ window.ExamEngine = (function() {
                     flagBtn.className = "card-flag-btn text-xs font-bold px-3 py-1.5 rounded-xl transition-all bg-white/5 hover:bg-white/10 text-slate-400 border border-white/10";
                 }
             }
+        } else if (q.type === "true_false") {
+            updateTFCardUI(qId);
         }
     }
 
     function updateTFCardUI(qId) {
         const card = document.getElementById(`q-card-${qId}`);
         if (!card) return;
-        const userTF = state.userAnswers[qId] || {};
-        card.querySelectorAll("[data-sub-letter]").forEach(btn => {
-            const sub = btn.getAttribute("data-sub-letter");
-            const val = btn.getAttribute("data-tf-val");
-            if (userTF[sub] === val) {
-                btn.classList.add("ring-2", val === "Đ" ? "bg-sky-600" : "bg-rose-600", "text-white");
-            } else {
-                btn.classList.remove("ring-2", "bg-sky-600", "bg-rose-600", "text-white");
-            }
-        });
+        const qIndex = state.questions.findIndex(item => String(item.id) === String(qId));
+        if (qIndex < 0) return;
+        const q = state.questions[qIndex];
+        card.innerHTML = buildSingleTFHTML(q, qIndex + 1, state.questions.length);
     }
 
     function nextQuestion() {
@@ -801,24 +812,63 @@ window.ExamEngine = (function() {
     function buildSingleTFHTML(q, qNum, total) {
         const items = q.items || [];
         const userTF = state.userAnswers[q.id] || {};
-        const isFlagged = state.flags[q.id];
+        const isFlagged = !!state.flags[q.id];
+        const isPractice = (state.mode === "practice");
 
         let subHTML = "";
         items.forEach(sub => {
             const userChoice = userTF[sub.sub];
+            const hasAnswered = !!userChoice;
+            const isCorrect = hasAnswered && sub.ans && (userChoice === sub.ans);
+
+            const getBtnClass = (val) => {
+                const isSelected = (userChoice === val);
+                const isRightVal = (sub.ans === val);
+                if (isPractice && hasAnswered) {
+                    if (isSelected && isRightVal) {
+                        return "bg-emerald-600 text-white border-emerald-500 shadow-md ring-2 ring-emerald-400";
+                    }
+                    if (isSelected && !isRightVal) {
+                        return "bg-rose-600 text-white border-rose-500 shadow-md ring-2 ring-rose-400";
+                    }
+                    if (!isSelected && isRightVal) {
+                        return "bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/60";
+                    }
+                    return "bg-slate-100/70 dark:bg-slate-800/60 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700";
+                }
+                if (isSelected) {
+                    return val === "Đ"
+                        ? "bg-sky-600 text-white border-sky-500 shadow-md ring-2 ring-sky-400"
+                        : "bg-rose-600 text-white border-rose-500 shadow-md ring-2 ring-rose-400";
+                }
+                return "bg-slate-100 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-600";
+            };
+
+            const rowBorder = (isPractice && hasAnswered)
+                ? (isCorrect ? "border-emerald-500/45 bg-emerald-500/[0.06]" : "border-rose-500/45 bg-rose-500/[0.06]")
+                : "border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/70";
+
             subHTML += `
-                <div class="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-                    <div class="text-sm sm:text-base lg:text-[17px] font-semibold text-slate-800 dark:text-slate-100 leading-relaxed flex-1">
-                        <strong class="text-sky-500 font-black mr-2">${sub.sub})</strong> ${sub.text}
+                <div class="p-4 sm:p-5 rounded-2xl border transition-all space-y-2.5 ${rowBorder}">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                        <div class="text-sm sm:text-base lg:text-[17px] font-semibold text-slate-800 dark:text-slate-100 leading-relaxed flex-1">
+                            <strong class="text-sky-500 font-black mr-2">${sub.sub})</strong> ${sub.text}
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0 self-end sm:self-center">
+                            <button type="button" data-sub-letter="${sub.sub}" data-tf-val="Đ" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'Đ')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all cursor-pointer ${getBtnClass('Đ')}">
+                                ĐÚNG
+                            </button>
+                            <button type="button" data-sub-letter="${sub.sub}" data-tf-val="S" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'S')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all cursor-pointer ${getBtnClass('S')}">
+                                SAI
+                            </button>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5 shrink-0 self-end sm:self-center">
-                        <button type="button" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'Đ')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all cursor-pointer ${userChoice === 'Đ' ? 'bg-sky-600 text-white border-sky-600 shadow-md ring-2 ring-sky-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200'}">
-                            ĐÚNG
-                        </button>
-                        <button type="button" onclick="ExamEngine.selectTFAnswer(${q.id}, '${sub.sub}', 'S')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all cursor-pointer ${userChoice === 'S' ? 'bg-rose-600 text-white border-rose-600 shadow-md ring-2 ring-rose-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200'}">
-                            SAI
-                        </button>
-                    </div>
+                    ${(isPractice && hasAnswered && sub.explain) ? `
+                        <div class="pt-2 border-t border-slate-200/70 dark:border-white/10 text-xs sm:text-sm font-medium leading-relaxed ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                            <span class="font-black mr-1">${isCorrect ? '✓ Chính xác!' : ('✕ Chưa đúng (Đáp án: ' + (sub.ans === 'Đ' ? 'ĐÚNG' : 'SAI') + ') —')}</span>
+                            <span class="text-slate-700 dark:text-slate-200">${sub.explain}</span>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         });
@@ -826,14 +876,14 @@ window.ExamEngine = (function() {
         return `
             <div class="flex-1 flex flex-col">
                 <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-700/60">
-                    <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-500 border border-amber-500/30">
+                    <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                         CÂU ${qNum} / ${total} (Đúng / Sai 4 ý)
                     </span>
                     <button type="button" onclick="ExamEngine.toggleFlag(${q.id})" class="aseta-tap-btn text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer ${isFlagged ? 'bg-amber-500/20 text-amber-500 border border-amber-500/40' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}">
                         🚩 ${isFlagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
                     </button>
                 </div>
-                <div class="text-lg sm:text-xl lg:text-[22px] text-slate-900 dark:text-white font-extrabold leading-relaxed mb-6">${q.question}</div>
+                <div class="text-lg sm:text-xl lg:text-[22px] text-slate-900 dark:text-white font-extrabold leading-relaxed mb-6 whitespace-pre-line">${q.question}</div>
                 <div class="space-y-3.5 mb-6">${subHTML}</div>
             </div>
             <div class="flex items-center justify-between gap-3 pt-6 mt-auto border-t border-slate-200/60 dark:border-slate-700/60">

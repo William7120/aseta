@@ -12,9 +12,10 @@ window.AsetaOnlinePresence = (function () {
     const CACHE_KEY = "aseta_presence_cache_v1";
     const COLLAPSE_KEY = "aseta_online_rail_collapsed_v1";
 
-    const ONLINE_TTL_MS = 120000;
-    const HEARTBEAT_MS = 45000;
-    const POLL_MS = 12000;
+    const ONLINE_TTL_MS = 360000;      // 6 minutes window (covers 3.5m heartbeat + jitter)
+    const HEARTBEAT_MS = 210000;       // Send live heartbeat every 3.5m (protects GitHub PATCH quota for BXH!)
+    const POLL_MS = 25000;             // Poll ETag every 25s (304 costs 0 rate limit)
+    const ACTIVITY_DEBOUNCE_MS = 15000; // Wait 15s before PATCHing view change so menu clicks never spam API
 
     const OFFICIAL_DIRECTORY = [
         { id: "acc_vanthua", name: "Văn Thừa (Admin)", shortName: "Văn Thừa", nickname: "VanThua", avatar: "👑", isAdmin: true, grad: "from-amber-400 to-orange-500" },
@@ -31,6 +32,8 @@ window.AsetaOnlinePresence = (function () {
     let lastEtag = null;
     let lastRemoteFetchAt = 0;
     let lastSyncOkAt = 0;
+    let lastPushAt = 0;
+    let patchCooldownUntil = 0;
     let syncError = false;
     let isSyncing = false;
     let isPushing = false;
@@ -256,9 +259,20 @@ window.AsetaOnlinePresence = (function () {
         if (!me || !OFFICIAL_IDS.has(me.id)) return false;
         if (isPushing && !options.keepalive && !options.force) return false;
 
+        // Respect GitHub secondary rate-limit cooldown so BXH/EXP writes ALWAYS get priority
+        if (!options.keepalive && Date.now() < patchCooldownUntil) {
+            render();
+            return false;
+        }
+        // Throttle rapid duplicate heartbeats unless forced or logging out
+        if (!options.force && !options.keepalive && status === "online" && (Date.now() - lastPushAt < 12000)) {
+            render();
+            return false;
+        }
+
         isPushing = true;
         try {
-            if (!options.keepalive && (Date.now() - lastRemoteFetchAt > 15000)) {
+            if (!options.keepalive && (Date.now() - lastRemoteFetchAt > 25000)) {
                 await fetchRemote(true);
             }
 
@@ -309,9 +323,15 @@ window.AsetaOnlinePresence = (function () {
                 if (newEtag) lastEtag = newEtag;
                 lastSyncOkAt = Date.now();
                 lastRemoteFetchAt = Date.now();
+                lastPushAt = Date.now();
                 syncError = false;
                 render();
                 return true;
+            }
+            if (res.status === 403 || res.status === 429) {
+                // Back off presence PATCHes for 4 minutes so BXH exam sync has full quota headroom
+                const retryAfter = Number(res.headers.get("retry-after") || 0);
+                patchCooldownUntil = Date.now() + Math.max(240000, retryAfter * 1000);
             }
             return false;
         } catch (e) {
@@ -335,7 +355,7 @@ window.AsetaOnlinePresence = (function () {
         clearTimeout(activityDebounceTimer);
         activityDebounceTimer = setTimeout(() => {
             pushStatus("online");
-        }, 2000);
+        }, ACTIVITY_DEBOUNCE_MS);
     }
 
     function onLogin() {
@@ -611,7 +631,9 @@ window.AsetaOnlinePresence = (function () {
         document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "visible" && isUserAuthenticated()) {
                 fetchRemote(false);
-                pushStatus("online");
+                if (Date.now() - lastPushAt > 90000) {
+                    pushStatus("online");
+                }
             }
         });
 
