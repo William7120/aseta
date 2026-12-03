@@ -21,7 +21,11 @@ window.EssayEngine = (function () {
         showWriteHint: false,
         writeWarning: "",
         mastery: {}, // { [qId]: 'mastered' | 'review' }
+        clozeMode: "type", // 'type' (Điền & Chấm điểm) | 'tap' (Bấm mở nhanh)
         clozeRevealed: {}, // { [qId]: { [blankKey]: true/false } }
+        clozeInputs: {}, // { [qId]: { [blankKey]: string } }
+        clozeResults: {}, // { [qId]: { score, correctCount, totalCount, details } }
+        clozeShowHints: false,
         lastRevealedKey: null,
         userDrafts: {}, // { [qId]: text }
         gradingResults: {}, // { [qId]: resultObject }
@@ -51,7 +55,11 @@ window.EssayEngine = (function () {
         state.showWriteHint = false;
         state.writeWarning = "";
         state.lastRevealedKey = null;
+        state.clozeMode = "type";
         state.clozeRevealed = {};
+        state.clozeInputs = {};
+        state.clozeResults = {};
+        state.clozeShowHints = false;
         state.gradingResults = {};
 
         loadMastery();
@@ -371,25 +379,210 @@ window.EssayEngine = (function () {
     }
 
     // ==========================================
-    // CLOZE ACTIVE RECALL ENGINE
+    // CLOZE ACTIVE RECALL & FILL-IN-THE-BLANK GRADING ENGINE
     // ==========================================
-    function countClozeBlanks(q) {
-        const revealed = state.clozeRevealed[q.id] || {};
-        let total = 0;
-        let open = 0;
+    function getClozeBlanksList(q) {
+        const list = [];
         (q.cloze_items || []).forEach((item, idx) => {
-            total++;
-            if (revealed[`b_${idx}_1`]) open++;
-            if (item.blank2) {
-                total++;
-                if (revealed[`b_${idx}_2`]) open++;
-            }
-            if (item.blank3) {
-                total++;
-                if (revealed[`b_${idx}_3`]) open++;
-            }
+            list.push({ key: `b_${idx}_1`, expected: String(item.blank || "") });
+            if (item.blank2) list.push({ key: `b_${idx}_2`, expected: String(item.blank2) });
+            if (item.blank3) list.push({ key: `b_${idx}_3`, expected: String(item.blank3) });
         });
+        return list;
+    }
+
+    function countClozeBlanks(q) {
+        const list = getClozeBlanksList(q);
+        const total = list.length;
+        if (state.clozeMode === "type") {
+            const inputs = state.clozeInputs[q.id] || {};
+            const filled = list.filter(b => (inputs[b.key] || "").trim().length > 0).length;
+            return { total, open: filled };
+        }
+        const revealed = state.clozeRevealed[q.id] || {};
+        const open = list.filter(b => !!revealed[b.key]).length;
         return { total, open };
+    }
+
+    function setClozeMode(mode) {
+        if (mode !== "type" && mode !== "tap") return;
+        state.clozeMode = mode;
+        if (window.AudioHelper) window.AudioHelper.playClick();
+        renderSubModeContent();
+    }
+
+    function toggleClozeHints() {
+        state.clozeShowHints = !state.clozeShowHints;
+        if (window.AudioHelper) window.AudioHelper.playClick();
+        renderSubModeContent();
+    }
+
+    function syncClozeInput(qId, blankKey, value) {
+        if (!state.clozeInputs[qId]) state.clozeInputs[qId] = {};
+        state.clozeInputs[qId][blankKey] = value;
+
+        // Clear stale grade badge on live edit so user can re-grade cleanly
+        const q = state.questions.find(item => item.id === qId) || state.questions[state.currentIndex];
+        if (q) {
+            const stats = countClozeBlanks(q);
+            const pct = stats.total > 0 ? Math.round((stats.open / stats.total) * 100) : 0;
+            const countEl = document.getElementById("clozeProgressText");
+            const barEl = document.getElementById("clozeProgressBar");
+            if (countEl) countEl.innerHTML = `Đã điền <strong class="text-emerald-600 dark:text-emerald-400">${stats.open}/${stats.total}</strong> ô (${pct}%)`;
+            if (barEl) barEl.style.width = `${pct}%`;
+        }
+    }
+
+    function handleClozeKeydown(e, qId, blankKey) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        const inputs = Array.from(document.querySelectorAll(`#essaySubModeArea input[data-cloze-qid="${qId}"]`));
+        const curIdx = inputs.findIndex(el => el.getAttribute("data-cloze-key") === blankKey);
+        if (curIdx >= 0 && curIdx < inputs.length - 1) {
+            inputs[curIdx + 1].focus();
+            inputs[curIdx + 1].select();
+        } else {
+            gradeClozeAnswers(qId);
+        }
+    }
+
+    function stripAccentsForCloze(str) {
+        return String(str || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase()
+            .replace(/(\d),(\d)/g, "$1.$2")
+            .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'–—]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function matchClozeBlank(userText, expectedText) {
+        const uNorm = stripAccentsForCloze(userText);
+        const eNorm = stripAccentsForCloze(expectedText);
+        if (!uNorm) return false;
+        if (uNorm === eNorm) return true;
+
+        // Numbers & key symbols (e.g. 17.8, 2021, 31, 7) MUST match if expected has them
+        const expectedNums = eNorm.match(/\d+(?:\.\d+)?/g) || [];
+        for (const num of expectedNums) {
+            if (!uNorm.includes(num)) return false;
+        }
+
+        const stopWords = new Set(["va", "cua", "cac", "nhung", "mot", "so", "ve", "la", "co", "duoc", "trong", "nhieu", "nam", "tai", "voi"]);
+        const eTokens = eNorm.split(" ").filter(t => t.length > 0);
+        const uTokensSet = new Set(uNorm.split(" ").filter(t => t.length > 0));
+
+        const keyTokens = eTokens.filter(t => !stopWords.has(t));
+        const targetTokens = keyTokens.length > 0 ? keyTokens : eTokens;
+        if (!targetTokens.length) return false;
+
+        let matched = 0;
+        for (const tk of targetTokens) {
+            if (uTokensSet.has(tk) || uNorm.includes(tk)) {
+                matched++;
+            }
+        }
+        const ratio = matched / targetTokens.length;
+        return ratio >= 0.72;
+    }
+
+    function buildClozeHintPlaceholder(expected) {
+        const words = String(expected || "").trim().split(/\s+/);
+        if (!words.length) return "Điền từ khóa...";
+        if (words.length === 1) {
+            const w = words[0];
+            return w.length <= 2 ? `${w[0]}...` : `${w.slice(0, 2)}...`;
+        }
+        return `${words[0]} ${words[1][0]}... (${words.length} từ)`;
+    }
+
+    function gradeClozeAnswers(qId) {
+        const q = state.questions.find(item => item.id === qId) || state.questions[state.currentIndex];
+        if (!q) return;
+
+        // Read live DOM input values first in case of autofill/IME commit
+        if (!state.clozeInputs[q.id]) state.clozeInputs[q.id] = {};
+        document.querySelectorAll(`#essaySubModeArea input[data-cloze-qid="${q.id}"]`).forEach(el => {
+            const k = el.getAttribute("data-cloze-key");
+            if (k) state.clozeInputs[q.id][k] = el.value;
+        });
+
+        const blanks = getClozeBlanksList(q);
+        const inputs = state.clozeInputs[q.id] || {};
+        const details = {};
+        let correctCount = 0;
+
+        blanks.forEach(b => {
+            const userVal = (inputs[b.key] || "").trim();
+            const ok = matchClozeBlank(userVal, b.expected);
+            if (ok) correctCount++;
+            details[b.key] = { ok, user: userVal, expected: b.expected };
+        });
+
+        const totalCount = blanks.length || 1;
+        const score = Math.round((correctCount / totalCount) * 100) / 10;
+
+        state.clozeResults[q.id] = {
+            score,
+            correctCount,
+            totalCount,
+            details,
+            gradedAt: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+        };
+
+        if (score >= 9.0) {
+            if (window.AudioHelper && window.AudioHelper.playSuccessFanfare) window.AudioHelper.playSuccessFanfare();
+            else if (window.AudioHelper) window.AudioHelper.playCorrect();
+            if (window.confetti && (!window.AsetaPerfEngine || window.AsetaPerfEngine.isEnabled("confetti"))) {
+                window.confetti({ particleCount: 55, spread: 62, origin: { y: 0.68 } });
+            }
+        } else if (score >= 6.0) {
+            if (window.AudioHelper) window.AudioHelper.playCorrect();
+        } else {
+            if (window.AudioHelper) window.AudioHelper.playIncorrect();
+        }
+
+        if (score >= 5.0 && window.AsetaProgressCloud && typeof window.AsetaProgressCloud.recordActivity === "function") {
+            const clozeExp = Math.max(10, Math.round(score * 3));
+            window.AsetaProgressCloud.recordActivity({
+                type: "essay",
+                label: `Điền khuyết Địa (${score}đ)`,
+                exp: clozeExp,
+                dedupeKey: `essay_cloze_${q.id}`,
+                cooldownMs: 300000
+            });
+        }
+
+        renderSubModeContent();
+    }
+
+    function fillAllClozeAnswers(qId) {
+        const q = state.questions.find(item => item.id === qId) || state.questions[state.currentIndex];
+        if (!q) return;
+        const blanks = getClozeBlanksList(q);
+        if (!state.clozeInputs[q.id]) state.clozeInputs[q.id] = {};
+        blanks.forEach(b => {
+            state.clozeInputs[q.id][b.key] = b.expected;
+        });
+        state.clozeResults[q.id] = null;
+        if (window.AudioHelper) window.AudioHelper.playClick();
+        renderSubModeContent();
+    }
+
+    function resetClozeTyping(qId) {
+        const q = state.questions.find(item => item.id === qId) || state.questions[state.currentIndex];
+        if (!q) return;
+        state.clozeInputs[q.id] = {};
+        state.clozeResults[q.id] = null;
+        if (window.AudioHelper) window.AudioHelper.playClick();
+        renderSubModeContent();
+        setTimeout(() => {
+            const first = document.querySelector(`#essaySubModeArea input[data-cloze-qid="${q.id}"]`);
+            if (first) first.focus();
+        }, 40);
     }
 
     function toggleClozeBlank(qId, blankKey) {
@@ -789,15 +982,18 @@ window.EssayEngine = (function () {
     }
 
     // ==========================================
-    // 2. INTERACTIVE CLOZE ACTIVE RECALL (CLEAN, ZERO BLINK)
+    // 2. INTERACTIVE CLOZE (FILL-IN-THE-BLANK + GRADING + QUICK REVEAL)
     // ==========================================
     function buildClozeHTML(q) {
+        const isTypeMode = state.clozeMode === "type";
         const revealed = state.clozeRevealed[q.id] || {};
+        const inputs = state.clozeInputs[q.id] || {};
+        const gradeRes = state.clozeResults[q.id] || null;
         const items = q.cloze_items || [];
         const stats = countClozeBlanks(q);
         const pct = stats.total > 0 ? Math.round((stats.open / stats.total) * 100) : 0;
 
-        const renderBlank = (key, text) => {
+        const renderTapBlank = (key, text) => {
             const isOpen = !!revealed[key];
             const popCls = (state.lastRevealedKey === key) ? "aseta-answer-pop" : "";
             if (isOpen) {
@@ -806,48 +1002,162 @@ window.EssayEngine = (function () {
             return `<button type="button" onclick="EssayEngine.toggleClozeBlank(${q.id}, '${key}')" class="aseta-tap-btn inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-indigo-500/15 dark:bg-purple-500/20 text-indigo-700 dark:text-purple-200 hover:bg-indigo-600 hover:text-white border border-dashed border-indigo-400/60 dark:border-purple-400/50 text-xs font-extrabold mx-0.5 cursor-pointer"><span>🔓</span><span>Mở từ khóa</span></button>`;
         };
 
+        const renderTypeBlank = (key, expectedText) => {
+            const val = inputs[key] || "";
+            const detail = gradeRes && gradeRes.details ? gradeRes.details[key] : null;
+            const charLen = Math.max(8, Math.min(34, String(expectedText || "").length + 3));
+            const placeholder = state.clozeShowHints ? buildClozeHintPlaceholder(expectedText) : "Điền từ khóa...";
+
+            let stateCls = "aseta-cloze-input";
+            let badgeHTML = "";
+            if (detail) {
+                if (detail.ok) {
+                    stateCls += " is-correct";
+                    badgeHTML = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] font-black ml-1 align-middle shrink-0" title="Chính xác!">✓</span>`;
+                } else {
+                    stateCls += " is-wrong";
+                    badgeHTML = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 text-xs font-extrabold ml-1.5 align-middle"><span>→</span><span>${escapeHTML(expectedText)}</span></span>`;
+                }
+            }
+
+            return `<span class="inline-flex items-center flex-wrap align-baseline mx-1 my-0.5"><input type="text" data-cloze-qid="${q.id}" data-cloze-key="${key}" value="${escapeHTML(val)}" placeholder="${escapeHTML(placeholder)}" style="width: ${charLen}ch; max-width: 100%;" oninput="EssayEngine.syncClozeInput(${q.id}, '${key}', this.value)" onkeydown="EssayEngine.handleClozeKeydown(event, ${q.id}, '${key}')" autocomplete="off" spellcheck="false" class="${stateCls}">${badgeHTML}</span>`;
+        };
+
+        const renderBlank = (key, text) => isTypeMode ? renderTypeBlank(key, text) : renderTapBlank(key, text);
+
         return `
             <div class="space-y-4 aseta-panel-enter">
                 <div class="aseta-essay-surface rounded-3xl p-5 sm:p-7 space-y-5">
-                    <!-- Header -->
-                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/10">
-                        <div class="space-y-1.5">
+                    <!-- Header + Sub-mode toggle -->
+                    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3.5 pb-4 border-b border-slate-200/80 dark:border-white/10">
+                        <div class="space-y-1.5 min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30">
                                     🧩 Điền Khuyết Từ Khóa
                                 </span>
-                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
-                                    Đã mở <strong class="text-emerald-600 dark:text-emerald-400">${stats.open}/${stats.total}</strong> ô (${pct}%)
+                                <span id="clozeProgressText" class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                                    ${isTypeMode ? "Đã điền" : "Đã mở"} <strong class="text-emerald-600 dark:text-emerald-400">${stats.open}/${stats.total}</strong> ô (${pct}%)
                                 </span>
                             </div>
                             <h3 class="text-base sm:text-xl font-black text-slate-900 dark:text-white leading-snug">
                                 ${escapeHTML(q.question)}
                             </h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400">
-                                Tự nhẩm từ khóa trong đầu rồi bấm vào từng ô để kiểm tra trí nhớ.
+                                ${isTypeMode
+                                    ? "Gõ từ khóa vào từng chỗ trống (không bắt buộc gõ dấu) • Nhấn <strong>Enter</strong> để nhảy ô tiếp theo và chấm điểm."
+                                    : "Tự nhẩm từ khóa trong đầu rồi bấm vào từng ô để lật mở kiểm tra nhanh."}
                             </p>
                         </div>
 
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="EssayEngine.revealAllCloze(${q.id})" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 cursor-pointer">
-                                🔓 Mở hết
+                        <!-- Mode Switcher (Tự Gõ & Chấm vs Bấm Mở Nhanh) -->
+                        <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10 shrink-0 self-start">
+                            <button type="button" onclick="EssayEngine.setClozeMode('type')" class="aseta-tap-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-all ${
+                                isTypeMode
+                                    ? "bg-purple-600 text-white shadow-sm"
+                                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                            }">
+                                ⌨️ Tự Gõ &amp; Chấm
                             </button>
-                            <button type="button" onclick="EssayEngine.hideAllCloze(${q.id})" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 cursor-pointer">
-                                🔒 Che hết
+                            <button type="button" onclick="EssayEngine.setClozeMode('tap')" class="aseta-tap-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-all ${
+                                !isTypeMode
+                                    ? "bg-purple-600 text-white shadow-sm"
+                                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                            }">
+                                👆 Bấm Mở Nhanh
                             </button>
                         </div>
                     </div>
 
-                    <!-- Progress Bar -->
-                    <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
-                        <div class="aseta-progress-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-emerald-500" style="width: ${pct}%"></div>
+                    <!-- Action Bar + Progress -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            ${isTypeMode ? `
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <button type="button" onclick="EssayEngine.toggleClozeHints()" class="aseta-tap-btn px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
+                                        state.clozeShowHints
+                                            ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35"
+                                            : "bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10"
+                                    }">
+                                        💡 ${state.clozeShowHints ? "Đang bật gợi ý" : "Gợi ý chữ đầu"}
+                                    </button>
+                                    <button type="button" onclick="EssayEngine.fillAllClozeAnswers(${q.id})" class="aseta-tap-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 cursor-pointer">
+                                        👁️ Hiện đáp án
+                                    </button>
+                                    <button type="button" onclick="EssayEngine.resetClozeTyping(${q.id})" class="aseta-tap-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] hover:bg-rose-500/15 text-slate-600 dark:text-slate-300 hover:text-rose-500 border border-slate-200 dark:border-white/10 cursor-pointer">
+                                        🔄 Làm lại
+                                    </button>
+                                </div>
+                                <button type="button" onclick="EssayEngine.gradeClozeAnswers(${q.id})" class="aseta-tap-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-md shadow-purple-500/25 cursor-pointer flex items-center gap-1.5">
+                                    <span>🎯</span> <span>Chấm Điểm Ngay</span>
+                                </button>
+                            ` : `
+                                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Chế độ lật thẻ nhanh từng từ khóa</div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="EssayEngine.revealAllCloze(${q.id})" class="aseta-tap-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 cursor-pointer">
+                                        🔓 Mở hết
+                                    </button>
+                                    <button type="button" onclick="EssayEngine.hideAllCloze(${q.id})" class="aseta-tap-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 cursor-pointer">
+                                        🔒 Che hết
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+
+                        <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
+                            <div id="clozeProgressBar" class="aseta-progress-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-emerald-500" style="width: ${pct}%"></div>
+                        </div>
                     </div>
+
+                    <!-- Grade Result Banner (When graded in Type Mode) -->
+                    ${isTypeMode && gradeRes ? `
+                        <div class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 aseta-panel-enter ${
+                            gradeRes.score >= 8.0
+                                ? "bg-emerald-500/10 border-emerald-500/35"
+                                : (gradeRes.score >= 5.0
+                                    ? "bg-amber-500/10 border-amber-500/35"
+                                    : "bg-rose-500/10 border-rose-500/35")
+                        }">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-13 h-13 rounded-2xl flex flex-col items-center justify-center font-black shrink-0 border ${
+                                    gradeRes.score >= 8.0
+                                        ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/40"
+                                        : (gradeRes.score >= 5.0
+                                            ? "bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/40"
+                                            : "bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/40")
+                                }">
+                                    <span class="text-lg leading-none">${gradeRes.score.toFixed(1)}</span>
+                                    <span class="text-[9px] opacity-75">/10</span>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-black text-slate-900 dark:text-white">
+                                        ${gradeRes.score === 10
+                                            ? "🏆 Tuyệt đối 10/10! Thuộc làu từng từ khóa!"
+                                            : (gradeRes.score >= 8.0
+                                                ? "🎉 Rất đỉnh! Đúng " + gradeRes.correctCount + "/" + gradeRes.totalCount + " ô từ khóa."
+                                                : "📌 Đúng " + gradeRes.correctCount + "/" + gradeRes.totalCount + " ô — xem đáp án xanh bên cạnh ô đỏ rồi làm lại nhé!")}
+                                    </div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        Chấm lúc ${gradeRes.gradedAt} • Các ô sai đã hiện sẵn đáp án chuẩn ngay bên cạnh
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                <button type="button" onclick="EssayEngine.resetClozeTyping(${q.id})" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 dark:bg-white/10 text-slate-700 dark:text-white border border-slate-200 dark:border-white/15 cursor-pointer">
+                                    🔄 Điền Lại
+                                </button>
+                                <button type="button" onclick="EssayEngine.nextQuestion()" class="aseta-tap-btn px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer">
+                                    Câu Tiếp →
+                                </button>
+                            </div>
+                        </div>
+                    ` : ""}
 
                     <!-- Cloze Rows -->
                     <div class="space-y-3">
                         ${items.map((item, idx) => `
-                            <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] text-[15px] sm:text-base leading-[2.05] text-slate-800 dark:text-slate-100 flex items-start gap-3">
-                                <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-300 text-xs font-black flex items-center justify-center shrink-0 mt-1">${idx + 1}</span>
+                            <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] text-[15px] sm:text-base leading-[2.35] text-slate-800 dark:text-slate-100 flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-300 text-xs font-black flex items-center justify-center shrink-0 mt-1.5">${idx + 1}</span>
                                 <div class="flex-1 min-w-0">
                                     <span>${escapeHTML(item.before || "")}</span>
                                     ${renderBlank(`b_${idx}_1`, item.blank)}
@@ -866,9 +1176,16 @@ window.EssayEngine = (function () {
                         <button type="button" onclick="EssayEngine.setSubMode('flashcard')" class="aseta-tap-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 cursor-pointer">
                             ← Về Flashcard
                         </button>
-                        <button type="button" onclick="EssayEngine.setSubMode('write')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-md cursor-pointer">
-                            ✍️ Chuyển sang Tự Viết &amp; Chấm AI →
-                        </button>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            ${isTypeMode ? `
+                                <button type="button" onclick="EssayEngine.gradeClozeAnswers(${q.id})" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-md cursor-pointer">
+                                    🎯 Chấm Điểm
+                                </button>
+                            ` : ""}
+                            <button type="button" onclick="EssayEngine.setSubMode('write')" class="aseta-tap-btn px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-md cursor-pointer">
+                                ✍️ Sang Tự Viết &amp; Chấm AI →
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1125,6 +1442,13 @@ window.EssayEngine = (function () {
         toggleClozeBlank,
         revealAllCloze,
         hideAllCloze,
+        setClozeMode,
+        toggleClozeHints,
+        syncClozeInput,
+        handleClozeKeydown,
+        gradeClozeAnswers,
+        fillAllClozeAnswers,
+        resetClozeTyping,
         gradeUserEssay,
         speakText,
         speakCurrent,
