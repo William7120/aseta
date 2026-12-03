@@ -1401,13 +1401,13 @@ window.AzotaApp = (function() {
             badgeBg: "bg-cyan-500 text-slate-950",
             lineBg: "bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.7)]",
             progressTextColor: "text-cyan-400 font-bold",
-            defaultProgress: 0,
-            defaultFiles: 0,
-            defaultQuestions: 0,
+            defaultProgress: 100,
+            defaultFiles: 5,
+            defaultQuestions: 54,
             colorClass: "from-teal-500 via-cyan-600 to-blue-600",
             bgLight: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
-            description: "Địa lí kinh tế - xã hội thế giới & khu vực.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            description: "Đề cương ôn tập Cuối Kì I (2026–2027): EU & CHLB Đức, Đông Nam Á, ASEAN (52 câu TN + 2 câu Đúng/Sai).",
+            tags: ["🔥 Cuối Kì I", "EU • ĐNA • ASEAN", "52 TN + Đ/S"]
         },
         {
             id: "Tin Học",
@@ -2157,12 +2157,13 @@ window.AzotaApp = (function() {
             id: "dia-11",
             subjectName: "Địa Lí",
             title: "Địa Lí 11",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "🔥 Đề cương CK1 • 52 TN + 2 Đ/S",
             category: "tracnghiem",
             art: "aurora",
             sheets: [
-                { id: "dia-11-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "aurora", isEmpty: true },
-                { id: "dia-11-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "dia-11-ck1-full", name: "Trọn Bộ CK1 (52 TN + 2 Đ/S)", meta: "54 câu • 45p", art: "aurora" },
+                { id: "dia-11-ck1-dna", name: "Phần C: Khu Vực Đông Nam Á", meta: "26 câu • 25p", art: "glacier" },
+                { id: "dia-11-ck1-asean", name: "Phần D: ASEAN (Câu 36–52)", meta: "17 câu • 20p", art: "verdant" }
             ]
         },
         {
@@ -3212,21 +3213,37 @@ window.AzotaApp = (function() {
         }
 
         if (subjectName === "Địa Lí") {
-            const tip = document.createElement("div");
-            tip.className = "mb-4 p-4 rounded-2xl bg-teal-500/10 border border-teal-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
-            tip.innerHTML = `
-                <div class="flex items-center gap-3 text-xs text-teal-800 dark:text-teal-200">
-                    <span class="text-2xl">💡</span>
-                    <div>
-                        <div class="font-extrabold text-sm text-teal-900 dark:text-teal-100">Bạn muốn học 6 câu tự luận & nhận dạng biểu đồ?</div>
-                        <div class="text-slate-600 dark:text-slate-300 mt-0.5">Phần tự luận đã được tách thành thư mục riêng <strong>Học Tự Luận</strong> với Flashcard 3D & Chấm AI.</div>
+            const ck1Hero = document.createElement("div");
+            ck1Hero.setAttribute("data-light-hero", "true");
+            ck1Hero.className = "mb-5 p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-[#0f766e] via-[#0e7490] to-[#1d4ed8] text-white border border-cyan-400/35 shadow-lg space-y-3.5 aseta-panel-enter";
+            ck1Hero.innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950 uppercase tracking-wider">Mới Nhất • Cuối Kì I (2026–2027)</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-white/15 text-cyan-100 border border-white/20">Chuẩn 100% 6 Trang Đề Cương</span>
+                        </div>
+                        <h3 class="text-base sm:text-xl font-black tracking-tight text-white">
+                            🌍 Ôn Tập Trắc Nghiệm Cuối HKI Địa Lí 11 (52 Câu TN + 2 Câu Đúng/Sai)
+                        </h3>
+                        <p class="text-xs text-cyan-50/90 max-w-2xl leading-relaxed">
+                            Đầy đủ đáp án chuẩn đề cương và lời giải chi tiết: Phần B. EU &amp; CHLB Đức (9 câu), Phần C. Khu vực Đông Nam Á (26 câu), Phần D. ASEAN (17 câu) và Phần II. Trắc nghiệm Đúng/Sai (8 ý).
+                        </p>
                     </div>
+                    <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-full', 'practice')"
+                            class="aseta-tap-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-black bg-white text-teal-800 hover:bg-cyan-50 shadow-md cursor-pointer flex items-center justify-center gap-2 shrink-0">
+                        <span>🔥</span><span>Làm Full 54 Câu CK1</span>
+                    </button>
                 </div>
-                <button type="button" onclick="AzotaApp.openFileExplorer('Hoc_Tu_Luan')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white transition-all cursor-pointer flex items-center gap-1.5 shrink-0 shadow-md">
-                    <span>📝</span> Mở Thư Mục Học Tự Luận ➜
-                </button>
+                <div class="flex items-center gap-2 flex-wrap pt-2 border-t border-white/15">
+                    <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-eu', 'practice')" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer">🏛️ EU &amp; Đức (9 câu)</button>
+                    <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-dna', 'practice')" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer">🌏 Đông Nam Á (26 câu)</button>
+                    <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-asean', 'practice')" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer">🤝 ASEAN (17 câu)</button>
+                    <button type="button" onclick="AzotaApp.startExam('dia-11-ck1-tf', 'practice')" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400/95 hover:bg-amber-300 text-slate-950 cursor-pointer">✅ Đúng / Sai (8 ý)</button>
+                    <button type="button" onclick="AzotaApp.openFileExplorer('Hoc_Tu_Luan')" class="aseta-tap-btn ml-auto px-3 py-2 rounded-xl text-xs font-bold bg-slate-950/35 hover:bg-slate-950/50 text-cyan-100 border border-white/15 cursor-pointer">📝 Tự Luận &amp; Biểu Đồ ➔</button>
+                </div>
             `;
-            container.appendChild(tip);
+            container.appendChild(ck1Hero);
         }
 
         if (exams.length === 0) {
@@ -3266,30 +3283,42 @@ window.AzotaApp = (function() {
             ? "grid grid-cols-1 md:grid-cols-2 gap-4" 
             : "space-y-3";
 
-        // Sort so that Full 64 questions (Địa) and Chủ Đề 4 (Tin) are first
+        // Sort so that CK1 Geography (dia-11-ck1-*) and Chủ Đề 4 (Tin) appear first
+        const ck1Order = ["dia-11-ck1-full", "dia-11-ck1-eu", "dia-11-ck1-dna", "dia-11-ck1-asean", "dia-11-ck1-tf"];
         const sortedExams = [...exams].sort((a, b) => {
+            const ai = ck1Order.indexOf(a.id);
+            const bi = ck1Order.indexOf(b.id);
+            if (ai !== -1 || bi !== -1) {
+                if (ai === -1) return 1;
+                if (bi === -1) return -1;
+                return ai - bi;
+            }
             if (a.id === "dia-11-full-64" || a.id === "th-11-chude-4") return -1;
             if (b.id === "dia-11-full-64" || b.id === "th-11-chude-4") return 1;
             return 0;
         });
 
         sortedExams.forEach(exam => {
+            const isCk1Full = (exam.id === "dia-11-ck1-full");
+            const isCk1Part = exam.id && exam.id.startsWith("dia-11-ck1-") && !isCk1Full;
             const isChude4 = (exam.id === "th-11-chude-4");
             const isFull64 = (exam.id === "dia-11-full-64");
-            const isHighlight = isChude4 || isFull64;
+            const isHighlight = isCk1Full || isCk1Part || isChude4 || isFull64;
             const qCount = exam.questions ? exam.questions.length : 0;
             const card = document.createElement("div");
-            card.className = `exam-file-card cursor-pointer group ${isHighlight ? (isFull64 ? 'ring-1 ring-teal-500/40' : 'ring-1 ring-rose-500/40') : ''}`;
+            card.className = `exam-file-card aseta-spring-card cursor-pointer group ${isCk1Full ? 'ring-2 ring-teal-500/60' : (isHighlight ? (isCk1Part || isFull64 ? 'ring-1 ring-teal-500/35' : 'ring-1 ring-rose-500/40') : '')}`;
 
             card.innerHTML = `
                 <div class="flex items-start justify-between gap-3 min-w-0">
                     <div class="flex items-start gap-3 min-w-0 flex-1">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${isHighlight ? (isFull64 ? 'bg-gradient-to-tr from-teal-500 to-cyan-600 text-white shadow-md' : 'bg-gradient-to-tr from-rose-500 to-pink-600 text-white shadow-md') : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">
-                            ${isHighlight ? '🔥' : '📄'}
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${isCk1Full ? 'bg-gradient-to-tr from-teal-500 via-cyan-500 to-blue-600 text-white shadow-md' : (isHighlight ? (isCk1Part || isFull64 ? 'bg-gradient-to-tr from-teal-500 to-cyan-600 text-white shadow-md' : 'bg-gradient-to-tr from-rose-500 to-pink-600 text-white shadow-md') : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300')}">
+                            ${isCk1Full ? '🔥' : (isCk1Part ? '🌍' : (isHighlight ? '🔥' : '📄'))}
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                ${isFull64 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-600 text-white shrink-0">FULL 64 CÂU ĐỀ CƯƠNG</span>' : ''}
+                                ${isCk1Full ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-teal-600 to-blue-600 text-white shrink-0">🔥 TRỌN BỘ CUỐI KÌ I</span>' : ''}
+                                ${isCk1Part ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-teal-600 text-white shrink-0">CUỐI KÌ I (2026–2027)</span>' : ''}
+                                ${isFull64 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-600 text-white shrink-0">GIỮA KÌ I (64 CÂU)</span>' : ''}
                                 ${isChude4 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white shrink-0">CHỦ ĐỀ 4 (BÀI 12-13)</span>' : ''}
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30 shrink-0">${exam.grade ? 'Lớp ' + exam.grade : 'Khảo sát'}</span>
                                 <span class="text-xs text-slate-400 font-mono shrink-0">.azota</span>

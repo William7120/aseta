@@ -3756,3 +3756,23 @@ html[data-perf-no-anim="true"] .aseta-progress-fill::after {
 .aseta-chip-strip::-webkit-scrollbar {
   display: none;
 }
+
+/* Crisp Light Mode Exam Cards & True/False High Contrast */
+html:not(.dark) .exam-clean-card,
+html:not(.dark) #examView .exam-clean-card {
+  background: #ffffff !important;
+  border: 1px solid #dbe3ee !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+}
+html:not(.dark) #examView .exam-clean-card .text-slate-100,
+html:not(.dark) #examView .exam-clean-card .text-slate-200,
+html:not(.dark) #examView .exam-clean-card .text-white {
+  color: #0f172a !important;
+}
+html:not(.dark) #examView .exam-clean-card .bg-emerald-500,
+html:not(.dark) #examView .exam-clean-card .bg-rose-500,
+html:not(.dark) #examView .exam-clean-card .bg-sky-500,
+html:not(.dark) #examView .exam-clean-card .bg-blue-600 {
+  color: #ffffff !important;
+}

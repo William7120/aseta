@@ -1,5 +1,1748 @@
 window.INITIAL_EXAMS = [
   {
+    "id": "dia-11-ck1-full",
+    "title": "Địa Lí 11 — TRỌN BỘ ĐỀ CƯƠNG ÔN THI CUỐI KÌ I (52 Câu TN + 2 Câu Đúng/Sai)",
+    "subject": "Địa Lí",
+    "grade": "11",
+    "duration": 45,
+    "description": "Chuẩn 100% 6 trang đề cương ôn tập kiểm tra Cuối HKI Địa Lí 11 (2026–2027): Phần B. EU & CHLB Đức (9 câu), Phần C. Đông Nam Á (26 câu), Phần D. ASEAN (17 câu) và Phần II. Trắc nghiệm Đúng/Sai (2 câu chùm 8 ý). Đầy đủ đáp án & giải thích chi tiết!",
+    "author": "Tổ Địa Lí 11 — Đề Cương Cuối Kì I (2026–2027)",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Biểu hiện nào sau đây chứng tỏ EU là một trong những trung tâm thương mại hàng đầu thế giới?",
+        "options": [
+          "Có quy mô dân số lớn và nguồn lao động có trình độ cao.",
+          "Chiếm tỉ trọng lớn trong trị giá xuất nhập khẩu của thế giới.",
+          "Có nhiều tài nguyên khoáng sản và nguồn năng lượng dồi dào.",
+          "Có nhiều hải cảng lớn nằm trên các tuyến hàng hải quốc tế."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Vị thế trung tâm thương mại hàng đầu thế giới của EU thể hiện trực tiếp ở việc EU đứng đầu/chiếm tỉ trọng rất lớn trong tổng trị giá xuất nhập khẩu hàng hoá và dịch vụ toàn cầu."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Vị thế của EU trong hoạt động đầu tư quốc tế được thể hiện rõ nhất ở việc EU",
+        "options": [
+          "chủ yếu tiếp nhận nguồn vốn viện trợ từ các nước phát triển khác.",
+          "chỉ tập trung đầu tư vốn vào các nước thành viên trong nội bộ khối.",
+          "hạn chế thu hút vốn đầu tư trực tiếp từ các nước ngoài khu vực.",
+          "vừa đầu tư ra nước ngoài lớn, vừa thu hút nhiều vốn đầu tư nước ngoài."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "EU là trung tâm đầu tư quốc tế lớn: các tập đoàn EU đầu tư trực tiếp (FDI) rất lớn ra toàn cầu, đồng thời thị trường chung EU cũng thu hút lượng vốn đầu tư nước ngoài hàng đầu thế giới."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Nguyên nhân chủ yếu giúp EU trở thành một trung tâm kinh tế hàng đầu thế giới là",
+        "options": [
+          "sự liên kết chặt chẽ giữa các nước thành viên tạo thị trường chung rộng lớn.",
+          "nguồn tài nguyên thiên nhiên phong phú, đặc biệt là dầu mỏ và khí tự nhiên.",
+          "dân số đông, nguồn lao động dồi dào với giá nhân công rẻ hơn các khu vực khác.",
+          "lãnh thổ rộng lớn, khí hậu thuận lợi cho phát triển nền nông nghiệp nhiệt đới."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Liên kết kinh tế – chính trị chặt chẽ (thị trường chung, đồng tiền chung Euro, tự do lưu thông) tạo sức mạnh tổng hợp giúp EU trở thành trung tâm kinh tế hàng đầu thế giới."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Việc thực hiện tự do lưu thông hàng hoá, dịch vụ, tiền vốn và con người trong thị trường chung châu Âu có ý nghĩa chủ yếu nào sau đây?",
+        "options": [
+          "Làm cho trình độ kinh tế của tất cả các nước thành viên phát triển đồng đều.",
+          "Giúp các nước thành viên tránh được sự cạnh tranh từ các nền kinh tế bên ngoài.",
+          "Xoá bỏ trở ngại trong trao đổi, thúc đẩy kinh tế và tăng sức cạnh tranh của EU.",
+          "Thống nhất chính sách kinh tế, các nước thành viên không còn chủ quyền kinh tế."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Bốn tự do lưu thông (hàng hoá, dịch vụ, tiền vốn, con người) giúp xoá bỏ rào cản thương mại nội khối, tối ưu nguồn lực, thúc đẩy tăng trưởng và nâng cao sức cạnh tranh toàn cầu của EU."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Việc sử dụng đồng tiền chung ơ-rô (Euro) ở nhiều nước thành viên EU có tác dụng chủ yếu nào sau đây?",
+        "options": [
+          "Tăng chi phí chuyển đổi tiền tệ giữa các nước thành viên sử dụng đồng ơ-rô.",
+          "Giảm rủi ro khi chuyển đổi tiền tệ, thuận lợi cho chuyển giao vốn trong khu vực.",
+          "Giúp mỗi nước thành viên được tự do phát hành tiền theo nhu cầu của riêng mình.",
+          "Hạn chế hoạt động trao đổi hàng hoá giữa các nước thành viên với nhau trong EU."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đồng tiền chung Euro (EUR) giúp xoá bỏ rủi ro tỉ giá, giảm chi phí chuyển đổi ngoại tệ, tạo thuận lợi cho lưu chuyển vốn và thanh toán trong khu vực Eurozone."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Việc các nước EU tăng cường hợp tác chuyển đổi kĩ thuật số có ý nghĩa chủ yếu nào sau đây?",
+        "options": [
+          "Thu hẹp phạm vi trao đổi công nghệ giữa các quốc gia thành viên trong EU.",
+          "Thiết lập tiêu chuẩn công nghệ và tăng khả năng điều tiết thị trường toàn cầu.",
+          "Làm giảm khả năng cạnh tranh của các doanh nghiệp công nghệ trong khu vực.",
+          "Hạn chế sự tham gia của EU vào các chuỗi giá trị công nghệ toàn cầu."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Hợp tác chuyển đổi số giúp EU xây dựng chuẩn mực công nghệ chung (bảo mật dữ liệu, AI, hạ tầng số), qua đó nâng vị thế điều tiết thị trường công nghệ toàn cầu."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) — CHLB Đức (Vận dụng)",
+        "question": "Cộng hoà Liên bang Đức đẩy mạnh chiến lược Công nghiệp 4.0 nhằm mục đích chủ yếu nào sau đây?",
+        "options": [
+          "Chuyển dịch toàn bộ sản xuất công nghiệp sang các nước đang phát triển.",
+          "Tăng cường khai thác khoáng sản trong nước để giảm nhập khẩu nguyên liệu.",
+          "Nâng cao năng suất, chất lượng và sức cạnh tranh của sản phẩm công nghiệp.",
+          "Tạo thêm nhiều việc làm giản đơn cho lực lượng lao động phổ thông trong nước."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Chiến lược Công nghiệp 4.0 (tự động hoá, nhà máy thông minh, IoT) giúp CHLB Đức giữ vững vị thế cường quốc chế tạo bằng cách nâng cao năng suất, chất lượng và sức cạnh tranh sản phẩm."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) — CHLB Đức (Vận dụng)",
+        "question": "Ngành công nghiệp ô tô của Cộng hoà Liên bang Đức có sức cạnh tranh cao trên thị trường thế giới chủ yếu do",
+        "options": [
+          "trình độ khoa học – công nghệ cao, lao động lành nghề, thương hiệu uy tín.",
+          "nguồn nguyên liệu trong nước dồi dào, giá thành sản xuất thấp hơn các nước.",
+          "thị trường tiêu thụ trong nước rộng lớn, nhu cầu mua ô tô tăng rất nhanh.",
+          "nhà nước bao cấp toàn bộ vốn, doanh nghiệp không phải cạnh tranh quốc tế."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Công nghiệp ô tô Đức (Mercedes-Benz, BMW, Audi, Volkswagen, Porsche…) dẫn đầu thế giới nhờ trình độ KH–CN cao, đội ngũ kĩ sư & công nhân lành nghề và uy tín thương hiệu lâu đời."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) — CHLB Đức (Vận dụng)",
+        "question": "Cộng hoà Liên bang Đức đẩy mạnh phát triển năng lượng tái tạo (gió, mặt trời) phục vụ sản xuất công nghiệp chủ yếu nhằm",
+        "options": [
+          "tăng sản lượng than để đáp ứng toàn bộ nhu cầu năng lượng trong nước.",
+          "giảm phát thải khí nhà kính, giảm phụ thuộc vào nhiên liệu hoá thạch.",
+          "đóng cửa toàn bộ các ngành công nghiệp sử dụng nhiều năng lượng.",
+          "hạ giá điện xuống mức thấp nhất so với các nước trên thế giới."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Chính sách chuyển dịch năng lượng (Energiewende) của Đức tập trung vào điện gió, điện mặt trời nhằm cắt giảm khí thải nhà kính và giảm sự lệ thuộc vào dầu mỏ, khí đốt, than đá nhập khẩu."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Nguồn tài nguyên khoáng sản quan trọng ở vùng thềm lục địa nhiều nước Đông Nam Á là",
+        "options": [
+          "dầu khí.",
+          "bô-xít.",
+          "than đá.",
+          "quặng sắt."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Thềm lục địa Biển Đông và vùng biển Đông Nam Á tập trung nhiều mỏ dầu mỏ và khí tự nhiên có trữ lượng lớn."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Nền nông nghiệp Đông Nam Á có tính chất",
+        "options": [
+          "ôn đới.",
+          "cận nhiệt đới.",
+          "nhiệt đới.",
+          "cận xích đạo."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Do nằm hoàn toàn trong vùng nội chí tuyến với khí hậu nhiệt đới gió mùa và xích đạo, Đông Nam Á có nền nông nghiệp nhiệt đới điển hình."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Hoạt động khai thác dầu khí phát triển mạnh ở các nước Đông Nam Á là",
+        "options": [
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Ma-lai-xi-a.",
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Đông Ti-mo.",
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Cam-pu-chia.",
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Mi-an-ma."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "4 quốc gia khai thác dầu khí trọng điểm của Đông Nam Á là Bru-nây, In-đô-nê-xi-a, Việt Nam và Ma-lai-xi-a."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Cơ cấu kinh tế của hầu hết các quốc gia Đông Nam Á hiện nay đang có sự chuyển dịch rõ rệt theo hướng",
+        "options": [
+          "giảm tỉ trọng dịch vụ trong GDP.",
+          "công nghiệp hóa và hiện đại hóa.",
+          "tăng tỉ trọng ngành nông nghiệp.",
+          "sản xuất thuần nông tự cung tự cấp."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Các nước Đông Nam Á đang đẩy mạnh chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hoá, hiện đại hoá: giảm tỉ trọng nông nghiệp, tăng tỉ trọng công nghiệp và dịch vụ."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Cây lương thực truyền thống và quan trọng nhất của các nước ở khu vực Đông Nam Á là",
+        "options": [
+          "lúa mì.",
+          "ngô.",
+          "lúa gạo.",
+          "sắn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Lúa gạo là cây lương thực truyền thống và giữ vai trò quan trọng nhất nhờ khí hậu nhiệt đới ẩm gió mùa và các đồng bằng châu thổ màu mỡ."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Ngành công nghiệp đang trở thành ngành mũi nhọn của nhiều nước Đông Nam Á và tham gia sâu vào chuỗi giá trị toàn cầu là",
+        "options": [
+          "khai thác kim loại màu thô.",
+          "sản xuất điện tử, tin học.",
+          "dệt may gia công thủ công.",
+          "thủ công mỹ nghệ truyền thống."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Công nghiệp điện tử – tin học đang phát triển rất nhanh tại Xin-ga-po, Ma-lai-xi-a, Việt Nam, Thái Lan, Phi-líp-pin… và tham gia sâu vào chuỗi cung ứng công nghệ toàn cầu."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Vật nuôi được nuôi phổ biến ở hầu hết các quốc gia trong khu vực Đông Nam Á là",
+        "options": [
+          "trâu.",
+          "gia cầm.",
+          "lợn.",
+          "dê."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Gia cầm (gà, vịt…) được nuôi phổ biến ở hầu khắp các nước Đông Nam Á, không bị hạn chế bởi yếu tố tôn giáo như lợn (ở các nước Hồi giáo như In-đô-nê-xi-a, Ma-lai-xi-a, Bru-nây)."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Để bảo vệ môi trường và phát triển bền vững, ngành lâm nghiệp của các nước Đông Nam Á hiện nay đang hướng tới",
+        "options": [
+          "giảm khai thác gỗ rừng tự nhiên và tăng diện tích rừng trồng.",
+          "tăng sản lượng khai thác gỗ tự nhiên để đáp ứng cho xuất khẩu.",
+          "chuyển đổi một phần rừng phòng hộ sang trồng cây lâu năm.",
+          "duy trì quy mô khai thác hiện tại và phát triển chế biến gỗ."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Hướng phát triển bền vững của lâm nghiệp Đông Nam Á là hạn chế/giảm khai thác gỗ rừng tự nhiên, tăng cường bảo vệ rừng và mở rộng diện tích rừng trồng."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các quốc gia có ngành du lịch phát triển mạnh và thu hút lượng khách du lịch quốc tế lớn hàng đầu ở Đông Nam Á là",
+        "options": [
+          "Thái Lan, Việt Nam, Xin-ga-po.",
+          "Đông Ti-mo, Bru-nây, Mi-an-ma.",
+          "Lào, Cam-pu-chia, Đông Ti-mo.",
+          "Bru-nây, Xin-ga-po, In-đô-nê-xi-a."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Thái Lan, Xin-ga-po, Ma-lai-xi-a, Việt Nam, In-đô-nê-xi-a là những điểm đến du lịch quốc tế hàng đầu khu vực Đông Nam Á."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Ngành chiếm tỉ trọng lớn về giá trị sản xuất trong cơ cấu nông nghiệp ở nhiều nước Đông Nam Á là",
+        "options": [
+          "trồng trọt.",
+          "chăn nuôi.",
+          "dịch vụ nông nghiệp.",
+          "thủy sản."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Trồng trọt (lúa gạo, cây công nghiệp nhiệt đới, cây ăn quả) vẫn là ngành chiếm tỉ trọng lớn nhất trong cơ cấu giá trị sản xuất nông nghiệp ở nhiều nước Đông Nam Á."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các nước ở Đông Nam Á xuất khẩu gạo nhiều nhất là",
+        "options": [
+          "Việt Nam, In-đô-nê-xi-a.",
+          "In-đô-nê-xi-a, Thái Lan.",
+          "Thái Lan, Việt Nam.",
+          "Việt Nam, Cam-pu-chia."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Thái Lan và Việt Nam là hai quốc gia xuất khẩu gạo lớn nhất khu vực Đông Nam Á và thuộc nhóm hàng đầu thế giới."
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các sản phẩm thủy sản xuất khẩu chủ lực của các quốc gia trong khu vực Đông Nam Á hiện nay là",
+        "options": [
+          "cá chẽm, bào ngư, tôm hùm.",
+          "tôm, cá ngừ đại dương, cá da trơn.",
+          "cá rô phi, nghêu, rong biển.",
+          "cua biển, sò huyết, cá mú."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Các mặt hàng thuỷ sản xuất khẩu chủ lực của Đông Nam Á (đặc biệt là Việt Nam, Thái Lan, In-đô-nê-xi-a) là tôm, cá ngừ đại dương và cá da trơn (cá tra, basa)."
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các đối tác thương mại lớn nhất của khu vực Đông Nam Á hiện nay là",
+        "options": [
+          "Nhật Bản, Ấn Độ và Ô-xtrây-li-a.",
+          "EU, Liên bang Nga và Trung Quốc.",
+          "Ấn Độ, Bra-xin và Nam Phi.",
+          "Trung Quốc, Hoa Kỳ và Hàn Quốc."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Trung Quốc, Hoa Kỳ, Hàn Quốc (cùng EU, Nhật Bản) là các đối tác thương mại hàng đầu của khu vực Đông Nam Á hiện nay."
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Một trong những trung tâm tài chính lớn hàng đầu thế giới nằm ở khu vực Đông Nam Á là",
+        "options": [
+          "Xin-ga-po.",
+          "Viêng Chăn.",
+          "Băng Cốc.",
+          "Phnôm Pênh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Xin-ga-po là trung tâm tài chính, ngân hàng và thương mại quốc tế hàng đầu châu Á và thế giới."
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Cây công nghiệp lâu năm được trồng phổ biến ở nhiều nước trong khu vực Đông Nam Á là",
+        "options": [
+          "ca cao, vani, quế.",
+          "cà phê, cao su, hồ tiêu.",
+          "bông, đay, cây gai.",
+          "macca, sầu riêng, bơ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Cà phê, cao su, hồ tiêu (và cọ dầu) là các cây công nghiệp lâu năm nhiệt đới chủ lực, có sản lượng xuất khẩu hàng đầu thế giới của Đông Nam Á."
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Phần lớn diện tích Đông Nam Á lục địa có kiểu khí hậu nhiệt đới gió mùa, đây là điều kiện thuận lợi để khu vực này phát triển",
+        "options": [
+          "nông nghiệp nhiệt đới nhiều loại cây trồng đa dạng.",
+          "ngành lâm nghiệp khai thác gỗ từ rừng rậm nhiệt đới.",
+          "chăn nuôi gia súc lớn trên các đồng cỏ ôn đới rộng.",
+          "trồng các loại cây lương thực nhiệt đới và ôn đới."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Khí hậu nhiệt đới gió mùa (nhiệt ẩm cao, có mùa mưa – khô, phía bắc có mùa đông lạnh) giúp Đông Nam Á lục địa phát triển nền nông nghiệp nhiệt đới phong phú, đa dạng cơ cấu cây trồng."
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Vị trí nằm trong khu vực nội chí tuyến, tiếp giáp hai đại dương đã tạo cho Đông Nam Á điều kiện thuận lợi về",
+        "options": [
+          "phát triển giao thông đường bộ xuyên lục địa Á – Âu.",
+          "giao lưu thương mại quốc tế và phát triển kinh tế biển.",
+          "khai thác các mỏ khoáng sản kim loại ở vùng núi cao.",
+          "phát triển nông nghiệp quy mô lớn trên cao nguyên."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Nằm trên ngã tư đường hàng hải quốc tế nối Thái Bình Dương và Ấn Độ Dương giúp Đông Nam Á rất thuận lợi mở rộng giao thương quốc tế và phát triển tổng hợp kinh tế biển."
+      },
+      {
+        "id": 27,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Đông Nam Á có diện tích rừng nhiệt đới ẩm lớn, hệ sinh vật phong phú chủ yếu là do khu vực này",
+        "options": [
+          "nằm trong vành đai sinh khoáng lớn của thế giới.",
+          "có nhiệt lượng dồi dào, lượng mưa lớn, độ ẩm cao.",
+          "hầu hết các quốc gia đều có đường bờ biển dài.",
+          "có nhiều hệ thống sông lớn chảy qua lãnh thổ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Nền nhiệt cao quanh năm, lượng mưa lớn và độ ẩm dồi dào của khí hậu nhiệt đới gió mùa và xích đạo là điều kiện trực tiếp hình thành rừng nhiệt đới ẩm và hệ sinh thái đa dạng."
+      },
+      {
+        "id": 28,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Đông Nam Á nằm ở vị trí cầu nối giữa lục địa Á – Âu và lục địa Ô-xtrây-li-a, lại là nơi giao thoa của nhiều nền văn hóa lớn, điều này đã góp phần tạo nên",
+        "options": [
+          "nền văn hóa phong phú, đa dạng với nhiều giá trị đặc sắc.",
+          "sự đồng nhất về ngôn ngữ và tín ngưỡng giữa các quốc gia.",
+          "môi trường tự nhiên có tính đa dạng sinh học cao nhất thế giới.",
+          "nền kinh tế phát triển năng động so với các khu vực lân cận."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Vị trí cầu nối và giao thoa giữa các nền văn minh lớn (Trung Hoa, Ấn Độ, Hồi giáo, phương Tây…) cùng văn hoá bản địa tạo nên nền văn hoá Đông Nam Á giàu bản sắc và đa dạng."
+      },
+      {
+        "id": 29,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Dân số đông và cơ cấu dân số trẻ ở nhiều nước Đông Nam Á đã tạo ra thuận lợi chủ yếu nào cho phát triển kinh tế – xã hội?",
+        "options": [
+          "Nguồn lao động dồi dào và thị trường tiêu thụ rộng lớn.",
+          "Giảm áp lực về nhà ở và cơ sở hạ tầng ở các đô thị.",
+          "Nâng cao nhanh chóng mức sống bình quân đầu người.",
+          "Đáp ứng hoàn toàn nhu cầu nhân lực công nghệ cao."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Dân số đông và cơ cấu trẻ mang lại nguồn lao động dồi dào, năng động và thị trường tiêu thụ hàng hoá rộng lớn cho phát triển kinh tế."
+      },
+      {
+        "id": 30,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Sự đa dạng về dân tộc và tôn giáo ở khu vực Đông Nam Á đòi hỏi các quốc gia phải chú trọng giải quyết vấn đề nào sau đây để phát triển bền vững?",
+        "options": [
+          "Hạn chế các hoạt động tín ngưỡng và lễ hội truyền thống để tiết kiệm.",
+          "Phân bổ ngân sách phát triển kinh tế chủ yếu cho các dân tộc thiểu số.",
+          "Hòa hợp dân tộc, tôn giáo và giữ vững ổn định về chính trị và xã hội.",
+          "Thống nhất ngôn ngữ và phong tục tập quán chung cho các dân tộc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đa dân tộc, đa tôn giáo vừa tạo bản sắc văn hoá vừa tiềm ẩn nguy cơ xung đột; do đó cần bảo đảm hoà hợp dân tộc, tôn giáo và ổn định chính trị – xã hội để phát triển bền vững."
+      },
+      {
+        "id": 31,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Quá trình đô thị hóa diễn ra nhanh ở một số quốc gia Đông Nam Á chủ yếu dẫn đến hệ quả tiêu cực nào sau đây?",
+        "options": [
+          "Thúc đẩy sự phát triển đồng đều giữa tất cả các vùng trong nước.",
+          "Gây quá tải hệ thống hạ tầng đô thị, gia tăng áp lực việc làm, nhà ở.",
+          "Làm suy giảm nhanh nguồn lao động trẻ ở các khu vực thành thị.",
+          "Giảm khả năng tiếp cận dịch vụ y tế, giáo dục ở các vùng nông thôn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đô thị hoá diễn ra nhanh nhưng chưa đồng bộ với hạ tầng gây tắc nghẽn giao thông, quá tải hạ tầng, thiếu việc làm, nhà ở và ô nhiễm môi trường đô thị."
+      },
+      {
+        "id": 32,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Dân số trẻ nhưng đang có xu hướng già hóa ở nhiều nước Đông Nam Á đặt ra thách thức chủ yếu nào sau đây?",
+        "options": [
+          "Thiếu hụt nghiêm trọng nguồn lao động phổ thông trong mọi ngành.",
+          "Gia tăng áp lực về an sinh xã hội và chăm sóc sức khỏe người cao tuổi.",
+          "Mất cân bằng giới tính nghiêm trọng ở mọi nhóm tuổi trong dân cư.",
+          "Lực lượng lao động công nghệ đáp ứng hoàn toàn nhu cầu số hóa."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Xu hướng già hoá dân số làm tỉ lệ người cao tuổi tăng nhanh, kéo theo áp lực lớn lên hệ thống hưu trí, an sinh xã hội và y tế chăm sóc người cao tuổi."
+      },
+      {
+        "id": 33,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Vận dụng)",
+        "question": "Ngành công nghiệp điện tử, tin học của nhiều nước Đông Nam Á hiện nay phát triển mạnh và tham gia sâu vào chuỗi giá trị toàn cầu chủ yếu dựa vào lợi thế nào sau đây?",
+        "options": [
+          "Nguồn lao động trẻ, dồi dào, có trình độ kĩ thuật và thu hút đầu tư nước ngoài.",
+          "Nguồn tài nguyên khoáng sản kim loại màu có trữ lượng lớn nhất thế giới.",
+          "Sự phát triển đồng bộ của hệ thống giao thông vận tải đường sắt cao tốc.",
+          "Việc tự chủ hoàn toàn về công nghệ nguồn và các phát minh sáng chế đột phá."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Các tập đoàn công nghệ lớn đầu tư mạnh vào Đông Nam Á nhờ lực lượng lao động trẻ, dồi dào, ngày càng có tay nghề kĩ thuật và chính sách thu hút FDI thuận lợi."
+      },
+      {
+        "id": 34,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Vận dụng)",
+        "question": "Việc phát triển hành lang giao thông Đông – Tây ở khu vực Đông Nam Á lục địa mang lại ý nghĩa kinh tế chủ yếu nào sau đây?",
+        "options": [
+          "Thống nhất hệ thống tiền tệ và chính sách tài khóa giữa các quốc gia.",
+          "Hạn chế sự di chuyển lao động tự do giữa các quốc gia trong khu vực.",
+          "Thay thế vai trò của các tuyến vận tải bằng đường biển truyền thống.",
+          "Tăng cường kết nối giao thương giữa các nước trong vùng và cảng biển."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Hành lang kinh tế Đông – Tây (nối Mi-an-ma – Thái Lan – Lào – Việt Nam) giúp rút ngắn khoảng cách vận chuyển, kết nối các nước nội địa (như Lào) với hệ thống cảng biển và thúc đẩy giao thương."
+      },
+      {
+        "id": 35,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Vận dụng)",
+        "question": "Để nâng cao chuỗi giá trị và tính cạnh tranh của nông sản xuất khẩu trong bối cảnh hội nhập quốc tế, giải pháp đột phá có ý nghĩa quyết định đối với ngành nông nghiệp các nước Đông Nam Á hiện nay là",
+        "options": [
+          "mở rộng tối đa quy mô canh tác tự phát ở các vùng núi cao có độ dốc lớn.",
+          "tập trung trợ cấp giá sản phẩm nông sản nhằm giữ vững khối lượng xuất khẩu.",
+          "khôi phục hoàn toàn các phương thức canh tác truyền thống tự cung tự cấp.",
+          "chuyển đổi cơ cấu theo hướng sinh thái, tuần hoàn, ứng dụng công nghệ cao."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Chuyển sang nông nghiệp sinh thái, tuần hoàn, ứng dụng công nghệ cao và chế biến sâu giúp tăng chất lượng, đáp ứng chuẩn xanh quốc tế và nâng cao giá trị gia tăng cho nông sản."
+      },
+      {
+        "id": 36,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập vào năm",
+        "options": [
+          "1957.",
+          "1967.",
+          "1989.",
+          "1995."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "ASEAN được thành lập ngày 8/8/1967 tại Băng Cốc (Thái Lan) với 5 quốc gia sáng lập."
+      },
+      {
+        "id": 37,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Các nước đầu tiên tham gia thành lập ASEAN là",
+        "options": [
+          "Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Lào.",
+          "Thái Lan, In-đô-nê-xi-a, Mi-an-ma, Phi-líp-pin, Xin-ga-po.",
+          "Thái Lan, In-đô-nê-xi-a, Cam-pu-chia, Phi-líp-pin, Xin-ga-po.",
+          "Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "5 quốc gia sáng lập ASEAN năm 1967 gồm: Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin và Xin-ga-po."
+      },
+      {
+        "id": 38,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Nước gia nhập ASEAN vào năm 1995 là",
+        "options": [
+          "Bru-nây.",
+          "Việt Nam.",
+          "Mi-an-ma.",
+          "Lào."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Việt Nam chính thức gia nhập ASEAN vào ngày 28/7/1995, trở thành thành viên thứ 7 của hiệp hội."
+      },
+      {
+        "id": 39,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Mục tiêu tổng quát của ASEAN là",
+        "options": [
+          "thúc đẩy phát triển kinh tế, văn hóa, giáo dục và tiến bộ xã hội của tất cả các nước.",
+          "xây dựng khu vực hòa bình, ổn định, có nền kinh tế, văn hóa và xã hội phát triển.",
+          "đoàn kết và hợp tác vì một ASEAN hòa bình, an ninh, ổn định và cùng phát triển.",
+          "giải quyết mâu thuẫn giữa ASEAN với các quốc gia và các tổ chức quốc tế khác."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Mục tiêu tổng quát xuyên suốt của ASEAN là đoàn kết và hợp tác vì một ASEAN hoà bình, an ninh, ổn định và cùng phát triển."
+      },
+      {
+        "id": 40,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Cộng đồng ASEAN được xây dựng dựa trên ba trụ cột vững chắc, trong đó có",
+        "options": [
+          "Cộng đồng Khoa học – Công nghệ.",
+          "Cộng đồng Chính trị – An ninh.",
+          "Cộng đồng Tài chính – Tiền tệ.",
+          "Cộng đồng Y tế – Giáo dục."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Ba trụ cột của Cộng đồng ASEAN gồm: Cộng đồng Chính trị – An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hoá – Xã hội (ASCC)."
+      },
+      {
+        "id": 41,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Trong các nội dung hợp tác về kinh tế của ASEAN, liên kết nào sau đây được viết tắt là AFTA?",
+        "options": [
+          "Khu vực thương mại tự do ASEAN.",
+          "Hiệp định Thương mại hàng hóa ASEAN.",
+          "Cộng đồng Kinh tế ASEAN.",
+          "Khu kinh tế đặc biệt ASEAN."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "AFTA (ASEAN Free Trade Area) là viết tắt của Khu vực thương mại tự do ASEAN."
+      },
+      {
+        "id": 42,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Cơ quan có nhiệm vụ hoạch định chính sách của ASEAN là",
+        "options": [
+          "Cấp cao ASEAN.",
+          "Hội đồng điều phối ASEAN.",
+          "Các Hội đồng cộng đồng ASEAN.",
+          "Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Cấp cao ASEAN (ASEAN Summit — gồm các Nguyên thủ quốc gia / Người đứng đầu Chính phủ) là cơ quan hoạch định chính sách tối cao của ASEAN."
+      },
+      {
+        "id": 43,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Cơ quan có nhiệm vụ chuẩn bị các cuộc họp cấp cao ASEAN là",
+        "options": [
+          "Cấp cao ASEAN.",
+          "Hội đồng điều phối ASEAN.",
+          "Các Hội đồng cộng đồng ASEAN.",
+          "Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Hội đồng điều phối ASEAN (ACC — gồm các Bộ trưởng Ngoại giao) có nhiệm vụ chuẩn bị các cuộc họp Cấp cao ASEAN và điều phối việc thực thi các thoả thuận."
+      },
+      {
+        "id": 44,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Khi mới thành lập, các quốc gia trong ASEAN hợp tác chủ yếu trong lĩnh vực",
+        "options": [
+          "kinh tế.",
+          "quân sự.",
+          "văn hóa.",
+          "chính trị."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Theo đề cương ôn tập chính thức Địa lí 11, các quốc gia thành viên hướng tới thúc đẩy hợp tác kinh tế là trọng tâm (ASEAN không phải liên minh quân sự)."
+      },
+      {
+        "id": 45,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "So với Liên minh châu Âu (EU), sự khác biệt rõ rệt nhất về mức độ liên kết của ASEAN là",
+        "options": [
+          "ASEAN đã sử dụng chung một đồng tiền cho tất cả các nước thành viên.",
+          "ASEAN có mức độ liên kết kinh tế – chính trị chặt chẽ hơn so với EU.",
+          "ASEAN tôn trọng nguyên tắc đồng thuận, không can thiệp nội bộ nhau.",
+          "EU không có cơ chế hợp tác về văn hóa và giáo dục giữa các thành viên."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Khác với EU (liên kết siêu quốc gia sâu rộng, có Nghị viện chung, đồng tiền chung Euro), ASEAN là tổ chức liên kết linh hoạt, hoạt động theo nguyên tắc đồng thuận và không can thiệp công việc nội bộ nhau."
+      },
+      {
+        "id": 46,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Nguyên tắc “đồng thuận” trong cơ chế hoạt động của ASEAN có ý nghĩa chủ yếu nào sau đây?",
+        "options": [
+          "Mọi quyết định được thông qua khi tất cả các nước thành viên nhất trí.",
+          "Các quốc gia có quyền phủ quyết lẫn nhau trong mọi lĩnh vực hợp tác.",
+          "Quyết định được đưa ra theo nguyên tắc đa số phiếu bầu tương đối.",
+          "Các nước lớn trong khối có quyền quyết định thay cho các nước nhỏ."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Nguyên tắc đồng thuận bảo đảm sự bình đẳng giữa các nước thành viên: mọi quyết định quan trọng chỉ được thông qua khi đạt được sự nhất trí chung của tất cả các thành viên."
+      },
+      {
+        "id": 47,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Phát biểu nào sau đây đúng về thành tựu của ASEAN hiện nay?",
+        "options": [
+          "Tất cả các quốc gia đều đạt mức thu nhập trung bình cao trở lên.",
+          "Thương mại nội khối chiếm tỉ trọng lớn hơn thương mại với bên ngoài.",
+          "Tốc độ tăng GDP của một số quốc gia thành viên đã đạt mức khá cao.",
+          "Khoảng cách phát triển giữa các nước thành viên đã thu hẹp hoàn toàn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Một trong những thành tựu nổi bật của ASEAN là kinh tế tăng trưởng năng động, nhiều nước đạt tốc độ tăng GDP khá cao (Việt Nam, In-đô-nê-xi-a, Phi-líp-pin, Cam-pu-chia…)."
+      },
+      {
+        "id": 48,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "ASEAN tạo ra một môi trường hòa bình và ổn định, đây là cơ sở vững chắc để các nước thành viên",
+        "options": [
+          "phát triển kinh tế – xã hội.",
+          "đẩy mạnh đô thị hóa tự phát.",
+          "khai thác tối đa tài nguyên.",
+          "đa dạng dân tộc, tôn giáo."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Môi trường hoà bình, an ninh và ổn định trong khu vực là nền tảng then chốt giúp các nước ASEAN yên tâm tập trung nguồn lực phát triển kinh tế – xã hội và thu hút đầu tư."
+      },
+      {
+        "id": 49,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Thách thức nào sau đây là lớn nhất đối với sự phát triển bền vững của ASEAN trong những năm gần đây?",
+        "options": [
+          "Chênh lệch trình độ phát triển kinh tế giữa các quốc gia thành viên.",
+          "Sự cạnh tranh thu hút vốn đầu tư nước ngoài giữa các nước thành viên.",
+          "Các rào cản phi thuế quan vẫn còn tồn tại trong thương mại nội khối.",
+          "Nguồn nhân lực chất lượng cao chưa đáp ứng được yêu cầu hội nhập."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Khoảng cách chênh lệch trình độ phát triển kinh tế (ví dụ giữa Xin-ga-po, Bru-nây với Lào, Cam-pu-chia, Mi-an-ma…) là thách thức lớn nhất đối với quá trình liên kết và phát triển bền vững của ASEAN."
+      },
+      {
+        "id": 50,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Phát biểu nào sau đây đúng với ASEAN hiện nay?",
+        "options": [
+          "Hội nhập sâu rộng vào nền kinh tế toàn cầu.",
+          "Là liên minh kinh tế và quân sự của khu vực.",
+          "Các nước thành viên có mức sống tương đồng.",
+          "Hạn chế liên kết với các nước bên ngoài khu vực."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "ASEAN hiện nay mở cửa mạnh mẽ, kí kết nhiều FTA (RCEP, ASEAN–Trung Quốc, ASEAN–Hàn Quốc, ASEAN–Nhật Bản…) và hội nhập sâu rộng vào nền kinh tế toàn cầu."
+      },
+      {
+        "id": 51,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Nhằm thu hẹp khoảng cách phát triển kinh tế giữa các quốc gia thành viên, giải pháp mang tính chiến lược của ASEAN là",
+        "options": [
+          "đồng nhất hóa toàn bộ hệ thống chính trị và pháp luật của các quốc gia.",
+          "áp dụng chính sách trợ cấp tài chính trực tiếp kéo dài từ các nước giàu.",
+          "chuyển giao công nghệ, đào tạo nguồn nhân lực và phát triển hạ tầng kết nối.",
+          "hạn chế các đối tác lớn bên ngoài để tập trung nguồn lực phát triển nội khối."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Sáng kiến Hội nhập ASEAN (IAI) tập trung vào chuyển giao công nghệ, đào tạo nhân lực và xây dựng hạ tầng kết nối để hỗ trợ các nước thành viên phát triển đồng đều hơn."
+      },
+      {
+        "id": 52,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Sự hợp tác đa dạng của Việt Nam trong ASEAN được thể hiện rõ nhất qua việc",
+        "options": [
+          "tham gia tích cực vào các hoạt động kinh tế, chính trị, văn hóa, giáo dục.",
+          "chỉ tập trung vào hợp tác thương mại và đầu tư với các nước trong nội khối.",
+          "chủ yếu đóng góp trong các lĩnh vực an ninh – quốc phòng của khu vực.",
+          "tham gia có chọn lọc vào một số chương trình hợp tác về kinh tế, chính trị."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Từ khi gia nhập năm 1995, Việt Nam luôn là thành viên tích cực, chủ động và có trách nhiệm, hợp tác toàn diện trên cả 3 trụ cột: kinh tế, chính trị – an ninh và văn hoá – xã hội, giáo dục."
+      },
+      {
+        "id": 53,
+        "type": "true_false",
+        "topic": "Phần II. Đúng / Sai — Khu vực Đông Nam Á",
+        "question": "Cho thông tin sau:\nĐông Nam Á nằm ở khu vực nhiệt đới gió mùa, tiếp giáp Thái Bình Dương và Ấn Độ Dương, có dân số đông và cơ cấu dân số trẻ. Kinh tế khu vực tăng trưởng khá nhanh, cơ cấu kinh tế đang chuyển dịch theo hướng công nghiệp hoá, hiện đại hoá.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Cơ cấu kinh tế Đông Nam Á chuyển dịch theo hướng giảm tỉ trọng nông nghiệp, tăng tỉ trọng công nghiệp và dịch vụ.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Chuyển dịch theo hướng công nghiệp hoá, hiện đại hoá biểu hiện ở việc giảm tỉ trọng nông nghiệp, tăng nhanh tỉ trọng công nghiệp và dịch vụ trong GDP."
+          },
+          {
+            "sub": "B",
+            "text": "Vị trí nằm trên tuyến hàng hải quốc tế giữa hai đại dương tạo thuận lợi cho phát triển giao thông biển, thương mại.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tiếp giáp Thái Bình Dương và Ấn Độ Dương giúp Đông Nam Á nằm trên tuyến hàng hải huyết mạch quốc tế, rất thuận lợi cho vận tải biển và thương mại."
+          },
+          {
+            "sub": "C",
+            "text": "Dân số đông, cơ cấu dân số trẻ làm cho khu vực thiếu hụt nghiêm trọng nguồn lao động cho các ngành kinh tế.",
+            "ans": "S",
+            "explain": "SAI: Dân số đông và cơ cấu dân số trẻ tạo ra nguồn lao động dồi dào (không phải thiếu hụt nghiêm trọng)."
+          },
+          {
+            "sub": "D",
+            "text": "Lúa gạo được trồng nhiều ở Đông Nam Á chủ yếu do khu vực có khí hậu ôn đới và đất feralit trên núi cao rộng lớn.",
+            "ans": "S",
+            "explain": "SAI: Lúa gạo được trồng nhiều ở Đông Nam Á nhờ khí hậu nhiệt đới gió mùa nóng ẩm và đất phù sa màu mỡ ở các đồng bằng châu thổ (không phải khí hậu ôn đới hay đất feralit núi cao)."
+          }
+        ]
+      },
+      {
+        "id": 54,
+        "type": "true_false",
+        "topic": "Phần II. Đúng / Sai — ASEAN, EU & CHLB Đức",
+        "question": "Cho thông tin sau:\nHiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 và ngày càng mở rộng hợp tác trên nhiều lĩnh vực. Liên minh châu Âu (EU) là tổ chức liên kết khu vực có vị thế lớn trong nền kinh tế thế giới, trong đó Cộng hoà Liên bang Đức là nền kinh tế lớn nhất.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "ASEAN hoạt động theo nguyên tắc đồng thuận, tôn trọng chủ quyền và không can thiệp vào công việc nội bộ của nhau.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Đây là nguyên tắc nền tảng trong Hiến chương và cơ chế hoạt động của ASEAN."
+          },
+          {
+            "sub": "B",
+            "text": "Mục tiêu của ASEAN và EU giống nhau hoàn toàn, đều hướng tới việc sử dụng chung một đồng tiền thống nhất.",
+            "ans": "S",
+            "explain": "SAI: EU đã phát hành đồng tiền chung Euro, còn ASEAN KHÔNG hướng tới sử dụng chung một đồng tiền thống nhất và mức độ liên kết linh hoạt hơn EU."
+          },
+          {
+            "sub": "C",
+            "text": "Hợp tác sản xuất máy bay Airbus giữa nhiều nước thành viên là biểu hiện của liên kết trong sản xuất ở EU.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tổ hợp công nghiệp hàng không Airbus (Pháp, Đức, Tây Ban Nha…) là biểu hiện tiêu biểu cho sự liên kết sản xuất quy mô lớn trong EU."
+          },
+          {
+            "sub": "D",
+            "text": "Công nghiệp Đức duy trì sức cạnh tranh cao chủ yếu nhờ khai thác nguồn tài nguyên khoáng sản trong nước dồi dào.",
+            "ans": "S",
+            "explain": "SAI: Công nghiệp CHLB Đức có sức cạnh tranh cao chủ yếu nhờ trình độ khoa học – công nghệ hiện đại (Công nghiệp 4.0), lao động lành nghề và thương hiệu uy tín (tài nguyên khoáng sản Đức không quá dồi dào)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dia-11-ck1-eu",
+    "title": "Địa Lí 11 (CK1) — Phần B: Liên Minh Châu Âu (EU) & CHLB Đức (9 Câu)",
+    "subject": "Địa Lí",
+    "grade": "11",
+    "duration": 15,
+    "description": "Ôn tập Câu 1–9 đề cương Cuối Kì I: Vị thế kinh tế, thị trường chung, đồng tiền chung Euro, chuyển đổi số của EU và công nghiệp 4.0 / ô tô / năng lượng tái tạo của CHLB Đức.",
+    "author": "Tổ Địa Lí 11 — Đề Cương Cuối Kì I",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Biểu hiện nào sau đây chứng tỏ EU là một trong những trung tâm thương mại hàng đầu thế giới?",
+        "options": [
+          "Có quy mô dân số lớn và nguồn lao động có trình độ cao.",
+          "Chiếm tỉ trọng lớn trong trị giá xuất nhập khẩu của thế giới.",
+          "Có nhiều tài nguyên khoáng sản và nguồn năng lượng dồi dào.",
+          "Có nhiều hải cảng lớn nằm trên các tuyến hàng hải quốc tế."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Vị thế trung tâm thương mại hàng đầu thế giới của EU thể hiện trực tiếp ở việc EU đứng đầu/chiếm tỉ trọng rất lớn trong tổng trị giá xuất nhập khẩu hàng hoá và dịch vụ toàn cầu."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Vị thế của EU trong hoạt động đầu tư quốc tế được thể hiện rõ nhất ở việc EU",
+        "options": [
+          "chủ yếu tiếp nhận nguồn vốn viện trợ từ các nước phát triển khác.",
+          "chỉ tập trung đầu tư vốn vào các nước thành viên trong nội bộ khối.",
+          "hạn chế thu hút vốn đầu tư trực tiếp từ các nước ngoài khu vực.",
+          "vừa đầu tư ra nước ngoài lớn, vừa thu hút nhiều vốn đầu tư nước ngoài."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "EU là trung tâm đầu tư quốc tế lớn: các tập đoàn EU đầu tư trực tiếp (FDI) rất lớn ra toàn cầu, đồng thời thị trường chung EU cũng thu hút lượng vốn đầu tư nước ngoài hàng đầu thế giới."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Nguyên nhân chủ yếu giúp EU trở thành một trung tâm kinh tế hàng đầu thế giới là",
+        "options": [
+          "sự liên kết chặt chẽ giữa các nước thành viên tạo thị trường chung rộng lớn.",
+          "nguồn tài nguyên thiên nhiên phong phú, đặc biệt là dầu mỏ và khí tự nhiên.",
+          "dân số đông, nguồn lao động dồi dào với giá nhân công rẻ hơn các khu vực khác.",
+          "lãnh thổ rộng lớn, khí hậu thuận lợi cho phát triển nền nông nghiệp nhiệt đới."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Liên kết kinh tế – chính trị chặt chẽ (thị trường chung, đồng tiền chung Euro, tự do lưu thông) tạo sức mạnh tổng hợp giúp EU trở thành trung tâm kinh tế hàng đầu thế giới."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Việc thực hiện tự do lưu thông hàng hoá, dịch vụ, tiền vốn và con người trong thị trường chung châu Âu có ý nghĩa chủ yếu nào sau đây?",
+        "options": [
+          "Làm cho trình độ kinh tế của tất cả các nước thành viên phát triển đồng đều.",
+          "Giúp các nước thành viên tránh được sự cạnh tranh từ các nền kinh tế bên ngoài.",
+          "Xoá bỏ trở ngại trong trao đổi, thúc đẩy kinh tế và tăng sức cạnh tranh của EU.",
+          "Thống nhất chính sách kinh tế, các nước thành viên không còn chủ quyền kinh tế."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Bốn tự do lưu thông (hàng hoá, dịch vụ, tiền vốn, con người) giúp xoá bỏ rào cản thương mại nội khối, tối ưu nguồn lực, thúc đẩy tăng trưởng và nâng cao sức cạnh tranh toàn cầu của EU."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Việc sử dụng đồng tiền chung ơ-rô (Euro) ở nhiều nước thành viên EU có tác dụng chủ yếu nào sau đây?",
+        "options": [
+          "Tăng chi phí chuyển đổi tiền tệ giữa các nước thành viên sử dụng đồng ơ-rô.",
+          "Giảm rủi ro khi chuyển đổi tiền tệ, thuận lợi cho chuyển giao vốn trong khu vực.",
+          "Giúp mỗi nước thành viên được tự do phát hành tiền theo nhu cầu của riêng mình.",
+          "Hạn chế hoạt động trao đổi hàng hoá giữa các nước thành viên với nhau trong EU."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đồng tiền chung Euro (EUR) giúp xoá bỏ rủi ro tỉ giá, giảm chi phí chuyển đổi ngoại tệ, tạo thuận lợi cho lưu chuyển vốn và thanh toán trong khu vực Eurozone."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) (Hiểu)",
+        "question": "Việc các nước EU tăng cường hợp tác chuyển đổi kĩ thuật số có ý nghĩa chủ yếu nào sau đây?",
+        "options": [
+          "Thu hẹp phạm vi trao đổi công nghệ giữa các quốc gia thành viên trong EU.",
+          "Thiết lập tiêu chuẩn công nghệ và tăng khả năng điều tiết thị trường toàn cầu.",
+          "Làm giảm khả năng cạnh tranh của các doanh nghiệp công nghệ trong khu vực.",
+          "Hạn chế sự tham gia của EU vào các chuỗi giá trị công nghệ toàn cầu."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Hợp tác chuyển đổi số giúp EU xây dựng chuẩn mực công nghệ chung (bảo mật dữ liệu, AI, hạ tầng số), qua đó nâng vị thế điều tiết thị trường công nghệ toàn cầu."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) — CHLB Đức (Vận dụng)",
+        "question": "Cộng hoà Liên bang Đức đẩy mạnh chiến lược Công nghiệp 4.0 nhằm mục đích chủ yếu nào sau đây?",
+        "options": [
+          "Chuyển dịch toàn bộ sản xuất công nghiệp sang các nước đang phát triển.",
+          "Tăng cường khai thác khoáng sản trong nước để giảm nhập khẩu nguyên liệu.",
+          "Nâng cao năng suất, chất lượng và sức cạnh tranh của sản phẩm công nghiệp.",
+          "Tạo thêm nhiều việc làm giản đơn cho lực lượng lao động phổ thông trong nước."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Chiến lược Công nghiệp 4.0 (tự động hoá, nhà máy thông minh, IoT) giúp CHLB Đức giữ vững vị thế cường quốc chế tạo bằng cách nâng cao năng suất, chất lượng và sức cạnh tranh sản phẩm."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) — CHLB Đức (Vận dụng)",
+        "question": "Ngành công nghiệp ô tô của Cộng hoà Liên bang Đức có sức cạnh tranh cao trên thị trường thế giới chủ yếu do",
+        "options": [
+          "trình độ khoa học – công nghệ cao, lao động lành nghề, thương hiệu uy tín.",
+          "nguồn nguyên liệu trong nước dồi dào, giá thành sản xuất thấp hơn các nước.",
+          "thị trường tiêu thụ trong nước rộng lớn, nhu cầu mua ô tô tăng rất nhanh.",
+          "nhà nước bao cấp toàn bộ vốn, doanh nghiệp không phải cạnh tranh quốc tế."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Công nghiệp ô tô Đức (Mercedes-Benz, BMW, Audi, Volkswagen, Porsche…) dẫn đầu thế giới nhờ trình độ KH–CN cao, đội ngũ kĩ sư & công nhân lành nghề và uy tín thương hiệu lâu đời."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "topic": "B. Liên minh châu Âu (EU) — CHLB Đức (Vận dụng)",
+        "question": "Cộng hoà Liên bang Đức đẩy mạnh phát triển năng lượng tái tạo (gió, mặt trời) phục vụ sản xuất công nghiệp chủ yếu nhằm",
+        "options": [
+          "tăng sản lượng than để đáp ứng toàn bộ nhu cầu năng lượng trong nước.",
+          "giảm phát thải khí nhà kính, giảm phụ thuộc vào nhiên liệu hoá thạch.",
+          "đóng cửa toàn bộ các ngành công nghiệp sử dụng nhiều năng lượng.",
+          "hạ giá điện xuống mức thấp nhất so với các nước trên thế giới."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Chính sách chuyển dịch năng lượng (Energiewende) của Đức tập trung vào điện gió, điện mặt trời nhằm cắt giảm khí thải nhà kính và giảm sự lệ thuộc vào dầu mỏ, khí đốt, than đá nhập khẩu."
+      }
+    ]
+  },
+  {
+    "id": "dia-11-ck1-dna",
+    "title": "Địa Lí 11 (CK1) — Phần C: Khu Vực Đông Nam Á (26 Câu)",
+    "subject": "Địa Lí",
+    "grade": "11",
+    "duration": 25,
+    "description": "Ôn tập Câu 10–35 đề cương Cuối Kì I: Tự nhiên, tài nguyên, dân cư – xã hội, cơ cấu kinh tế, nông nghiệp nhiệt đới, công nghiệp điện tử & hành lang kinh tế Đông – Tây khu vực Đông Nam Á.",
+    "author": "Tổ Địa Lí 11 — Đề Cương Cuối Kì I",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Nguồn tài nguyên khoáng sản quan trọng ở vùng thềm lục địa nhiều nước Đông Nam Á là",
+        "options": [
+          "dầu khí.",
+          "bô-xít.",
+          "than đá.",
+          "quặng sắt."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Thềm lục địa Biển Đông và vùng biển Đông Nam Á tập trung nhiều mỏ dầu mỏ và khí tự nhiên có trữ lượng lớn."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Nền nông nghiệp Đông Nam Á có tính chất",
+        "options": [
+          "ôn đới.",
+          "cận nhiệt đới.",
+          "nhiệt đới.",
+          "cận xích đạo."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Do nằm hoàn toàn trong vùng nội chí tuyến với khí hậu nhiệt đới gió mùa và xích đạo, Đông Nam Á có nền nông nghiệp nhiệt đới điển hình."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Hoạt động khai thác dầu khí phát triển mạnh ở các nước Đông Nam Á là",
+        "options": [
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Ma-lai-xi-a.",
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Đông Ti-mo.",
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Cam-pu-chia.",
+          "Bru-nây, In-đô-nê-xi-a, Việt Nam, Mi-an-ma."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "4 quốc gia khai thác dầu khí trọng điểm của Đông Nam Á là Bru-nây, In-đô-nê-xi-a, Việt Nam và Ma-lai-xi-a."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Cơ cấu kinh tế của hầu hết các quốc gia Đông Nam Á hiện nay đang có sự chuyển dịch rõ rệt theo hướng",
+        "options": [
+          "giảm tỉ trọng dịch vụ trong GDP.",
+          "công nghiệp hóa và hiện đại hóa.",
+          "tăng tỉ trọng ngành nông nghiệp.",
+          "sản xuất thuần nông tự cung tự cấp."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Các nước Đông Nam Á đang đẩy mạnh chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hoá, hiện đại hoá: giảm tỉ trọng nông nghiệp, tăng tỉ trọng công nghiệp và dịch vụ."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Cây lương thực truyền thống và quan trọng nhất của các nước ở khu vực Đông Nam Á là",
+        "options": [
+          "lúa mì.",
+          "ngô.",
+          "lúa gạo.",
+          "sắn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Lúa gạo là cây lương thực truyền thống và giữ vai trò quan trọng nhất nhờ khí hậu nhiệt đới ẩm gió mùa và các đồng bằng châu thổ màu mỡ."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Ngành công nghiệp đang trở thành ngành mũi nhọn của nhiều nước Đông Nam Á và tham gia sâu vào chuỗi giá trị toàn cầu là",
+        "options": [
+          "khai thác kim loại màu thô.",
+          "sản xuất điện tử, tin học.",
+          "dệt may gia công thủ công.",
+          "thủ công mỹ nghệ truyền thống."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Công nghiệp điện tử – tin học đang phát triển rất nhanh tại Xin-ga-po, Ma-lai-xi-a, Việt Nam, Thái Lan, Phi-líp-pin… và tham gia sâu vào chuỗi cung ứng công nghệ toàn cầu."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Vật nuôi được nuôi phổ biến ở hầu hết các quốc gia trong khu vực Đông Nam Á là",
+        "options": [
+          "trâu.",
+          "gia cầm.",
+          "lợn.",
+          "dê."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Gia cầm (gà, vịt…) được nuôi phổ biến ở hầu khắp các nước Đông Nam Á, không bị hạn chế bởi yếu tố tôn giáo như lợn (ở các nước Hồi giáo như In-đô-nê-xi-a, Ma-lai-xi-a, Bru-nây)."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Để bảo vệ môi trường và phát triển bền vững, ngành lâm nghiệp của các nước Đông Nam Á hiện nay đang hướng tới",
+        "options": [
+          "giảm khai thác gỗ rừng tự nhiên và tăng diện tích rừng trồng.",
+          "tăng sản lượng khai thác gỗ tự nhiên để đáp ứng cho xuất khẩu.",
+          "chuyển đổi một phần rừng phòng hộ sang trồng cây lâu năm.",
+          "duy trì quy mô khai thác hiện tại và phát triển chế biến gỗ."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Hướng phát triển bền vững của lâm nghiệp Đông Nam Á là hạn chế/giảm khai thác gỗ rừng tự nhiên, tăng cường bảo vệ rừng và mở rộng diện tích rừng trồng."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các quốc gia có ngành du lịch phát triển mạnh và thu hút lượng khách du lịch quốc tế lớn hàng đầu ở Đông Nam Á là",
+        "options": [
+          "Thái Lan, Việt Nam, Xin-ga-po.",
+          "Đông Ti-mo, Bru-nây, Mi-an-ma.",
+          "Lào, Cam-pu-chia, Đông Ti-mo.",
+          "Bru-nây, Xin-ga-po, In-đô-nê-xi-a."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Thái Lan, Xin-ga-po, Ma-lai-xi-a, Việt Nam, In-đô-nê-xi-a là những điểm đến du lịch quốc tế hàng đầu khu vực Đông Nam Á."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Ngành chiếm tỉ trọng lớn về giá trị sản xuất trong cơ cấu nông nghiệp ở nhiều nước Đông Nam Á là",
+        "options": [
+          "trồng trọt.",
+          "chăn nuôi.",
+          "dịch vụ nông nghiệp.",
+          "thủy sản."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Trồng trọt (lúa gạo, cây công nghiệp nhiệt đới, cây ăn quả) vẫn là ngành chiếm tỉ trọng lớn nhất trong cơ cấu giá trị sản xuất nông nghiệp ở nhiều nước Đông Nam Á."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các nước ở Đông Nam Á xuất khẩu gạo nhiều nhất là",
+        "options": [
+          "Việt Nam, In-đô-nê-xi-a.",
+          "In-đô-nê-xi-a, Thái Lan.",
+          "Thái Lan, Việt Nam.",
+          "Việt Nam, Cam-pu-chia."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Thái Lan và Việt Nam là hai quốc gia xuất khẩu gạo lớn nhất khu vực Đông Nam Á và thuộc nhóm hàng đầu thế giới."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các sản phẩm thủy sản xuất khẩu chủ lực của các quốc gia trong khu vực Đông Nam Á hiện nay là",
+        "options": [
+          "cá chẽm, bào ngư, tôm hùm.",
+          "tôm, cá ngừ đại dương, cá da trơn.",
+          "cá rô phi, nghêu, rong biển.",
+          "cua biển, sò huyết, cá mú."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Các mặt hàng thuỷ sản xuất khẩu chủ lực của Đông Nam Á (đặc biệt là Việt Nam, Thái Lan, In-đô-nê-xi-a) là tôm, cá ngừ đại dương và cá da trơn (cá tra, basa)."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Các đối tác thương mại lớn nhất của khu vực Đông Nam Á hiện nay là",
+        "options": [
+          "Nhật Bản, Ấn Độ và Ô-xtrây-li-a.",
+          "EU, Liên bang Nga và Trung Quốc.",
+          "Ấn Độ, Bra-xin và Nam Phi.",
+          "Trung Quốc, Hoa Kỳ và Hàn Quốc."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Trung Quốc, Hoa Kỳ, Hàn Quốc (cùng EU, Nhật Bản) là các đối tác thương mại hàng đầu của khu vực Đông Nam Á hiện nay."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Một trong những trung tâm tài chính lớn hàng đầu thế giới nằm ở khu vực Đông Nam Á là",
+        "options": [
+          "Xin-ga-po.",
+          "Viêng Chăn.",
+          "Băng Cốc.",
+          "Phnôm Pênh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Xin-ga-po là trung tâm tài chính, ngân hàng và thương mại quốc tế hàng đầu châu Á và thế giới."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Biết)",
+        "question": "Cây công nghiệp lâu năm được trồng phổ biến ở nhiều nước trong khu vực Đông Nam Á là",
+        "options": [
+          "ca cao, vani, quế.",
+          "cà phê, cao su, hồ tiêu.",
+          "bông, đay, cây gai.",
+          "macca, sầu riêng, bơ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Cà phê, cao su, hồ tiêu (và cọ dầu) là các cây công nghiệp lâu năm nhiệt đới chủ lực, có sản lượng xuất khẩu hàng đầu thế giới của Đông Nam Á."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Phần lớn diện tích Đông Nam Á lục địa có kiểu khí hậu nhiệt đới gió mùa, đây là điều kiện thuận lợi để khu vực này phát triển",
+        "options": [
+          "nông nghiệp nhiệt đới nhiều loại cây trồng đa dạng.",
+          "ngành lâm nghiệp khai thác gỗ từ rừng rậm nhiệt đới.",
+          "chăn nuôi gia súc lớn trên các đồng cỏ ôn đới rộng.",
+          "trồng các loại cây lương thực nhiệt đới và ôn đới."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Khí hậu nhiệt đới gió mùa (nhiệt ẩm cao, có mùa mưa – khô, phía bắc có mùa đông lạnh) giúp Đông Nam Á lục địa phát triển nền nông nghiệp nhiệt đới phong phú, đa dạng cơ cấu cây trồng."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Vị trí nằm trong khu vực nội chí tuyến, tiếp giáp hai đại dương đã tạo cho Đông Nam Á điều kiện thuận lợi về",
+        "options": [
+          "phát triển giao thông đường bộ xuyên lục địa Á – Âu.",
+          "giao lưu thương mại quốc tế và phát triển kinh tế biển.",
+          "khai thác các mỏ khoáng sản kim loại ở vùng núi cao.",
+          "phát triển nông nghiệp quy mô lớn trên cao nguyên."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Nằm trên ngã tư đường hàng hải quốc tế nối Thái Bình Dương và Ấn Độ Dương giúp Đông Nam Á rất thuận lợi mở rộng giao thương quốc tế và phát triển tổng hợp kinh tế biển."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Đông Nam Á có diện tích rừng nhiệt đới ẩm lớn, hệ sinh vật phong phú chủ yếu là do khu vực này",
+        "options": [
+          "nằm trong vành đai sinh khoáng lớn của thế giới.",
+          "có nhiệt lượng dồi dào, lượng mưa lớn, độ ẩm cao.",
+          "hầu hết các quốc gia đều có đường bờ biển dài.",
+          "có nhiều hệ thống sông lớn chảy qua lãnh thổ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Nền nhiệt cao quanh năm, lượng mưa lớn và độ ẩm dồi dào của khí hậu nhiệt đới gió mùa và xích đạo là điều kiện trực tiếp hình thành rừng nhiệt đới ẩm và hệ sinh thái đa dạng."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Đông Nam Á nằm ở vị trí cầu nối giữa lục địa Á – Âu và lục địa Ô-xtrây-li-a, lại là nơi giao thoa của nhiều nền văn hóa lớn, điều này đã góp phần tạo nên",
+        "options": [
+          "nền văn hóa phong phú, đa dạng với nhiều giá trị đặc sắc.",
+          "sự đồng nhất về ngôn ngữ và tín ngưỡng giữa các quốc gia.",
+          "môi trường tự nhiên có tính đa dạng sinh học cao nhất thế giới.",
+          "nền kinh tế phát triển năng động so với các khu vực lân cận."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Vị trí cầu nối và giao thoa giữa các nền văn minh lớn (Trung Hoa, Ấn Độ, Hồi giáo, phương Tây…) cùng văn hoá bản địa tạo nên nền văn hoá Đông Nam Á giàu bản sắc và đa dạng."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Dân số đông và cơ cấu dân số trẻ ở nhiều nước Đông Nam Á đã tạo ra thuận lợi chủ yếu nào cho phát triển kinh tế – xã hội?",
+        "options": [
+          "Nguồn lao động dồi dào và thị trường tiêu thụ rộng lớn.",
+          "Giảm áp lực về nhà ở và cơ sở hạ tầng ở các đô thị.",
+          "Nâng cao nhanh chóng mức sống bình quân đầu người.",
+          "Đáp ứng hoàn toàn nhu cầu nhân lực công nghệ cao."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Dân số đông và cơ cấu trẻ mang lại nguồn lao động dồi dào, năng động và thị trường tiêu thụ hàng hoá rộng lớn cho phát triển kinh tế."
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Sự đa dạng về dân tộc và tôn giáo ở khu vực Đông Nam Á đòi hỏi các quốc gia phải chú trọng giải quyết vấn đề nào sau đây để phát triển bền vững?",
+        "options": [
+          "Hạn chế các hoạt động tín ngưỡng và lễ hội truyền thống để tiết kiệm.",
+          "Phân bổ ngân sách phát triển kinh tế chủ yếu cho các dân tộc thiểu số.",
+          "Hòa hợp dân tộc, tôn giáo và giữ vững ổn định về chính trị và xã hội.",
+          "Thống nhất ngôn ngữ và phong tục tập quán chung cho các dân tộc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đa dân tộc, đa tôn giáo vừa tạo bản sắc văn hoá vừa tiềm ẩn nguy cơ xung đột; do đó cần bảo đảm hoà hợp dân tộc, tôn giáo và ổn định chính trị – xã hội để phát triển bền vững."
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Quá trình đô thị hóa diễn ra nhanh ở một số quốc gia Đông Nam Á chủ yếu dẫn đến hệ quả tiêu cực nào sau đây?",
+        "options": [
+          "Thúc đẩy sự phát triển đồng đều giữa tất cả các vùng trong nước.",
+          "Gây quá tải hệ thống hạ tầng đô thị, gia tăng áp lực việc làm, nhà ở.",
+          "Làm suy giảm nhanh nguồn lao động trẻ ở các khu vực thành thị.",
+          "Giảm khả năng tiếp cận dịch vụ y tế, giáo dục ở các vùng nông thôn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đô thị hoá diễn ra nhanh nhưng chưa đồng bộ với hạ tầng gây tắc nghẽn giao thông, quá tải hạ tầng, thiếu việc làm, nhà ở và ô nhiễm môi trường đô thị."
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Hiểu)",
+        "question": "Dân số trẻ nhưng đang có xu hướng già hóa ở nhiều nước Đông Nam Á đặt ra thách thức chủ yếu nào sau đây?",
+        "options": [
+          "Thiếu hụt nghiêm trọng nguồn lao động phổ thông trong mọi ngành.",
+          "Gia tăng áp lực về an sinh xã hội và chăm sóc sức khỏe người cao tuổi.",
+          "Mất cân bằng giới tính nghiêm trọng ở mọi nhóm tuổi trong dân cư.",
+          "Lực lượng lao động công nghệ đáp ứng hoàn toàn nhu cầu số hóa."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Xu hướng già hoá dân số làm tỉ lệ người cao tuổi tăng nhanh, kéo theo áp lực lớn lên hệ thống hưu trí, an sinh xã hội và y tế chăm sóc người cao tuổi."
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Vận dụng)",
+        "question": "Ngành công nghiệp điện tử, tin học của nhiều nước Đông Nam Á hiện nay phát triển mạnh và tham gia sâu vào chuỗi giá trị toàn cầu chủ yếu dựa vào lợi thế nào sau đây?",
+        "options": [
+          "Nguồn lao động trẻ, dồi dào, có trình độ kĩ thuật và thu hút đầu tư nước ngoài.",
+          "Nguồn tài nguyên khoáng sản kim loại màu có trữ lượng lớn nhất thế giới.",
+          "Sự phát triển đồng bộ của hệ thống giao thông vận tải đường sắt cao tốc.",
+          "Việc tự chủ hoàn toàn về công nghệ nguồn và các phát minh sáng chế đột phá."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Các tập đoàn công nghệ lớn đầu tư mạnh vào Đông Nam Á nhờ lực lượng lao động trẻ, dồi dào, ngày càng có tay nghề kĩ thuật và chính sách thu hút FDI thuận lợi."
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Vận dụng)",
+        "question": "Việc phát triển hành lang giao thông Đông – Tây ở khu vực Đông Nam Á lục địa mang lại ý nghĩa kinh tế chủ yếu nào sau đây?",
+        "options": [
+          "Thống nhất hệ thống tiền tệ và chính sách tài khóa giữa các quốc gia.",
+          "Hạn chế sự di chuyển lao động tự do giữa các quốc gia trong khu vực.",
+          "Thay thế vai trò của các tuyến vận tải bằng đường biển truyền thống.",
+          "Tăng cường kết nối giao thương giữa các nước trong vùng và cảng biển."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Hành lang kinh tế Đông – Tây (nối Mi-an-ma – Thái Lan – Lào – Việt Nam) giúp rút ngắn khoảng cách vận chuyển, kết nối các nước nội địa (như Lào) với hệ thống cảng biển và thúc đẩy giao thương."
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "topic": "C. Khu vực Đông Nam Á (Vận dụng)",
+        "question": "Để nâng cao chuỗi giá trị và tính cạnh tranh của nông sản xuất khẩu trong bối cảnh hội nhập quốc tế, giải pháp đột phá có ý nghĩa quyết định đối với ngành nông nghiệp các nước Đông Nam Á hiện nay là",
+        "options": [
+          "mở rộng tối đa quy mô canh tác tự phát ở các vùng núi cao có độ dốc lớn.",
+          "tập trung trợ cấp giá sản phẩm nông sản nhằm giữ vững khối lượng xuất khẩu.",
+          "khôi phục hoàn toàn các phương thức canh tác truyền thống tự cung tự cấp.",
+          "chuyển đổi cơ cấu theo hướng sinh thái, tuần hoàn, ứng dụng công nghệ cao."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Chuyển sang nông nghiệp sinh thái, tuần hoàn, ứng dụng công nghệ cao và chế biến sâu giúp tăng chất lượng, đáp ứng chuẩn xanh quốc tế và nâng cao giá trị gia tăng cho nông sản."
+      }
+    ]
+  },
+  {
+    "id": "dia-11-ck1-asean",
+    "title": "Địa Lí 11 (CK1) — Phần D: Hiệp Hội Các Quốc Gia Đông Nam Á — ASEAN (17 Câu)",
+    "subject": "Địa Lí",
+    "grade": "11",
+    "duration": 20,
+    "description": "Ôn tập Câu 36–52 đề cương Cuối Kì I: Lịch sử thành lập, mục tiêu, 3 trụ cột, cơ chế hoạt động, nguyên tắc đồng thuận, so sánh EU–ASEAN, thành tựu, thách thức và vai trò Việt Nam.",
+    "author": "Tổ Địa Lí 11 — Đề Cương Cuối Kì I",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập vào năm",
+        "options": [
+          "1957.",
+          "1967.",
+          "1989.",
+          "1995."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "ASEAN được thành lập ngày 8/8/1967 tại Băng Cốc (Thái Lan) với 5 quốc gia sáng lập."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Các nước đầu tiên tham gia thành lập ASEAN là",
+        "options": [
+          "Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Lào.",
+          "Thái Lan, In-đô-nê-xi-a, Mi-an-ma, Phi-líp-pin, Xin-ga-po.",
+          "Thái Lan, In-đô-nê-xi-a, Cam-pu-chia, Phi-líp-pin, Xin-ga-po.",
+          "Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "5 quốc gia sáng lập ASEAN năm 1967 gồm: Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin và Xin-ga-po."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Nước gia nhập ASEAN vào năm 1995 là",
+        "options": [
+          "Bru-nây.",
+          "Việt Nam.",
+          "Mi-an-ma.",
+          "Lào."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Việt Nam chính thức gia nhập ASEAN vào ngày 28/7/1995, trở thành thành viên thứ 7 của hiệp hội."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Mục tiêu tổng quát của ASEAN là",
+        "options": [
+          "thúc đẩy phát triển kinh tế, văn hóa, giáo dục và tiến bộ xã hội của tất cả các nước.",
+          "xây dựng khu vực hòa bình, ổn định, có nền kinh tế, văn hóa và xã hội phát triển.",
+          "đoàn kết và hợp tác vì một ASEAN hòa bình, an ninh, ổn định và cùng phát triển.",
+          "giải quyết mâu thuẫn giữa ASEAN với các quốc gia và các tổ chức quốc tế khác."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Mục tiêu tổng quát xuyên suốt của ASEAN là đoàn kết và hợp tác vì một ASEAN hoà bình, an ninh, ổn định và cùng phát triển."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Cộng đồng ASEAN được xây dựng dựa trên ba trụ cột vững chắc, trong đó có",
+        "options": [
+          "Cộng đồng Khoa học – Công nghệ.",
+          "Cộng đồng Chính trị – An ninh.",
+          "Cộng đồng Tài chính – Tiền tệ.",
+          "Cộng đồng Y tế – Giáo dục."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Ba trụ cột của Cộng đồng ASEAN gồm: Cộng đồng Chính trị – An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hoá – Xã hội (ASCC)."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Trong các nội dung hợp tác về kinh tế của ASEAN, liên kết nào sau đây được viết tắt là AFTA?",
+        "options": [
+          "Khu vực thương mại tự do ASEAN.",
+          "Hiệp định Thương mại hàng hóa ASEAN.",
+          "Cộng đồng Kinh tế ASEAN.",
+          "Khu kinh tế đặc biệt ASEAN."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "AFTA (ASEAN Free Trade Area) là viết tắt của Khu vực thương mại tự do ASEAN."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Cơ quan có nhiệm vụ hoạch định chính sách của ASEAN là",
+        "options": [
+          "Cấp cao ASEAN.",
+          "Hội đồng điều phối ASEAN.",
+          "Các Hội đồng cộng đồng ASEAN.",
+          "Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Cấp cao ASEAN (ASEAN Summit — gồm các Nguyên thủ quốc gia / Người đứng đầu Chính phủ) là cơ quan hoạch định chính sách tối cao của ASEAN."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Cơ quan có nhiệm vụ chuẩn bị các cuộc họp cấp cao ASEAN là",
+        "options": [
+          "Cấp cao ASEAN.",
+          "Hội đồng điều phối ASEAN.",
+          "Các Hội đồng cộng đồng ASEAN.",
+          "Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Hội đồng điều phối ASEAN (ACC — gồm các Bộ trưởng Ngoại giao) có nhiệm vụ chuẩn bị các cuộc họp Cấp cao ASEAN và điều phối việc thực thi các thoả thuận."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Biết)",
+        "question": "Khi mới thành lập, các quốc gia trong ASEAN hợp tác chủ yếu trong lĩnh vực",
+        "options": [
+          "kinh tế.",
+          "quân sự.",
+          "văn hóa.",
+          "chính trị."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Theo đề cương ôn tập chính thức Địa lí 11, các quốc gia thành viên hướng tới thúc đẩy hợp tác kinh tế là trọng tâm (ASEAN không phải liên minh quân sự)."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "So với Liên minh châu Âu (EU), sự khác biệt rõ rệt nhất về mức độ liên kết của ASEAN là",
+        "options": [
+          "ASEAN đã sử dụng chung một đồng tiền cho tất cả các nước thành viên.",
+          "ASEAN có mức độ liên kết kinh tế – chính trị chặt chẽ hơn so với EU.",
+          "ASEAN tôn trọng nguyên tắc đồng thuận, không can thiệp nội bộ nhau.",
+          "EU không có cơ chế hợp tác về văn hóa và giáo dục giữa các thành viên."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Khác với EU (liên kết siêu quốc gia sâu rộng, có Nghị viện chung, đồng tiền chung Euro), ASEAN là tổ chức liên kết linh hoạt, hoạt động theo nguyên tắc đồng thuận và không can thiệp công việc nội bộ nhau."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Nguyên tắc “đồng thuận” trong cơ chế hoạt động của ASEAN có ý nghĩa chủ yếu nào sau đây?",
+        "options": [
+          "Mọi quyết định được thông qua khi tất cả các nước thành viên nhất trí.",
+          "Các quốc gia có quyền phủ quyết lẫn nhau trong mọi lĩnh vực hợp tác.",
+          "Quyết định được đưa ra theo nguyên tắc đa số phiếu bầu tương đối.",
+          "Các nước lớn trong khối có quyền quyết định thay cho các nước nhỏ."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Nguyên tắc đồng thuận bảo đảm sự bình đẳng giữa các nước thành viên: mọi quyết định quan trọng chỉ được thông qua khi đạt được sự nhất trí chung của tất cả các thành viên."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Phát biểu nào sau đây đúng về thành tựu của ASEAN hiện nay?",
+        "options": [
+          "Tất cả các quốc gia đều đạt mức thu nhập trung bình cao trở lên.",
+          "Thương mại nội khối chiếm tỉ trọng lớn hơn thương mại với bên ngoài.",
+          "Tốc độ tăng GDP của một số quốc gia thành viên đã đạt mức khá cao.",
+          "Khoảng cách phát triển giữa các nước thành viên đã thu hẹp hoàn toàn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Một trong những thành tựu nổi bật của ASEAN là kinh tế tăng trưởng năng động, nhiều nước đạt tốc độ tăng GDP khá cao (Việt Nam, In-đô-nê-xi-a, Phi-líp-pin, Cam-pu-chia…)."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "ASEAN tạo ra một môi trường hòa bình và ổn định, đây là cơ sở vững chắc để các nước thành viên",
+        "options": [
+          "phát triển kinh tế – xã hội.",
+          "đẩy mạnh đô thị hóa tự phát.",
+          "khai thác tối đa tài nguyên.",
+          "đa dạng dân tộc, tôn giáo."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Môi trường hoà bình, an ninh và ổn định trong khu vực là nền tảng then chốt giúp các nước ASEAN yên tâm tập trung nguồn lực phát triển kinh tế – xã hội và thu hút đầu tư."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Thách thức nào sau đây là lớn nhất đối với sự phát triển bền vững của ASEAN trong những năm gần đây?",
+        "options": [
+          "Chênh lệch trình độ phát triển kinh tế giữa các quốc gia thành viên.",
+          "Sự cạnh tranh thu hút vốn đầu tư nước ngoài giữa các nước thành viên.",
+          "Các rào cản phi thuế quan vẫn còn tồn tại trong thương mại nội khối.",
+          "Nguồn nhân lực chất lượng cao chưa đáp ứng được yêu cầu hội nhập."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Khoảng cách chênh lệch trình độ phát triển kinh tế (ví dụ giữa Xin-ga-po, Bru-nây với Lào, Cam-pu-chia, Mi-an-ma…) là thách thức lớn nhất đối với quá trình liên kết và phát triển bền vững của ASEAN."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Phát biểu nào sau đây đúng với ASEAN hiện nay?",
+        "options": [
+          "Hội nhập sâu rộng vào nền kinh tế toàn cầu.",
+          "Là liên minh kinh tế và quân sự của khu vực.",
+          "Các nước thành viên có mức sống tương đồng.",
+          "Hạn chế liên kết với các nước bên ngoài khu vực."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "ASEAN hiện nay mở cửa mạnh mẽ, kí kết nhiều FTA (RCEP, ASEAN–Trung Quốc, ASEAN–Hàn Quốc, ASEAN–Nhật Bản…) và hội nhập sâu rộng vào nền kinh tế toàn cầu."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Nhằm thu hẹp khoảng cách phát triển kinh tế giữa các quốc gia thành viên, giải pháp mang tính chiến lược của ASEAN là",
+        "options": [
+          "đồng nhất hóa toàn bộ hệ thống chính trị và pháp luật của các quốc gia.",
+          "áp dụng chính sách trợ cấp tài chính trực tiếp kéo dài từ các nước giàu.",
+          "chuyển giao công nghệ, đào tạo nguồn nhân lực và phát triển hạ tầng kết nối.",
+          "hạn chế các đối tác lớn bên ngoài để tập trung nguồn lực phát triển nội khối."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Sáng kiến Hội nhập ASEAN (IAI) tập trung vào chuyển giao công nghệ, đào tạo nhân lực và xây dựng hạ tầng kết nối để hỗ trợ các nước thành viên phát triển đồng đều hơn."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "topic": "D. Hiệp hội các quốc gia Đông Nam Á (ASEAN) (Hiểu)",
+        "question": "Sự hợp tác đa dạng của Việt Nam trong ASEAN được thể hiện rõ nhất qua việc",
+        "options": [
+          "tham gia tích cực vào các hoạt động kinh tế, chính trị, văn hóa, giáo dục.",
+          "chỉ tập trung vào hợp tác thương mại và đầu tư với các nước trong nội khối.",
+          "chủ yếu đóng góp trong các lĩnh vực an ninh – quốc phòng của khu vực.",
+          "tham gia có chọn lọc vào một số chương trình hợp tác về kinh tế, chính trị."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Từ khi gia nhập năm 1995, Việt Nam luôn là thành viên tích cực, chủ động và có trách nhiệm, hợp tác toàn diện trên cả 3 trụ cột: kinh tế, chính trị – an ninh và văn hoá – xã hội, giáo dục."
+      }
+    ]
+  },
+  {
+    "id": "dia-11-ck1-tf",
+    "title": "Địa Lí 11 (CK1) — Phần II: Trắc Nghiệm Đúng / Sai (2 Câu Chùm 8 Ý)",
+    "subject": "Địa Lí",
+    "grade": "11",
+    "duration": 15,
+    "description": "Trọn bộ Phần II Đúng/Sai đề cương Cuối Kì I Địa Lí 11: Câu 1 về Khu vực Đông Nam Á (4 ý) và Câu 2 về ASEAN, EU & CHLB Đức (4 ý).",
+    "author": "Tổ Địa Lí 11 — Đề Cương Cuối Kì I",
+    "questions": [
+      {
+        "id": 1,
+        "type": "true_false",
+        "topic": "Phần II. Đúng / Sai — Khu vực Đông Nam Á",
+        "question": "Cho thông tin sau:\nĐông Nam Á nằm ở khu vực nhiệt đới gió mùa, tiếp giáp Thái Bình Dương và Ấn Độ Dương, có dân số đông và cơ cấu dân số trẻ. Kinh tế khu vực tăng trưởng khá nhanh, cơ cấu kinh tế đang chuyển dịch theo hướng công nghiệp hoá, hiện đại hoá.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Cơ cấu kinh tế Đông Nam Á chuyển dịch theo hướng giảm tỉ trọng nông nghiệp, tăng tỉ trọng công nghiệp và dịch vụ.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Chuyển dịch theo hướng công nghiệp hoá, hiện đại hoá biểu hiện ở việc giảm tỉ trọng nông nghiệp, tăng nhanh tỉ trọng công nghiệp và dịch vụ trong GDP."
+          },
+          {
+            "sub": "B",
+            "text": "Vị trí nằm trên tuyến hàng hải quốc tế giữa hai đại dương tạo thuận lợi cho phát triển giao thông biển, thương mại.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tiếp giáp Thái Bình Dương và Ấn Độ Dương giúp Đông Nam Á nằm trên tuyến hàng hải huyết mạch quốc tế, rất thuận lợi cho vận tải biển và thương mại."
+          },
+          {
+            "sub": "C",
+            "text": "Dân số đông, cơ cấu dân số trẻ làm cho khu vực thiếu hụt nghiêm trọng nguồn lao động cho các ngành kinh tế.",
+            "ans": "S",
+            "explain": "SAI: Dân số đông và cơ cấu dân số trẻ tạo ra nguồn lao động dồi dào (không phải thiếu hụt nghiêm trọng)."
+          },
+          {
+            "sub": "D",
+            "text": "Lúa gạo được trồng nhiều ở Đông Nam Á chủ yếu do khu vực có khí hậu ôn đới và đất feralit trên núi cao rộng lớn.",
+            "ans": "S",
+            "explain": "SAI: Lúa gạo được trồng nhiều ở Đông Nam Á nhờ khí hậu nhiệt đới gió mùa nóng ẩm và đất phù sa màu mỡ ở các đồng bằng châu thổ (không phải khí hậu ôn đới hay đất feralit núi cao)."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "type": "true_false",
+        "topic": "Phần II. Đúng / Sai — ASEAN, EU & CHLB Đức",
+        "question": "Cho thông tin sau:\nHiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 và ngày càng mở rộng hợp tác trên nhiều lĩnh vực. Liên minh châu Âu (EU) là tổ chức liên kết khu vực có vị thế lớn trong nền kinh tế thế giới, trong đó Cộng hoà Liên bang Đức là nền kinh tế lớn nhất.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "ASEAN hoạt động theo nguyên tắc đồng thuận, tôn trọng chủ quyền và không can thiệp vào công việc nội bộ của nhau.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Đây là nguyên tắc nền tảng trong Hiến chương và cơ chế hoạt động của ASEAN."
+          },
+          {
+            "sub": "B",
+            "text": "Mục tiêu của ASEAN và EU giống nhau hoàn toàn, đều hướng tới việc sử dụng chung một đồng tiền thống nhất.",
+            "ans": "S",
+            "explain": "SAI: EU đã phát hành đồng tiền chung Euro, còn ASEAN KHÔNG hướng tới sử dụng chung một đồng tiền thống nhất và mức độ liên kết linh hoạt hơn EU."
+          },
+          {
+            "sub": "C",
+            "text": "Hợp tác sản xuất máy bay Airbus giữa nhiều nước thành viên là biểu hiện của liên kết trong sản xuất ở EU.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tổ hợp công nghiệp hàng không Airbus (Pháp, Đức, Tây Ban Nha…) là biểu hiện tiêu biểu cho sự liên kết sản xuất quy mô lớn trong EU."
+          },
+          {
+            "sub": "D",
+            "text": "Công nghiệp Đức duy trì sức cạnh tranh cao chủ yếu nhờ khai thác nguồn tài nguyên khoáng sản trong nước dồi dào.",
+            "ans": "S",
+            "explain": "SAI: Công nghiệp CHLB Đức có sức cạnh tranh cao chủ yếu nhờ trình độ khoa học – công nghệ hiện đại (Công nghiệp 4.0), lao động lành nghề và thương hiệu uy tín (tài nguyên khoáng sản Đức không quá dồi dào)."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "dia-11-full-64",
     "title": "Địa Lí 11 — ÔN TẬP TOÀN BỘ 64 CÂU TRẮC NGHIỆM GIỮA KÌ I (Chuẩn 100% Đề Cương)",
     "subject": "Địa Lí",
