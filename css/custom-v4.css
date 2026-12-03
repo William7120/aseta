@@ -3868,29 +3868,128 @@ html:not(.dark) #examView .exam-clean-card .border-white\/5 {
   border-color: #e2e8f0 !important;
 }
 
-/* Right Online Users Rail — Seamless Dark Glass & Crisp Light Surface */
+/* Right Online Users Rail v2.0 — Premium Frosted Glass & Ambient Aura */
 html.dark #asetaOnlineRail,
 html.dark #asetaOnlineMobileDrawer [data-online-drawer-panel] {
-  background: rgba(9, 13, 22, 0.94) !important;
-  border-left: 1px solid rgba(255, 255, 255, 0.09) !important;
+  background: linear-gradient(180deg, rgba(11, 16, 29, 0.96) 0%, rgba(8, 12, 22, 0.98) 100%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
   color: #e2e8f0 !important;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.03);
 }
-html.dark #asetaOnlineRail > div:last-child,
-html.dark #asetaOnlineMobileDrawer [data-online-drawer-panel] > div:last-child {
-  background: rgba(255, 255, 255, 0.03) !important;
+html.dark #asetaOnlineRail .aseta-online-header,
+html.dark #asetaOnlineMobileDrawer .aseta-online-header {
+  background: radial-gradient(110% 100% at 15% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.0) 70%);
 }
-html.dark #asetaOnlineRail .aseta-online-user-row,
-html.dark #asetaOnlineMobileDrawer .aseta-online-user-row {
-  background: rgba(255, 255, 255, 0.03) !important;
-  border-color: rgba(255, 255, 255, 0.07) !important;
+html.dark #asetaOnlineRail .aseta-online-card-active,
+html.dark #asetaOnlineMobileDrawer .aseta-online-card-active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.11) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.24) !important;
+  box-shadow: 0 8px 20px -10px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-html.dark #asetaOnlineRail .aseta-online-user-row.border-emerald-500\/25,
-html.dark #asetaOnlineMobileDrawer .aseta-online-user-row.border-emerald-500\/25 {
-  background: rgba(16, 185, 129, 0.1) !important;
-  border-color: rgba(16, 185, 129, 0.3) !important;
+html.dark #asetaOnlineRail .aseta-online-card-active:hover,
+html.dark #asetaOnlineMobileDrawer .aseta-online-card-active:hover {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  transform: translateY(-1px);
 }
+html.dark #asetaOnlineRail .aseta-online-row-offline:hover,
+html.dark #asetaOnlineMobileDrawer .aseta-online-row-offline:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+html.dark #asetaOnlineRail .aseta-online-footer,
+html.dark #asetaOnlineMobileDrawer .aseta-online-footer {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
 html:not(.dark) #asetaOnlineRail,
 html:not(.dark) #asetaOnlineMobileDrawer [data-online-drawer-panel] {
-  background: rgba(255, 255, 255, 0.94) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.98) 100%) !important;
   border-left: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+html:not(.dark) #asetaOnlineRail .aseta-online-header,
+html:not(.dark) #asetaOnlineMobileDrawer .aseta-online-header {
+  background: radial-gradient(110% 100% at 15% 0%, rgba(16, 185, 129, 0.12) 0%, rgba(255, 255, 255, 0) 72%);
+}
+html:not(.dark) #asetaOnlineRail .aseta-online-card-active,
+html:not(.dark) #asetaOnlineMobileDrawer .aseta-online-card-active {
+  background: linear-gradient(135deg, rgba(236, 253, 245, 0.92) 0%, #ffffff 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+  box-shadow: 0 6px 16px -8px rgba(16, 185, 129, 0.2);
+}
+html:not(.dark) #asetaOnlineRail .aseta-online-row-offline:hover,
+html:not(.dark) #asetaOnlineMobileDrawer .aseta-online-row-offline:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+html:not(.dark) #asetaOnlineRail .aseta-online-footer,
+html:not(.dark) #asetaOnlineMobileDrawer .aseta-online-footer {
+  background: rgba(241, 245, 249, 0.7) !important;
+}
+
+/* ========================================================
+   ESSAY STUDIO V2 — CLEAN SURFACE & REFINED KEYWORD PILLS
+   ======================================================== */
+.aseta-essay-surface {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #dbe3ee;
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.08);
+}
+html.dark .aseta-essay-surface {
+  background: rgba(13, 20, 36, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Fix multi-line wrapped keyword highlights inside Essay Answers */
+.aseta-essay-answer-box span[class*="rounded"],
+.aseta-essay-answer-box .kw-hl {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 1px 6px !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  line-height: 1.55;
+}
+.aseta-essay-answer-box ol,
+.aseta-essay-answer-box ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html:not(.dark) .aseta-essay-answer-box span[class*="text-amber-300"],
+html:not(.dark) .aseta-essay-answer-box span[class*="text-yellow-300"] {
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: #92400e !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html:not(.dark) .aseta-essay-answer-box span[class*="text-emerald-300"] {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #065f46 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html:not(.dark) .aseta-essay-answer-box span[class*="text-sky-300"],
+html:not(.dark) .aseta-essay-answer-box span[class*="text-cyan-300"] {
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: #075985 !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+html:not(.dark) .aseta-essay-answer-box span[class*="text-rose-300"],
+html:not(.dark) .aseta-essay-answer-box span[class*="text-pink-300"] {
+  background: rgba(244, 63, 94, 0.12) !important;
+  color: #9f1239 !important;
+  border-color: rgba(244, 63, 94, 0.32) !important;
+}
+html:not(.dark) .aseta-essay-answer-box span[class*="text-purple-300"],
+html:not(.dark) .aseta-essay-answer-box span[class*="text-violet-300"] {
+  background: rgba(139, 92, 246, 0.13) !important;
+  color: #5b21b6 !important;
+  border-color: rgba(139, 92, 246, 0.32) !important;
+}
+
+/* When student toggles off keyword highlight */
+.aseta-essay-answer-box.aseta-kw-muted span[class*="rounded"],
+.aseta-essay-answer-box.aseta-kw-muted .kw-hl {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  font-weight: 600 !important;
 }

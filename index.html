@@ -99,7 +99,7 @@
     <script src="js/performance_engine.js?v=20261128_1"></script>
 
     <!-- Custom OS & Animated Dock CSS (New Cache-Busted File) -->
-    <link rel="stylesheet" href="css/custom-v4.css?v=20261203_3">
+    <link rel="stylesheet" href="css/custom-v4.css?v=20261203_4">
 
     <!-- Critical AuthGate & Icon Alignment Styles (Immediate In-Memory Render) -->
     <style>
@@ -921,63 +921,58 @@
                 </div>
 
                 <!-- ======================================================== -->
-                <!-- VIEW: ESSAY VIEW (CHẾ ĐỘ HỌC TỰ LUẬN SIÊU TỐC - MÔN ĐỊA)  -->
+                <!-- VIEW: ESSAY VIEW (TỰ LUẬN ĐỊA LÍ 11 — CLEAN STUDIO V2)   -->
                 <!-- ======================================================== -->
-                <section id="essayView" class="hidden space-y-6">
+                <section id="essayView" class="hidden space-y-4 max-w-5xl mx-auto w-full">
 
-                    <!-- Sticky Header Bar for Essay Mode -->
-                    <div class="p-4 sm:p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-14 z-30 shadow-xl backdrop-blur-xl">
-                        <div class="flex items-center gap-3">
-                            <button type="button" onclick="AzotaApp.openFileExplorer('Hoc_Tu_Luan')" class="p-2.5 rounded-2xl hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-500 cursor-pointer text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all">
-                                <span>←</span> <span class="hidden sm:inline">Quay Lại Thư Mục</span>
+                    <!-- Compact Clean Header Bar -->
+                    <div class="aseta-essay-surface p-3.5 sm:p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <button type="button" onclick="AzotaApp.openFileExplorer('Hoc_Tu_Luan')" class="aseta-tap-btn px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 cursor-pointer text-xs font-bold flex items-center gap-1.5 shrink-0">
+                                <span>←</span> <span>Thư Mục</span>
                             </button>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-                                        🌍 ĐỊA LÍ 11
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                                        🌍 ĐỊA LÍ 11 • TỰ LUẬN CK1
                                     </span>
-                                    <span class="text-xs text-slate-400">|</span>
-                                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">B. PHẦN TỰ LUẬN</span>
                                 </div>
-                                <h2 id="essayViewHeaderTitle" class="font-black text-slate-900 dark:text-white text-base sm:text-lg leading-tight mt-0.5">
-                                    Học Thuộc Tự Luận Siêu Tốc — Địa Lí 11 (Cuối Kì I)
+                                <h2 id="essayViewHeaderTitle" class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base leading-snug mt-0.5 truncate">
+                                    Địa Lí 11 — 5 Câu Tự Luận Cuối Kì I
                                 </h2>
                             </div>
                         </div>
 
-                        <!-- Right Actions: Mastery Progress & Print Button -->
-                        <div class="flex items-center gap-3 flex-wrap self-end md:self-center">
-                            <div id="essayMasteryPill" class="px-3.5 py-1.5 rounded-2xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></div>
+                        <!-- Right Progress & Print -->
+                        <div class="flex items-center gap-2.5 flex-wrap self-end sm:self-center shrink-0">
+                            <div id="essayMasteryPill" class="px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10"></div>
 
-                            <button type="button" onclick="EssayEngine.printCheatSheet()" class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all cursor-pointer flex items-center gap-1.5">
-                                <span>🖨️</span> <span class="hidden sm:inline">In Sổ Tay / Lưu PDF</span>
+                            <button type="button" onclick="EssayEngine.printCheatSheet()" title="In sổ tay hoặc lưu PDF" class="aseta-tap-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] hover:bg-emerald-500/15 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-300 border border-slate-200/80 dark:border-white/10 cursor-pointer flex items-center gap-1.5">
+                                <span>🖨️</span> <span class="hidden md:inline">In PDF</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Question Quick Navigation (Câu 1 -> 6 + Biểu Đồ) -->
-                    <div class="p-4 rounded-2xl bg-white/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-white/5">
-                        <div class="text-[11px] font-black uppercase text-slate-400 tracking-wider mb-2 flex items-center justify-between">
-                            <span>CHỌN CÂU HỎI TỰ LUẬN:</span>
-                            <span class="text-[10px] text-slate-500 font-normal">Mẹo: Sử dụng phím mũi tên ← → để chuyển câu nhanh</span>
-                        </div>
-                        <div id="essayQuickNav" class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"></div>
-                    </div>
+                    <!-- Unified Question Selector + Mode Segmented Switcher -->
+                    <div class="aseta-essay-surface p-2.5 sm:p-3 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                        <!-- Question Number Pills (Câu 1 -> 5) -->
+                        <div id="essayQuickNav" class="flex items-center gap-1.5 overflow-x-auto aseta-chip-strip py-0.5"></div>
 
-                    <!-- Sub-Mode Selector Tabs -->
-                    <div class="flex items-center gap-2 border-b border-slate-200/70 dark:border-white/10 pb-2 overflow-x-auto scrollbar-none">
-                        <button type="button" id="essay-tab-flashcard" onclick="EssayEngine.setSubMode('flashcard')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30 transition-all cursor-pointer flex items-center gap-1.5 shrink-0">
-                            <span>🗂️</span> 1. Flashcard Lật Thẻ 3D
-                        </button>
-                        <button type="button" id="essay-tab-cloze" onclick="EssayEngine.setSubMode('cloze')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-500 transition-all cursor-pointer flex items-center gap-1.5 shrink-0">
-                            <span>🧩</span> 2. Che Khuyết Từ Khóa (Active Recall)
-                        </button>
-                        <button type="button" id="essay-tab-write" onclick="EssayEngine.setSubMode('write')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-500 transition-all cursor-pointer flex items-center gap-1.5 shrink-0">
-                            <span>✍️</span> 3. Tự Viết & Chấm Điểm AI
-                        </button>
-                        <button type="button" id="essay-tab-chart" onclick="EssayEngine.setSubMode('chart')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-500 transition-all cursor-pointer flex items-center gap-1.5 shrink-0">
-                            <span>📊</span> 4. Bí Kíp Nhận Dạng Biểu Đồ
-                        </button>
+                        <!-- Mode Segmented Control (4 Clean Tabs) -->
+                        <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.07] overflow-x-auto aseta-chip-strip shrink-0">
+                            <button type="button" id="essay-tab-flashcard" onclick="EssayEngine.setSubMode('flashcard')" class="aseta-essay-tab px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
+                                <span>🃏</span> <span>Flashcard</span>
+                            </button>
+                            <button type="button" id="essay-tab-cloze" onclick="EssayEngine.setSubMode('cloze')" class="aseta-essay-tab px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
+                                <span>🧩</span> <span>Điền Khuyết</span>
+                            </button>
+                            <button type="button" id="essay-tab-write" onclick="EssayEngine.setSubMode('write')" class="aseta-essay-tab px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
+                                <span>✍️</span> <span>Tự Viết AI</span>
+                            </button>
+                            <button type="button" id="essay-tab-chart" onclick="EssayEngine.setSubMode('chart')" class="aseta-essay-tab px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
+                                <span>📊</span> <span>Biểu Đồ</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Dynamic Sub-Mode Working Area -->
@@ -2148,9 +2143,9 @@
     <script src="js/audio_helper.js"></script>
     <script src="js/smart_parser.js"></script>
     <script src="js/progress_cloud_engine.js?v=20261128_1"></script>
-    <script src="js/online_presence_engine.js?v=20261203_3"></script>
+    <script src="js/online_presence_engine.js?v=20261203_4"></script>
     <script src="js/exam_engine.js?v=20261203_3"></script>
-    <script src="js/essay_engine.js?v=20261203_3"></script>
+    <script src="js/essay_engine.js?v=20261203_4"></script>
     <script src="js/dock.js"></script>
     <script src="js/solution_engine.js?v=20261127_1"></script>
     <script src="js/timetable_engine.js?v=6"></script>
