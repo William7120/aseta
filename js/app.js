@@ -333,7 +333,7 @@ window.AzotaApp = (function() {
                 },
                 {
                     id: "acc_minhtrieu",
-                    name: "Minh Triệu",
+                    name: "Minh Triều",
                     nickname: "MinhTrieu",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
@@ -398,6 +398,10 @@ window.AzotaApp = (function() {
                     changed = true;
                 } else {
                     const cur = cleaned[idx];
+                    if (cur.id === "acc_minhtrieu" && cur.name === "Minh Triệu") {
+                        cur.name = "Minh Triều";
+                        changed = true;
+                    }
                     if (cur.pin !== core.pin || cur.nickname !== core.nickname || cur.isAdmin !== core.isAdmin || cur.id !== core.id) {
                         cleaned[idx] = {
                             ...cur,
@@ -571,56 +575,91 @@ window.AzotaApp = (function() {
         renderAccountsList: function() {
             const container = document.getElementById("accountsListContainer");
             const badge = document.getElementById("accountCountBadge");
+            const onlineStat = document.getElementById("adminOnlineCountStat");
+            const cloudStat = document.getElementById("adminCloudStatusStat");
             if (!container) return;
 
             const list = this.getAllAccounts();
             const currId = this.getCurrentAccountId();
+            const onlineUsers = (window.AsetaOnlinePresence && window.AsetaOnlinePresence.getOnlineUsers)
+                ? window.AsetaOnlinePresence.getOnlineUsers()
+                : [];
+            const onlineSet = new Set(onlineUsers.map(u => u.id));
+
             if (badge) badge.textContent = `${list.length} tài khoản`;
+            if (onlineStat) onlineStat.textContent = `${onlineUsers.length} Online`;
+            if (cloudStat && window.AsetaProgressCloud) {
+                const st = window.AsetaProgressCloud.getStatus ? window.AsetaProgressCloud.getStatus() : "synced";
+                cloudStat.textContent = st === "synced" ? "Live Sync" : (st === "queued" ? "Đang chờ đẩy" : "Offline");
+            }
 
             container.innerHTML = "";
             list.forEach(acc => {
                 const isCurrent = (acc.id === currId);
                 const isVanThuaAdmin = (acc.isAdmin || (acc.nickname && acc.nickname.toLowerCase() === "vanthua"));
+                const isOnline = onlineSet.has(acc.id);
+                const cloudProg = (window.AsetaProgressCloud && window.AsetaProgressCloud.getAccountProgress)
+                    ? window.AsetaProgressCloud.getAccountProgress(acc.id)
+                    : { exp: 0, doneCount: 0 };
+                const customProf = (window.AsetaSocialProfile && window.AsetaSocialProfile.getProfile)
+                    ? window.AsetaSocialProfile.getProfile(acc.id)
+                    : null;
+                const displayName = (customProf && customProf.displayName) || acc.name;
+                const avatarHtml = (window.AsetaSocialProfile && window.AsetaSocialProfile.renderAvatarInner)
+                    ? window.AsetaSocialProfile.renderAvatarInner(acc.id, "text-lg")
+                    : (acc.avatar || (isVanThuaAdmin ? '👑' : '👦'));
+
                 const card = document.createElement("div");
-                card.className = `account-card-item p-3 sm:p-3.5 flex items-center justify-between gap-3 ${isCurrent ? 'is-current ring-1 ring-sky-500/50' : ''}`;
+                card.className = `p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                    isCurrent
+                        ? 'bg-sky-500/[0.08] border-sky-500/40 shadow-sm'
+                        : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200/80 dark:border-white/[0.07] hover:border-sky-500/35'
+                }`;
                 card.innerHTML = `
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-2xl bg-slate-800 border ${isVanThuaAdmin ? 'border-amber-400/50 bg-amber-500/15 text-amber-300 shadow-md shadow-amber-500/10' : (isCurrent ? 'border-sky-400 bg-sky-500/20' : 'border-white/10')} flex items-center justify-center text-xl shrink-0">
-                            ${acc.avatar || (isVanThuaAdmin ? '👑' : '👦')}
+                        <div class="relative shrink-0">
+                            <div class="w-11 h-11 rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 border ${isVanThuaAdmin ? 'border-amber-400/60' : (isCurrent ? 'border-sky-400' : 'border-slate-300/70 dark:border-white/10')} flex items-center justify-center">
+                                ${avatarHtml}
+                            </div>
+                            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white dark:border-[#0d1220] ${isOnline ? 'bg-emerald-500' : 'bg-slate-400 dark:bg-slate-600'}"></span>
                         </div>
                         <div class="min-w-0">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <h4 class="font-extrabold text-sm text-white truncate">${acc.name}</h4>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${isVanThuaAdmin ? 'bg-amber-500/25 text-amber-300 border border-amber-400/30' : (isCurrent ? 'bg-sky-500/20 text-sky-400 border border-sky-400/30' : 'bg-slate-800 text-slate-400')}">
-                                    ${acc.role || (isVanThuaAdmin ? '👑 Quản Trị Viên' : 'Học Sinh')}
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${SecurityGuard.sanitize(displayName)}</h4>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${isVanThuaAdmin ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30' : 'bg-slate-200/70 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300'}">
+                                    ${acc.role || (isVanThuaAdmin ? '👑 Admin' : 'Học Sinh')}
                                 </span>
+                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">${cloudProg.exp || 0} EXP</span>
                             </div>
-                            <div class="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5 flex-wrap">
-                                <span class="font-bold text-slate-300">@${acc.nickname}</span>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2 mt-1 flex-wrap">
+                                <span class="font-bold text-slate-700 dark:text-slate-300">@${acc.nickname}</span>
                                 <span>•</span>
-                                <span>${acc.grade}</span>
+                                <span>${cloudProg.doneCount || 0} đề</span>
                                 <span>•</span>
-                                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800/90 text-amber-300 border border-amber-400/25">Mã PIN: <strong>${acc.pin || '••••'}</strong></span>
+                                <button type="button" onclick="const sp=this.querySelector('strong'); const show=sp.dataset.shown==='1'; sp.textContent=show?'••••••':sp.dataset.pin; sp.dataset.shown=show?'0':'1';" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/25 cursor-pointer" title="Bấm để hiện/ẩn mã PIN">
+                                    👁️ PIN: <strong data-pin="${acc.pin || '••••'}" data-shown="0">••••••</strong>
+                                </button>
                             </div>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                        <button type="button" onclick="AzotaApp.closeUserProfileModal(); window.AsetaSocialProfile && window.AsetaSocialProfile.open('${acc.id}');" class="aseta-tap-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-white/[0.06] hover:bg-sky-600 text-slate-700 dark:text-slate-200 hover:text-white transition-all cursor-pointer" title="Xem trang cá nhân">
+                            👤 Hồ sơ
+                        </button>
                         ${isCurrent ? `
-                            <span class="px-3 py-1.5 rounded-xl text-xs font-black bg-sky-500 text-white shadow-sm flex items-center gap-1">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-black bg-sky-600 text-white shadow-sm flex items-center gap-1">
                                 <span>✓</span> <span>Đang dùng</span>
                             </span>
                         ` : `
-                            <button type="button" onclick="AzotaApp.switchUserAccount('${acc.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-sky-500 hover:text-white text-slate-300 transition-all cursor-pointer">
-                                Chuyển Sang
+                            <button type="button" onclick="AzotaApp.switchUserAccount('${acc.id}')" class="aseta-tap-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/12 hover:bg-sky-600 text-sky-700 dark:text-sky-300 hover:text-white border border-sky-500/25 transition-all cursor-pointer">
+                                Chuyển
                             </button>
                         `}
                         ${(!acc.isDefault && !isVanThuaAdmin) ? `
-                            <button type="button" onclick="AzotaApp.deleteUserAccount('${acc.id}')" title="Xóa tài khoản này" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 text-xs transition-colors cursor-pointer">
+                            <button type="button" onclick="AzotaApp.deleteUserAccount('${acc.id}')" title="Xóa tài khoản này" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 text-xs transition-colors cursor-pointer">
                                 🗑️
                             </button>
-                        ` : `
-                            <span title="Tài khoản bảo vệ hệ thống" class="p-1.5 text-xs text-amber-400/60 select-none">🔒</span>
-                        `}
+                        ` : ""}
                     </div>
                 `;
                 container.appendChild(card);
@@ -630,30 +669,35 @@ window.AzotaApp = (function() {
         switchTab: function(tab) {
             const tabList = document.getElementById("accTabList");
             const tabCreate = document.getElementById("accTabCreate");
+            const tabSecurity = document.getElementById("accTabSecurity");
             const tabEdit = document.getElementById("accTabEdit");
             const paneList = document.getElementById("accPaneList");
             const paneCreate = document.getElementById("accPaneCreate");
+            const paneSecurity = document.getElementById("accPaneSecurity");
             const paneEdit = document.getElementById("accPaneEdit");
 
-            [tabList, tabCreate, tabEdit].forEach(t => {
+            [tabList, tabCreate, tabSecurity, tabEdit].forEach(t => {
                 if (t) {
-                    t.classList.remove("bg-sky-500", "text-white", "shadow-sm");
-                    t.classList.add("text-slate-400");
+                    t.classList.remove("bg-sky-600", "bg-sky-500", "text-white", "shadow-sm");
+                    t.classList.add("text-slate-500", "dark:text-slate-400");
                 }
             });
-            [paneList, paneCreate, paneEdit].forEach(p => {
+            [paneList, paneCreate, paneSecurity, paneEdit].forEach(p => {
                 if (p) p.classList.add("hidden");
             });
 
             if (tab === "list") {
-                if (tabList) { tabList.classList.add("bg-sky-500", "text-white", "shadow-sm"); tabList.classList.remove("text-slate-400"); }
+                if (tabList) { tabList.classList.add("bg-sky-600", "text-white", "shadow-sm"); tabList.classList.remove("text-slate-500", "dark:text-slate-400"); }
                 if (paneList) paneList.classList.remove("hidden");
                 this.renderAccountsList();
             } else if (tab === "create") {
-                if (tabCreate) { tabCreate.classList.add("bg-sky-500", "text-white", "shadow-sm"); tabCreate.classList.remove("text-slate-400"); }
+                if (tabCreate) { tabCreate.classList.add("bg-sky-600", "text-white", "shadow-sm"); tabCreate.classList.remove("text-slate-500", "dark:text-slate-400"); }
                 if (paneCreate) paneCreate.classList.remove("hidden");
+            } else if (tab === "security") {
+                if (tabSecurity) { tabSecurity.classList.add("bg-sky-600", "text-white", "shadow-sm"); tabSecurity.classList.remove("text-slate-500", "dark:text-slate-400"); }
+                if (paneSecurity) paneSecurity.classList.remove("hidden");
             } else if (tab === "edit") {
-                if (tabEdit) { tabEdit.classList.add("bg-sky-500", "text-white", "shadow-sm"); tabEdit.classList.remove("text-slate-400"); }
+                if (tabEdit) { tabEdit.classList.add("bg-sky-600", "text-white", "shadow-sm"); tabEdit.classList.remove("text-slate-500", "dark:text-slate-400"); }
                 if (paneEdit) paneEdit.classList.remove("hidden");
                 UserProfile.openModalFields();
             }
@@ -1200,16 +1244,18 @@ window.AzotaApp = (function() {
                 }
             }
 
-            // User Account Pill trên Navbar
+            // User Account Pill trên Navbar — luôn bấm được cho cả Admin lẫn Học Sinh!
             const navAccountPill = document.getElementById("explorerUserAccountPill");
             if (navAccountPill) {
+                navAccountPill.classList.add("cursor-pointer");
                 if (isAdmin) {
-                    navAccountPill.setAttribute("title", "Quản lý hệ thống tài khoản (Admin)");
-                    navAccountPill.classList.add("cursor-pointer");
+                    navAccountPill.setAttribute("title", "Mở Trung Tâm Quản Trị (Admin) & Trang Cá Nhân");
                 } else {
-                    navAccountPill.setAttribute("title", `Tài khoản: ${p.name || ''} (@${p.nickname || ''})`);
-                    navAccountPill.classList.remove("cursor-pointer");
+                    navAccountPill.setAttribute("title", "Bấm để mở & tùy chỉnh Trang Cá Nhân của bạn");
                 }
+            }
+            if (window.AsetaSocialProfile && typeof window.AsetaSocialProfile.applyCurrentUserToNavbar === "function") {
+                window.AsetaSocialProfile.applyCurrentUserToNavbar();
             }
         },
         openModal: function() {
@@ -1235,6 +1281,8 @@ window.AzotaApp = (function() {
         handleProfileClick: function() {
             if (isCurrentUserAdmin()) {
                 this.openModal();
+            } else if (window.AsetaSocialProfile && typeof window.AsetaSocialProfile.open === "function") {
+                window.AsetaSocialProfile.open();
             } else {
                 const acc = AccountManager.getCurrentAccount();
                 if (window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
@@ -2988,15 +3036,19 @@ window.AzotaApp = (function() {
                         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-orange-500/15 text-orange-500 dark:text-amber-300 border border-orange-500/30">🔥 ${st.streak} ngày</span>`
                         : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/60 dark:bg-white/5 text-slate-400">0 ngày</span>`;
 
+                    const customProf = (window.AsetaSocialProfile && window.AsetaSocialProfile.getProfile) ? window.AsetaSocialProfile.getProfile(st.id) : null;
+                    const displayName = (customProf && customProf.displayName) || st.name;
+                    const avatarInner = (window.AsetaSocialProfile && window.AsetaSocialProfile.renderAvatarInner) ? window.AsetaSocialProfile.renderAvatarInner(st.id, 'text-lg') : (st.avatar || '🎓');
+
                     return `
-                        <div class="relative overflow-hidden flex items-center justify-between gap-3 p-4 rounded-2xl border transition-all ${rowCls}">
+                        <div onclick="window.AsetaSocialProfile && window.AsetaSocialProfile.open('${st.id}')" title="Bấm để xem trang cá nhân của ${SecurityGuard.sanitize(displayName)}" class="relative overflow-hidden flex items-center justify-between gap-3 p-4 rounded-2xl border transition-all cursor-pointer hover:border-sky-500/45 ${rowCls}">
                             <div class="absolute inset-y-0 left-0 pointer-events-none ${st.isCurrentUser ? 'bg-white/10 dark:bg-slate-950/10' : 'bg-sky-500/[0.06] dark:bg-white/[0.03]'}" style="width: ${relPct}%"></div>
                             <div class="relative z-10 flex items-center gap-3.5 min-w-0">
                                 <span class="w-8 text-center font-black text-sm shrink-0">${medal}</span>
-                                <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center text-lg shrink-0">${st.avatar || '🎓'}</div>
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-slate-200 dark:bg-white/10 flex items-center justify-center shrink-0">${avatarInner}</div>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="text-sm font-black truncate">${st.name}</span>
+                                        <span class="text-sm font-black truncate">${SecurityGuard.sanitize(displayName)}</span>
                                         ${st.isAdmin ? '<span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase bg-amber-500/20 text-amber-400 border border-amber-400/30">Admin</span>' : ''}
                                         ${st.isCurrentUser ? '<span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase bg-sky-500 text-white">Bạn</span>' : ''}
                                         ${streakPill}

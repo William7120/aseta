@@ -298,9 +298,9 @@
                 if (btn) {
                     const isActive = (t === this.activeTab);
                     if (isActive) {
-                        btn.className = 'schoolNewsSidebarBtn shrink-0 md:w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer bg-gradient-to-r from-red-600/30 via-amber-600/20 to-transparent text-white border-l-4 border-amber-500 shadow-md bg-white/5 font-black scale-[1.01]';
+                        btn.className = 'schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer bg-sky-500/15 dark:bg-sky-500/20 text-sky-700 dark:text-white border border-sky-500/35 shadow-sm font-black';
                     } else {
-                        btn.className = 'schoolNewsSidebarBtn shrink-0 md:w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer text-slate-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent font-medium';
+                        btn.className = 'schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.05] border border-transparent font-medium';
                     }
                 }
             });
@@ -360,15 +360,31 @@
                 }
             }
 
-            // Latest notice
-            const latestNotice = (this.data && this.data.generalNotices && this.data.generalNotices[0]) || {
-                title: 'Kế hoạch năm học và thông báo nội bộ trường THPT Trần Văn Giàu',
-                link: 'https://thpttranvangiau.hcm.edu.vn'
-            };
+            // Top 3 latest notices for clean right-column feed
+            const allNotices = (this.data && Array.isArray(this.data.generalNotices) && this.data.generalNotices.length > 0)
+                ? this.data.generalNotices
+                : [{ title: 'Kế hoạch năm học và thông báo nội bộ trường THPT Trần Văn Giàu', link: 'https://thpttranvangiau.hcm.edu.vn', isNew: true }];
+            const topNotices = allNotices.slice(0, 3);
 
-            // Days picker chips (compact single line)
+            // Real workload per day (computed from actual schedule rows, zero fake bars!)
+            const dayDefs = [
+                { key: 'Thứ Hai', short: 'T2' },
+                { key: 'Thứ Ba', short: 'T3' },
+                { key: 'Thứ Tư', short: 'T4' },
+                { key: 'Thứ Năm', short: 'T5' },
+                { key: 'Thứ Sáu', short: 'T6' },
+                { key: 'Thứ Bảy', short: 'T7' },
+                { key: 'Chủ Nhật', short: 'CN' }
+            ];
+            const dayCounts = dayDefs.map(d => ({
+                ...d,
+                count: rows.filter(r => r.day && r.day.toLowerCase().includes(d.key.toLowerCase()) && (r.content || r.assignee)).length
+            }));
+            const maxDayCount = Math.max(1, ...dayCounts.map(d => d.count));
+
+            // Days picker chips (clean single row, compact so T2–CN never clips)
             const daysButtons = [
-                { id: 'today', label: `⚡ Hôm Nay (${todayName})` },
+                { id: 'today', label: '⚡ Hôm Nay' },
                 { id: 'Thứ Hai', label: 'T2' },
                 { id: 'Thứ Ba', label: 'T3' },
                 { id: 'Thứ Tư', label: 'T4' },
@@ -378,25 +394,25 @@
                 { id: 'Chủ Nhật', label: 'CN' }
             ];
 
-            let daySelectorHtml = '<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">';
+            let daySelectorHtml = '<div class="flex items-center flex-wrap gap-1 py-0.5">';
             daysButtons.forEach(btn => {
                 const isActive = (this.todaySelectedDay === btn.id);
                 daySelectorHtml += `
                     <button type="button" onclick="SchoolNewsEngine.setTodaySelectedDay('${btn.id}')"
-                            class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold transition-all ${isActive ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/25 scale-[1.03]' : 'bg-[#151722] text-slate-400 hover:text-white hover:bg-white/5 border border-white/5'}">
+                            class="aseta-tap-btn shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${isActive ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/[0.07]'}">
                         ${btn.label}
                     </button>`;
             });
             daySelectorHtml += '</div>';
 
-            // Tasks HTML inside Hero Card (Fills card height gracefully, smooth scrollbar)
+            // Clean timeline tasks list
             let tasksListHtml = '';
             if (targetRows.length === 0) {
                 tasksListHtml = `
-                    <div class="h-full flex flex-col items-center justify-center py-8 text-center text-slate-400">
-                        <span class="text-4xl">☕</span>
-                        <p class="mt-2.5 text-xs sm:text-sm font-bold text-slate-200">Không có công tác hoặc là ngày nghỉ</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Bấm các thứ khác ở trên để xem trước công tác</p>
+                    <div class="py-12 flex flex-col items-center justify-center text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/[0.05] flex items-center justify-center text-2xl mb-3">☕</div>
+                        <p class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Không có lịch công tác trong ngày này</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chọn thứ khác ở thanh phía trên để xem trước kế hoạch tuần.</p>
                     </div>`;
             } else {
                 tasksListHtml = '<div class="space-y-2.5">';
@@ -404,202 +420,146 @@
                     if (!t.content && !t.assignee) return;
                     const timeMatch = t.content ? t.content.match(/(\d{1,2}[gh:]\d{2})/i) : null;
                     const cleanContent = t.content ? t.content.replace(/^[-–—]\s*/, '').replace(/^\d{1,2}[gh:]\d{2}\s*[:\-–]\s*/i, '') : '';
-                    const timeTag = timeMatch ? timeMatch[1] : `Mục ${idx + 1}`;
+                    const timeTag = timeMatch ? timeMatch[1] : `#${idx + 1}`;
 
                     tasksListHtml += `
-                        <div class="p-2.5 sm:p-3 rounded-2xl bg-[#0e1018]/90 border border-white/5 hover:border-white/15 transition-all flex flex-col gap-1.5">
-                            <div class="flex items-start gap-2.5">
-                                <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/25 font-black text-[10px] shrink-0 mt-0.5">
-                                    ⏰ ${timeTag}
-                                </span>
-                                <div class="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
+                        <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] hover:border-sky-500/40 transition-all flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-xl bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25 font-mono font-black text-[11px] shrink-0 mt-0.5">
+                                ${timeTag}
+                            </span>
+                            <div class="min-w-0 flex-1 space-y-1.5">
+                                <div class="text-[13.5px] text-slate-800 dark:text-slate-100 font-semibold leading-relaxed">
                                     ${cleanContent || t.content}
                                 </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-1.5 pl-8 text-[11px]">
-                                ${t.assignee ? `<span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/20 font-semibold text-[10px]">👥 ${t.assignee}</span>` : ''}
-                                ${t.location ? `<span class="px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/20 font-semibold text-[10px]">📍 ${t.location}</span>` : ''}
+                                ${(t.assignee || t.location) ? `
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${t.assignee ? `<span class="px-2 py-0.5 rounded-md bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 font-bold text-[10px]">👥 ${t.assignee}</span>` : ''}
+                                        ${t.location ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 font-bold text-[10px]">📍 ${t.location}</span>` : ''}
+                                    </div>
+                                ` : ''}
                             </div>
                         </div>`;
                 });
                 tasksListHtml += '</div>';
             }
 
-            // Lunch section HTML (Compact 1-line or 5-box row)
+            // Clean Meal Card content
             let lunchHtml = '';
             if (dayMeal && (dayMeal.main?.toLowerCase().includes('nghỉ lễ') || dayMeal.soup?.toLowerCase().includes('nghỉ'))) {
                 lunchHtml = `
-                    <div class="p-2.5 rounded-xl bg-gradient-to-r from-pink-500/15 via-rose-500/10 to-amber-500/15 border border-pink-500/30 flex items-center justify-between gap-2 mt-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-2xl animate-bounce">💐</span>
-                            <div>
-                                <p class="text-xs font-black text-pink-300">Nghỉ Lễ 20/11 — Ngày Nhà Giáo Việt Nam</p>
-                                <p class="text-[10px] text-slate-300">Toàn trường được nghỉ lễ, không tổ chức ăn bán trú hôm nay.</p>
-                            </div>
-                        </div>
-                        <button type="button" onclick="SchoolNewsEngine.switchTab('meals')" class="text-[11px] text-pink-400 font-bold hover:underline shrink-0">
-                            Xem ảnh tuần ↗
-                        </button>
+                    <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/25 text-xs text-pink-700 dark:text-pink-200 font-semibold">
+                        💐 Nghỉ lễ — Không tổ chức ăn bán trú hôm nay.
                     </div>`;
             } else if (dayMeal) {
+                const dishes = [
+                    { ico: '🍖', lbl: 'Món chính', val: dayMeal.main },
+                    { ico: '🍳', lbl: 'Món phụ', val: dayMeal.side },
+                    { ico: '🥣', lbl: 'Canh', val: dayMeal.soup },
+                    { ico: '🥗', lbl: 'Rau xào', val: dayMeal.veggie },
+                    { ico: '🍰', lbl: 'Tráng miệng', val: dayMeal.dessert }
+                ].filter(x => x.val);
                 lunchHtml = `
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-2">
-                        <div class="p-2 rounded-xl bg-red-500/10 border border-red-500/20">
-                            <span class="text-[9px] font-black uppercase text-red-400">🍖 Món chính</span>
-                            <p class="text-xs font-bold text-white mt-0.5 truncate">${dayMeal.main}</p>
-                        </div>
-                        <div class="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                            <span class="text-[9px] font-black uppercase text-amber-400">🍳 Món phụ</span>
-                            <p class="text-xs font-bold text-white mt-0.5 truncate">${dayMeal.side}</p>
-                        </div>
-                        <div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                            <span class="text-[9px] font-black uppercase text-emerald-400">🥣 Canh</span>
-                            <p class="text-xs font-bold text-white mt-0.5 truncate">${dayMeal.soup}</p>
-                        </div>
-                        <div class="p-2 rounded-xl bg-sky-500/10 border border-sky-500/20">
-                            <span class="text-[9px] font-black uppercase text-sky-400">🥗 Rau xào</span>
-                            <p class="text-xs font-bold text-white mt-0.5 truncate">${dayMeal.veggie}</p>
-                        </div>
-                        <div class="p-2 rounded-xl bg-purple-500/10 border border-purple-500/20 col-span-2 sm:col-span-1">
-                            <span class="text-[9px] font-black uppercase text-purple-400">🍰 Tráng miệng</span>
-                            <p class="text-xs font-bold text-white mt-0.5 truncate">${dayMeal.dessert}</p>
-                        </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${dishes.map(d => `
+                            <div class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06]">
+                                <div class="text-[10px] font-bold text-slate-400">${d.ico} ${d.lbl}</div>
+                                <div class="text-xs font-extrabold text-slate-800 dark:text-white truncate mt-0.5">${d.val}</div>
+                            </div>
+                        `).join('')}
                     </div>`;
             } else {
                 lunchHtml = `
-                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between gap-2 mt-2">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xl">🌟</span>
-                            <div>
-                                <p class="text-xs font-bold text-white">Nghỉ bán trú (Cuối tuần)</p>
-                                <p class="text-[10px] text-slate-400">Thực đơn các ngày trong tuần có đầy đủ trong tab Thực Đơn.</p>
-                            </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2">
+                        <div class="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                            🌟 Nghỉ bán trú (Cuối tuần). Xem đủ thực đơn các ngày trong tuần tại tab Thực Đơn.
                         </div>
-                        <button type="button" onclick="SchoolNewsEngine.switchTab('meals')" class="text-[11px] text-amber-400 font-bold hover:underline shrink-0">
-                            Xem ảnh tuần ↗
-                        </button>
                     </div>`;
             }
 
             container.innerHTML = `
-                <div class="h-auto lg:h-full flex flex-col justify-between gap-3">
-                    
-                    <!-- Top Sub-bar: Day Switcher -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 pb-1">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Tiêu điểm: ${targetDayTitle}
+                <div class="h-auto lg:h-full flex flex-col gap-4">
+                    <!-- Top Day Bar & Quick Meta -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-3 border-b border-slate-200/80 dark:border-white/[0.08] shrink-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                                📅 ${targetDayTitle}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25 truncate max-w-[260px]" title="Trực ban BGH: ${dutyLeader}">
+                                👤 BGH: ${dutyLeader}
                             </span>
                         </div>
                         ${daySelectorHtml}
                     </div>
 
-                    <!-- 1-SCREEN BENTO GRID -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 flex-1 min-h-0">
-                        
-                        <!-- LEFT COLUMN (7 COLS): HERO TASKS & LUNCH -->
-                        <div class="lg:col-span-7 flex flex-col justify-between gap-3.5 min-h-0">
-                            
-                            <!-- 1. HERO SPOTLIGHT CARD -->
-                            <div class="min-h-[260px] lg:min-h-0 lg:flex-1 p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#161824] via-[#10121a] to-[#0c0d12] border border-white/10 shadow-xl flex flex-col overflow-hidden">
-                                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/5 shrink-0">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
-                                            <span>📋</span> <span>Nhiệm Vụ & Mốc Giờ</span>
-                                        </span>
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/5 text-amber-300 border border-white/10">
-                                            ${targetRows.length} việc
-                                        </span>
-                                    </div>
-                                    <button type="button" onclick="SchoolNewsEngine.switchTab('schedule')" class="text-xs text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1 transition-colors">
-                                        <span>Xem lịch tuần ➔</span>
-                                    </button>
+                    <!-- Balanced 12-Col Editorial Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
+                        <!-- LEFT 7.5 COLS: FULL-HEIGHT TASK LIST -->
+                        <div class="lg:col-span-7 xl:col-span-8 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111521] border border-slate-200/80 dark:border-white/[0.08] shadow-sm flex flex-col min-h-[300px] lg:min-h-0">
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/70 dark:border-white/[0.07] shrink-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-black text-slate-900 dark:text-white">📋 Công Tác &amp; Lịch Trong Ngày</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-700 dark:text-sky-300">${targetRows.length} mục</span>
                                 </div>
+                                <button type="button" onclick="SchoolNewsEngine.switchTab('schedule')" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
+                                    Lịch cả tuần →
+                                </button>
+                            </div>
+                            <div class="flex-1 min-h-0 overflow-y-auto pr-1 school-scrollbar">
+                                ${tasksListHtml}
+                            </div>
+                        </div>
 
-                                <div class="flex-1 min-h-0 overflow-y-auto py-2.5 pr-1.5 school-scrollbar max-h-[220px] lg:max-h-none">
-                                    ${tasksListHtml}
+                        <!-- RIGHT 4.5 COLS: CLEAN STACKED CARDS (NO FAKE VOID) -->
+                        <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-3.5 min-h-0 overflow-y-auto no-scrollbar">
+                            <!-- Card 1: Real Week Density Mini-Strip -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-[#111521] border border-slate-200/80 dark:border-white/[0.08] shadow-sm space-y-2.5 shrink-0">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-black text-slate-900 dark:text-white">📊 Mật Độ Tuần ${currentWeek?.weekNum || 14}</span>
+                                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${rows.length} công tác</span>
+                                </div>
+                                <div class="grid grid-cols-7 gap-1.5 items-end h-14 pt-1">
+                                    ${dayCounts.map(d => {
+                                        const pct = d.count > 0 ? Math.max(22, Math.round((d.count / maxDayCount) * 100)) : 10;
+                                        const isSel = targetDayQuery.toLowerCase().includes(d.key.toLowerCase());
+                                        return `
+                                            <button type="button" onclick="SchoolNewsEngine.setTodaySelectedDay('${d.key}')" title="${d.key}: ${d.count} công tác" class="flex flex-col items-center gap-1 h-full justify-end cursor-pointer group">
+                                                <div class="w-full rounded-t-md transition-all ${isSel ? 'bg-sky-500 shadow-sm shadow-sky-500/40' : (d.count > 0 ? 'bg-emerald-500/55 group-hover:bg-emerald-400' : 'bg-slate-200 dark:bg-white/10')}" style="height: ${pct}%"></div>
+                                                <span class="text-[9px] font-bold ${isSel ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'}">${d.short}</span>
+                                            </button>
+                                        `;
+                                    }).join('')}
                                 </div>
                             </div>
 
-                            <!-- 2. LUNCH CARD (COMPACT BOTTOM) -->
-                            <div class="p-3.5 sm:p-4 rounded-3xl bg-gradient-to-br from-[#181522] to-[#0c0d12] border border-amber-500/20 shadow-xl shrink-0">
+                            <!-- Card 2: Lunch Menu -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-[#111521] border border-slate-200/80 dark:border-white/[0.08] shadow-sm space-y-2.5 shrink-0">
                                 <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base sm:text-lg">🍱</span>
-                                        <h5 class="text-xs sm:text-sm font-bold text-white">Thực Đơn Cơm Trưa Bán Trú</h5>
-                                    </div>
-                                    <button type="button" onclick="SchoolNewsEngine.switchTab('meals')" class="text-[11px] text-sky-400 hover:text-sky-300 font-bold">
-                                        Ảnh thực đơn HD ↗
+                                    <span class="text-xs font-black text-slate-900 dark:text-white whitespace-nowrap">🍱 Cơm Trưa Bán Trú</span>
+                                    <button type="button" onclick="SchoolNewsEngine.switchTab('meals')" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer whitespace-nowrap shrink-0">
+                                        Xem thực đơn ↗
                                     </button>
                                 </div>
                                 ${lunchHtml}
                             </div>
 
-                        </div>
-
-                        <!-- RIGHT COLUMN (5 COLS): STATS & DUTY & LATEST NOTICE -->
-                        <div class="lg:col-span-5 flex flex-col justify-between gap-3.5 min-h-0">
-                            
-                            <!-- 3. WORKLOAD STATS & DUTY CARD -->
-                            <div class="flex-1 p-4 sm:p-5 rounded-3xl bg-[#11131c] border border-white/10 shadow-xl flex flex-col justify-between">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Khối Lượng Công Tác</span>
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-white/5 text-amber-300 border border-white/10">Tuần ${currentWeek?.weekNum || 10}</span>
+                            <!-- Card 3: Top 3 Latest Notices -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-[#111521] border border-slate-200/80 dark:border-white/[0.08] shadow-sm space-y-2.5 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-black text-slate-900 dark:text-white">📢 Thông Báo Mới Nhất</span>
+                                    <button type="button" onclick="SchoolNewsEngine.switchTab('general')" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
+                                        Xem tất cả →
+                                    </button>
                                 </div>
-
-                                <div class="my-2 flex items-baseline gap-2">
-                                    <span class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">${targetRows.length < 10 ? '0' + targetRows.length : targetRows.length}</span>
-                                    <span class="text-xs text-slate-400 font-medium">nhiệm vụ phân công</span>
-                                </div>
-
-                                <!-- Mini Workload 7 Bars -->
-                                <div class="my-2">
-                                    <div class="text-[10px] font-bold text-slate-400 mb-1.5 flex items-center justify-between">
-                                        <span>Mật độ công tác tuần này</span>
-                                        <span class="text-emerald-400 font-semibold">T2 - CN</span>
-                                    </div>
-                                    <div class="flex items-end justify-between gap-1 h-12 pt-1">
-                                        <div class="flex-1 flex flex-col items-center gap-0.5"><div class="w-full bg-emerald-500/80 rounded-t h-9"></div><span class="text-[8px] text-slate-500">T2</span></div>
-                                        <div class="flex-1 flex flex-col items-center gap-0.5"><div class="w-full bg-emerald-500/40 rounded-t h-4"></div><span class="text-[8px] text-slate-500">T3</span></div>
-                                        <div class="flex-1 flex flex-col items-center gap-0.5"><div class="w-full bg-emerald-500/50 rounded-t h-5"></div><span class="text-[8px] text-slate-500">T4</span></div>
-                                        <div class="flex-1 flex flex-col items-center gap-0.5"><div class="w-full bg-emerald-500/70 rounded-t h-8"></div><span class="text-[8px] text-slate-500">T5</span></div>
-                                        <div class="flex-1 flex flex-col items-center gap-0.5"><div class="w-full bg-emerald-500/50 rounded-t h-5"></div><span class="text-[8px] text-slate-500">T6</span></div>
-                                        <div class="flex-1 flex flex-col items-center gap-0.5"><div class="w-full bg-amber-400 shadow-md shadow-amber-400/30 rounded-t h-11"></div><span class="text-[8px] text-amber-300 font-black">T7</span></div>
-                                        <div class="flex-1 flex flex-col items-center gap-0.5"><div class="w-full bg-emerald-500/30 rounded-t h-3"></div><span class="text-[8px] text-slate-500">CN</span></div>
-                                    </div>
-                                </div>
-
-                                <!-- Duty Leader Pill -->
-                                <div class="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-2.5">
-                                    <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-black text-[10px] shrink-0">BGH</div>
-                                    <div class="min-w-0">
-                                        <div class="text-[9px] text-amber-400 font-bold uppercase">Trực Ban Ngày</div>
-                                        <div class="text-xs font-bold text-white truncate">${dutyLeader}</div>
-                                    </div>
+                                <div class="space-y-2">
+                                    ${topNotices.map(n => `
+                                        <a href="${n.link}" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] hover:bg-sky-500/10 border border-slate-200/70 dark:border-white/[0.06] hover:border-sky-500/35 transition-all">
+                                            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">${n.title}</div>
+                                            <div class="text-[10px] font-semibold text-sky-600 dark:text-sky-400 mt-1">Đọc văn bản ↗</div>
+                                        </a>
+                                    `).join('')}
                                 </div>
                             </div>
-
-                            <!-- 4. LATEST NOTICE CAPSULE -->
-                            <div class="p-3.5 sm:p-4 rounded-3xl bg-gradient-to-r from-[#161a24] to-[#12141d] border border-white/10 flex flex-col justify-between gap-2 shadow-xl shrink-0">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-lg text-lime-400">✨</span>
-                                    <span class="text-[10px] font-black uppercase tracking-wider text-lime-400">Thông Báo Mới Nhất</span>
-                                </div>
-                                <h6 class="text-xs font-bold text-white hover:text-sky-300 transition-colors line-clamp-2 leading-snug">
-                                    ${latestNotice.title}
-                                </h6>
-                                <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[11px]">
-                                    <button type="button" onclick="SchoolNewsEngine.switchTab('general')" class="text-slate-400 hover:text-white font-semibold">Tất cả thông báo</button>
-                                    <a href="${latestNotice.link}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-bold hover:underline flex items-center gap-0.5">
-                                        <span>Đọc ngay</span>
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                                    </a>
-                                </div>
-                            </div>
-
                         </div>
-
                     </div>
                 </div>`;
         },
@@ -878,27 +838,27 @@
                 return;
             }
 
-            let cardsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 flex-1 min-h-0 overflow-y-auto pr-1 no-scrollbar">';
+            let cardsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0 overflow-y-auto pr-1 school-scrollbar">';
             notices.forEach((n, idx) => {
                 cardsHtml += `
-                    <div class="p-3.5 rounded-2xl border bg-[#11131c] border-white/10 hover:border-white/20 transition-all flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2 mb-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${n.isNew ? 'bg-red-500/20 text-red-300 border border-red-500/30' : 'bg-white/5 text-slate-400 border border-white/10'}">
+                    <div class="p-4 rounded-2xl border bg-white dark:bg-[#111521] border-slate-200/80 dark:border-white/[0.08] hover:border-sky-500/40 shadow-sm transition-all flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${n.isNew ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-white/10'}">
                                     ${n.isNew ? '🔥 Mới cập nhật' : 'Văn bản BGH'}
                                 </span>
-                                <span class="text-[10px] text-slate-500 font-bold">#${idx + 1}</span>
+                                <span class="text-[11px] text-slate-400 font-mono font-bold">#${idx + 1}</span>
                             </div>
-                            <h5 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2 hover:text-sky-300 transition-colors">
+                            <h5 class="text-sm font-bold text-slate-900 dark:text-white leading-relaxed">
                                 ${n.title}
                             </h5>
                         </div>
-                        <div class="pt-1.5 border-t border-white/5 flex items-center justify-between text-[11px]">
-                            <span class="text-slate-400">THPT Trần Văn Giàu</span>
+                        <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between text-xs">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">THPT Trần Văn Giàu</span>
                             <a href="${n.link}" target="_blank" rel="noopener noreferrer"
-                               class="text-sky-400 hover:text-sky-300 font-bold flex items-center gap-0.5 transition-colors">
+                               class="px-3 py-1 rounded-lg bg-sky-500/12 text-sky-600 dark:text-sky-300 hover:bg-sky-600 hover:text-white font-bold flex items-center gap-1 transition-colors">
                                 <span>Đọc chi tiết</span>
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                <span>↗</span>
                             </a>
                         </div>
                     </div>`;
@@ -906,13 +866,12 @@
             cardsHtml += '</div>';
 
             container.innerHTML = `
-                <div class="h-full flex flex-col justify-between gap-2.5">
-                    <div class="flex items-center justify-between pb-1 shrink-0">
-                        <span class="text-xs text-slate-400">Danh sách các văn bản điều hành, kế hoạch năm học mới nhất</span>
+                <div class="h-full flex flex-col gap-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-white/[0.08] shrink-0">
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Danh sách văn bản chỉ đạo &amp; kế hoạch năm học mới nhất (${notices.length} văn bản)</span>
                         <a href="https://thpttranvangiau.hcm.edu.vn/thong-bao/c/42154" target="_blank" rel="noopener noreferrer"
-                           class="text-xs text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1">
-                            <span>Mở trang gốc trường</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                           class="text-xs text-sky-600 dark:text-sky-400 hover:underline font-bold flex items-center gap-1 shrink-0">
+                            <span>Mở trang gốc THPT TVG ↗</span>
                         </a>
                     </div>
                     ${cardsHtml}

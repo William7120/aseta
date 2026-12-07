@@ -24,13 +24,30 @@
         return Array.isArray(window.ENGLISH_VOCAB_TOPICS) ? window.ENGLISH_VOCAB_TOPICS : [];
     }
 
-    function getAllVocab() {
+    function getAllRawVocab() {
         return Array.isArray(window.ENGLISH_VOCAB_ALL) ? window.ENGLISH_VOCAB_ALL : [];
+    }
+
+    // Filter out non-vocabulary grammar formulas / Everyday English speaking templates from quiz & Cô Khảo Bài
+    function isNonVocabEntry(item) {
+        if (!item) return true;
+        if (item.excludeFromQuiz === true) return true;
+        const tp = String(item.type || '').trim().toLowerCase();
+        if (tp === '(expr)' || tp === '(conj)') return true;
+        const en = String(item.primaryWord || '');
+        const vi = String(item.primaryMeaning || '');
+        if (/everyday english/i.test(vi)) return true;
+        if (/^(A causes|B is caused by|I'm sure|I'm not sure)/i.test(en)) return true;
+        return false;
+    }
+
+    function getAllVocab() {
+        return getAllRawVocab().filter(x => !isNonVocabEntry(x));
     }
 
     function getItemByStt(stt) {
         const id = Number(stt);
-        return getAllVocab().find(x => x.stt === id) || null;
+        return getAllRawVocab().find(x => x.stt === id) || null;
     }
 
     function getTopicById(id) {
@@ -183,6 +200,7 @@
     // =========================================================================
     let cachedVoices = [];
     let activeTtsAudio = null;
+    let ttsSeqToken = 0;
 
     function refreshVoices() {
         try {
@@ -221,6 +239,7 @@
     }
 
     function stopSpeech() {
+        ttsSeqToken++;
         try {
             if (activeTtsAudio) {
                 activeTtsAudio.pause();
@@ -234,40 +253,81 @@
         } catch (e) {}
     }
 
-    function trimTtsText(str, maxLen) {
-        const clean = String(str || '').replace(/\s+/g, ' ').trim();
-        if (clean.length <= maxLen) return clean;
-        const cut = clean.slice(0, maxLen);
-        const lastSpace = cut.lastIndexOf(' ');
-        return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim();
+    function splitTtsChunks(str, maxLen = 155) {
+        const clean = String(str || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (!clean) return [];
+        if (clean.length <= maxLen) return [clean];
+        const sentences = clean.split(/(?<=[.!?;:,])\s+/);
+        const chunks = [];
+        let cur = '';
+        for (const s of sentences) {
+            if (!s) continue;
+            if ((cur + ' ' + s).trim().length <= maxLen) {
+                cur = (cur + ' ' + s).trim();
+            } else {
+                if (cur) chunks.push(cur);
+                if (s.length <= maxLen) {
+                    cur = s;
+                } else {
+                    const words = s.split(/\s+/);
+                    cur = '';
+                    for (const w of words) {
+                        if ((cur + ' ' + w).trim().length > maxLen) {
+                            if (cur) chunks.push(cur);
+                            cur = w;
+                        } else {
+                            cur = (cur + ' ' + w).trim();
+                        }
+                    }
+                }
+            }
+        }
+        if (cur) chunks.push(cur);
+        return chunks;
     }
 
     function playOnlineFemaleAudio(text, lang, onFallback) {
-        const q = trimTtsText(text, 175);
-        if (!q) return;
-        try {
-            stopSpeech();
-            const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(q)}`;
-            const audio = new Audio(url);
-            audio.preload = 'auto';
-            audio.playbackRate = lang === 'vi' ? 1.05 : 0.96;
-            activeTtsAudio = audio;
-            let fellBack = false;
-            const triggerFallback = () => {
-                if (fellBack || activeTtsAudio !== audio) return;
-                fellBack = true;
-                activeTtsAudio = null;
-                if (typeof onFallback === 'function') onFallback();
-            };
-            audio.onerror = triggerFallback;
-            audio.onended = () => { if (activeTtsAudio === audio) activeTtsAudio = null; };
-            const p = audio.play();
-            if (p && typeof p.catch === 'function') {
-                p.catch(() => triggerFallback());
+        const chunks = splitTtsChunks(text, 155);
+        if (!chunks.length) return;
+        stopSpeech();
+        const myToken = ++ttsSeqToken;
+
+        let idx = 0;
+        const playNext = () => {
+            if (myToken !== ttsSeqToken || idx >= chunks.length) {
+                if (myToken === ttsSeqToken) activeTtsAudio = null;
+                return;
             }
-        } catch (e) {
-            if (typeof onFallback === 'function') onFallback();
-        }
+            try {
+                const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(chunks[idx])}`;
+                const audio = new Audio(url);
+                audio.preload = 'auto';
+                audio.playbackRate = lang === 'vi' ? 1.04 : 0.96;
+                activeTtsAudio = audio;
+                let fellBack = false;
+                const triggerFallback = () => {
+                    if (fellBack || myToken !== ttsSeqToken) return;
+                    fellBack = true;
+                    activeTtsAudio = null;
+                    if (typeof onFallback === 'function') onFallback();
+                };
+                audio.onerror = triggerFallback;
+                audio.onended = () => {
+                    if (myToken !== ttsSeqToken) return;
+                    idx++;
+                    playNext();
+                };
+                const p = audio.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => triggerFallback());
+                }
+            } catch (e) {
+                if (typeof onFallback === 'function') onFallback();
+            }
+        };
+        playNext();
     }
 
     function speakEnglish(text) {
@@ -312,9 +372,29 @@
 
     function speakVietnamesePrompt(text) {
         if (!progress.voiceEnabled || !text) return;
-        const clean = String(text).replace(/\(.*?\)/g, '').replace(/___/g, '').replace(/\s+/g, ' ').trim();
+        let ordinal = 0;
+        const ordinals = ['từ thứ nhất', 'từ thứ hai', 'từ thứ ba', 'từ thứ tư', 'từ thứ năm'];
+        // Preserve Vietnamese disambiguating details inside parentheses! Only strip English hints & IPA.
+        let clean = String(text)
+            .replace(/\((?:Mỹ|Anh|US|UK|!=|=)[^)]*\)/gi, '')
+            .replace(/\/[^/\s]{1,18}\//g, '')
+            .replace(/___+/g, () => {
+                const lbl = ordinals[ordinal] || `từ số ${ordinal + 1}`;
+                ordinal++;
+                return lbl;
+            })
+            .replace(/[()]/g, ', ')
+            .replace(/\s*[-–—]\s*/g, ', ')
+            .replace(/\s*\/\s*/g, ' hoặc ')
+            .replace(/\s*;\s*/g, '. ')
+            .replace(/,\s*,+/g, ', ')
+            .replace(/\.\s*\.+/g, '. ')
+            .replace(/\s+/g, ' ')
+            .trim();
         if (!clean) return;
-        const promptSentence = `Từ tiếng Anh nào có nghĩa là: ${clean}?`;
+        const promptSentence = ordinal > 0
+            ? `Phân biệt các từ dễ nhầm sau đây: ${clean}.`
+            : `Từ tiếng Anh nào có nghĩa là: ${clean}?`;
 
         const speakOfflineFallback = () => {
             if (!window.speechSynthesis) return;
@@ -338,7 +418,7 @@
             return;
         }
 
-        // 2. Otherwise (Chrome on Windows only has male "Microsoft An"), ALWAYS play guaranteed female Vietnamese TTS!
+        // 2. Otherwise (Chrome on Windows only has male "Microsoft An"), ALWAYS play guaranteed female Vietnamese TTS in full chunks!
         playOnlineFemaleAudio(promptSentence, 'vi', speakOfflineFallback);
     }
 

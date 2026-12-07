@@ -371,20 +371,28 @@
                     ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-black ${st.isCurrentUser ? 'bg-orange-500/25 text-orange-300 dark:bg-orange-500/15 dark:text-orange-600' : 'bg-orange-500/15 text-orange-500 dark:text-amber-300'} border border-orange-500/25">🔥 ${st.streak}</span>`
                     : '';
 
+                const customProf = (window.AsetaSocialProfile && window.AsetaSocialProfile.getProfile) ? window.AsetaSocialProfile.getProfile(st.id) : null;
+                const displayName = (customProf && customProf.displayName) || st.name;
+                const avatarHtml = (window.AsetaSocialProfile && window.AsetaSocialProfile.renderAvatarInner)
+                    ? window.AsetaSocialProfile.renderAvatarInner(st.id, 'text-base')
+                    : (st.avatar || '🎓');
+
                 return `
-                    <div style="animation-delay: ${Math.min(idx * 22, 180)}ms"
-                         class="bento-card-enter relative overflow-hidden flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border hover:translate-x-1 transition-all duration-200 ${rowCls}">
+                    <div onclick="window.AsetaSocialProfile && window.AsetaSocialProfile.open('${st.id}')"
+                         title="Bấm xem trang cá nhân của ${displayName.replace(/"/g, '')}"
+                         style="animation-delay: ${Math.min(idx * 22, 180)}ms"
+                         class="bento-card-enter relative overflow-hidden flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border hover:translate-x-1 transition-all duration-200 cursor-pointer ${rowCls}">
                         <!-- Proportional subtle EXP progress fill -->
                         <div class="absolute inset-y-0 left-0 pointer-events-none transition-all duration-700 ${barFillCls}" style="width: ${relPct}%"></div>
 
                         <div class="relative z-10 flex items-center gap-3 min-w-0">
                             <span class="w-7 text-center font-black text-xs shrink-0">${medal}</span>
-                            <div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center text-base shrink-0">
-                                ${st.avatar || '🎓'}
+                            <div class="w-9 h-9 rounded-full overflow-hidden bg-slate-200 dark:bg-white/10 flex items-center justify-center shrink-0">
+                                ${avatarHtml}
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="text-xs sm:text-sm font-black truncate">${st.name}</span>
+                                    <span class="text-xs sm:text-sm font-black truncate">${displayName}</span>
                                     ${adminPill}
                                     ${st.isCurrentUser ? '<span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase tracking-wider bg-sky-500 text-white">Bạn</span>' : ''}
                                     ${streakBadge}

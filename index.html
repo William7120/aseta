@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://translate.googleapis.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://raw.githubusercontent.com https://translate.googleapis.com https://thpttranvangiau.hcm.edu.vn https://api.allorigins.win https://corsproxy.io https://api.codetabs.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
     <!-- Immediate Mobile In-App / Safari URL sanitizer & Admin Auto-Login Shield -->
     <script>
@@ -95,11 +97,12 @@
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
-    <!-- Graphics & Performance Engine (Early boot so low-end mode applies before first paint!) -->
+    <!-- Security Shield v3 & Graphics Performance Engine (Early boot!) -->
+    <script src="js/security_shield.js?v=20261207_1"></script>
     <script src="js/performance_engine.js?v=20261128_1"></script>
 
     <!-- Custom OS & Animated Dock CSS (New Cache-Busted File) -->
-    <link rel="stylesheet" href="css/custom-v4.css?v=20261203_6">
+    <link rel="stylesheet" href="css/custom-v4.css?v=20261207_1">
 
     <!-- Critical AuthGate & Icon Alignment Styles (Immediate In-Memory Render) -->
     <style>
@@ -706,15 +709,14 @@
                         ⛶
                     </button>
 
-                    <!-- Mobile / Tablet Online Users Pill (On >= xl, desktop right rail is docked live) -->
+                    <!-- Compact Live Online Pill (Desktop + Mobile, opens sleek floating popover, zero sidebar waste!) -->
                     <button type="button"
                             id="navbarOnlinePill"
-                            onclick="window.AsetaOnlinePresence && window.AsetaOnlinePresence.toggleMobileDrawer()"
-                            title="Xem thành viên đang Online"
-                            class="xl:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-extrabold cursor-pointer shrink-0 transition-all">
+                            onclick="window.AsetaOnlinePresence && window.AsetaOnlinePresence.togglePopover()"
+                            title="Xem thành viên đang Online & mở Trang Cá Nhân"
+                            class="aseta-tap-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold cursor-pointer shrink-0 transition-all">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                        <span id="navbarOnlineCount">1</span>
-                        <span class="hidden sm:inline text-[11px]">Online</span>
+                        <span id="navbarOnlineCount" class="font-mono">1</span>
                     </button>
 
                     <!-- User Account Pill Button -->
@@ -733,9 +735,7 @@
                 </div>
             </header>
 
-            <!-- Workspace Body: Main Content + Right Online Users Rail -->
-            <div class="flex-1 flex min-w-0 relative">
-            <!-- Main Content Canvas (Spacious, Fluid Dashboard) -->
+            <!-- Main Content Canvas (100% Full-Width Fluid Dashboard — zero permanent right rail waste) -->
             <main id="appMainContent" class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
 
                 <!-- RESUME EXAM BANNER -->
@@ -1488,21 +1488,6 @@
                 </section>
 
             </main>
-
-            <!-- RIGHT ONLINE USERS RAIL (Desktop >= xl, directly below top-right Account/Logout) -->
-            <aside id="asetaOnlineRail"
-                   aria-label="Thành viên đang online"
-                   class="hidden xl:flex flex-col xl:w-[232px] shrink-0 sticky top-16 h-[calc(100vh-4rem)] bg-white/80 dark:bg-[#090d16]/88 backdrop-blur-xl border-l border-slate-200/80 dark:border-white/10 transition-[width] duration-200 z-20 select-none">
-                <!-- Populated dynamically by AsetaOnlinePresence.render() -->
-            </aside>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile / Tablet Online Users Slide-over Drawer -->
-    <div id="asetaOnlineMobileDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-xs" onclick="if(event.target===this && window.AsetaOnlinePresence){window.AsetaOnlinePresence.toggleMobileDrawer(false);}">
-        <div data-online-drawer-panel class="w-[272px] max-w-[85vw] h-full bg-white dark:bg-[#0b101d] border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col">
-            <!-- Populated dynamically by AsetaOnlinePresence.render() -->
         </div>
     </div>
 
@@ -1519,180 +1504,266 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- USER ACCOUNTS & PERMISSIONS MANAGEMENT CENTER MODAL      -->
+    <!-- ADMIN COMMAND CENTER MODAL (REDESIGNED V3 — LIGHT + DARK) -->
     <!-- ======================================================== -->
-    <div id="userProfileModal" style="display: none !important;" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md hidden transition-opacity duration-200">
-        <div class="relative w-full max-w-xl rounded-3xl bg-slate-900/95 border border-slate-700/80 shadow-2xl overflow-hidden p-5 sm:p-6 text-white space-y-4.5 animate-scaleIn">
+    <div id="userProfileModal" style="display: none !important;" class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/75 backdrop-blur-md hidden transition-opacity duration-200">
+        <div class="relative w-full max-w-3xl max-h-[92vh] rounded-3xl bg-white dark:bg-[#0d1220] border border-slate-200/90 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col text-slate-900 dark:text-white animate-scaleIn">
             
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 via-indigo-600 to-purple-600 flex items-center justify-center text-xl shadow-lg shadow-amber-500/20 border border-amber-400/30">
+            <!-- Sleek Admin Command Header -->
+            <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-amber-500/[0.08] via-sky-500/[0.06] to-indigo-500/[0.08] border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-xl shadow-lg shadow-amber-500/25 shrink-0 text-white">
                         👑
                     </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-2">
-                            <span>Cửa Sổ Quản Trị Hệ Thống (Admin Window)</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">👑 Admin Tối Cao</span>
-                        </h3>
-                        <p class="text-[11px] text-slate-400">Quản lý toàn bộ tài khoản, cấp quyền, xem mã PIN & giám sát học sinh</p>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white tracking-tight truncate">
+                                Trung Tâm Quản Trị Aseta
+                            </h3>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+                                Admin Tối Cao
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            Quản lý thành viên, kiểm soát bảo mật &amp; đồng bộ Cloud thời gian thực
+                        </p>
                     </div>
                 </div>
-                <button type="button" onclick="AzotaApp.closeUserProfileModal()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer" title="Đóng cửa sổ">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <!-- Navigation Tabs for Account Center -->
-            <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-800/80 border border-white/5 text-xs font-bold">
-                <button type="button" id="accTabList" onclick="AzotaApp.switchAccountTab('list')" class="flex-1 py-2 rounded-xl text-center transition-all bg-sky-500 text-white shadow-sm cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>👥</span> <span>Danh Sách Tài Khoản</span>
-                </button>
-                <button type="button" id="accTabCreate" onclick="AzotaApp.switchAccountTab('create')" class="flex-1 py-2 rounded-xl text-center transition-all text-slate-400 hover:text-white cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>➕</span> <span>Cấp Tài Khoản Mới</span>
-                </button>
-                <button type="button" id="accTabEdit" onclick="AzotaApp.switchAccountTab('edit')" class="flex-1 py-2 rounded-xl text-center transition-all text-slate-400 hover:text-white cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>✏️</span> <span>Hồ Sơ Admin (@VanThua)</span>
-                </button>
-            </div>
-
-            <!-- TAB 1 CONTENT: ACCOUNTS LIST & FAST SWITCHER -->
-            <div id="accPaneList" class="space-y-3">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-400 px-1">
-                    <span>Tất cả tài khoản hiện có trong hệ thống:</span>
-                    <span id="accountCountBadge" class="text-sky-400 font-mono">5 tài khoản</span>
-                </div>
-                <div id="accountsListContainer" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
-                    <!-- Populated dynamically by AccountManager.renderAccountsList() -->
-                </div>
-                <div class="pt-2 border-t border-white/5">
-                    <button type="button" onclick="AzotaApp.closeUserProfileModal(); AuthGate.logout();" class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                        <span>🚪</span>
-                        <span>Đăng Xuất Khỏi Thiết Bị Này</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="AzotaApp.closeUserProfileModal(); window.AsetaSocialProfile && window.AsetaSocialProfile.open();" class="aseta-tap-btn hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/12 text-sky-700 dark:text-sky-300 hover:bg-sky-600 hover:text-white border border-sky-500/25 cursor-pointer transition-colors">
+                        <span>🎨</span> <span>Trang Cá Nhân</span>
+                    </button>
+                    <button type="button" onclick="AzotaApp.closeUserProfileModal()" class="aseta-tap-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-rose-500/15 text-slate-500 dark:text-slate-400 hover:text-rose-500 flex items-center justify-center transition-colors cursor-pointer border border-slate-200/80 dark:border-white/10" title="Đóng cửa sổ">
+                        ✕
                     </button>
                 </div>
             </div>
 
-            <!-- TAB 2 CONTENT: CREATE ACCOUNT FOR FRIENDS -->
-            <div id="accPaneCreate" class="hidden space-y-3.5">
-                <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-200">
-                    💡 <strong>Cấp tài khoản:</strong> Bạn có thể tạo tài khoản và đặt mã PIN 4 số để bạn bè đăng nhập và cùng ôn luyện, đua top trên bảng xếp hạng!
+            <!-- Live Admin KPI Strip -->
+            <div class="px-5 sm:px-6 pt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07]">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tài khoản</div>
+                    <div id="accountCountBadge" class="text-sm font-black text-slate-900 dark:text-white mt-0.5 font-mono">6 tài khoản</div>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">Tên Bạn Bè (Họ và Tên)</label>
-                        <input type="text" id="newAccName" placeholder="VD: Nguyễn Văn Hoàng" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">Tên Đăng Nhập (Nickname)</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">@</span>
-                            <input type="text" id="newAccNickname" placeholder="VD: hoang11a" class="w-full pl-7 pr-3 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                        </div>
-                    </div>
+                <div class="p-3 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/20">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Trực tuyến</div>
+                    <div id="adminOnlineCountStat" class="text-sm font-black text-emerald-700 dark:text-emerald-300 mt-0.5 font-mono">1 Online</div>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">Khối Lớp</label>
-                        <select id="newAccGrade" class="w-full px-3 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-                            <option value="Lớp 11A">Lớp 11A</option>
-                            <option value="Lớp 11B">Lớp 11B</option>
-                            <option value="Lớp 11C">Lớp 11C</option>
-                            <option value="Lớp 12">Lớp 12</option>
-                            <option value="Lớp 10">Lớp 10</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">Mã PIN / Mật Khẩu (4 số)</label>
-                        <input type="password" id="newAccPin" maxlength="6" placeholder="VD: 1234" class="w-full px-3 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 text-center font-mono tracking-widest">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">Vai Trò</label>
-                        <select id="newAccRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-                            <option value="Học Sinh">🎓 Học Sinh</option>
-                            <option value="Bạn Thân">🚀 Bạn Thân</option>
-                            <option value="Ban Cán Sự">⭐ Ban Cán Sự</option>
-                            <option value="Quản Trị Viên">👑 Quản Trị Viên</option>
-                        </select>
-                    </div>
+                <div class="p-3 rounded-2xl bg-sky-500/[0.06] border border-sky-500/20">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Cloud BXH</div>
+                    <div id="adminCloudStatusStat" class="text-sm font-black text-sky-700 dark:text-sky-300 mt-0.5">Live Sync</div>
                 </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Chọn Ảnh Đại Diện (Avatar)</label>
-                    <div class="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar" id="newAccAvatarList">
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('🎓')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-sky-500 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🎓">🎓</button>
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('👦')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="👦">👦</button>
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('👧')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="👧">👧</button>
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('🚀')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🚀">🚀</button>
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('🧑‍💻')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🧑‍💻">🧑‍💻</button>
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('🦊')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🦊">🦊</button>
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('👑')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="👑">👑</button>
-                        <button type="button" onclick="AzotaApp.selectNewAccAvatar('⚡')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="⚡">⚡</button>
-                    </div>
+                <div class="p-3 rounded-2xl bg-purple-500/[0.06] border border-purple-500/20">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Bảo mật</div>
+                    <div class="text-sm font-black text-purple-700 dark:text-purple-300 mt-0.5">🛡️ Shield v3</div>
                 </div>
+            </div>
 
-                <div class="pt-2">
-                    <button type="button" onclick="AzotaApp.createNewFriendAccount()" class="w-full py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/25 transition-all cursor-pointer flex items-center justify-center gap-2">
-                        <span>✨</span> Cấp Tài Khoản Mới Ngay
+            <!-- Segmented Tabs -->
+            <div class="px-5 sm:px-6 pt-3.5 shrink-0">
+                <div class="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.07] text-xs font-bold overflow-x-auto aseta-chip-strip">
+                    <button type="button" id="accTabList" onclick="AzotaApp.switchAccountTab('list')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-center transition-all bg-sky-600 text-white shadow-sm cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>👥</span> <span>Tài Khoản</span>
+                    </button>
+                    <button type="button" id="accTabCreate" onclick="AzotaApp.switchAccountTab('create')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-center transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>➕</span> <span>Cấp Mới</span>
+                    </button>
+                    <button type="button" id="accTabSecurity" onclick="AzotaApp.switchAccountTab('security')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-center transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>🛡️</span> <span>Bảo Mật</span>
+                    </button>
+                    <button type="button" id="accTabEdit" onclick="AzotaApp.switchAccountTab('edit')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-center transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>✏️</span> <span>Hồ Sơ</span>
                     </button>
                 </div>
             </div>
 
-            <!-- TAB 3 CONTENT: EDIT CURRENT PROFILE -->
-            <div id="accPaneEdit" class="hidden space-y-3.5">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-2">Ảnh Đại Diện Hiện Tại</label>
-                    <div class="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar" id="avatarOptionList">
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('👦')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-sky-500 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="👦">👦</button>
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('👧')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="👧">👧</button>
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('🧑‍💻')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🧑‍💻">🧑‍💻</button>
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('🦊')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🦊">🦊</button>
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('🦁')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🦁">🦁</button>
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('🚀')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🚀">🚀</button>
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('🎓')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="🎓">🎓</button>
-                        <button type="button" onclick="AzotaApp.selectAvatarOption('⚡')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-800 border-2 border-transparent hover:border-slate-600 flex items-center justify-center text-base hover:scale-110 transition-transform cursor-pointer" data-avatar="⚡">⚡</button>
+            <!-- Scrollable Tab Body -->
+            <div class="flex-1 min-h-0 overflow-y-auto px-5 sm:px-6 py-4 space-y-3 school-scrollbar">
+
+                <!-- TAB 1 CONTENT: ACCOUNTS LIST & FAST SWITCHER -->
+                <div id="accPaneList" class="space-y-3">
+                    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+                        <span class="font-semibold">Danh sách thành viên lớp 11A7 (bấm 👁️ để hiện/ẩn mã PIN):</span>
+                        <button type="button" onclick="window.AsetaProgressCloud && window.AsetaProgressCloud.manualSync()" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
+                            ↻ Đồng bộ Cloud
+                        </button>
+                    </div>
+                    <div id="accountsListContainer" class="space-y-2.5">
+                        <!-- Populated dynamically by AccountManager.renderAccountsList() -->
+                    </div>
+                    <div class="pt-3 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                        <button type="button" onclick="AzotaApp.closeUserProfileModal(); window.AsetaSocialProfile && window.AsetaSocialProfile.open();" class="aseta-tap-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25 hover:bg-sky-600 hover:text-white cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>🎨</span> <span>Tùy Chỉnh Trang Cá Nhân Của Tôi</span>
+                        </button>
+                        <button type="button" onclick="AzotaApp.closeUserProfileModal(); AuthGate.logout();" class="aseta-tap-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/12 hover:bg-rose-600 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-500/30 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <span>🚪</span> <span>Đăng Xuất An Toàn</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="space-y-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">Họ và Tên</label>
-                        <input type="text" id="modalInputName" placeholder="Nhập tên của bạn" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <!-- TAB 2 CONTENT: CREATE ACCOUNT FOR FRIENDS -->
+                <div id="accPaneCreate" class="hidden space-y-3.5">
+                    <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs text-sky-800 dark:text-sky-200 leading-relaxed">
+                        💡 <strong>Cấp tài khoản mới:</strong> Tạo tài khoản kèm mã PIN để bạn bè cùng ôn luyện. Tài khoản cấp thêm được lưu bảo mật trên thiết bị này.
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">Biệt danh (Nickname)</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">@</span>
-                            <input type="text" id="modalInputNickname" placeholder="VD: hocsinh11" class="w-full pl-7 pr-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1">Khối Lớp</label>
-                            <select id="modalInputGrade" class="w-full px-3 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-                                <option value="Lớp 11">Lớp 11</option>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Họ và Tên</label>
+                            <input type="text" id="newAccName" placeholder="VD: Nguyễn Văn Hoàng" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên Đăng Nhập (Nickname)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">@</span>
+                                <input type="text" id="newAccNickname" placeholder="VD: hoang11a" class="w-full pl-7 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Khối Lớp</label>
+                            <select id="newAccGrade" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+                                <option value="Lớp 11A">Lớp 11A</option>
+                                <option value="Lớp 11B">Lớp 11B</option>
+                                <option value="Lớp 11C">Lớp 11C</option>
                                 <option value="Lớp 12">Lớp 12</option>
                                 <option value="Lớp 10">Lớp 10</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1">Mục Tiêu Ôn Thi</label>
-                            <input type="text" id="modalInputGoal" placeholder="VD: 9.0+ Học Kỳ 1" class="w-full px-3 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mã PIN / Mật Khẩu</label>
+                            <input type="password" id="newAccPin" maxlength="10" placeholder="VD: 1234" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 text-center font-mono tracking-widest">
                         </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Vai Trò</label>
+                            <select id="newAccRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+                                <option value="Học Sinh">🎓 Học Sinh</option>
+                                <option value="Bạn Thân">🚀 Bạn Thân</option>
+                                <option value="Ban Cán Sự">⭐ Ban Cán Sự</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Chọn Avatar</label>
+                        <div class="flex items-center gap-2 overflow-x-auto pb-1.5 aseta-chip-strip" id="newAccAvatarList">
+                            <button type="button" onclick="AzotaApp.selectNewAccAvatar('🎓')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-sky-500 flex items-center justify-center text-base cursor-pointer" data-avatar="🎓">🎓</button>
+                            <button type="button" onclick="AzotaApp.selectNewAccAvatar('👦')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="👦">👦</button>
+                            <button type="button" onclick="AzotaApp.selectNewAccAvatar('👧')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="👧">👧</button>
+                            <button type="button" onclick="AzotaApp.selectNewAccAvatar('🚀')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="🚀">🚀</button>
+                            <button type="button" onclick="AzotaApp.selectNewAccAvatar('🧑‍💻')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="🧑‍💻">🧑‍💻</button>
+                            <button type="button" onclick="AzotaApp.selectNewAccAvatar('🦊')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="🦊">🦊</button>
+                            <button type="button" onclick="AzotaApp.selectNewAccAvatar('⚡')" class="new-acc-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="⚡">⚡</button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="button" onclick="AzotaApp.createNewFriendAccount()" class="aseta-tap-btn w-full py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white shadow-md cursor-pointer flex items-center justify-center gap-2">
+                            <span>✨</span> Cấp Tài Khoản Mới Ngay
+                        </button>
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-white/10">
-                    <button type="button" onclick="AzotaApp.saveUserProfileFromModal()" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/25 transition-all cursor-pointer flex items-center gap-1.5">
-                        <span>💾</span> Lưu Thay Đổi
-                    </button>
-                </div>
-            </div>
+                <!-- TAB 3 CONTENT: SECURITY SHIELD & SYSTEM DIAGNOSTICS -->
+                <div id="accPaneSecurity" class="hidden space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-emerald-500/[0.08] border border-emerald-500/25 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xl shrink-0">🛡️</div>
+                        <div class="space-y-1">
+                            <h4 class="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-300">Lá Chắn Bảo Mật Aseta Shield v3 Đang Hoạt Động</h4>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Bảo vệ toàn diện chống bên thứ 3 mà vẫn giữ tốc độ mượt 60fps: mã hóa xác thực PIN bằng SHA-256 có muối, lọc XSS &amp; ảnh độc hại, chặn nhúng iframe (Anti-Clickjacking), khóa phiên Admin chỉ trong tab hiện tại, và bảo vệ chống giả mạo quyền isAdmin.
+                            </p>
+                        </div>
+                    </div>
 
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
+                            <span class="font-bold text-slate-700 dark:text-slate-200">🔐 Xác thực PIN SHA-256</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">BẬT</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
+                            <span class="font-bold text-slate-700 dark:text-slate-200">🧱 CSP &amp; Anti-Clickjacking</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">BẬT</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
+                            <span class="font-bold text-slate-700 dark:text-slate-200">🧹 Lọc XSS &amp; Prototype Guard</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">BẬT</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
+                            <span class="font-bold text-slate-700 dark:text-slate-200">🔒 Phiên Admin Riêng Biệt</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Session-Only</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="window.AsetaProgressCloud && window.AsetaProgressCloud.manualSync()" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25 hover:bg-sky-600 hover:text-white cursor-pointer">
+                            ☁️ Ép Đồng Bộ BXH Cloud
+                        </button>
+                        <button type="button" onclick="window.AsetaOnlinePresence && window.AsetaOnlinePresence.refreshNow()" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 hover:bg-emerald-600 hover:text-white cursor-pointer">
+                            🟢 Làm Mới Danh Sách Online
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 4 CONTENT: EDIT CURRENT PROFILE -->
+                <div id="accPaneEdit" class="hidden space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Ảnh Đại Diện Nhanh</label>
+                        <div class="flex items-center gap-2 overflow-x-auto pb-1.5 aseta-chip-strip" id="avatarOptionList">
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('👑')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-sky-500 flex items-center justify-center text-base cursor-pointer" data-avatar="👑">👑</button>
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('👦')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="👦">👦</button>
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('👧')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="👧">👧</button>
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('🧑‍💻')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="🧑‍💻">🧑‍💻</button>
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('🦊')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="🦊">🦊</button>
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('🦁')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="🦁">🦁</button>
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('🚀')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="🚀">🚀</button>
+                            <button type="button" onclick="AzotaApp.selectAvatarOption('⚡')" class="avatar-opt-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent hover:border-slate-400 flex items-center justify-center text-base cursor-pointer" data-avatar="⚡">⚡</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Họ và Tên</label>
+                            <input type="text" id="modalInputName" placeholder="Nhập tên của bạn" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Biệt danh (Nickname)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">@</span>
+                                <input type="text" id="modalInputNickname" placeholder="VD: VanThua" class="w-full pl-7 pr-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Khối Lớp</label>
+                                <select id="modalInputGrade" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+                                    <option value="Lớp 11">Lớp 11</option>
+                                    <option value="Lớp 12">Lớp 12</option>
+                                    <option value="Lớp 10">Lớp 10</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mục Tiêu Ôn Thi</label>
+                                <input type="text" id="modalInputGoal" placeholder="VD: 9.0+ Học Kỳ 1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2.5 pt-2 border-t border-slate-200/80 dark:border-white/10">
+                        <button type="button" onclick="AzotaApp.closeUserProfileModal(); window.AsetaSocialProfile && window.AsetaSocialProfile.open();" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
+                            🎨 Mở Trình Tùy Biến Đầy Đủ (Ảnh, Banner, Bio) →
+                        </button>
+                        <button type="button" onclick="AzotaApp.saveUserProfileFromModal()" class="aseta-tap-btn px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white shadow-md cursor-pointer flex items-center gap-1.5">
+                            <span>💾</span> Lưu Thay Đổi
+                        </button>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </div>
 
@@ -1985,25 +2056,25 @@
     <!-- ======================================================== -->
     <!-- MODAL: CỔNG THÔNG BÁO TRƯỜNG THPT TRẦN VĂN GIÀU           -->
     <!-- ======================================================== -->
-    <div id="schoolNewsModal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md hidden transition-opacity duration-200">
-        <div class="relative w-full max-w-6xl h-[94vh] max-h-[820px] rounded-3xl bg-[#0c0d12] border border-white/10 shadow-2xl flex flex-col md:flex-row text-white overflow-hidden animate-scaleIn">
+    <div id="schoolNewsModal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/75 backdrop-blur-md hidden transition-opacity duration-200">
+        <div class="relative w-full max-w-6xl h-[92vh] max-h-[820px] rounded-3xl bg-slate-50 dark:bg-[#0b0e17] border border-slate-200/90 dark:border-white/10 shadow-2xl flex flex-col md:flex-row text-slate-900 dark:text-white overflow-hidden animate-scaleIn">
             
             <!-- LEFT VERTICAL SIDEBAR -->
-            <div class="w-full md:w-64 lg:w-72 shrink-0 bg-[#0f1118] border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-between p-3.5 sm:p-4 md:p-5">
+            <div class="w-full md:w-60 lg:w-64 shrink-0 bg-white dark:bg-[#0e121e] border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between p-3.5 sm:p-4 md:p-5">
                 
                 <!-- Brand & Vertical Tabs -->
                 <div>
                     <!-- School Header -->
                     <div class="flex items-center justify-between md:justify-start gap-3">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 text-white flex items-center justify-center text-lg shadow-lg shadow-red-500/25 shrink-0 font-bold border border-red-400/30">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-600 to-indigo-600 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/20 shrink-0 font-bold">
                                 📢
                             </div>
                             <div class="min-w-0">
-                                <h2 class="text-sm sm:text-base font-black text-white tracking-tight leading-tight truncate">
+                                <h2 class="text-sm font-black text-slate-900 dark:text-white tracking-tight leading-tight truncate">
                                     THPT Trần Văn Giàu
                                 </h2>
-                                <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-red-500/20 text-red-300 border border-red-500/30 uppercase tracking-wider">
+                                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[9px] font-extrabold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25 uppercase tracking-wider">
                                     Cổng Thông Báo
                                 </span>
                             </div>
@@ -2011,86 +2082,86 @@
 
                         <!-- Mobile-only Close Button -->
                         <button type="button" onclick="SchoolNewsEngine.closeModal()" 
-                                class="md:hidden w-8 h-8 rounded-xl bg-white/5 hover:bg-rose-900/40 text-slate-400 hover:text-rose-300 flex items-center justify-center transition-colors cursor-pointer border border-white/10" 
+                                class="md:hidden w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-rose-500/15 text-slate-500 dark:text-slate-400 hover:text-rose-500 flex items-center justify-center transition-colors cursor-pointer border border-slate-200 dark:border-white/10" 
                                 title="Đóng (Esc)">
                             ✕
                         </button>
                     </div>
 
                     <!-- Sync Time Indicator -->
-                    <div class="hidden md:flex items-center gap-2 mt-3 text-[11px] text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                        <span id="schoolNewsSyncTime" class="truncate font-medium text-emerald-400">Trực tiếp • Đang đồng bộ...</span>
+                    <div class="hidden md:flex items-center gap-2 mt-3.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px]">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span id="schoolNewsSyncTime" class="truncate font-bold text-emerald-700 dark:text-emerald-300">Trực tiếp • Đang đồng bộ...</span>
                     </div>
 
-                    <!-- Navigation Tabs: Vertical on Desktop, Horizontal Scroll on Mobile -->
-                    <div class="mt-3 md:mt-6 flex flex-row md:flex-col gap-1.5 md:gap-2 overflow-x-auto md:overflow-x-visible no-scrollbar">
+                    <!-- Navigation Tabs -->
+                    <div class="mt-3 md:mt-5 flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-x-visible aseta-chip-strip">
                         <button type="button" id="schoolNewsTabBtn_today" onclick="SchoolNewsEngine.switchTab('today')"
-                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-lg">⚡</span>
+                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
+                            <span class="text-base">⚡</span>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold text-white tracking-tight leading-tight">Hôm Nay</div>
-                                <div class="hidden md:block text-[10px] text-slate-400 mt-0.5">Tiêu điểm & Bán trú ngày</div>
+                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Hôm Nay</div>
+                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Tiêu điểm &amp; Bán trú</div>
                             </div>
                         </button>
 
                         <button type="button" id="schoolNewsTabBtn_schedule" onclick="SchoolNewsEngine.switchTab('schedule')"
-                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-lg">📅</span>
+                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
+                            <span class="text-base">📅</span>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold text-white tracking-tight leading-tight">Lịch Tuần</div>
-                                <div class="hidden md:block text-[10px] text-slate-400 mt-0.5">Phân công theo từng Thứ</div>
+                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Lịch Tuần</div>
+                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Phân công theo Thứ</div>
                             </div>
                         </button>
 
                         <button type="button" id="schoolNewsTabBtn_meals" onclick="SchoolNewsEngine.switchTab('meals')"
-                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-lg">🍱</span>
+                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
+                            <span class="text-base">🍱</span>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold text-white tracking-tight leading-tight">Thực Đơn Bán Trú</div>
-                                <div class="hidden md:block text-[10px] text-slate-400 mt-0.5">Ảnh thực đơn HD & Tải PDF</div>
+                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Thực Đơn Bán Trú</div>
+                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Ảnh HD &amp; Tải PDF</div>
                             </div>
                         </button>
 
                         <button type="button" id="schoolNewsTabBtn_general" onclick="SchoolNewsEngine.switchTab('general')"
-                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-lg">📢</span>
+                                class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
+                            <span class="text-base">📢</span>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold text-white tracking-tight leading-tight">Thông Báo Chung</div>
-                                <div class="hidden md:block text-[10px] text-slate-400 mt-0.5">Văn bản chỉ đạo BGH</div>
+                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Thông Báo Chung</div>
+                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Văn bản chỉ đạo BGH</div>
                             </div>
                         </button>
                     </div>
                 </div>
 
                 <!-- Left Sidebar Bottom Actions (Desktop Only) -->
-                <div class="hidden md:flex flex-col gap-2 pt-4 border-t border-white/10">
+                <div class="hidden md:flex flex-col gap-2 pt-4 border-t border-slate-200/80 dark:border-white/[0.08]">
                     <button type="button" onclick="SchoolNewsEngine.fetchNews(true)" 
-                            class="w-full px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white text-xs font-bold border border-white/10 transition-all flex items-center justify-between gap-2 cursor-pointer shadow-xs">
+                            class="aseta-tap-btn w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all flex items-center justify-between gap-2 cursor-pointer">
                         <span class="flex items-center gap-1.5">
-                            <svg id="schoolNewsRefreshIcon" class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            <span>Làm mới tức thì</span>
+                            <svg id="schoolNewsRefreshIcon" class="w-3.5 h-3.5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <span>Làm mới ngay</span>
                         </span>
-                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">Live Sync</span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">Live</span>
                     </button>
 
                     <a href="https://thpttranvangiau.hcm.edu.vn" target="_blank" rel="noopener noreferrer"
-                       class="w-full px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-sky-400 hover:text-sky-300 text-xs font-semibold border border-white/10 transition-colors flex items-center justify-between">
+                       class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] hover:bg-slate-200 dark:hover:bg-white/10 text-sky-600 dark:text-sky-400 text-xs font-semibold border border-slate-200/80 dark:border-white/10 transition-colors flex items-center justify-between">
                         <span>Trang gốc THPT TVG</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        <span>↗</span>
                     </a>
                 </div>
 
             </div>
 
             <!-- RIGHT WORKSPACE AREA -->
-            <div class="flex-1 h-full min-w-0 flex flex-col bg-[#0a0b10] overflow-hidden">
+            <div class="flex-1 h-full min-w-0 flex flex-col bg-slate-50/90 dark:bg-[#0a0d16] overflow-hidden">
                 
                 <!-- Right Top Bar -->
-                <div class="px-4 py-2.5 sm:px-6 sm:py-3 border-b border-white/10 bg-[#0c0d12]/95 flex items-center justify-between gap-3 shrink-0">
-                    <div id="schoolNewsRightHeader" class="flex items-center gap-2 min-w-0">
+                <div class="px-4 py-3 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0d111c] flex items-center justify-between gap-3 shrink-0">
+                    <div id="schoolNewsRightHeader" class="flex items-center gap-2.5 min-w-0">
                         <span id="schoolNewsTabIcon" class="text-lg">⚡</span>
-                        <h3 id="schoolNewsTabTitle" class="text-sm sm:text-base font-black text-white tracking-tight truncate">
+                        <h3 id="schoolNewsTabTitle" class="text-sm sm:text-base font-black text-slate-900 dark:text-white tracking-tight truncate">
                             Hôm Nay
                         </h3>
                     </div>
@@ -2098,7 +2169,7 @@
                     <div class="flex items-center gap-2 shrink-0">
                         <!-- Desktop Close Button -->
                         <button type="button" onclick="SchoolNewsEngine.closeModal()" 
-                                class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-900/40 text-slate-400 hover:text-rose-300 text-xs font-bold transition-colors cursor-pointer border border-white/10" 
+                                class="aseta-tap-btn hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-rose-500/15 text-slate-600 dark:text-slate-300 hover:text-rose-500 text-xs font-bold transition-colors cursor-pointer border border-slate-200/80 dark:border-white/10" 
                                 title="Đóng modal (Phím Esc)">
                             <span>Đóng</span>
                             <span class="text-[10px] opacity-60">✕</span>
@@ -2106,8 +2177,8 @@
                     </div>
                 </div>
 
-                <!-- Right Content Body (Single screen viewport fitted) -->
-                <div id="schoolNewsContentArea" class="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 bg-[#0a0b10]">
+                <!-- Right Content Body -->
+                <div id="schoolNewsContentArea" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 bg-slate-50/90 dark:bg-[#0a0d16]">
                     <!-- Dynamically injected content -->
                 </div>
 
@@ -2143,19 +2214,20 @@
     <script src="js/audio_helper.js"></script>
     <script src="js/smart_parser.js"></script>
     <script src="js/progress_cloud_engine.js?v=20261203_6"></script>
-    <script src="js/online_presence_engine.js?v=20261203_6"></script>
+    <script src="js/social_profile_engine.js?v=20261207_1"></script>
+    <script src="js/online_presence_engine.js?v=20261207_1"></script>
     <script src="js/exam_engine.js?v=20261203_6"></script>
     <script src="js/essay_engine.js?v=20261203_5"></script>
     <script src="js/dock.js"></script>
     <script src="js/solution_engine.js?v=20261127_1"></script>
     <script src="js/timetable_engine.js?v=6"></script>
-    <script src="js/vocab_engine.js?v=20261129_4"></script>
+    <script src="js/vocab_engine.js?v=20261207_1"></script>
     <script src="js/grade_calc_engine.js?v=6"></script>
-    <script src="js/school_news_engine.js?v=11"></script>
+    <script src="js/school_news_engine.js?v=20261207_1"></script>
     <script src="js/exam_schedule_engine.js?v=8"></script>
-    <script src="js/dashboard_hub_engine.js?v=20261129_4"></script>
+    <script src="js/dashboard_hub_engine.js?v=20261207_1"></script>
     <script src="js/class11a7_journal_engine.js?v=10"></script>
-    <script src="js/app-v4.js?v=20261203_3"></script>
+    <script src="js/app-v4.js?v=20261207_1"></script>
 
     <!-- DIRECT INLINE RUNTIME FAIL-SAFE FOR file:/// BROWSER CACHE & 3D TILT EFFECT -->
     <script>
