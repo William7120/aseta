@@ -343,6 +343,19 @@ window.AzotaApp = (function() {
                     isAdmin: false,
                     isDefault: true,
                     createdAt: "2026-11-28T00:00:00.000Z"
+                },
+                {
+                    id: "acc_phuocthinh",
+                    name: "Phước Thịnh",
+                    nickname: "PhuocThinh",
+                    grade: "Lớp 11",
+                    role: "🎓 Học Sinh",
+                    pin: "PT7419",
+                    avatar: "⚡",
+                    goal: "Chinh phục điểm cao Học Kỳ 1",
+                    isAdmin: false,
+                    isDefault: true,
+                    createdAt: "2026-12-10T00:00:00.000Z"
                 }
             ];
         },
