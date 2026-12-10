@@ -474,8 +474,9 @@ window.AzotaApp = (function() {
             return acc || list.find(a => a.id === "acc_ngocbinh") || list.find(a => !a.isAdmin) || list[0];
         },
 
-        switchAccount: function(accountId) {
-            if (!SecurityGuard.checkRateLimit("chuyển tài khoản")) return;
+        switchAccount: function(accountId, opts) {
+            const bypassRateLimit = !!(opts && opts.bypassRateLimit);
+            if (!bypassRateLimit && !SecurityGuard.checkRateLimit("chuyển tài khoản")) return;
             const list = this.getAllAccounts();
             const target = list.find(a => a.id === accountId);
             if (!target) return;
@@ -881,6 +882,11 @@ window.AzotaApp = (function() {
                 this.hideLoginGate();
             } else {
                 this.showLoginGate();
+                // If user already clicked "ĐĂNG NHẬP" while scripts were still downloading, complete login immediately!
+                if (window.__asetaPendingLogin) {
+                    window.__asetaPendingLogin = false;
+                    setTimeout(() => this.handleLoginSubmit(), 0);
+                }
             }
         },
 
@@ -904,14 +910,13 @@ window.AzotaApp = (function() {
             const gate = document.getElementById("authGateView");
             if (gate) {
                 gate.classList.add("opacity-0", "pointer-events-none");
-                gate.style.opacity = "0";
-                gate.style.pointerEvents = "none";
+                // Override showLoginGate's !important inline styles immediately so fade-out starts on frame 1
+                gate.style.setProperty("opacity", "0", "important");
+                gate.style.setProperty("pointer-events", "none", "important");
                 setTimeout(() => {
                     gate.classList.add("hidden");
-                    gate.style.display = "none";
-                    gate.style.visibility = "hidden";
                     gate.style.cssText = "display: none !important; visibility: hidden !important; pointer-events: none !important;";
-                }, 350);
+                }, 260);
             }
         },
 
@@ -972,46 +977,56 @@ window.AzotaApp = (function() {
 
         handleLoginSubmit: function(e) {
             if (e && e.preventDefault) e.preventDefault();
-            if (this.checkLockout()) return;
+            if (this._isLoggingIn) return false;
+            if (this.checkLockout()) return false;
 
             const uInput = document.getElementById("loginUsernameInput");
             const pInput = document.getElementById("loginPinInput");
             const remInput = document.getElementById("loginRememberMe");
 
             const username = (uInput && uInput.value.trim().replace(/^@/, '')) || "";
+            const usernameCompact = username.replace(/\s+/g, "").toLowerCase();
             const pin = (pInput && pInput.value.trim()) || "";
             const remember = remInput ? (remInput.checked !== false) : true;
 
             if (!username) {
                 this.showAlert("Vui lòng nhập Tên Đăng Nhập hoặc Biệt Danh (@username)!", "warning");
                 if (uInput) uInput.focus();
-                return;
+                return false;
             }
 
             if (!pin) {
                 this.showAlert("Vui lòng nhập Mã PIN hoặc Mật Khẩu!", "warning");
                 if (pInput) pInput.focus();
-                return;
+                return false;
             }
 
             const accounts = AccountManager.getAllAccounts();
-            const matchedAcc = accounts.find(a => 
+            const matchedAcc = accounts.find(a =>
                 (a.nickname && a.nickname.toLowerCase() === username.toLowerCase()) ||
+                (a.nickname && a.nickname.toLowerCase() === usernameCompact) ||
                 (a.name && a.name.toLowerCase() === username.toLowerCase()) ||
                 (a.id && a.id.toLowerCase() === username.toLowerCase())
             );
 
             if (!matchedAcc) {
                 this.handleFailedAttempt(`Không tìm thấy tài khoản "@${username}". Vui lòng kiểm tra lại tên đăng nhập!`);
-                return;
+                return false;
             }
 
-            if (matchedAcc.pin && matchedAcc.pin !== pin) {
+            const pinOk = !matchedAcc.pin || (
+                (window.AsetaSecurity && window.AsetaSecurity.constantTimeEqual)
+                    ? window.AsetaSecurity.constantTimeEqual(pin.toUpperCase(), String(matchedAcc.pin).toUpperCase())
+                    : (pin.toUpperCase() === String(matchedAcc.pin).toUpperCase())
+            );
+
+            if (!pinOk) {
                 this.handleFailedAttempt(`Mật khẩu không chính xác cho tài khoản @${matchedAcc.nickname}!`);
-                return;
+                return false;
             }
 
             this.loginSuccess(matchedAcc, remember);
+            return false;
         },
 
         handleFailedAttempt: function(errMsg) {
@@ -1069,6 +1084,8 @@ window.AzotaApp = (function() {
                 }
             } catch (e) {}
 
+            this._isLoggingIn = true;
+            window.__asetaLoginCompleted = true;
             // Visual button loading state
             const spinner = document.getElementById("loginBtnSpinner");
             const btnText = document.getElementById("loginBtnText");
@@ -1076,11 +1093,12 @@ window.AzotaApp = (function() {
             if (btnText) btnText.textContent = "ĐANG VÀO...";
 
             setTimeout(() => {
+                this._isLoggingIn = false;
                 if (spinner) spinner.classList.add("hidden");
                 if (btnText) btnText.textContent = "ĐĂNG NHẬP";
 
-                // Switch to this account in AccountManager & sync profile
-                AccountManager.switchAccount(account.id);
+                // Switch to this account in AccountManager & sync profile (never rate-limit login)
+                AccountManager.switchAccount(account.id, { bypassRateLimit: true });
 
                 // Hide alert and login view
                 this.hideAlert();
@@ -1114,7 +1132,7 @@ window.AzotaApp = (function() {
                         window.AsetaPerfEngine.openPostLoginPicker();
                     }, 180);
                 }
-            }, 250);
+            }, 60);
 
             SecurityGuard.showSecurityToast(`👋 Chào mừng ${account.name} (@${account.nickname}) đã đăng nhập thành công!`);
         },
@@ -1124,6 +1142,8 @@ window.AzotaApp = (function() {
         },
 
         logout: function() {
+            window.__asetaLoginCompleted = false;
+            this._isLoggingIn = false;
             const prevAcc = (typeof AccountManager !== "undefined" && AccountManager.getCurrentAccount)
                 ? AccountManager.getCurrentAccount()
                 : null;

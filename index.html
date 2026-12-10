@@ -11,6 +11,25 @@
     <script>
         (function() {
             try {
+                // 0. Pre-Boot Login Form Guard: prevents native HTML form reload if user clicks
+                // "ĐĂNG NHẬP" while external scripts are still downloading on first visit!
+                window.__asetaPendingLogin = false;
+                window.__asetaSubmitLogin = function(e) {
+                    if (e && e.preventDefault) e.preventDefault();
+                    if (window.AuthGate && typeof window.AuthGate.handleLoginSubmit === "function") {
+                        window.AuthGate.handleLoginSubmit(e);
+                        return false;
+                    }
+                    window.__asetaPendingLogin = true;
+                    try {
+                        var sp = document.getElementById("loginBtnSpinner");
+                        var bt = document.getElementById("loginBtnText");
+                        if (sp) sp.classList.remove("hidden");
+                        if (bt) bt.textContent = "ĐANG TẢI...";
+                    } catch (_) {}
+                    return false;
+                };
+
                 // 1. Strip external tracking params (fbclid, etc.)
                 if (window.location && window.location.search && window.location.search.indexOf('fbclid=') !== -1) {
                     var cleanSearch = window.location.search
@@ -278,7 +297,7 @@
                         </div>
                     </div>
 
-                    <form id="loginForm" onsubmit="AuthGate.handleLoginSubmit(event)" class="space-y-3.5 relative z-10">
+                    <form id="loginForm" onsubmit="return window.__asetaSubmitLogin ? window.__asetaSubmitLogin(event) : false;" class="space-y-3.5 relative z-10">
                         
                         <!-- Username / Email Input (Solid White Pill Input) -->
                         <div class="relative">
@@ -334,7 +353,7 @@
 
                         <!-- Footer note: Only accounts provided by admin -->
                         <p class="text-center text-[10.5px] text-white/40 pt-2">
-                            Hệ thống nội bộ chỉ dành cho 6 tài khoản được cấp quyền.
+                            Hệ thống nội bộ chỉ dành cho các tài khoản được cấp quyền.
                         </p>
                     </form>
                 </div>
@@ -2211,7 +2230,7 @@
     <script src="js/exam_schedule_engine.js?v=20261210_1"></script>
     <script src="js/dashboard_hub_engine.js?v=20261210_1"></script>
     <script src="js/class11a7_journal_engine.js?v=20261210_1"></script>
-    <script src="js/app-v4.js?v=20261210_2"></script>
+    <script src="js/app-v4.js?v=20261210_3"></script>
 
     <!-- DIRECT INLINE RUNTIME FAIL-SAFE FOR file:/// BROWSER CACHE & 3D TILT EFFECT -->
     <script>
@@ -2221,6 +2240,7 @@
             // Synchronize visibility of the 3D Auth Gate
             function syncAuthVisibility() {
                 try {
+                    if (window.__asetaLoginCompleted || (window.AuthGate && window.AuthGate._isLoggingIn)) return;
                     var storedAccId = typeof localStorage !== "undefined" ? localStorage.getItem("azota_current_account_id") : null;
                     var ls = typeof localStorage !== "undefined" ? localStorage.getItem("azota_session_active_3d") : null;
                     var ss = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("azota_session_active_3d") : null;
@@ -2286,6 +2306,7 @@
             // Bulletproof Logout trigger - always transitions to 3D login screen immediately
             var origLogout = window.AuthGate.logout;
             window.AuthGate.logout = function() {
+                window.__asetaLoginCompleted = false;
                 if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.onLogout === "function") {
                     try { window.AsetaOnlinePresence.onLogout(); } catch(e) {}
                 }
