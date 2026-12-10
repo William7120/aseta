@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://translate.googleapis.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://raw.githubusercontent.com https://translate.googleapis.com https://thpttranvangiau.hcm.edu.vn https://api.allorigins.win https://corsproxy.io https://api.codetabs.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://translate.googleapis.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://raw.githubusercontent.com https://translate.googleapis.com https://thpttranvangiau.hcm.edu.vn https://api.allorigins.win https://corsproxy.io https://api.codetabs.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
     <!-- Immediate Mobile In-App / Safari URL sanitizer & Admin Auto-Login Shield -->
@@ -61,48 +61,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
-                    },
-                    colors: {
-                        azota: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Pre-compiled Static Tailwind CSS v3 (Zero runtime JS, zero FOUC, strict CSP!) -->
+    <link rel="stylesheet" href="css/tailwind.min.css?v=20261210_1">
 
-    <!-- KaTeX for Math & Science formulas -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <!-- KaTeX for Math & Science formulas (Deferred, non-blocking) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" media="print" onload="this.media='all'">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
 
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Canvas Confetti (Deferred, non-blocking) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
-    <!-- Security Shield v3 & Graphics Performance Engine (Early boot!) -->
-    <script src="js/security_shield.js?v=20261207_1"></script>
+    <!-- Security Shield v4 + Cloud Bus + Graphics Performance Engine (Early boot!) -->
+    <script src="js/security_shield.js?v=20261210_1"></script>
+    <script src="js/cloud_bus.js?v=20261210_1"></script>
     <script src="js/performance_engine.js?v=20261128_1"></script>
 
     <!-- Custom OS & Animated Dock CSS (New Cache-Busted File) -->
-    <link rel="stylesheet" href="css/custom-v4.css?v=20261207_1">
+    <link rel="stylesheet" href="css/custom-v4.css?v=20261210_1">
 
     <!-- Critical AuthGate & Icon Alignment Styles (Immediate In-Memory Render) -->
     <style>
@@ -1555,7 +1531,7 @@
                 </div>
                 <div class="p-3 rounded-2xl bg-purple-500/[0.06] border border-purple-500/20">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Bảo mật</div>
-                    <div class="text-sm font-black text-purple-700 dark:text-purple-300 mt-0.5">🛡️ Shield v3</div>
+                    <div class="text-sm font-black text-purple-700 dark:text-purple-300 mt-0.5">🛡️ Shield v4</div>
                 </div>
             </div>
 
@@ -1671,25 +1647,25 @@
                     <div class="p-4 rounded-2xl bg-emerald-500/[0.08] border border-emerald-500/25 flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xl shrink-0">🛡️</div>
                         <div class="space-y-1">
-                            <h4 class="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-300">Lá Chắn Bảo Mật Aseta Shield v3 Đang Hoạt Động</h4>
+                            <h4 class="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-300">Lá Chắn Bảo Mật Aseta Shield v4 &amp; Tối Ưu Hóa Đang Hoạt Động</h4>
                             <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Bảo vệ toàn diện chống bên thứ 3 mà vẫn giữ tốc độ mượt 60fps: mã hóa xác thực PIN bằng SHA-256 có muối, lọc XSS &amp; ảnh độc hại, chặn nhúng iframe (Anti-Clickjacking), khóa phiên Admin chỉ trong tab hiện tại, và bảo vệ chống giả mạo quyền isAdmin.
+                                CSP chặt chẽ không dùng <code>unsafe-eval</code> (Tailwind CSS biên dịch tĩnh), lọc XSS &amp; ảnh độc hại 100%, đồng bộ Cloud hợp nhất qua <strong>AsetaCloudBus</strong> (ETag 304 + Write Mutex), và tách dữ liệu riêng theo từng tài khoản.
                             </p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
-                            <span class="font-bold text-slate-700 dark:text-slate-200">🔐 Xác thực PIN SHA-256</span>
+                            <span class="font-bold text-slate-700 dark:text-slate-200">🧱 CSP Strict (Zero unsafe-eval)</span>
                             <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">BẬT</span>
                         </div>
                         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
-                            <span class="font-bold text-slate-700 dark:text-slate-200">🧱 CSP &amp; Anti-Clickjacking</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">BẬT</span>
+                            <span class="font-bold text-slate-700 dark:text-slate-200">☁️ CloudBus ETag + Write Mutex</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">ACTIVE</span>
                         </div>
                         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
-                            <span class="font-bold text-slate-700 dark:text-slate-200">🧹 Lọc XSS &amp; Prototype Guard</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">BẬT</span>
+                            <span class="font-bold text-slate-700 dark:text-slate-200">🧹 XSS &amp; Account Isolation</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">100%</span>
                         </div>
                         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between">
                             <span class="font-bold text-slate-700 dark:text-slate-200">🔒 Phiên Admin Riêng Biệt</span>
@@ -1697,12 +1673,20 @@
                         </div>
                     </div>
 
-                    <div class="pt-2 flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="window.AsetaProgressCloud && window.AsetaProgressCloud.manualSync()" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25 hover:bg-sky-600 hover:text-white cursor-pointer">
+                    <!-- Live System Health & CloudBus Telemetry -->
+                    <div id="adminLiveDiagnosticsBox" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] space-y-2.5 text-xs">
+                        <div class="text-slate-400 text-[11px]">Đang đọc thông số chẩn đoán...</div>
+                    </div>
+
+                    <div class="pt-1 flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="window.AsetaProgressCloud && window.AsetaProgressCloud.manualSync(); AccountManager.renderSecurityDiagnostics();" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25 hover:bg-sky-600 hover:text-white cursor-pointer">
                             ☁️ Ép Đồng Bộ BXH Cloud
                         </button>
-                        <button type="button" onclick="window.AsetaOnlinePresence && window.AsetaOnlinePresence.refreshNow()" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 hover:bg-emerald-600 hover:text-white cursor-pointer">
-                            🟢 Làm Mới Danh Sách Online
+                        <button type="button" onclick="window.AsetaOnlinePresence && window.AsetaOnlinePresence.refreshNow(); AccountManager.renderSecurityDiagnostics();" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 hover:bg-emerald-600 hover:text-white cursor-pointer">
+                            🟢 Làm Mới Online
+                        </button>
+                        <button type="button" onclick="if(window.AsetaStorage){const n=window.AsetaStorage.clearSafeCaches(); if(window.SecurityGuard) window.SecurityGuard.showSecurityToast('🧹 Đã dọn sạch '+n+' mục cache tạm an toàn!'); AccountManager.renderSecurityDiagnostics();}" class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25 hover:bg-amber-500 hover:text-slate-950 cursor-pointer">
+                            🧹 Dọn Cache An Toàn
                         </button>
                     </div>
                 </div>
@@ -2213,21 +2197,21 @@
     <script src="data/exam_database.js?v=20261203_3"></script>
     <script src="js/audio_helper.js"></script>
     <script src="js/smart_parser.js"></script>
-    <script src="js/progress_cloud_engine.js?v=20261203_6"></script>
-    <script src="js/social_profile_engine.js?v=20261207_1"></script>
-    <script src="js/online_presence_engine.js?v=20261207_1"></script>
-    <script src="js/exam_engine.js?v=20261203_6"></script>
+    <script src="js/progress_cloud_engine.js?v=20261210_1"></script>
+    <script src="js/social_profile_engine.js?v=20261210_1"></script>
+    <script src="js/online_presence_engine.js?v=20261210_1"></script>
+    <script src="js/exam_engine.js?v=20261210_1"></script>
     <script src="js/essay_engine.js?v=20261203_5"></script>
     <script src="js/dock.js"></script>
-    <script src="js/solution_engine.js?v=20261127_1"></script>
+    <script src="js/solution_engine.js?v=20261210_1"></script>
     <script src="js/timetable_engine.js?v=6"></script>
-    <script src="js/vocab_engine.js?v=20261207_1"></script>
+    <script src="js/vocab_engine.js?v=20261210_1"></script>
     <script src="js/grade_calc_engine.js?v=6"></script>
     <script src="js/school_news_engine.js?v=20261207_1"></script>
-    <script src="js/exam_schedule_engine.js?v=8"></script>
-    <script src="js/dashboard_hub_engine.js?v=20261207_1"></script>
-    <script src="js/class11a7_journal_engine.js?v=10"></script>
-    <script src="js/app-v4.js?v=20261207_1"></script>
+    <script src="js/exam_schedule_engine.js?v=20261210_1"></script>
+    <script src="js/dashboard_hub_engine.js?v=20261210_1"></script>
+    <script src="js/class11a7_journal_engine.js?v=20261210_1"></script>
+    <script src="js/app-v4.js?v=20261210_1"></script>
 
     <!-- DIRECT INLINE RUNTIME FAIL-SAFE FOR file:/// BROWSER CACHE & 3D TILT EFFECT -->
     <script>

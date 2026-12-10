@@ -207,18 +207,33 @@ window.AsetaSocialProfile = (function () {
     async function syncFromCloud(force = false) {
         if (!force && (Date.now() - lastCloudFetch < 30000)) return false;
         try {
-            const res = await fetch(GIST_API_URL, {
-                headers: {
-                    "Accept": "application/vnd.github+json",
-                    "Authorization": "Bearer " + getSyncToken()
-                },
-                cache: "no-store"
-            });
-            if (!res.ok) return false;
-            const data = await res.json();
-            const fileObj = data && data.files && data.files[PROFILE_FILENAME];
+            let files = null;
+            if (window.AsetaCloudBus && window.AsetaCloudBus.fetchGist) {
+                const busRes = await window.AsetaCloudBus.fetchGist({
+                    token: getSyncToken(),
+                    useEtag: !force,
+                    force: !!force,
+                    caller: "social_profile"
+                });
+                if (!busRes.ok || !busRes.files) return false;
+                files = busRes.files;
+            } else {
+                const res = await fetch(GIST_API_URL, {
+                    headers: {
+                        "Accept": "application/vnd.github+json",
+                        "Authorization": "Bearer " + getSyncToken()
+                    },
+                    cache: "no-store"
+                });
+                if (!res.ok) return false;
+                const data = await res.json();
+                files = data && data.files ? data.files : null;
+            }
+            const fileObj = files && files[PROFILE_FILENAME];
             if (fileObj && fileObj.content) {
-                const parsed = JSON.parse(fileObj.content);
+                const parsed = (window.AsetaSecurity && window.AsetaSecurity.safeJsonParse)
+                    ? window.AsetaSecurity.safeJsonParse(fileObj.content, null)
+                    : JSON.parse(fileObj.content);
                 if (parsed && parsed.profiles) {
                     const remoteClean = sanitizeProfilesMap(parsed.profiles);
                     // Merge keeping newer updatedAt per account
@@ -251,48 +266,67 @@ window.AsetaSocialProfile = (function () {
             // Pull latest remote profiles first to avoid clobbering classmates
             let remoteProfiles = { ...profilesMap };
             try {
-                const getRes = await fetch(GIST_API_URL, {
-                    headers: {
-                        "Accept": "application/vnd.github+json",
-                        "Authorization": "Bearer " + getSyncToken()
-                    },
-                    cache: "no-store"
-                });
-                if (getRes.ok) {
-                    const g = await getRes.json();
-                    const f = g && g.files && g.files[PROFILE_FILENAME];
-                    if (f && f.content) {
-                        const parsed = JSON.parse(f.content);
-                        if (parsed && parsed.profiles) {
-                            remoteProfiles = sanitizeProfilesMap(parsed.profiles);
-                        }
+                let gFiles = null;
+                if (window.AsetaCloudBus && window.AsetaCloudBus.fetchGist) {
+                    const busRes = await window.AsetaCloudBus.fetchGist({
+                        token: getSyncToken(),
+                        useEtag: false,
+                        force: true,
+                        caller: "social_profile_merge"
+                    });
+                    if (busRes.ok && busRes.files) gFiles = busRes.files;
+                } else {
+                    const getRes = await fetch(GIST_API_URL, {
+                        headers: {
+                            "Accept": "application/vnd.github+json",
+                            "Authorization": "Bearer " + getSyncToken()
+                        },
+                        cache: "no-store"
+                    });
+                    if (getRes.ok) {
+                        const g = await getRes.json();
+                        gFiles = g && g.files ? g.files : null;
+                    }
+                }
+                const f = gFiles && gFiles[PROFILE_FILENAME];
+                if (f && f.content) {
+                    const parsed = (window.AsetaSecurity && window.AsetaSecurity.safeJsonParse)
+                        ? window.AsetaSecurity.safeJsonParse(f.content, null)
+                        : JSON.parse(f.content);
+                    if (parsed && parsed.profiles) {
+                        remoteProfiles = sanitizeProfilesMap(parsed.profiles);
                     }
                 }
             } catch (_) {}
 
             remoteProfiles[accId] = profilesMap[accId];
+            const contentStr = JSON.stringify({
+                version: 1,
+                updatedAt: new Date().toISOString(),
+                profiles: remoteProfiles
+            }, null, 2);
 
-            const res = await fetch(GIST_API_URL, {
-                method: "PATCH",
-                headers: {
-                    "Accept": "application/vnd.github+json",
-                    "Authorization": "Bearer " + getSyncToken(),
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    files: {
-                        [PROFILE_FILENAME]: {
-                            content: JSON.stringify({
-                                version: 1,
-                                updatedAt: new Date().toISOString(),
-                                profiles: remoteProfiles
-                            }, null, 2)
-                        }
-                    }
-                })
-            });
+            let resOk = false;
+            if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
+                const busRes = await window.AsetaCloudBus.patchGistFile(PROFILE_FILENAME, contentStr, {
+                    token: getSyncToken(),
+                    caller: "social_profile"
+                });
+                resOk = !!busRes.ok;
+            } else {
+                const res = await fetch(GIST_API_URL, {
+                    method: "PATCH",
+                    headers: {
+                        "Accept": "application/vnd.github+json",
+                        "Authorization": "Bearer " + getSyncToken(),
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ files: { [PROFILE_FILENAME]: { content: contentStr } } })
+                });
+                resOk = res.ok;
+            }
 
-            if (res.ok) {
+            if (resOk) {
                 profilesMap = remoteProfiles;
                 saveCache();
                 return true;

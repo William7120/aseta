@@ -163,6 +163,7 @@ html, body,
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   pointer-events: none;
   z-index: 0;
   background-color: #ffffff;
@@ -407,6 +408,7 @@ button:active:not(:disabled),
    ========================================== */
 .app-layout {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   background-color: transparent !important;
   color: #1e293b;
@@ -429,8 +431,10 @@ button:active:not(:disabled),
   flex-direction: column;
   justify-content: space-between;
   height: 100vh;
-  position: sticky;
+  height: 100dvh;
+  position: fixed;
   top: 0;
+  left: 0;
   z-index: 45;
   transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow-y: auto;
@@ -527,11 +531,13 @@ button:active:not(:disabled),
   html, body {
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
   }
   .app-layout {
     min-height: 100vh;
+    min-height: 100dvh;
     height: auto;
     display: block;
     overflow: visible;
@@ -544,7 +550,9 @@ button:active:not(:disabled),
     width: 76px !important;
     min-width: 76px !important;
     height: 100vh !important;
+    height: 100dvh !important;
     max-height: 100vh !important;
+    max-height: 100dvh !important;
     overflow: visible !important;
     overflow-x: visible !important;
     overflow-y: visible !important;
@@ -597,6 +605,7 @@ button:active:not(:disabled),
     margin-left: 76px !important;
     width: calc(100% - 76px) !important;
     min-height: 100vh !important;
+    min-height: 100dvh !important;
     height: auto !important;
     display: flex !important;
     flex-direction: column !important;
@@ -930,7 +939,7 @@ button:active:not(:disabled),
   border-radius: 14px;
   color: #94a3b8;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   isolation: isolate;
   background: transparent;
   border: none;
@@ -1022,7 +1031,7 @@ button:active:not(:disabled),
   font-weight: 550;
   color: #475569;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid transparent;
   background: transparent;
   text-decoration: none;
@@ -1222,7 +1231,7 @@ button:active:not(:disabled),
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(12px);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dock-trigger-pill:hover {
@@ -1276,7 +1285,7 @@ button:active:not(:disabled),
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   background: rgba(15, 23, 42, 0.92);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1335,7 +1344,7 @@ button:active:not(:disabled),
   border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
   margin-bottom: 8px;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .dock-mini-btn:hover {
@@ -1434,7 +1443,7 @@ button:active:not(:disabled),
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(226, 232, 240, 0.8);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -1540,7 +1549,7 @@ button:active:not(:disabled),
   background: rgba(30, 41, 59, 0.75);
   color: #e2e8f0;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-card-practice:hover {
@@ -1555,7 +1564,7 @@ button:active:not(:disabled),
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 4px 14px -3px rgba(37, 99, 235, 0.35);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-card-exam:hover {
@@ -1602,7 +1611,7 @@ button:active:not(:disabled),
 
 /* Option Buttons */
 .opt-button {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .opt-button:hover {
@@ -1675,7 +1684,7 @@ button:active:not(:disabled),
 }
 
 .cloze-btn {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cloze-btn:hover {
@@ -1726,7 +1735,7 @@ mark {
   backdrop-filter: blur(14px) saturate(1.25) brightness(1.05);
   -webkit-backdrop-filter: blur(14px) saturate(1.25) brightness(1.05);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 10px 25px -8px rgba(0, 30, 80, 0.1);
-  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .dark .nimbus-liquid-pill {
@@ -2298,7 +2307,7 @@ mark {
   backdrop-filter: blur(12px) saturate(1.25);
   -webkit-backdrop-filter: blur(12px) saturate(1.25);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 12px -4px rgba(0, 30, 80, 0.08);
-  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   cursor: pointer;
 }
 
@@ -2334,7 +2343,7 @@ mark {
   border: 1px solid transparent;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   cursor: pointer;
 }
 
@@ -2386,7 +2395,7 @@ mark {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: #94a3b8;
-  transition: all 0.25s cubic-bezier(0.34, 1.36, 0.5, 1);
+  transition: transform 0.25s cubic-bezier(0.34, 1.36, 0.5, 1), opacity 0.25s cubic-bezier(0.34, 1.36, 0.5, 1), background-color 0.25s cubic-bezier(0.34, 1.36, 0.5, 1), border-color 0.25s cubic-bezier(0.34, 1.36, 0.5, 1), color 0.25s cubic-bezier(0.34, 1.36, 0.5, 1), box-shadow 0.25s cubic-bezier(0.34, 1.36, 0.5, 1);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -2413,7 +2422,7 @@ mark {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -2423,7 +2432,7 @@ mark {
   border-radius: 12px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .explorer-cat-btn:not(.active-cat) {
@@ -2453,7 +2462,7 @@ mark {
   border-radius: 12px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .subject-tab:not(.active-sub-tab) {
@@ -2572,7 +2581,7 @@ mark {
   color: #94a3b8;
   shrink: 0;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .exam-opt-clean:hover .exam-opt-letter {
@@ -2686,7 +2695,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   background: rgba(23, 32, 54, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -2743,7 +2752,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 8px 24px -4px rgba(255, 255, 255, 0.25);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   border: none;
 }
@@ -2766,7 +2775,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   -webkit-backdrop-filter: blur(12px);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.22s ease;
+  transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .account-badge-pill:hover {
@@ -2780,7 +2789,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .account-card-item:hover {
@@ -2805,7 +2814,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   transform: translateY(-50px) scale(0.95);
   opacity: 0;
   pointer-events: none;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #securityToast.show {
@@ -2825,10 +2834,13 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   bottom: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
+  height: 100dvh !important;
   min-width: 100vw !important;
   min-height: 100vh !important;
+  min-height: 100dvh !important;
   max-width: 100vw !important;
   max-height: 100vh !important;
+  max-height: 100dvh !important;
   z-index: 999999 !important;
   background-color: #000000 !important;
   box-sizing: border-box !important;
@@ -3087,7 +3099,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   border-radius: 20px;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .timetable-period-row {
@@ -3099,7 +3111,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   overflow: hidden;
   position: relative;
   width: 100%;
@@ -3132,7 +3144,7 @@ html:not(.dark) .exam-opt-clean.practice-wrong {
   border: 1px solid rgba(255, 255, 255, 0.06);
   cursor: pointer;
   user-select: none;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .backpack-checkbox-item:hover {
@@ -4058,3 +4070,4 @@ html.dark .aseta-cloze-input.is-wrong {
   border-color: #fb7185 !important;
   color: #fda4af !important;
 }
+

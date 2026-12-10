@@ -254,28 +254,49 @@
                     headers["If-None-Match"] = lastKnownEtag;
                 }
 
-                // 1. Direct GitHub Gist API fetch (Zero CDN delay + ETag 304 saves bandwidth & rate limit)
+                // 1. Direct GitHub Gist API fetch via unified AsetaCloudBus (Zero CDN delay + ETag 304)
                 try {
-                    const apiRes = await fetch(GIST_API_URL, { headers, cache: "no-store" });
-                    if (apiRes.status === 304) {
-                        lastCloudSyncTime = new Date();
-                        if (engine && typeof engine.updateCloudStatusBadge === "function") {
-                            engine.updateCloudStatusBadge("synced");
-                        }
-                        return true;
-                    }
-                    if (apiRes.ok) {
-                        const etag = apiRes.headers.get("ETag");
-                        if (etag) lastKnownEtag = etag;
-                        const apiJson = await apiRes.json();
-                        const fileObj = apiJson && apiJson.files && apiJson.files["aseta_solutions.json"];
-                        if (fileObj) {
-                            if (fileObj.truncated && fileObj.raw_url) {
-                                const fullRes = await fetch(fileObj.raw_url + "?t=" + Date.now(), { cache: "no-store" });
-                                if (fullRes.ok) data = await fullRes.json();
-                            } else if (fileObj.content) {
-                                data = JSON.parse(fileObj.content);
+                    let files = null;
+                    if (window.AsetaCloudBus && window.AsetaCloudBus.fetchGist) {
+                        const busRes = await window.AsetaCloudBus.fetchGist({
+                            token,
+                            useEtag: isBackgroundPoll,
+                            force: !isBackgroundPoll,
+                            caller: "solution_engine"
+                        });
+                        if (busRes.notModified) {
+                            lastCloudSyncTime = new Date();
+                            if (engine && typeof engine.updateCloudStatusBadge === "function") {
+                                engine.updateCloudStatusBadge("synced");
                             }
+                            return true;
+                        }
+                        if (busRes.ok && busRes.files) files = busRes.files;
+                    } else {
+                        const apiRes = await fetch(GIST_API_URL, { headers, cache: "no-store" });
+                        if (apiRes.status === 304) {
+                            lastCloudSyncTime = new Date();
+                            if (engine && typeof engine.updateCloudStatusBadge === "function") {
+                                engine.updateCloudStatusBadge("synced");
+                            }
+                            return true;
+                        }
+                        if (apiRes.ok) {
+                            const etag = apiRes.headers.get("ETag");
+                            if (etag) lastKnownEtag = etag;
+                            const apiJson = await apiRes.json();
+                            files = apiJson && apiJson.files ? apiJson.files : null;
+                        }
+                    }
+                    const fileObj = files && files["aseta_solutions.json"];
+                    if (fileObj) {
+                        if (fileObj.truncated && fileObj.raw_url) {
+                            const fullRes = await fetch(fileObj.raw_url + "?t=" + Date.now(), { cache: "no-store" });
+                            if (fullRes.ok) data = await fullRes.json();
+                        } else if (fileObj.content) {
+                            data = (window.AsetaSecurity && window.AsetaSecurity.safeJsonParse)
+                                ? window.AsetaSecurity.safeJsonParse(fileObj.content, null)
+                                : JSON.parse(fileObj.content);
                         }
                     }
                 } catch(apiErr) {
@@ -375,30 +396,38 @@
                 const authorLabel = user ? `${user.name} (@${user.nickname})` : "Aseta Editor";
                 const updatedAt = new Date().toISOString();
 
-                const payload = {
-                    files: {
-                        "aseta_solutions.json": {
-                            content: JSON.stringify({
-                                folders: folders,
-                                solutions: solutions,
-                                updatedAt: updatedAt,
-                                author: authorLabel
-                            }, null, 2)
-                        }
-                    }
-                };
+                const contentStr = JSON.stringify({
+                    folders: folders,
+                    solutions: solutions,
+                    updatedAt: updatedAt,
+                    author: authorLabel
+                }, null, 2);
 
-                const res = await fetch(GIST_API_URL, {
-                    method: "PATCH",
-                    headers: {
-                        "Authorization": "Bearer " + token,
-                        "Accept": "application/vnd.github+json",
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(payload)
-                });
+                let resOk = false;
+                let resStatus = 0;
 
-                if (res.ok) {
+                if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
+                    const busRes = await window.AsetaCloudBus.patchGistFile("aseta_solutions.json", contentStr, {
+                        token,
+                        caller: "solution_engine"
+                    });
+                    resOk = !!busRes.ok;
+                    resStatus = busRes.status || 0;
+                } else {
+                    const res = await fetch(GIST_API_URL, {
+                        method: "PATCH",
+                        headers: {
+                            "Authorization": "Bearer " + token,
+                            "Accept": "application/vnd.github+json",
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ files: { "aseta_solutions.json": { content: contentStr } } })
+                    });
+                    resOk = res.ok;
+                    resStatus = res.status;
+                }
+
+                if (resOk) {
                     ok = true;
                     lastKnownEtag = null; // Next GET will cache canonical GET ETag; signature avoids redundant re-render
                     lastKnownSignature = computeStateSignature(folders, solutions, updatedAt);
@@ -407,12 +436,12 @@
                         engine.updateCloudStatusBadge("synced");
                     }
                 } else {
-                    console.error("[Aseta Cloud Sync] PATCH failed with status:", res.status);
+                    console.error("[Aseta Cloud Sync] PATCH failed with status:", resStatus);
                     if (engine && typeof engine.updateCloudStatusBadge === "function") {
                         engine.updateCloudStatusBadge("error");
                     }
                     if (window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
-                        window.SecurityGuard.showSecurityToast("⚠️ Không thể đồng bộ đám mây (lỗi " + res.status + "). Hãy kiểm tra mạng và thử lại!");
+                        window.SecurityGuard.showSecurityToast("⚠️ Không thể đồng bộ đám mây (lỗi " + resStatus + "). Hãy kiểm tra mạng và thử lại!");
                     }
                 }
             } catch(e) {
@@ -1099,6 +1128,14 @@
                     );
                 }
 
+                const esc = (s) => (window.AsetaSecurity && window.AsetaSecurity.escapeHTML)
+                    ? window.AsetaSecurity.escapeHTML(s)
+                    : String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                const safeFolderName = esc(folderName);
+                const safeFolderDesc = esc(folderDesc || (folderSubject + ' • Chuyên đề bài học'));
+                const safeFolderSubject = esc(folderSubject);
+                const safeFolderId = esc(currentFolderId);
+
                 let html = `
                     <div class="space-y-5">
                         <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
@@ -1106,18 +1143,18 @@
                                 <button type="button" 
                                         onclick="SolutionEngine.backToSubject()" 
                                         class="h-11 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-black bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:opacity-90 transition-all flex items-center gap-2 cursor-pointer shadow-md active:scale-95 shrink-0 group"
-                                        title="Quay lại môn ${folderSubject}">
+                                        title="Quay lại môn ${safeFolderSubject}">
                                     <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-                                    <span>Quay Lại ${folderSubject}</span>
+                                    <span>Quay Lại ${safeFolderSubject}</span>
                                 </button>
                                 <div class="h-6 w-[1px] bg-slate-200 dark:bg-white/10 hidden sm:block"></div>
                                 <div>
                                     <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                         <span class="text-amber-400">📁</span>
-                                        <span>${folderName}</span>
+                                        <span>${safeFolderName}</span>
                                     </h3>
                                     <p class="text-xs text-slate-500 dark:text-slate-400">
-                                        ${folderDesc || (folderSubject + ' • Chuyên đề bài học')}
+                                        ${safeFolderDesc}
                                     </p>
                                 </div>
                             </div>
@@ -1125,13 +1162,13 @@
                             <div class="flex items-center gap-2 shrink-0">
                                 ${canUpload ? `
                                     <button type="button" 
-                                            onclick="SolutionEngine.openUploadModal('${folderSubject}', '${currentFolderId}')"
+                                            onclick="SolutionEngine.openUploadModal('${safeFolderSubject}', '${safeFolderId}')"
                                             class="h-10 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center gap-1.5 cursor-pointer">
                                         <span>➕</span>
                                         <span>Nhét Lời Giải Vào Đây</span>
                                     </button>
                                     <button type="button" 
-                                            onclick="SolutionEngine.deleteFolder('${currentFolderId}')"
+                                            onclick="SolutionEngine.deleteFolder('${safeFolderId}')"
                                             class="h-10 px-3.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30 transition-all flex items-center gap-1.5 cursor-pointer"
                                             title="Xóa folder này và toàn bộ bài giải bên trong">
                                         <span>🗑️</span>
@@ -1150,7 +1187,7 @@
                             </div>
                             <div class="space-y-1.5">
                                 <h4 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
-                                    Thư mục "${folderName}" hiện đang rỗng
+                                    Thư mục "${safeFolderName}" hiện đang rỗng
                                 </h4>
                                 <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
                                     Chưa có hình ảnh bài giải nào trong thư mục này. Bấm nút dưới đây để nhét lời giải của bài vào thư mục!
@@ -1284,14 +1321,21 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4.5">
                 `;
 
+                const escFld = (s) => (window.AsetaSecurity && window.AsetaSecurity.escapeHTML)
+                    ? window.AsetaSecurity.escapeHTML(s)
+                    : String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
                 subFolders.forEach(fld => {
                     const solsInFld = allList.filter(s => s.folderId === fld.id);
                     const formattedDate = new Date(fld.createdAt).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                    const safeId = escFld(fld.id);
+                    const safeName = escFld(fld.name);
+                    const safeDesc = escFld(fld.description || 'Chưa có mô tả chi tiết.');
 
                     html += `
                         <div class="group relative p-5 rounded-3xl bg-white/70 dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/10 hover:border-amber-500/60 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-500/15 cursor-pointer flex flex-col justify-between"
-                             onclick="SolutionEngine.openFolder('${fld.id}')"
-                             title="Mở thư mục '${fld.name}'">
+                             onclick="SolutionEngine.openFolder('${safeId}')"
+                             title="Mở thư mục ${safeName}">
                             
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between">
@@ -1304,7 +1348,7 @@
                                         </span>
                                         ${canUpload ? `
                                             <button type="button" 
-                                                    onclick="event.stopPropagation(); SolutionEngine.deleteFolder('${fld.id}')"
+                                                    onclick="event.stopPropagation(); SolutionEngine.deleteFolder('${safeId}')"
                                                     class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                                                     title="Xóa thư mục này">
                                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
@@ -1315,10 +1359,10 @@
 
                                 <div>
                                     <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-amber-400 transition-colors line-clamp-1">
-                                        ${fld.name}
+                                        ${safeName}
                                     </h4>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                                        ${fld.description || 'Chưa có mô tả chi tiết.'}
+                                        ${safeDesc}
                                     </p>
                                 </div>
                             </div>
@@ -1352,11 +1396,26 @@
             grid.innerHTML = html;
         },
 
-        // Helper: Render modern editorial solution card (crisp on both Dark & Light mode)
+        // Helper: Render modern editorial solution card (XSS-safe & crisp on both Dark & Light mode)
         renderSolutionCard: function(item, canUpload) {
+            const esc = (s) => (window.AsetaSecurity && window.AsetaSecurity.escapeHTML)
+                ? window.AsetaSecurity.escapeHTML(s)
+                : String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const rawImg = String(item.imageUrl || '');
+            const safeImg = (/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(rawImg) || (window.AsetaSecurity && window.AsetaSecurity.isSafeUrl(rawImg)))
+                ? rawImg
+                : '';
+            const safeId = esc(item.id);
+            const safeTitle = esc(item.title || 'Bài giải 11A7');
+            const safeSubject = esc(item.subject || '');
+            const safeDesc = esc(item.description || item.lesson || 'Bài giải chi tiết đồng bộ từ lớp 11A7.');
+            const safeAuthor = esc(item.authorName || 'Aseta');
+            const safeAvatar = esc(item.authorAvatar || '🧑‍🎓');
+            const safeFolderName = esc(item.folderName || '');
+
             const formattedDate = new Date(item.createdAt).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            const folderPill = item.folderName
-                ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-black/60 backdrop-blur-md text-amber-300 border border-white/15 truncate max-w-[130px]" title="${item.folderName}">📁 ${item.folderName}</span>`
+            const folderPill = safeFolderName
+                ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-black/60 backdrop-blur-md text-amber-300 border border-white/15 truncate max-w-[130px]" title="${safeFolderName}">📁 ${safeFolderName}</span>`
                 : '';
 
             return `
@@ -1364,17 +1423,17 @@
                     <div>
                         <!-- Crisp 16:10 Image Preview Frame -->
                         <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 cursor-pointer group/thumb"
-                             onclick="SolutionEngine.openLightbox('${item.id}')"
+                             onclick="SolutionEngine.openLightbox('${safeId}')"
                              title="Bấm để xem ảnh phóng to rõ nét">
-                            <img src="${item.imageUrl}" alt="${item.title}"
+                            <img src="${safeImg}" alt="${safeTitle}"
                                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover/thumb:scale-105"
-                                 loading="lazy">
+                                 loading="lazy" decoding="async">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/35 pointer-events-none"></div>
 
                             <!-- Floating top badges -->
                             <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-2">
                                 <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-black/65 backdrop-blur-md text-emerald-300 border border-emerald-400/30">
-                                    ${item.subject}
+                                    ${safeSubject}
                                 </span>
                                 ${folderPill}
                             </div>
@@ -1389,12 +1448,12 @@
 
                         <!-- Title & Summary -->
                         <div class="p-3.5 pb-2.5 space-y-1">
-                            <h4 onclick="SolutionEngine.openLightbox('${item.id}')"
+                            <h4 onclick="SolutionEngine.openLightbox('${safeId}')"
                                 class="text-sm sm:text-[15px] font-black text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors cursor-pointer">
-                                ${item.title}
+                                ${safeTitle}
                             </h4>
                             <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                                ${item.description || item.lesson || 'Bài giải chi tiết đồng bộ từ lớp 11A7.'}
+                                ${safeDesc}
                             </p>
                         </div>
                     </div>
@@ -1403,31 +1462,31 @@
                     <div class="px-3.5 py-2.5 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-2 bg-slate-50/60 dark:bg-white/[0.015]">
                         <div class="flex items-center gap-2 min-w-0">
                             <div class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-[11px] shrink-0 shadow-xs">
-                                ${item.authorAvatar || '🧑‍🎓'}
+                                ${safeAvatar}
                             </div>
                             <div class="min-w-0 leading-tight">
-                                <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate">${item.authorName || 'Aseta'}</div>
+                                <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate">${safeAuthor}</div>
                                 <div class="text-[10px] text-slate-400">${formattedDate}</div>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-1 shrink-0">
                             <button type="button"
-                                    onclick="SolutionEngine.toggleLike('${item.id}')"
+                                    onclick="SolutionEngine.toggleLike('${safeId}')"
                                     class="h-7 px-2 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors flex items-center gap-1 cursor-pointer"
                                     title="Thả tim bài giải này">
                                 <span>❤️</span>
-                                <span>${item.likes || 0}</span>
+                                <span>${Number(item.likes) || 0}</span>
                             </button>
                             <button type="button"
-                                    onclick="SolutionEngine.openLightbox('${item.id}')"
+                                    onclick="SolutionEngine.openLightbox('${safeId}')"
                                     class="w-7 h-7 rounded-lg text-slate-500 dark:text-slate-400 hover:text-emerald-500 hover:bg-emerald-500/10 transition-colors flex items-center justify-center cursor-pointer"
                                     title="Xem ảnh chi tiết">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             ${canUpload ? `
                                 <button type="button"
-                                        onclick="SolutionEngine.deleteSolution('${item.id}')"
+                                        onclick="SolutionEngine.deleteSolution('${safeId}')"
                                         class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors flex items-center justify-center cursor-pointer"
                                         title="Xóa bài giải (Đồng bộ thời gian thực)">
                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>

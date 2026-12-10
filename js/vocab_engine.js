@@ -238,13 +238,24 @@
             || null;
     }
 
+    let sharedTtsAudio = null;
+    function getSingletonTtsAudio() {
+        if (!sharedTtsAudio) {
+            sharedTtsAudio = new Audio();
+            sharedTtsAudio.preload = 'auto';
+        }
+        return sharedTtsAudio;
+    }
+
     function stopSpeech() {
         ttsSeqToken++;
         try {
             if (activeTtsAudio) {
+                activeTtsAudio.onended = null;
+                activeTtsAudio.onerror = null;
                 activeTtsAudio.pause();
                 activeTtsAudio.currentTime = 0;
-                activeTtsAudio.src = '';
+                activeTtsAudio.removeAttribute('src');
                 activeTtsAudio = null;
             }
         } catch (e) {}
@@ -293,6 +304,8 @@
         if (!chunks.length) return;
         stopSpeech();
         const myToken = ++ttsSeqToken;
+        // Reuse singleton Audio element so iOS Safari never locks autoplay on chunk 2+
+        const audio = getSingletonTtsAudio();
 
         let idx = 0;
         const playNext = () => {
@@ -302,8 +315,9 @@
             }
             try {
                 const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(chunks[idx])}`;
-                const audio = new Audio(url);
-                audio.preload = 'auto';
+                audio.onended = null;
+                audio.onerror = null;
+                audio.src = url;
                 audio.playbackRate = lang === 'vi' ? 1.04 : 0.96;
                 activeTtsAudio = audio;
                 let fellBack = false;

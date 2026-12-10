@@ -439,7 +439,7 @@
                 <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-black text-emerald-500">✓ Đã có lịch thi chính thức</span>
-                        ${d.officialSchedulePdf ? `<a href="${d.officialSchedulePdf}" target="_blank" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-black">Tải PDF ↗</a>` : ''}
+                        ${d.officialSchedulePdf ? `<a href="${d.officialSchedulePdf}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-black">Tải PDF ↗</a>` : ''}
                     </div>
                     ${d.officialScheduleImage ? `<img src="${d.officialScheduleImage}" alt="Lịch thi HK1" class="w-full max-h-[360px] object-contain rounded-xl cursor-pointer" onclick="window.open(this.src,'_blank')">` : ''}
                 </div>

@@ -696,12 +696,71 @@ window.AzotaApp = (function() {
             } else if (tab === "security") {
                 if (tabSecurity) { tabSecurity.classList.add("bg-sky-600", "text-white", "shadow-sm"); tabSecurity.classList.remove("text-slate-500", "dark:text-slate-400"); }
                 if (paneSecurity) paneSecurity.classList.remove("hidden");
+                this.renderSecurityDiagnostics();
             } else if (tab === "edit") {
                 if (tabEdit) { tabEdit.classList.add("bg-sky-600", "text-white", "shadow-sm"); tabEdit.classList.remove("text-slate-500", "dark:text-slate-400"); }
                 if (paneEdit) paneEdit.classList.remove("hidden");
                 UserProfile.openModalFields();
             }
             if (window.AudioHelper) window.AudioHelper.playClick();
+        },
+
+        renderSecurityDiagnostics: function() {
+            const box = document.getElementById("adminLiveDiagnosticsBox");
+            if (!box) return;
+            const esc = (s) => (window.AsetaSecurity && window.AsetaSecurity.escapeHTML) ? window.AsetaSecurity.escapeHTML(s) : String(s == null ? "" : s);
+            const usage = (window.AsetaStorage && window.AsetaStorage.getUsageStats)
+                ? window.AsetaStorage.getUsageStats()
+                : { kb: 0, maxKb: 5120, pct: 0, keyCount: 0 };
+            const bus = (window.AsetaCloudBus && window.AsetaCloudBus.getStats)
+                ? window.AsetaCloudBus.getStats()
+                : { httpGets: 0, savedRequests: 0, httpPatches: 0, lastLatencyMs: 0, lastStatus: "N/A", errors: 0 };
+            const logs = (window.AsetaDiagnostics && window.AsetaDiagnostics.getLogs)
+                ? window.AsetaDiagnostics.getLogs().slice(0, 5)
+                : [];
+
+            const barColor = usage.pct > 80 ? "bg-rose-500" : (usage.pct > 55 ? "bg-amber-500" : "bg-emerald-500");
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-black text-slate-800 dark:text-white">📊 Chẩn Đoán Trực Tiếp &amp; Bộ Nhớ</span>
+                    <span class="text-[10px] font-mono font-bold text-slate-400">${esc(bus.lastStatus)} • ${bus.lastLatencyMs || 0}ms</span>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-slate-600 dark:text-slate-300 font-semibold">Bộ nhớ cục bộ (${usage.keyCount} khóa)</span>
+                        <span class="font-mono font-black text-slate-800 dark:text-white">${usage.kb} KB / ${usage.maxKb} KB (${usage.pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                        <div class="h-full rounded-full ${barColor} transition-all" style="width:${Math.max(2, usage.pct)}%"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                    <div class="p-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06]">
+                        <div class="text-[10px] text-slate-400 font-bold">HTTP GET / PATCH</div>
+                        <div class="font-mono font-black text-sky-600 dark:text-sky-400 text-xs mt-0.5">${bus.httpGets} / ${bus.httpPatches}</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06]">
+                        <div class="text-[10px] text-slate-400 font-bold">Request Tiết Kiệm</div>
+                        <div class="font-mono font-black text-emerald-600 dark:text-emerald-400 text-xs mt-0.5">${bus.savedRequests}</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06]">
+                        <div class="text-[10px] text-slate-400 font-bold">Cảnh Báo</div>
+                        <div class="font-mono font-black ${logs.length ? 'text-amber-500' : 'text-emerald-500'} text-xs mt-0.5">${logs.length}</div>
+                    </div>
+                </div>
+                ${logs.length > 0 ? `
+                    <div class="pt-1 space-y-1 max-h-24 overflow-y-auto school-scrollbar">
+                        ${logs.map(l => `
+                            <div class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-[10px] font-mono text-amber-700 dark:text-amber-300 truncate">
+                                [${esc(l.scope)}] ${esc(l.message)}
+                            </div>
+                        `).join("")}
+                    </div>
+                ` : `
+                    <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">✅ Hệ thống vận hành ổn định, chưa ghi nhận cảnh báo nào.</div>
+                `}
+            `;
         }
     };
 
@@ -1788,7 +1847,11 @@ window.AzotaApp = (function() {
     }
 
     function discardInProgressExam() {
-        localStorage.removeItem("azota_in_progress");
+        if (window.AsetaStorage && window.AsetaStorage.clearInProgressExam) {
+            window.AsetaStorage.clearInProgressExam();
+        } else {
+            localStorage.removeItem("azota_in_progress");
+        }
         const resumeBanner = document.getElementById("resumeExamBanner");
         if (resumeBanner) resumeBanner.classList.add("hidden");
     }
@@ -3477,12 +3540,12 @@ window.AzotaApp = (function() {
     }
 
     function renderDashboardStats() {
-        let history = [];
-        let notebook = [];
-        try {
-            history = JSON.parse(localStorage.getItem("azota_exam_history") || "[]");
-            notebook = JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
-        } catch (e) {}
+        const history = (window.AsetaStorage && window.AsetaStorage.getExamHistory)
+            ? window.AsetaStorage.getExamHistory(false)
+            : [];
+        const notebook = (window.AsetaStorage && window.AsetaStorage.getMistakeNotebook)
+            ? window.AsetaStorage.getMistakeNotebook()
+            : [];
 
         const totalExamsDone = history.length;
         let avgScore = 0;
@@ -3540,10 +3603,9 @@ window.AzotaApp = (function() {
         // MODE 2: Specific Subject Detail OR All Exams Flat List OR Search Active
         grid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5";
 
-        let history = [];
-        try {
-            history = JSON.parse(localStorage.getItem("azota_exam_history") || "[]");
-        } catch (e) {}
+        const history = (window.AsetaStorage && window.AsetaStorage.getExamHistory)
+            ? window.AsetaStorage.getExamHistory(false)
+            : [];
 
         const filtered = allExams.filter(exam => {
             const matchSub = (currentFilter.subject === "all" || exam.subject === currentFilter.subject);
@@ -3758,7 +3820,9 @@ window.AzotaApp = (function() {
 
     function isQuestionInNotebook(qId) {
         try {
-            const notebook = JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
+            const notebook = (window.AsetaStorage && window.AsetaStorage.getMistakeNotebook)
+                ? window.AsetaStorage.getMistakeNotebook()
+                : JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
             return notebook.some(item => String(item.id) === String(qId));
         } catch (e) {
             return false;
@@ -3767,12 +3831,10 @@ window.AzotaApp = (function() {
 
     function toggleRememberQuestion(qId, event) {
         if (event && event.stopPropagation) event.stopPropagation();
-        let notebook = [];
-        try {
-            notebook = JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
-        } catch (e) {
-            notebook = [];
-        }
+        let notebook = (window.AsetaStorage && window.AsetaStorage.getMistakeNotebook)
+            ? window.AsetaStorage.getMistakeNotebook()
+            : [];
+        if (!Array.isArray(notebook)) notebook = [];
 
         const qIndex = notebook.findIndex(item => String(item.id) === String(qId));
         let isSavedNow = false;
@@ -3802,7 +3864,11 @@ window.AzotaApp = (function() {
             }
         }
 
-        localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook));
+        if (window.AsetaStorage && window.AsetaStorage.setMistakeNotebook) {
+            window.AsetaStorage.setMistakeNotebook(notebook);
+        } else {
+            localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook));
+        }
 
         // Update button UI in-place
         const btn = (event && event.currentTarget) ? event.currentTarget : document.getElementById(`btn-remember-${qId}`);
@@ -4125,10 +4191,9 @@ window.AzotaApp = (function() {
         const countBadge = document.getElementById("notebookTotalBadge") || document.getElementById("notebookCountBadge");
         if (!container) return;
 
-        let notebook = [];
-        try {
-            notebook = JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
-        } catch (e) {}
+        const notebook = (window.AsetaStorage && window.AsetaStorage.getMistakeNotebook)
+            ? window.AsetaStorage.getMistakeNotebook()
+            : [];
 
         if (countBadge) countBadge.textContent = `${notebook.length} câu đã lưu`;
         container.innerHTML = "";
@@ -4192,22 +4257,24 @@ window.AzotaApp = (function() {
     }
 
     function removeMistake(index) {
-        let notebook = [];
-        try {
-            notebook = JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
-        } catch (e) {}
+        const notebook = (window.AsetaStorage && window.AsetaStorage.getMistakeNotebook)
+            ? window.AsetaStorage.getMistakeNotebook()
+            : [];
 
         notebook.splice(index, 1);
-        localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook));
+        if (window.AsetaStorage && window.AsetaStorage.setMistakeNotebook) {
+            window.AsetaStorage.setMistakeNotebook(notebook);
+        } else {
+            localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook));
+        }
         renderMistakeNotebook();
         renderDashboardStats();
     }
 
     function practiceMistakesNow() {
-        let notebook = [];
-        try {
-            notebook = JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
-        } catch (e) {}
+        const notebook = (window.AsetaStorage && window.AsetaStorage.getMistakeNotebook)
+            ? window.AsetaStorage.getMistakeNotebook()
+            : [];
 
         if (notebook.length === 0) {
             AzotaModal.alert("Danh sách câu cần ghi nhớ hiện đang trống! Hãy bấm 'Thêm Vào Câu Cần Ghi Nhớ' khi xem lại bài thi.", "Sổ Tay Ghi Nhớ", "📖");
@@ -4332,10 +4399,9 @@ window.AzotaApp = (function() {
         const listEl = document.getElementById("historyList");
         if (!listEl) return;
 
-        let history = [];
-        try {
-            history = JSON.parse(localStorage.getItem("azota_exam_history") || "[]");
-        } catch (e) {}
+        const history = (window.AsetaStorage && window.AsetaStorage.getExamHistory)
+            ? window.AsetaStorage.getExamHistory(false)
+            : [];
 
         listEl.innerHTML = "";
 
@@ -4354,7 +4420,8 @@ window.AzotaApp = (function() {
             const card = document.createElement("div");
             card.className = "p-5 rounded-3xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
 
-            const dateStr = new Date(h.timestamp).toLocaleDateString('vi-VN', {
+            const escH = (s) => (window.AsetaSecurity && window.AsetaSecurity.escapeHTML) ? window.AsetaSecurity.escapeHTML(s) : String(s == null ? "" : s);
+            const dateStr = new Date(h.timestamp || h.date || Date.now()).toLocaleDateString('vi-VN', {
                 day: '2-digit', month: '2-digit', year: 'numeric',
                 hour: '2-digit', minute: '2-digit'
             });
@@ -4366,18 +4433,18 @@ window.AzotaApp = (function() {
             card.innerHTML = `
                 <div class="flex items-start gap-4">
                     <div class="w-14 h-14 rounded-2xl border-2 flex flex-col items-center justify-center font-black shrink-0 ${scoreColor}">
-                        <span class="text-lg leading-none">${h.score.toFixed(1)}</span>
+                        <span class="text-lg leading-none">${Number(h.score || 0).toFixed(1)}</span>
                         <span class="text-[10px] uppercase">Điểm</span>
                     </div>
                     <div>
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${getSubjectBadge(h.subject)}">${h.subject}</span>
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${getSubjectBadge(h.subject)}">${escH(h.subject)}</span>
                             <span class="text-xs text-slate-400">• ${dateStr}</span>
                         </div>
-                        <h4 class="font-bold text-slate-900 dark:text-white text-base">${h.examTitle}</h4>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-base">${escH(h.examTitle)}</h4>
                         <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-3">
-                            <span>✓ Đúng: ${h.correctCount}/${h.totalQuestions} câu</span>
-                            <span>⏱️ ${Math.floor(h.timeSpentSeconds / 60)}p ${h.timeSpentSeconds % 60}s</span>
+                            <span>✓ Đúng: ${Number(h.correctCount) || 0}/${Number(h.totalQuestions) || 0} câu</span>
+                            <span>⏱️ ${Math.floor((Number(h.timeSpentSeconds) || 0) / 60)}p ${(Number(h.timeSpentSeconds) || 0) % 60}s</span>
                         </div>
                     </div>
                 </div>
@@ -4386,7 +4453,7 @@ window.AzotaApp = (function() {
                     <button type="button" onclick="AzotaApp.viewHistoryAttempt(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold glass-panel hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                         Xem chi tiết
                     </button>
-                    <button type="button" onclick="AzotaApp.startExam('${h.examId}', 'exam')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white hover:bg-sky-700 cursor-pointer">
+                    <button type="button" onclick="AzotaApp.startExam('${escH(h.examId)}', 'exam')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white hover:bg-sky-700 cursor-pointer">
                         Làm lại
                     </button>
                 </div>
@@ -4396,17 +4463,20 @@ window.AzotaApp = (function() {
     }
 
     function viewHistoryAttempt(index) {
-        let history = [];
-        try {
-            history = JSON.parse(localStorage.getItem("azota_exam_history") || "[]");
-        } catch (e) {}
+        const history = (window.AsetaStorage && window.AsetaStorage.getExamHistory)
+            ? window.AsetaStorage.getExamHistory(false)
+            : [];
         const item = history[index];
         if (item) showResultView(item);
     }
 
     function clearAllHistory() {
-        AzotaModal.confirm("Bạn có chắc muốn xóa toàn bộ lịch sử làm bài khảo thí?", () => {
-            localStorage.removeItem("azota_exam_history");
+        AzotaModal.confirm("Bạn có chắc muốn xóa toàn bộ lịch sử làm bài của tài khoản này?", () => {
+            if (window.AsetaStorage && window.AsetaStorage.clearScopedExamHistory) {
+                window.AsetaStorage.clearScopedExamHistory();
+            } else {
+                localStorage.removeItem("azota_exam_history");
+            }
             renderExamHistory();
             renderDashboardStats();
         }, null, "Xác Nhận Xóa Lịch Sử", "🗑️");

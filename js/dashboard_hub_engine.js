@@ -561,16 +561,16 @@
                              class="bento-card-enter bento-interactive col-span-3 bg-gradient-to-br from-orange-500/10 via-white to-amber-500/5 dark:from-[#1b1411] dark:via-[#14151d] dark:to-[#181316] rounded-3xl p-5 sm:p-7 border border-orange-500/25 dark:border-amber-500/25 flex flex-col justify-between gap-4 shadow-md relative">
                             <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 92% 10%, rgba(249,115,22,0.18), transparent 48%);"></div>
 
-                            <div class="relative z-10 flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3">
+                            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
                                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${flameBoxCls} flex items-center justify-center text-2xl sm:text-3xl shrink-0 transition-all">
                                         <span class="${streak.didStudyToday ? 'bento-flame-live' : ''}">🔥</span>
                                     </div>
-                                    <div>
+                                    <div class="min-w-0">
                                         <p class="text-[10px] font-black uppercase tracking-widest text-orange-500 dark:text-amber-400">
                                             Day Streak • Thực Tế
                                         </p>
-                                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                                        <div class="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
                                             <span id="dashAnimatedStreak" class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white font-mono tracking-tight">
                                                 ${streak.count}
                                             </span>
@@ -581,7 +581,7 @@
                                     </div>
                                 </div>
 
-                                <div class="text-right shrink-0">
+                                <div class="text-left sm:text-right">
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 text-[10px] font-black">
                                         <span>🏆</span> <span>Kỷ lục: ${streak.best || streak.count}</span>
                                     </span>

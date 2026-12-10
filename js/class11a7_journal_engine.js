@@ -433,7 +433,7 @@ window.Class11A7JournalEngine = (function () {
           </div>
 
           <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
-            <a href="${item.src}" download target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 transition-all">
+            <a href="${item.src}" download target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 transition-all">
               📥 Tải ảnh gốc
             </a>
             <button type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-amber-500 text-xs font-bold text-white shadow-lg shadow-pink-500/25 hover:opacity-90 transition-all cursor-pointer" onclick="this.innerHTML='❤️ Đã yêu thích!';">
@@ -528,7 +528,7 @@ window.Class11A7JournalEngine = (function () {
             </button>
 
             <!-- Tải video -->
-            <a href="${v.src}" download target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 transition-all">
+            <a href="${v.src}" download target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 transition-all">
               📥 Tải Video
             </a>
 

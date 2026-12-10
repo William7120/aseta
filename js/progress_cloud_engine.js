@@ -427,27 +427,46 @@
         window.SecurityGuard.showSecurityToast(parts.join(" • "));
     }
 
-    // Fetch latest aseta_progress_v1.json from GitHub Gist
+    // Fetch latest aseta_progress_v1.json from GitHub Gist (via unified AsetaCloudBus)
     async function fetchCloudState(useEtag) {
         const token = getSyncToken();
-        const headers = { "Accept": "application/vnd.github+json" };
-        if (token) headers["Authorization"] = "Bearer " + token;
-        if (useEtag && lastKnownEtag) headers["If-None-Match"] = lastKnownEtag;
+        let dataFiles = null;
 
-        const res = await fetch(GIST_API_URL, { headers, cache: "no-store" });
-        if (res.status === 304) {
-            return { notModified: true, state: loadLocalCache() };
-        }
-        if (!res.ok) {
-            throw new Error("Gist GET failed: " + res.status);
-        }
-        const etag = res.headers.get("ETag");
-        if (etag) lastKnownEtag = etag;
+        if (window.AsetaCloudBus && window.AsetaCloudBus.fetchGist) {
+            const busRes = await window.AsetaCloudBus.fetchGist({
+                token,
+                useEtag: !!useEtag,
+                force: !useEtag,
+                caller: "progress_cloud"
+            });
+            if (busRes.notModified) {
+                return { notModified: true, state: loadLocalCache() };
+            }
+            if (!busRes.ok || !busRes.files) {
+                throw new Error("Gist GET failed: " + busRes.status);
+            }
+            dataFiles = busRes.files;
+        } else {
+            const headers = { "Accept": "application/vnd.github+json" };
+            if (token) headers["Authorization"] = "Bearer " + token;
+            if (useEtag && lastKnownEtag) headers["If-None-Match"] = lastKnownEtag;
 
-        const gistJson = await res.json();
-        const fileObj = gistJson && gistJson.files && gistJson.files[GIST_FILE_NAME];
+            const res = await fetch(GIST_API_URL, { headers, cache: "no-store" });
+            if (res.status === 304) {
+                return { notModified: true, state: loadLocalCache() };
+            }
+            if (!res.ok) {
+                throw new Error("Gist GET failed: " + res.status);
+            }
+            const etag = res.headers.get("ETag");
+            if (etag) lastKnownEtag = etag;
+            const gistJson = await res.json();
+            dataFiles = gistJson && gistJson.files ? gistJson.files : null;
+        }
+
+        const fileObj = dataFiles && dataFiles[GIST_FILE_NAME];
         if (!fileObj) {
-            // File hasn't been initialized on Gist yet — clean empty state (0 EXP, 0 streak for all 4 accounts)
+            // File hasn't been initialized on Gist yet — clean empty state
             return { notModified: false, missingOnCloud: true, state: createEmptyCloudState() };
         }
         let parsed = null;
@@ -455,7 +474,9 @@
             const rawRes = await fetch(fileObj.raw_url + "?t=" + Date.now(), { cache: "no-store" });
             if (rawRes.ok) parsed = await rawRes.json();
         } else if (fileObj.content) {
-            parsed = JSON.parse(fileObj.content);
+            parsed = (window.AsetaSecurity && window.AsetaSecurity.safeJsonParse)
+                ? window.AsetaSecurity.safeJsonParse(fileObj.content, null)
+                : JSON.parse(fileObj.content);
         }
         return { notModified: false, state: normalizeCloudState(parsed) };
     }
@@ -518,25 +539,36 @@
             baseCloud.updatedAt = new Date().toISOString();
 
             const token = getSyncToken();
-            const payload = {
-                files: {
-                    [GIST_FILE_NAME]: {
-                        content: JSON.stringify(baseCloud, null, 2)
-                    }
-                }
-            };
+            const contentStr = JSON.stringify(baseCloud, null, 2);
 
-            const res = await fetch(GIST_API_URL, {
-                method: "PATCH",
-                headers: {
-                    "Authorization": "Bearer " + token,
-                    "Accept": "application/vnd.github+json",
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
-            });
+            let resOk = false;
+            let resStatus = 0;
+            let retryAfterSec = 0;
 
-            if (res.ok) {
+            if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
+                const busRes = await window.AsetaCloudBus.patchGistFile(GIST_FILE_NAME, contentStr, {
+                    token,
+                    caller: "progress_cloud"
+                });
+                resOk = !!busRes.ok;
+                resStatus = busRes.status || 0;
+                retryAfterSec = Number(busRes.retryAfterSec || 0);
+            } else {
+                const res = await fetch(GIST_API_URL, {
+                    method: "PATCH",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ files: { [GIST_FILE_NAME]: { content: contentStr } } })
+                });
+                resOk = res.ok;
+                resStatus = res.status;
+                retryAfterSec = Number(res.headers.get("retry-after") || 0);
+            }
+
+            if (resOk) {
                 ok = true;
                 retryAttempt = 0;
                 nextPushAllowedAt = 0;
@@ -549,13 +581,12 @@
             } else {
                 // Keep dirty accounts persisted and schedule automatic retry!
                 accountsToPush.forEach(id => markAccountDirty(id));
-                const retryAfterSec = Number(res.headers.get("retry-after") || 0);
-                const cooldownMs = (res.status === 403 || res.status === 429)
+                const cooldownMs = (resStatus === 403 || resStatus === 429)
                     ? Math.max(60000, retryAfterSec * 1000)
                     : 20000;
                 nextPushAllowedAt = Date.now() + cooldownMs;
                 updateSyncBadgeUI("queued");
-                console.warn("[AsetaProgressCloud] PATCH deferred (" + res.status + "), auto-retrying in " + Math.round(cooldownMs / 1000) + "s");
+                console.warn("[AsetaProgressCloud] PATCH deferred (" + resStatus + "), auto-retrying in " + Math.round(cooldownMs / 1000) + "s");
                 scheduleRetryPush(cooldownMs);
             }
         } catch (err) {

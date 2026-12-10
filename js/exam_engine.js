@@ -401,7 +401,11 @@ window.ExamEngine = (function() {
         result.expEarned = answeredCount > 0 ? (20 + Math.round((Number(result.score) || 0) * 20)) : 0;
         // Mistakes are no longer automatically dumped into notebook; user manually reviews & bookmarks them
         saveAttemptToHistory(result);
-        localStorage.removeItem("azota_in_progress");
+        if (window.AsetaStorage && window.AsetaStorage.clearInProgressExam) {
+            window.AsetaStorage.clearInProgressExam();
+        } else {
+            localStorage.removeItem("azota_in_progress");
+        }
 
         // Record REAL EXP, real exam stats & real Day Streak to Cloud Leaderboard
         if (window.AsetaProgressCloud && typeof window.AsetaProgressCloud.recordExam === "function") {
@@ -528,12 +532,10 @@ window.ExamEngine = (function() {
 
     function saveMistakesToNotebook(newMistakes) {
         if (!newMistakes || newMistakes.length === 0) return;
-        let notebook = [];
-        try {
-            notebook = JSON.parse(localStorage.getItem("azota_mistake_notebook") || "[]");
-        } catch (e) {
-            notebook = [];
-        }
+        let notebook = (window.AsetaStorage && window.AsetaStorage.getMistakeNotebook)
+            ? window.AsetaStorage.getMistakeNotebook()
+            : [];
+        if (!Array.isArray(notebook)) notebook = [];
         newMistakes.forEach(m => {
             const exists = notebook.some(item => item.id === m.id && item.subject === (m.subject || state.exam.subject));
             if (!exists) {
@@ -545,16 +547,18 @@ window.ExamEngine = (function() {
                 });
             }
         });
-        localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook));
+        if (window.AsetaStorage && window.AsetaStorage.setMistakeNotebook) {
+            window.AsetaStorage.setMistakeNotebook(notebook);
+        } else {
+            localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook));
+        }
     }
 
     function saveAttemptToHistory(result) {
-        let history = [];
-        try {
-            history = JSON.parse(localStorage.getItem("azota_exam_history") || "[]");
-        } catch (e) {
-            history = [];
-        }
+        let history = (window.AsetaStorage && window.AsetaStorage.getExamHistory)
+            ? window.AsetaStorage.getExamHistory(true)
+            : [];
+        if (!Array.isArray(history)) history = [];
         let accountId = null;
         let nickname = null;
         try {
@@ -573,7 +577,11 @@ window.ExamEngine = (function() {
             accountId: accountId || result.accountId || null,
             nickname: nickname || result.nickname || null
         });
-        localStorage.setItem("azota_exam_history", JSON.stringify(history));
+        if (window.AsetaStorage && window.AsetaStorage.safeSetJson) {
+            window.AsetaStorage.safeSetJson("azota_exam_history", history);
+        } else {
+            localStorage.setItem("azota_exam_history", JSON.stringify(history));
+        }
     }
 
     function saveInProgress() {
@@ -590,11 +598,18 @@ window.ExamEngine = (function() {
             totalDurationSeconds: state.totalDurationSeconds,
             startTime: state.startTime
         };
-        localStorage.setItem("azota_in_progress", JSON.stringify(payload));
+        if (window.AsetaStorage && window.AsetaStorage.setInProgressExam) {
+            window.AsetaStorage.setInProgressExam(payload);
+        } else {
+            localStorage.setItem("azota_in_progress", JSON.stringify(payload));
+        }
     }
 
     function restoreInProgress() {
         try {
+            if (window.AsetaStorage && window.AsetaStorage.getInProgressExam) {
+                return window.AsetaStorage.getInProgressExam();
+            }
             const raw = localStorage.getItem("azota_in_progress");
             if (!raw) return null;
             return JSON.parse(raw);

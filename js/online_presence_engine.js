@@ -219,33 +219,59 @@ window.AsetaOnlinePresence = (function () {
         if (isSyncing && !force) return false;
         isSyncing = true;
         try {
-            const headers = {
-                "Accept": "application/vnd.github.v3+json",
-                "Authorization": `token ${getSyncToken()}`
-            };
-            if (lastEtag && !force) {
-                headers["If-None-Match"] = lastEtag;
+            let files = null;
+            if (window.AsetaCloudBus && window.AsetaCloudBus.fetchGist) {
+                const busRes = await window.AsetaCloudBus.fetchGist({
+                    token: getSyncToken(),
+                    useEtag: !force,
+                    force: !!force,
+                    caller: "online_presence"
+                });
+                if (busRes.notModified) {
+                    lastRemoteFetchAt = Date.now();
+                    lastSyncOkAt = Date.now();
+                    syncError = false;
+                    render();
+                    return true;
+                }
+                if (!busRes.ok || !busRes.files) {
+                    syncError = true;
+                    render();
+                    return false;
+                }
+                files = busRes.files;
+            } else {
+                const headers = {
+                    "Accept": "application/vnd.github.v3+json",
+                    "Authorization": `token ${getSyncToken()}`
+                };
+                if (lastEtag && !force) {
+                    headers["If-None-Match"] = lastEtag;
+                }
+                const res = await fetch(GIST_API_URL, { headers, cache: "no-store" });
+                if (res.status === 304) {
+                    lastRemoteFetchAt = Date.now();
+                    lastSyncOkAt = Date.now();
+                    syncError = false;
+                    render();
+                    return true;
+                }
+                if (!res.ok) {
+                    syncError = true;
+                    render();
+                    return false;
+                }
+                const newEtag = res.headers.get("etag");
+                if (newEtag) lastEtag = newEtag;
+                const data = await res.json();
+                files = data && data.files ? data.files : null;
             }
-            const res = await fetch(GIST_API_URL, { headers, cache: "no-store" });
-            if (res.status === 304) {
-                lastRemoteFetchAt = Date.now();
-                lastSyncOkAt = Date.now();
-                syncError = false;
-                render();
-                return true;
-            }
-            if (!res.ok) {
-                syncError = true;
-                render();
-                return false;
-            }
-            const newEtag = res.headers.get("etag");
-            if (newEtag) lastEtag = newEtag;
 
-            const data = await res.json();
-            const fileObj = data && data.files && data.files[PRESENCE_FILENAME];
+            const fileObj = files && files[PRESENCE_FILENAME];
             if (fileObj && fileObj.content) {
-                const parsed = JSON.parse(fileObj.content);
+                const parsed = (window.AsetaSecurity && window.AsetaSecurity.safeJsonParse)
+                    ? window.AsetaSecurity.safeJsonParse(fileObj.content, null)
+                    : JSON.parse(fileObj.content);
                 if (parsed && parsed.users && typeof parsed.users === "object") {
                     const cleaned = {};
                     Object.keys(parsed.users).forEach(k => {
@@ -308,31 +334,45 @@ window.AsetaOnlinePresence = (function () {
             saveCache();
             render();
 
-            const payload = {
-                files: {
-                    [PRESENCE_FILENAME]: {
-                        content: JSON.stringify({
-                            version: 1,
-                            updatedAt: now,
-                            users: nextUsers
-                        }, null, 2)
-                    }
-                }
-            };
+            const contentStr = JSON.stringify({
+                version: 1,
+                updatedAt: now,
+                users: nextUsers
+            }, null, 2);
 
-            const res = await fetch(GIST_API_URL, {
-                method: "PATCH",
-                headers: {
-                    "Accept": "application/vnd.github.v3+json",
-                    "Authorization": `token ${getSyncToken()}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload),
-                keepalive: !!options.keepalive
-            });
+            let resOk = false;
+            let resStatus = 0;
+            let retryAfter = 0;
+            let newEtag = null;
 
-            if (res.ok) {
-                const newEtag = res.headers.get("etag");
+            if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
+                const busRes = await window.AsetaCloudBus.patchGistFile(PRESENCE_FILENAME, contentStr, {
+                    token: getSyncToken(),
+                    keepalive: !!options.keepalive,
+                    caller: "online_presence"
+                });
+                resOk = !!busRes.ok;
+                resStatus = busRes.status || 0;
+                retryAfter = Number(busRes.retryAfterSec || 0);
+                newEtag = busRes.etag || null;
+            } else {
+                const res = await fetch(GIST_API_URL, {
+                    method: "PATCH",
+                    headers: {
+                        "Accept": "application/vnd.github.v3+json",
+                        "Authorization": `token ${getSyncToken()}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ files: { [PRESENCE_FILENAME]: { content: contentStr } } }),
+                    keepalive: !!options.keepalive
+                });
+                resOk = res.ok;
+                resStatus = res.status;
+                retryAfter = Number(res.headers.get("retry-after") || 0);
+                newEtag = res.headers.get("etag");
+            }
+
+            if (resOk) {
                 if (newEtag) lastEtag = newEtag;
                 lastSyncOkAt = Date.now();
                 lastRemoteFetchAt = Date.now();
@@ -341,8 +381,7 @@ window.AsetaOnlinePresence = (function () {
                 render();
                 return true;
             }
-            if (res.status === 403 || res.status === 429) {
-                const retryAfter = Number(res.headers.get("retry-after") || 0);
+            if (resStatus === 403 || resStatus === 429) {
                 patchCooldownUntil = Date.now() + Math.max(240000, retryAfter * 1000);
             }
             return false;
