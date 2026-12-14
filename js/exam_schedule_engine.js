@@ -446,80 +446,79 @@
             ` : '';
 
             container.innerHTML = `
-                <div class="max-w-6xl mx-auto space-y-4">
-                    <!-- 1. ULTRA-CLEAN TOP BAR -->
-                    <div class="flex items-center justify-between gap-2">
-                        <button type="button" onclick="AzotaApp.goBack()"
-                                class="h-11 px-4 sm:px-5 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:opacity-90 shadow-md text-xs sm:text-sm font-black transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-                            <span>Quay Lại</span>
-                        </button>
+                <div class="space-y-6">
+                    <!-- 1. MINIMALIST CORBEL TOP HEADER -->
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div class="space-y-1">
+                            <h1 class="text-[28px] sm:text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--cb-text)]">
+                                Lịch Thi Cuối HK1
+                            </h1>
+                            <p class="text-[13px] cb-faint">
+                                Khối ${this.selectedGrade} • 14/12 – 22/12/2026 • THPT Trần Văn Giàu
+                            </p>
+                        </div>
 
                         <div class="flex items-center gap-2">
-                            <div class="inline-flex p-0.5 rounded-xl bg-white dark:bg-[#0e1017] border border-slate-200/80 dark:border-white/10">
+                            <div class="cb-seg">
                                 ${['11', '10', '12'].map(g => `
                                     <button type="button" onclick="ExamScheduleEngine.setGrade('${g}')"
-                                            class="px-2.5 py-1 rounded-lg text-[11px] font-black transition-all cursor-pointer ${this.selectedGrade === g ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
-                                        K${g}
+                                            class="cb-seg-btn ${this.selectedGrade === g ? 'is-active' : ''}">
+                                        Khối ${g}
                                     </button>
                                 `).join('')}
                             </div>
 
-                            <button type="button" onclick="ExamScheduleEngine.openTimeline()"
-                                    class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0e1017] hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
-                                🗓️ Lộ trình
+                            <button type="button" onclick="ExamScheduleEngine.openTimeline()" class="cb-btn cb-btn-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                                <span>Lộ trình</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- 2. COMPACT HIGH-IMPACT HORIZONTAL COUNTDOWN HERO -->
-                    <div class="bento-card-enter relative overflow-hidden rounded-3xl bg-slate-950 text-white dark:bg-[#f4f5f7] dark:text-slate-950 px-5 py-5 sm:px-7 sm:py-6 shadow-xl border border-slate-800 dark:border-white/40">
-                        <div class="bento-hatch-overlay"></div>
-
-                        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <!-- 2. CORBEL DARK OCEAN COUNTDOWN HERO (Matches Home Focus Card) -->
+                    <div class="cb-ocean cb-land px-5 py-5 sm:px-7 sm:py-6">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div class="space-y-1 text-center md:text-left">
-                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 dark:bg-slate-950/10 text-[10px] font-black uppercase tracking-widest">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-                                    <span>Đếm Ngược Cuối HK1</span>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full cb-well text-[10.5px] font-bold uppercase tracking-wider">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background:var(--cb-oc-3)"></span>
+                                    <span>Đếm Ngược Kỳ Thi</span>
                                 </div>
-                                <h2 class="text-lg sm:text-2xl font-black tracking-tight">
+                                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">
                                     14/12 – 22/12/2026
                                 </h2>
-                                <p class="text-[11px] sm:text-xs font-semibold opacity-60">
-                                    Khối ${this.selectedGrade} • THPT Trần Văn Giàu
+                                <p class="text-xs cb-faint">
+                                    14 môn kiểm tra tập trung &amp; đề cương chính thức
                                 </p>
                             </div>
 
-                            <div class="grid grid-cols-4 gap-2 sm:gap-3 w-full md:w-auto md:min-w-[390px]">
-                                <div class="py-3 px-2 rounded-2xl bg-white/10 dark:bg-slate-950/[0.07] border border-white/10 dark:border-slate-950/10 text-center">
-                                    <div id="hk1HeroDays" class="text-2xl sm:text-4xl font-black font-mono leading-none">${String(c.days).padStart(2, '0')}</div>
-                                    <div class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-55 mt-1.5">Ngày</div>
+                            <div class="grid grid-cols-4 gap-2 sm:gap-3 w-full md:w-auto md:min-w-[360px]">
+                                <div class="py-3 px-2 rounded-2xl cb-well text-center">
+                                    <div id="hk1HeroDays" class="text-2xl sm:text-3xl font-bold font-mono leading-none">${String(c.days).padStart(2, '0')}</div>
+                                    <div class="text-[10px] font-semibold cb-faint mt-1.5">Ngày</div>
                                 </div>
-                                <div class="py-3 px-2 rounded-2xl bg-white/10 dark:bg-slate-950/[0.07] border border-white/10 dark:border-slate-950/10 text-center">
-                                    <div id="hk1HeroHours" class="text-2xl sm:text-4xl font-black font-mono leading-none">${String(c.hours).padStart(2, '0')}</div>
-                                    <div class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-55 mt-1.5">Giờ</div>
+                                <div class="py-3 px-2 rounded-2xl cb-well text-center">
+                                    <div id="hk1HeroHours" class="text-2xl sm:text-3xl font-bold font-mono leading-none">${String(c.hours).padStart(2, '0')}</div>
+                                    <div class="text-[10px] font-semibold cb-faint mt-1.5">Giờ</div>
                                 </div>
-                                <div class="py-3 px-2 rounded-2xl bg-white/10 dark:bg-slate-950/[0.07] border border-white/10 dark:border-slate-950/10 text-center">
-                                    <div id="hk1HeroMins" class="text-2xl sm:text-4xl font-black font-mono leading-none">${String(c.mins).padStart(2, '0')}</div>
-                                    <div class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-55 mt-1.5">Phút</div>
+                                <div class="py-3 px-2 rounded-2xl cb-well text-center">
+                                    <div id="hk1HeroMins" class="text-2xl sm:text-3xl font-bold font-mono leading-none">${String(c.mins).padStart(2, '0')}</div>
+                                    <div class="text-[10px] font-semibold cb-faint mt-1.5">Phút</div>
                                 </div>
-                                <div class="py-3 px-2 rounded-2xl bg-amber-500/20 dark:bg-slate-950 text-amber-300 dark:text-amber-400 border border-amber-400/30 dark:border-slate-950 text-center">
-                                    <div id="hk1HeroSecs" class="text-2xl sm:text-4xl font-black font-mono leading-none">${String(c.secs).padStart(2, '0')}</div>
-                                    <div class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-80 mt-1.5">Giây</div>
+                                <div class="py-3 px-2 rounded-2xl bg-white/15 text-center">
+                                    <div id="hk1HeroSecs" class="text-2xl sm:text-3xl font-bold font-mono leading-none">${String(c.secs).padStart(2, '0')}</div>
+                                    <div class="text-[10px] font-semibold opacity-80 mt-1.5">Giây</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 3. CREATIVE 2-PANE STUDIO (ALL 14 SUBJECTS FIT IN 1 SCREEN, ZERO SCROLL ON PC!) -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-                        <!-- Left: Compact 2-Column Subject Grid (14 subjects = only 7 compact rows!) -->
-                        <div class="lg:col-span-5 space-y-2">
+                    <!-- 3. CLEAN 2-PANE STUDIO -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <!-- Left: Compact 2-Column Subject Grid -->
+                        <div class="cb-pane cb-land lg:col-span-5 p-4 sm:p-5 space-y-3" style="animation-delay:80ms">
                             <div class="flex items-center justify-between px-1">
-                                <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">
-                                    Chọn môn học
-                                </span>
-                                <span class="text-[10px] font-bold text-slate-400">${subjects.length} môn</span>
+                                <span class="text-xs font-bold text-[var(--cb-text)]">Chọn môn học</span>
+                                <span class="text-xs cb-faint font-mono">${subjects.length} môn</span>
                             </div>
                             <div id="hk1SubjectsGrid" class="grid grid-cols-2 gap-2">
                                 ${compactGridChips}

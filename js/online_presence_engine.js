@@ -534,6 +534,7 @@ window.AsetaOnlinePresence = (function () {
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
                     <span id="navbarOnlineCount" class="font-mono font-black">${onlineUsers.length}</span>
+                    <span class="hidden sm:inline text-[11.5px] font-semibold">online</span>
                     <span class="hidden md:flex items-center -space-x-1.5 ml-0.5">${stackedAvatars}</span>
                 `;
             }

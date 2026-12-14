@@ -75,10 +75,10 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
 
-    <!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro & JetBrains Mono (Preconnected & Crisp) -->
+    <!-- Google Fonts: Urbanist (Corbel Display) + Plus Jakarta Sans + Be Vietnam Pro + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Pre-compiled Static Tailwind CSS v3 (Zero runtime JS, zero FOUC, strict CSP!) -->
     <link rel="stylesheet" href="css/tailwind.min.css?v=20261210_1">
@@ -91,13 +91,15 @@
     <!-- Canvas Confetti (Deferred, non-blocking) -->
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
-    <!-- Security Shield v4 + Cloud Bus + Graphics Performance Engine (Early boot!) -->
+    <!-- Security Shield v4 + Cloud Bus + Graphics Performance Engine + Corbel UI (Early boot!) -->
     <script src="js/security_shield.js?v=20261210_1"></script>
     <script src="js/cloud_bus.js?v=20261210_1"></script>
     <script src="js/performance_engine.js?v=20261128_1"></script>
+    <script src="js/corbel_ui.js?v=20261210_6"></script>
 
-    <!-- Custom OS & Animated Dock CSS (New Cache-Busted File) -->
+    <!-- Custom OS + Corbel Design System v5 -->
     <link rel="stylesheet" href="css/custom-v4.css?v=20261210_1">
+    <link rel="stylesheet" href="css/corbel-theme.css?v=20261214_3">
 
     <!-- Critical AuthGate & Icon Alignment Styles (Immediate In-Memory Render) -->
     <style>
@@ -129,7 +131,7 @@
             max-width: 100vw !important;
             max-height: 100vh !important;
             z-index: 999999 !important;
-            background-color: #000000 !important;
+            background-color: #09090b !important;
             box-sizing: border-box !important;
         }
         #authGateView.hidden {
@@ -220,142 +222,154 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- AUTH GATE: CYBER 3D TILTING LOGIN & ACCESS CONTROL GATEWAY -->
+    <!-- AUTH GATE: ARCHITECTURAL ZINC MINIMALIST LOGIN GATEWAY   -->
     <!-- ======================================================== -->
-    <div id="authGateView" class="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black overflow-y-auto no-scrollbar transition-opacity duration-500" style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100vh !important; min-width: 100vw !important; min-height: 100vh !important; z-index: 999999 !important; background-color: #000000 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;">
-        
-        <!-- Background gradient effect - matches purple OnlyPipe style -->
-        <div class="absolute inset-0 bg-gradient-to-b from-purple-500/40 via-purple-700/50 to-black pointer-events-none"></div>
+    <div id="authGateView" class="fixed inset-0 z-[999999] bg-[#09090b] text-zinc-50 overflow-y-auto no-scrollbar transition-opacity duration-500" style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100vh !important; min-width: 100vw !important; min-height: 100vh !important; z-index: 999999 !important; background-color: #09090b !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;">
 
-        <!-- Subtle noise texture overlay -->
-        <div class="absolute inset-0 opacity-[0.03] mix-blend-soft-light pointer-events-none" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E&quot;); background-size: 200px 200px;"></div>
+        <!-- Subtle Radial Vignette -->
+        <div class="aseta-login-vignette" aria-hidden="true"></div>
 
-        <!-- Top & Bottom radial glows -->
-        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[120vh] h-[60vh] rounded-b-[50%] bg-purple-400/20 blur-[80px] pointer-events-none"></div>
-        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[100vh] h-[60vh] rounded-b-full bg-purple-300/20 blur-[60px] pointer-events-none animate-pulse"></div>
-        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[90vh] h-[90vh] rounded-t-full bg-purple-400/20 blur-[60px] pointer-events-none animate-pulse"></div>
+        <!-- Animated Architectural Accent Lines (3H + 3V + Light Shimmer) -->
+        <div class="aseta-accent-lines" aria-hidden="true">
+            <div class="aseta-hline"></div>
+            <div class="aseta-hline"></div>
+            <div class="aseta-hline"></div>
+            <div class="aseta-vline"></div>
+            <div class="aseta-vline"></div>
+            <div class="aseta-vline"></div>
+        </div>
 
-        <!-- Animated glow spots -->
-        <div class="absolute left-1/4 top-1/4 w-96 h-96 bg-white/5 rounded-full blur-[100px] animate-pulse opacity-40 pointer-events-none"></div>
-        <div class="absolute right-1/4 bottom-1/4 w-96 h-96 bg-white/5 rounded-full blur-[100px] animate-pulse delay-1000 opacity-40 pointer-events-none"></div>
+        <!-- Rising Vertical Dust Particle Canvas -->
+        <canvas id="asetaLoginParticles" class="absolute inset-0 w-full h-full opacity-50 mix-blend-screen pointer-events-none"></canvas>
 
-        <!-- 3D Tilting Card Wrapper -->
-        <div id="loginCardWrapper" class="w-full max-w-[400px] relative z-10 my-auto py-6" style="perspective: 1500px;">
-            <div id="loginCard3D" class="relative group transition-transform duration-150 ease-out" style="transform-style: preserve-3d;">
-                
-                <!-- Traveling light beam effect around border -->
-                <div class="absolute -inset-[1px] rounded-3xl overflow-hidden pointer-events-none">
-                    <!-- Top light beam -->
-                    <div class="absolute top-0 left-0 h-[3px] w-[50%] bg-gradient-to-r from-transparent via-white to-transparent opacity-70 traveling-beam-top"></div>
-                    <!-- Right light beam -->
-                    <div class="absolute top-0 right-0 h-[50%] w-[3px] bg-gradient-to-b from-transparent via-white to-transparent opacity-70 traveling-beam-right"></div>
-                    <!-- Bottom light beam -->
-                    <div class="absolute bottom-0 right-0 h-[3px] w-[50%] bg-gradient-to-r from-transparent via-white to-transparent opacity-70 traveling-beam-bottom"></div>
-                    <!-- Left light beam -->
-                    <div class="absolute bottom-0 left-0 h-[50%] w-[3px] bg-gradient-to-b from-transparent via-white to-transparent opacity-70 traveling-beam-left"></div>
-                    
-                    <!-- Corner glow spots -->
-                    <div class="absolute top-0 left-0 h-[6px] w-[6px] rounded-full bg-white/50 blur-[1px]"></div>
-                    <div class="absolute top-0 right-0 h-[8px] w-[8px] rounded-full bg-white/70 blur-[2px]"></div>
-                    <div class="absolute bottom-0 right-0 h-[8px] w-[8px] rounded-full bg-white/70 blur-[2px]"></div>
-                    <div class="absolute bottom-0 left-0 h-[6px] w-[6px] rounded-full bg-white/50 blur-[1px]"></div>
+        <!-- Minimal Top Header Bar -->
+        <header class="absolute left-0 right-0 top-0 z-20 flex items-center justify-between px-6 py-4 border-b border-zinc-800/80">
+            <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center p-1">
+                    <img src="assets/logo-aseta-7.png" alt="Aseta" class="w-full h-full object-contain">
+                </span>
+                <span class="text-xs font-semibold tracking-[0.14em] uppercase text-zinc-400">
+                    Aseta • Lớp 11A7
+                </span>
+            </div>
+            <button type="button"
+                    onclick="AuthGate.showPinHelp()"
+                    class="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-zinc-800 bg-zinc-900 text-xs font-medium text-zinc-100 hover:bg-zinc-800/90 transition-colors cursor-pointer">
+                <span>Hỗ trợ PIN</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+        </header>
+
+        <!-- Centered Minimalist Zinc Login Card -->
+        <div id="loginCardWrapper" class="relative z-10 w-full max-w-[390px] px-4 my-auto py-16">
+            <div id="loginCard3D" class="aseta-login-card-anim rounded-2xl border border-zinc-800 bg-zinc-900/70 backdrop-blur-xl shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
+
+                <!-- Card Header -->
+                <div class="px-6 pt-6 pb-4 space-y-1.5">
+                    <h1 class="text-2xl font-bold tracking-tight text-zinc-50">
+                        Chào mừng trở lại
+                    </h1>
+                    <p class="text-[13px] leading-relaxed text-zinc-400">
+                        Đăng nhập vào không gian ôn thi Aseta lớp 11A7 để tiếp tục học tập.
+                    </p>
                 </div>
 
-                <!-- Card border glow -->
-                <div class="absolute -inset-[0.5px] rounded-3xl bg-gradient-to-r from-purple-500/20 via-purple-400/30 to-purple-500/20 opacity-0 group-hover:opacity-70 transition-opacity duration-500 pointer-events-none"></div>
-
-                <!-- Glass card background matching exact user mockup -->
-                <div class="relative bg-[#0c0717]/90 backdrop-blur-2xl rounded-3xl p-7 sm:p-8 border border-purple-500/30 shadow-[0_0_50px_rgba(147,51,234,0.25),0_20px_40px_rgba(0,0,0,0.8)] overflow-hidden">
-                    
-                    <!-- Top Logo Badge (Aseta Official Number 7 Logo) -->
-                    <div class="text-center mb-6 relative z-10">
-                        <div class="mx-auto w-16 h-16 rounded-2xl bg-black/60 border border-amber-500/40 p-2 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.25)] transition-transform hover:scale-105">
-                            <img src="assets/logo-aseta-7.png" alt="Aseta Logo" class="w-full h-full object-contain filter drop-shadow(0 2px 8px rgba(0,0,0,0.7))">
-                        </div>
-                        <h1 class="text-2xl font-bold text-white tracking-tight mt-3">
-                            Welcome Back
-                        </h1>
-                        <p class="text-white/60 text-[11.5px] font-medium mt-1 whitespace-nowrap">
-                            Hệ Thống Ôn Thi Trực Tuyến Aseta • Tài Khoản Cấp Quyền
-                        </p>
-                    </div>
-
+                <!-- Card Content -->
+                <div class="px-6 pb-5">
                     <!-- Alert Box -->
-                    <div id="loginAlertBox" class="hidden p-3 rounded-2xl text-xs font-medium border flex items-center gap-2 mb-3 relative z-10 bg-rose-500/20 border-rose-500/40 text-rose-300">
+                    <div id="loginAlertBox" class="hidden p-3 rounded-lg text-xs font-medium border flex items-center gap-2 mb-4 bg-rose-500/15 border-rose-500/35 text-rose-300">
                         <span id="loginAlertIcon">⚠️</span>
                         <span id="loginAlertText" class="flex-1">Tên đăng nhập hoặc mã PIN không đúng.</span>
                     </div>
 
                     <!-- Lockout Countdown Banner -->
-                    <div id="loginLockoutBox" class="hidden p-3 rounded-2xl text-xs font-semibold bg-rose-500/20 border border-rose-500/40 text-rose-300 space-y-1 mb-3 relative z-10">
+                    <div id="loginLockoutBox" class="hidden p-3 rounded-lg text-xs font-semibold bg-rose-500/15 border border-rose-500/35 text-rose-300 space-y-1.5 mb-4">
                         <div class="flex items-center justify-between">
-                            <span>🛑 Tạm khóa do nhập sai nhiều lần:</span>
+                            <span>Tạm khóa do nhập sai nhiều lần:</span>
                             <span id="loginLockoutTimer" class="font-mono font-bold text-white">30s</span>
                         </div>
-                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                        <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                             <div id="loginLockoutBar" class="bg-rose-500 h-full w-full transition-all duration-1000"></div>
                         </div>
                     </div>
 
-                    <form id="loginForm" onsubmit="return window.__asetaSubmitLogin ? window.__asetaSubmitLogin(event) : false;" class="space-y-3.5 relative z-10">
-                        
-                        <!-- Username / Email Input (Solid White Pill Input) -->
-                        <div class="relative">
-                            <input type="text" 
-                                   id="loginUsernameInput" 
-                                   autocomplete="username"
-                                   placeholder="Tên đăng nhập / @username" 
-                                   class="w-full bg-white text-slate-900 placeholder:text-slate-400 h-12 px-5 rounded-2xl text-sm font-medium shadow-sm outline-none border border-transparent focus:border-purple-400 focus:ring-2 focus:ring-purple-400/30 transition-all">
+                    <form id="loginForm" onsubmit="return window.__asetaSubmitLogin ? window.__asetaSubmitLogin(event) : false;" class="grid gap-4">
+
+                        <!-- Username Field -->
+                        <div class="grid gap-1.5">
+                            <label for="loginUsernameInput" class="text-xs font-medium text-zinc-300">
+                                Tên đăng nhập
+                            </label>
+                            <div class="relative">
+                                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <input type="text"
+                                       id="loginUsernameInput"
+                                       autocomplete="username"
+                                       placeholder="VD: VanThua hoặc PhuocThinh"
+                                       class="aseta-login-input pl-10 pr-3.5">
+                            </div>
                         </div>
 
-                        <!-- Password / PIN Input (Solid White Pill Input) -->
-                        <div class="relative">
-                            <input type="password" 
-                                   id="loginPinInput" 
-                                   autocomplete="current-password"
-                                   placeholder="Mã PIN / Mật khẩu" 
-                                   class="w-full bg-white text-slate-900 placeholder:text-slate-400 h-12 pl-5 pr-12 rounded-2xl text-sm font-mono font-medium shadow-sm outline-none border border-transparent focus:border-purple-400 focus:ring-2 focus:ring-purple-400/30 transition-all">
-                            <!-- Toggle Eye Button -->
-                            <button type="button" 
-                                    id="loginTogglePinVisibility" 
-                                    onclick="AuthGate.togglePasswordVisibility()" 
-                                    class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-1"
-                                    title="Ẩn/Hiện mật khẩu">
-                                <svg id="loginEyeIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                </svg>
-                            </button>
+                        <!-- PIN / Password Field -->
+                        <div class="grid gap-1.5">
+                            <label for="loginPinInput" class="text-xs font-medium text-zinc-300">
+                                Mã PIN bảo mật
+                            </label>
+                            <div class="relative">
+                                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <input type="password"
+                                       id="loginPinInput"
+                                       autocomplete="current-password"
+                                       placeholder="••••••••"
+                                       class="aseta-login-input pl-10 pr-10 font-mono">
+                                <button type="button"
+                                        id="loginTogglePinVisibility"
+                                        onclick="AuthGate.togglePasswordVisibility()"
+                                        class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+                                        aria-label="Ẩn/Hiện mã PIN">
+                                    <svg id="loginEyeIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Remember me & Help -->
-                        <div class="flex items-center justify-between text-xs px-1 pt-0.5">
-                            <label class="flex items-center gap-2 cursor-pointer text-white/90 hover:text-white transition-colors select-none font-medium">
-                                <input type="checkbox" id="loginRememberMe" checked class="w-4 h-4 rounded border-purple-400/40 accent-purple-600 focus:ring-0 cursor-pointer">
+                        <div class="flex items-center justify-between text-xs pt-0.5">
+                            <label class="flex items-center gap-2 cursor-pointer text-zinc-400 hover:text-zinc-200 transition-colors select-none">
+                                <input type="checkbox" id="loginRememberMe" checked class="w-3.5 h-3.5 rounded border-zinc-700 bg-zinc-950 accent-zinc-100 cursor-pointer">
                                 <span>Ghi nhớ đăng nhập</span>
                             </label>
-                            <button type="button" onclick="AuthGate.showPinHelp()" class="text-xs text-white/60 hover:text-white transition-colors cursor-pointer font-medium">
-                                Danh sách tài khoản?
+                            <button type="button" onclick="AuthGate.showPinHelp()" class="text-zinc-300 hover:text-zinc-50 transition-colors cursor-pointer">
+                                Quên mã PIN?
                             </button>
                         </div>
 
-                        <!-- Sign In Submit Button (Solid White Pill Button) -->
-                        <button type="submit" 
+                        <!-- Primary Crisp White Submit Button -->
+                        <button type="submit"
                                 id="loginSubmitBtn"
-                                class="w-full h-12 rounded-2xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-[0.99] cursor-pointer outline-none mt-2">
-                            <span id="loginBtnSpinner" class="hidden w-4 h-4 border-2 border-black/70 border-t-transparent rounded-full animate-spin"></span>
-                            <span id="loginBtnText">ĐĂNG NHẬP</span>
-                            <span class="text-sm font-bold">→</span>
+                                class="w-full h-10 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.99] cursor-pointer outline-none mt-1">
+                            <span id="loginBtnSpinner" class="hidden w-4 h-4 border-2 border-zinc-900/70 border-t-transparent rounded-full animate-spin"></span>
+                            <span id="loginBtnText">Đăng nhập</span>
                         </button>
 
                         <!-- Quick Demo Accounts (Hidden on card face, preserved for JS API) -->
                         <div id="loginQuickAccountsList" class="hidden"></div>
-
-                        <!-- Footer note: Only accounts provided by admin -->
-                        <p class="text-center text-[10.5px] text-white/40 pt-2">
-                            Hệ thống nội bộ chỉ dành cho các tài khoản được cấp quyền.
-                        </p>
                     </form>
+                </div>
+
+                <!-- Minimal Footer -->
+                <div class="px-6 py-4 border-t border-zinc-800/80 bg-zinc-950/40 flex flex-col items-center gap-1.5 text-center">
+                    <p class="text-xs text-zinc-400">
+                        Chưa có tài khoản?
+                        <button type="button" onclick="AuthGate.showPinHelp()" class="ml-1 text-zinc-200 hover:underline cursor-pointer">
+                            Liên hệ Admin lớp 11A7
+                        </button>
+                    </p>
+                    <span class="text-[10px] tracking-[0.12em] uppercase text-zinc-600">
+                        THPT Trần Văn Giàu • Aseta Shield v4
+                    </span>
                 </div>
             </div>
         </div>
@@ -364,9 +378,10 @@
     <!-- WebKit Safe Vector Clip Paths Removed -->
 
     <!-- ======================================================== -->
-    <!-- ACETERNITY UI GRID BACKGROUND & RADIAL VIGNETTE SYSTEM    -->
+    <!-- CORBEL AMBIENT 3-ORB GRADIENT MESH BACKGROUND            -->
     <!-- ======================================================== -->
     <div id="aceternityGridWrapper" class="aceternity-grid-wrapper">
+        <div class="cb-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="aceternity-grid-lines"></div>
         <div class="aceternity-grid-vignette"></div>
     </div>
@@ -598,137 +613,125 @@
         <!-- ======================================================== -->
         <div class="flex-1 flex flex-col min-w-0">
             
-            <!-- Top Web Navbar (Modernize Inspired) -->
-            <header id="appNavbar" class="app-navbar sticky top-0 z-30 h-16 px-4 sm:px-6 bg-white/75 dark:bg-black/65 backdrop-blur-2xl border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 transition-colors duration-300">
+            <!-- Top Web Navbar (Ultra-Clean Minimal 2-Side Header — Navigation lives in Bottom Floating Dock on PC) -->
+            <header id="appNavbar" class="app-navbar sticky top-0 z-30 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 transition-colors duration-300">
                 
-                <!-- Left: Mobile Toggle + Breadcrumbs / Title -->
-                <div class="flex items-center gap-3 min-w-0">
-                    <button type="button" onclick="AzotaApp.toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" title="Mở danh mục môn học">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <!-- Left: Mobile Toggle + Minimal Corbel Brand -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button type="button" onclick="AzotaApp.toggleSidebar()" class="lg:hidden w-9 h-9 rounded-full cb-btn !p-0 shrink-0" title="Mở danh mục">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
 
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                        <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight truncate" id="appNavbarTitle">
-                            Dashboard — Tổng Quan & BXH
-                        </h1>
-                        <span class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0" id="appNavbarBadge">
-                            v2.5 Pro
+                    <button type="button" onclick="AzotaApp.showView('dashboard')" class="inline-flex items-center gap-2.5 text-left shrink-0 cursor-pointer group">
+                        <span class="w-9 h-9 rounded-[12px] bg-[var(--cb-pill)] text-[var(--cb-on-pill)] flex items-center justify-center p-1.5 shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                            <img src="assets/logo-aseta-7.png" alt="Aseta" class="w-full h-full object-contain">
                         </span>
-                        <!-- Hidden elements for JS compatibility -->
-                        <span id="osActiveAppName" class="hidden">Dashboard — Tổng Quan & BXH</span>
-                        <span id="osWindowTitle" class="hidden">Aseta</span>
-                        <div id="explorerAddressBar" class="hidden">
-                            <span id="explorerCurrentCrumb">Thư Mục Môn Học</span>
-                            <span id="explorerCrumbBadge">10 môn</span>
-                        </div>
+                        <span class="hidden sm:grid leading-tight shrink-0">
+                            <span class="text-[15.5px] font-extrabold tracking-[-0.02em] whitespace-nowrap text-[var(--cb-text)]" id="appNavbarTitle">Aseta 11A7</span>
+                            <span id="osLiveClock" class="text-[11px] font-medium cb-faint whitespace-nowrap">Lớp 11A7 • Ôn thi HK1</span>
+                        </span>
+                    </button>
+
+                    <!-- Compatibility elements -->
+                    <span id="appNavbarBadge" class="hidden">v5 Corbel</span>
+                    <span id="osActiveAppName" class="hidden">Dashboard — Tổng Quan &amp; BXH</span>
+                    <span id="osWindowTitle" class="hidden">Aseta</span>
+                    <div id="explorerAddressBar" class="hidden">
+                        <span id="explorerCurrentCrumb">Thư Mục Môn Học</span>
+                        <span id="explorerCrumbBadge">10 môn</span>
                     </div>
                 </div>
 
-                <!-- Center: Liquid Shuffle Controls (Nimbus UI Inspired - Đảo Câu Hỏi & Đảo Đáp Án) -->
-                <div class="hidden md:flex items-center justify-center my-1 sm:my-0" id="navbarShuffleCapsule">
-                    <div class="nimbus-liquid-pill flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 rounded-full shadow-xs select-none">
-                        <!-- Button 1: Đảo Câu Hỏi -->
-                        <button type="button" 
-                                id="headerToggleShuffleQ" 
-                                onclick="AzotaApp.toggleShuffleQuestions()" 
-                                class="nimbus-pill-btn flex items-center gap-2 px-3 py-1.2 rounded-full text-xs font-bold transition-all cursor-pointer group"
-                                title="Bật/Tắt xáo trộn ngẫu nhiên thứ tự câu hỏi khi làm bài">
-                            <span class="nimbus-ico text-sm group-hover:scale-125 transition-transform inline-block">🔀</span>
-                            <span class="tracking-tight font-bold">Đảo Câu Hỏi</span>
-                            <span class="shuffle-status-badge flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-bold uppercase">
-                                <span class="shuffle-status-dot w-1.5 h-1.5 rounded-full inline-block"></span>
-                                <span class="shuffle-status-text" id="statusTextShuffleQ">TẮT</span>
-                            </span>
-                        </button>
-
-                        <!-- Liquid Divider -->
-                        <span class="nimbus-divider w-[1px] h-4"></span>
-
-                        <!-- Button 2: Đảo Đáp Án -->
-                        <button type="button" 
-                                id="headerToggleShuffleOpt" 
-                                onclick="AzotaApp.toggleShuffleOptions()" 
-                                class="nimbus-pill-btn flex items-center gap-2 px-3 py-1.2 rounded-full text-xs font-bold transition-all cursor-pointer group"
-                                title="Bật/Tắt xáo trộn ngẫu nhiên thứ tự các đáp án A, B, C, D">
-                            <span class="nimbus-ico text-sm group-hover:rotate-45 transition-transform inline-block">🔄</span>
-                            <span class="tracking-tight font-bold">Đảo Đáp Án</span>
-                            <span class="shuffle-status-badge flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-bold uppercase">
-                                <span class="shuffle-status-dot w-1.5 h-1.5 rounded-full inline-block"></span>
-                                <span class="shuffle-status-text" id="statusTextShuffleOpt">TẮT</span>
-                            </span>
-                        </button>
-                    </div>
+                <!-- Hidden Shuffle Capsule Compatibility -->
+                <div class="hidden" id="navbarShuffleCapsule">
+                    <button type="button" id="headerToggleShuffleQ" onclick="AzotaApp.toggleShuffleQuestions()"><span id="statusTextShuffleQ">TẮT</span></button>
+                    <button type="button" id="headerToggleShuffleOpt" onclick="AzotaApp.toggleShuffleOptions()"><span id="statusTextShuffleOpt">TẮT</span></button>
                 </div>
 
-                <!-- Right: Status Indicators & Quick Actions -->
-                <div class="flex items-center gap-2 sm:gap-2.5 text-slate-600 dark:text-slate-300 shrink-0">
-                    <!-- Kỷ Niệm A7 Header Button -->
-                    <button type="button" 
-                            id="header11A7Btn"
-                            onclick="window.Class11A7JournalEngine ? window.Class11A7JournalEngine.openModal() : AzotaApp.open11A7Journal()" 
-                            title="Kỷ Niệm A7" 
-                            class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:opacity-90 shadow-md shadow-pink-500/25 flex items-center gap-1.5 cursor-pointer transition-all shrink-0 active:scale-95">
-                        <span class="text-sm">📸</span>
-                        <span>A7</span>
-                    </button>
+                <!-- Right: Ultra-Clean Compact Control Cluster -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Hidden compatibility triggers (accessible in Bottom Dock & Palette Popover) -->
+                    <button type="button" id="header11A7Btn" onclick="window.Class11A7JournalEngine ? window.Class11A7JournalEngine.openModal() : AzotaApp.open11A7Journal()" class="hidden">A7</button>
+                    <button type="button" id="toggleSoundBtn" class="hidden"><span>🔊</span></button>
+                    <button type="button" id="headerPerfSettingsBtn" onclick="window.AsetaPerfEngine && window.AsetaPerfEngine.openSettingsModal()" class="hidden"><span id="headerPerfModeBadge">Đồ họa</span></button>
 
-                    <!-- Live Clock (Clean single-line pill, never wraps) -->
-                    <div id="osLiveClock" class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/5 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0 select-none">
-                        <span>🕒</span>
-                        <span>Thứ Sáu, 6 Th11 • 21:30</span>
-                    </div>
-
-                    <!-- Sound toggle -->
-                    <button type="button" id="toggleSoundBtn" title="Âm thanh" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer text-sm shrink-0">
-                        <span>🔊</span>
-                    </button>
-
-                    <!-- Theme toggle -->
-                    <button type="button" id="toggleThemeBtn" onclick="AzotaApp.toggleTheme()" title="Đổi giao diện Sáng / Tối" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer text-sm shrink-0">
-                        <span>☀️</span>
-                    </button>
-
-                    <!-- Graphics & Anti-Lag Settings Button -->
-                    <button type="button"
-                            id="headerPerfSettingsBtn"
-                            onclick="window.AsetaPerfEngine && window.AsetaPerfEngine.openSettingsModal()"
-                            title="Cài đặt Đồ họa & Giảm lag"
-                            class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold shrink-0">
-                        <span class="text-sm leading-none">⚙️</span>
-                        <span id="headerPerfModeBadge" class="hidden md:inline text-[11px] font-extrabold text-sky-600 dark:text-sky-400">Đồ họa</span>
-                    </button>
-
-                    <!-- Fullscreen toggle -->
-                    <button type="button" onclick="AzotaApp.toggleFullscreen()" title="Toàn màn hình" class="hidden sm:inline-block p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer text-sm shrink-0">
-                        ⛶
-                    </button>
-
-                    <!-- Compact Live Online Pill (Desktop + Mobile, opens sleek floating popover, zero sidebar waste!) -->
+                    <!-- Compact Live Online Pill -->
                     <button type="button"
                             id="navbarOnlinePill"
                             onclick="window.AsetaOnlinePresence && window.AsetaOnlinePresence.togglePopover()"
                             title="Xem thành viên đang Online & mở Trang Cá Nhân"
-                            class="aseta-tap-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold cursor-pointer shrink-0 transition-all">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                        <span id="navbarOnlineCount" class="font-mono">1</span>
+                            class="aseta-tap-btn flex items-center gap-1.5 h-8 px-3 text-xs font-bold cursor-pointer shrink-0 transition-all">
+                        <span class="cb-ping w-[7px] h-[7px] rounded-full bg-current shrink-0"></span>
+                        <span id="navbarOnlineCount" class="font-mono font-extrabold">1</span>
+                        <span class="hidden sm:inline font-semibold text-[12px]">online</span>
+                    </button>
+
+                    <!-- Corbel Palette & Settings Popover Button -->
+                    <button type="button"
+                            id="corbelPaletteBtn"
+                            onclick="window.CorbelUI && window.CorbelUI.togglePalettePopover()"
+                            title="Đổi bảng màu, đồ họa & cài đặt nhanh"
+                            class="cb-btn cb-btn-sm !px-2.5">
+                        <span id="corbelPaletteDot" class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15"></span>
+                        <span id="corbelPaletteLabel" class="hidden md:inline text-xs font-semibold">Pastel</span>
+                    </button>
+
+                    <!-- 1-Click Circular Theme Toggle (Lucide SVG) -->
+                    <button type="button" id="toggleThemeBtn" onclick="window.CorbelUI ? window.CorbelUI.toggleTheme(this) : AzotaApp.toggleTheme()" title="Chuyển Nền Sáng / Nền Tối" aria-label="Chuyển Nền Sáng / Nền Tối" class="cb-btn cb-btn-sm !w-8 !h-8 !p-0">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                     </button>
 
                     <!-- User Account Pill Button -->
-                    <div id="explorerUserAccountPill" onclick="AzotaApp.handleProfileClick()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-white/5 transition-all cursor-pointer group shrink-0" title="Bấm để chỉnh sửa hồ sơ & biệt danh">
-                        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-sky-500 text-white flex items-center justify-center font-bold text-xs shrink-0" id="userAvatarPill">
+                    <div id="explorerUserAccountPill" onclick="AzotaApp.handleProfileClick()" class="cb-btn cb-btn-sm !pl-1.5 !pr-2.5" title="Trang Cá Nhân / Quản trị">
+                        <div class="w-6 h-6 rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)] flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden" id="userAvatarPill">
                             👦
                         </div>
-                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 hidden sm:inline whitespace-nowrap" id="userNameDisplay">Học Sinh Aseta</span>
+                        <span class="text-xs font-bold hidden sm:inline whitespace-nowrap max-w-[115px] truncate" id="userNameDisplay">Học Sinh Aseta</span>
                     </div>
 
-                    <!-- Logout Button -->
-                    <button type="button" onclick="AuthGate.logout()" title="Đăng Xuất Khỏi Aseta" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 border border-rose-500/20 transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap">
-                        <span>🚪</span>
-                        <span class="hidden md:inline">Đăng Xuất</span>
+                    <!-- Logout Button (Lucide LogOut SVG) -->
+                    <button type="button" onclick="AuthGate.logout()" title="Đăng Xuất" aria-label="Đăng Xuất" class="cb-btn cb-btn-sm !w-8 !h-8 !p-0 hover:!text-rose-500">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                     </button>
                 </div>
             </header>
+
+            <!-- CORBEL PC FLOATING BOTTOM ICON DOCK (44x44 Circular Lucide Icons with Hover Tooltips) -->
+            <nav id="corbelBottomDock" aria-label="Thanh điều hướng chính" class="hidden lg:flex">
+                <button type="button" data-cb-tab="dashboard" onclick="AzotaApp.showView('dashboard')" class="cb-dock-btn is-active" aria-label="Tổng Quan">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                    <span class="cb-dock-tip">Tổng Quan</span>
+                </button>
+                <button type="button" data-cb-tab="explorer" onclick="AzotaApp.openFileExplorer('root')" class="cb-dock-btn" aria-label="Kho Đề">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+                    <span class="cb-dock-count">18</span>
+                    <span class="cb-dock-tip">Kho Đề (18)</span>
+                </button>
+                <button type="button" data-cb-tab="essay" onclick="AzotaApp.openEssayStudy()" class="cb-dock-btn" aria-label="Tự Luận">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+                    <span class="cb-dock-tip">Tự Luận</span>
+                </button>
+                <button type="button" data-cb-tab="utilities" onclick="AzotaApp.showView('utilities')" class="cb-dock-btn" aria-label="Tiện Ích">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+                    <span class="cb-dock-tip">Tiện Ích</span>
+                </button>
+                <button type="button" data-cb-tab="examSchedule" onclick="AzotaApp.showView('examSchedule')" class="cb-dock-btn" aria-label="Lịch Thi">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                    <span class="cb-dock-tip">Lịch Thi HK1</span>
+                </button>
+
+                <span class="cb-dock-sep" aria-hidden="true"></span>
+
+                <button type="button" onclick="window.SchoolNewsEngine ? window.SchoolNewsEngine.openModal() : AzotaApp.openSchoolNews()" class="cb-dock-btn" aria-label="Tin Trường THPT TVG">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="cb-dock-tip">Tin Trường TVG</span>
+                </button>
+                <button type="button" onclick="window.Class11A7JournalEngine ? window.Class11A7JournalEngine.openModal() : AzotaApp.open11A7Journal()" class="cb-dock-btn" aria-label="Kỷ Niệm Lớp 11A7">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <span class="cb-dock-tip">Kỷ Niệm Lớp 11A7</span>
+                </button>
+            </nav>
 
             <!-- Main Content Canvas (100% Full-Width Fluid Dashboard — zero permanent right rail waste) -->
             <main id="appMainContent" class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
@@ -791,50 +794,48 @@
                         </div>
                     </div>
 
-                    <!-- UNIFIED EXPLORER TOOLBAR -->
-                    <div id="explorerToolbar" class="p-2.5 sm:p-3 rounded-2xl bg-white/80 dark:bg-slate-950/75 backdrop-blur-2xl border border-slate-200/80 dark:border-white/10 shadow-xs flex items-center justify-between gap-3 transition-colors duration-300">
+                    <!-- UNIFIED MINIMALIST CORBEL EXPLORER TOOLBAR -->
+                    <div id="explorerToolbar" class="cb-pane p-2.5 sm:p-3 flex items-center justify-between gap-3">
                         <!-- Left Controls: Dynamic Back Button & Expanding Search Dock -->
                         <div class="flex items-center gap-2 sm:gap-2.5 min-w-0" id="explorerCategoryFilters">
-                            <!-- Dynamic Back Button (Moves up here to toolbar when drilled into subject/folder) -->
-                            <button type="button" 
-                                    id="explorerBackBtn" 
-                                    onclick="AzotaApp.goBackExplorer()" 
-                                    class="hidden nimbus-pill-btn h-11 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700/80 transition-all cursor-pointer flex items-center gap-1.5 shrink-0 shadow-xs group" 
+                            <!-- Dynamic Back Button -->
+                            <button type="button"
+                                    id="explorerBackBtn"
+                                    onclick="AzotaApp.goBackExplorer()"
+                                    class="hidden cb-btn cb-btn-sm shrink-0 group"
                                     title="Quay lại danh mục môn học">
-                                <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-                                <span class="hidden sm:inline font-bold">Quay Lại</span>
+                                <svg class="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                                <span class="hidden sm:inline font-semibold">Quay lại</span>
                             </button>
 
-                            <!-- Expanding Search Dock Component (Framer Motion / Spring Dynamics) -->
+                            <!-- Expanding Search Dock -->
                             <div id="expandingSearchDock" class="expanding-search-dock relative">
-                                <!-- Collapsed Circular Search Button (h-11 w-11) -->
-                                <button type="button" 
+                                <button type="button"
                                         id="expandingSearchTrigger"
-                                        onclick="AzotaApp.expandSearch()" 
+                                        onclick="AzotaApp.expandSearch()"
                                         class="expanding-search-trigger"
-                                        title="Tìm kiếm đề & môn học (Nhấp để mở)">
-                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        title="Tìm kiếm đề & môn học">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                                     </svg>
                                 </button>
 
-                                <!-- Expanded Form Pill with Backdrop Blur (width: 320px) -->
-                                <form id="expandingSearchForm" onsubmit="event.preventDefault();" class="expanding-search-form h-11 relative">
-                                    <div class="ml-3.5 text-slate-400 dark:text-slate-400 shrink-0">
+                                <form id="expandingSearchForm" onsubmit="event.preventDefault();" class="expanding-search-form h-10 relative">
+                                    <div class="ml-3.5 cb-faint shrink-0">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                                         </svg>
                                     </div>
-                                    <input type="text" 
-                                           id="explorerSearchInput" 
-                                           oninput="AzotaApp.handleExplorerSearch(this.value)" 
+                                    <input type="text"
+                                           id="explorerSearchInput"
+                                           oninput="AzotaApp.handleExplorerSearch(this.value)"
                                            onkeydown="if(event.key==='Escape') AzotaApp.collapseSearch()"
-                                           placeholder="Tìm đề, môn học..." 
-                                           class="h-11 flex-1 bg-transparent px-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none">
-                                    <button type="button" 
-                                            onclick="AzotaApp.collapseSearch()" 
-                                            class="mr-1.5 flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-700/80 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all cursor-pointer shrink-0" 
-                                            title="Đóng tìm kiếm (Esc)">
+                                           placeholder="Tìm đề, môn học..."
+                                           class="h-10 flex-1 bg-transparent px-3 text-xs sm:text-sm text-[var(--cb-text)] placeholder:text-[var(--cb-faint)] outline-none">
+                                    <button type="button"
+                                            onclick="AzotaApp.collapseSearch()"
+                                            class="mr-1.5 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[var(--cb-well)] cb-faint transition-all cursor-pointer shrink-0"
+                                            title="Đóng tìm kiếm">
                                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -843,33 +844,30 @@
                             </div>
                         </div>
 
-                        <!-- Right Controls: Sort & Nimbus Icon Switcher -->
-                        <div class="flex items-center gap-2 sm:gap-2.5 justify-end shrink-0">
-                            <!-- Sort Select -->
-                            <select id="explorerSortSelect" onchange="AzotaApp.handleExplorerSort(this.value)" class="h-11 px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none shrink-0">
+                        <!-- Right Controls: Sort & Clean Segmented Layout Switcher -->
+                        <div class="flex items-center gap-2 justify-end shrink-0">
+                            <select id="explorerSortSelect" onchange="AzotaApp.handleExplorerSort(this.value)" class="cb-btn cb-btn-sm !h-9 !px-3 cursor-pointer focus:outline-none shrink-0">
                                 <option value="default">Mới cập nhật</option>
-                                <option value="name">Tên A-Z</option>
+                                <option value="name">Tên A–Z</option>
                                 <option value="questions">Số câu</option>
                             </select>
 
-                            <!-- Nimbus UI Liquid Capsule: Icon-Only Layout Buttons (3D Grid & List) -->
-                            <div class="nimbus-liquid-pill flex items-center p-1 rounded-xl shadow-xs select-none shrink-0" id="explorerLayoutSwitchCapsule">
-                                <button type="button" 
-                                        id="explorerGridBtn" 
-                                        onclick="AzotaApp.setExplorerLayout('grid')" 
-                                        class="nimbus-pill-btn p-1.5 sm:p-2 rounded-lg bg-white/95 dark:bg-slate-700 text-blue-600 dark:text-sky-400 shadow-xs cursor-pointer transition-all active:scale-95" 
-                                        title="Xem dạng Thư mục 3D">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                            <div class="cb-seg shrink-0" id="explorerLayoutSwitchCapsule">
+                                <button type="button"
+                                        id="explorerGridBtn"
+                                        onclick="AzotaApp.setExplorerLayout('grid')"
+                                        class="cb-seg-btn is-active !px-2.5 !h-7 flex items-center justify-center"
+                                        title="Xem dạng Lưới">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
                                     </svg>
                                 </button>
-                                <span class="nimbus-divider w-[1px] h-3.5 mx-0.5"></span>
-                                <button type="button" 
-                                        id="explorerListBtn" 
-                                        onclick="AzotaApp.setExplorerLayout('list')" 
-                                        class="nimbus-pill-btn p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-sky-400 cursor-pointer transition-all active:scale-95" 
+                                <button type="button"
+                                        id="explorerListBtn"
+                                        onclick="AzotaApp.setExplorerLayout('list')"
+                                        class="cb-seg-btn !px-2.5 !h-7 flex items-center justify-center"
                                         title="Xem dạng Danh sách">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                                     </svg>
                                 </button>
@@ -877,23 +875,13 @@
                         </div>
                     </div>
 
-                    <!-- Main Dynamic Content Canvas: 3D Folders or Subject Exams -->
-                    <div class="w-full p-2 sm:p-4 overflow-y-auto min-h-[500px]" id="explorerContentArea">
+                    <!-- Main Dynamic Content Canvas -->
+                    <div class="w-full min-h-[460px]" id="explorerContentArea">
                         <!-- Rendered by AzotaApp.renderFileExplorer() -->
                     </div>
 
-                    <!-- Bottom Status Bar -->
-                    <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-slate-950/60 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2 transition-colors duration-300">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span>10 thư mục môn học (Trọng tâm: Tiếng Anh Unit 4) • Sẵn sàng ngoại tuyến & đám mây</span>
-                        </div>
-                        <div class="flex items-center gap-2 text-slate-400">
-                            <span id="explorerSyncTime">Đã đồng bộ</span>
-                            <span>•</span>
-                            <span class="font-bold">Aseta File System v2.5</span>
-                        </div>
-                    </div>
+                    <!-- Hidden compatibility sync badge -->
+                    <span id="explorerSyncTime" class="hidden">Đã đồng bộ</span>
 
                 </section>
 
@@ -1799,53 +1787,33 @@
         </div>
     </div>
 
-    <!-- FLOATING MOBILE BOTTOM DOCK (COMPACT 4-ITEM HUB — DASHBOARD FIRST) -->
+    <!-- FLOATING MOBILE BOTTOM DOCK (COMPACT 4-ITEM CORBEL ICON HUB) -->
     <nav id="mobileBottomDock" class="lg:hidden fixed bottom-3 inset-x-3 sm:inset-x-8 z-40 h-16 rounded-2xl bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-2xl border border-white/10 shadow-2xl flex items-center justify-around px-2 select-none">
-        <!-- Item 1: Dashboard (Đưa lên đầu) -->
-        <button type="button"
-                onclick="AzotaApp.showView('dashboard')"
-                id="mobile-dock-dashboard"
-                style="--gradient-from: #f59e0b; --gradient-to: #ef4444;"
-                class="mobile-dock-btn active group">
+        <button type="button" onclick="AzotaApp.showView('dashboard')" id="mobile-dock-dashboard" class="mobile-dock-btn active group">
             <span class="mobile-dock-bg"></span>
             <span class="mobile-dock-glow"></span>
-            <span class="mobile-dock-icon">📊</span>
-            <span class="mobile-dock-text">Dashboard</span>
+            <span class="mobile-dock-icon flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+            <span class="mobile-dock-text">Tổng Quan</span>
         </button>
 
-        <!-- Item 2: Kho Đề -->
-        <button type="button"
-                onclick="AzotaApp.openFileExplorer('root')"
-                id="mobile-dock-root"
-                style="--gradient-from: #3b82f6; --gradient-to: #06b6d4;"
-                class="mobile-dock-btn group">
+        <button type="button" onclick="AzotaApp.openFileExplorer('root')" id="mobile-dock-root" class="mobile-dock-btn group">
             <span class="mobile-dock-bg"></span>
             <span class="mobile-dock-glow"></span>
-            <span class="mobile-dock-icon">📚</span>
+            <span class="mobile-dock-icon flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>
             <span class="mobile-dock-text">Kho Đề</span>
         </button>
 
-        <!-- Item 3: Chức Năng / Tiện Ích -->
-        <button type="button"
-                onclick="AzotaApp.showView('utilities')"
-                id="mobile-dock-utilities"
-                style="--gradient-from: #8b5cf6; --gradient-to: #6366f1;"
-                class="mobile-dock-btn group">
+        <button type="button" onclick="AzotaApp.showView('utilities')" id="mobile-dock-utilities" class="mobile-dock-btn group">
             <span class="mobile-dock-bg"></span>
             <span class="mobile-dock-glow"></span>
-            <span class="mobile-dock-icon">🧩</span>
-            <span class="mobile-dock-text">Chức Năng</span>
+            <span class="mobile-dock-icon flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+            <span class="mobile-dock-text">Tiện Ích</span>
         </button>
 
-        <!-- Item 4: Lịch Thi HK1 -->
-        <button type="button"
-                onclick="AzotaApp.showView('examSchedule')"
-                id="mobile-dock-examSchedule"
-                style="--gradient-from: #f43f5e; --gradient-to: #f59e0b;"
-                class="mobile-dock-btn group">
+        <button type="button" onclick="AzotaApp.showView('examSchedule')" id="mobile-dock-examSchedule" class="mobile-dock-btn group">
             <span class="mobile-dock-bg"></span>
             <span class="mobile-dock-glow"></span>
-            <span class="mobile-dock-icon">🗓️</span>
+            <span class="mobile-dock-icon flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
             <span class="mobile-dock-text">Lịch Thi</span>
         </button>
     </nav>
@@ -2059,129 +2027,125 @@
     <!-- ======================================================== -->
     <!-- MODAL: CỔNG THÔNG BÁO TRƯỜNG THPT TRẦN VĂN GIÀU           -->
     <!-- ======================================================== -->
-    <div id="schoolNewsModal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/75 backdrop-blur-md hidden transition-opacity duration-200">
-        <div class="relative w-full max-w-6xl h-[92vh] max-h-[820px] rounded-3xl bg-slate-50 dark:bg-[#0b0e17] border border-slate-200/90 dark:border-white/10 shadow-2xl flex flex-col md:flex-row text-slate-900 dark:text-white overflow-hidden animate-scaleIn">
-            
-            <!-- LEFT VERTICAL SIDEBAR -->
-            <div class="w-full md:w-60 lg:w-64 shrink-0 bg-white dark:bg-[#0e121e] border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between p-3.5 sm:p-4 md:p-5">
-                
-                <!-- Brand & Vertical Tabs -->
+    <div id="schoolNewsModal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/55 backdrop-blur-md hidden transition-opacity duration-200">
+        <div class="cb-news-shell relative w-full max-w-6xl h-[92vh] max-h-[820px] rounded-[26px] flex flex-col md:flex-row overflow-hidden animate-scaleIn">
+
+            <!-- LEFT MINIMALIST CORBEL SIDEBAR -->
+            <div class="cb-news-side w-full md:w-60 lg:w-64 shrink-0 border-b md:border-b-0 md:border-r border-[var(--cb-line)] flex flex-col justify-between p-4 md:p-5">
+
+                <!-- Brand & Navigation -->
                 <div>
-                    <!-- School Header -->
                     <div class="flex items-center justify-between md:justify-start gap-3">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-600 to-indigo-600 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/20 shrink-0 font-bold">
-                                📢
+                            <div class="w-9 h-9 rounded-xl bg-[var(--cb-pill)] text-[var(--cb-on-pill)] flex items-center justify-center shrink-0">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                             </div>
                             <div class="min-w-0">
-                                <h2 class="text-sm font-black text-slate-900 dark:text-white tracking-tight leading-tight truncate">
+                                <h2 class="text-sm font-bold text-[var(--cb-text)] tracking-tight leading-tight truncate">
                                     THPT Trần Văn Giàu
                                 </h2>
-                                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[9px] font-extrabold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25 uppercase tracking-wider">
-                                    Cổng Thông Báo
-                                </span>
+                                <p class="text-[11px] cb-faint mt-0.5 truncate">Cổng Thông Báo</p>
                             </div>
                         </div>
 
-                        <!-- Mobile-only Close Button -->
-                        <button type="button" onclick="SchoolNewsEngine.closeModal()" 
-                                class="md:hidden w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-rose-500/15 text-slate-500 dark:text-slate-400 hover:text-rose-500 flex items-center justify-center transition-colors cursor-pointer border border-slate-200 dark:border-white/10" 
-                                title="Đóng (Esc)">
-                            ✕
+                        <!-- Mobile Close -->
+                        <button type="button" onclick="SchoolNewsEngine.closeModal()"
+                                class="md:hidden cb-btn cb-btn-sm !w-8 !h-8 !p-0"
+                                title="Đóng (Esc)" aria-label="Đóng">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                         </button>
                     </div>
 
-                    <!-- Sync Time Indicator -->
-                    <div class="hidden md:flex items-center gap-2 mt-3.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px]">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                        <span id="schoolNewsSyncTime" class="truncate font-bold text-emerald-700 dark:text-emerald-300">Trực tiếp • Đang đồng bộ...</span>
+                    <!-- Sync Status Pill -->
+                    <div class="hidden md:flex items-center gap-2 mt-4 px-3 py-1.5 rounded-full cb-well text-[11px]">
+                        <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:var(--cb-up)"></span>
+                        <span id="schoolNewsSyncTime" class="truncate font-semibold cb-muted">Trực tiếp • Đang đồng bộ...</span>
                     </div>
 
-                    <!-- Navigation Tabs -->
-                    <div class="mt-3 md:mt-5 flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-x-visible aseta-chip-strip">
+                    <!-- Minimalist Navigation Tabs (Lucide SVG Icons) -->
+                    <div class="mt-3.5 md:mt-5 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-x-visible aseta-chip-strip">
                         <button type="button" id="schoolNewsTabBtn_today" onclick="SchoolNewsEngine.switchTab('today')"
                                 class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-base">⚡</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Hôm Nay</div>
-                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Tiêu điểm &amp; Bán trú</div>
+                                <div class="text-xs sm:text-[13px] font-bold leading-tight">Hôm Nay</div>
+                                <div class="hidden md:block text-[10.5px] opacity-65 mt-0.5">Lịch ngày &amp; Bán trú</div>
                             </div>
                         </button>
 
                         <button type="button" id="schoolNewsTabBtn_schedule" onclick="SchoolNewsEngine.switchTab('schedule')"
                                 class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-base">📅</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Lịch Tuần</div>
-                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Phân công theo Thứ</div>
+                                <div class="text-xs sm:text-[13px] font-bold leading-tight">Lịch Tuần</div>
+                                <div class="hidden md:block text-[10.5px] opacity-65 mt-0.5">Phân công theo Thứ</div>
                             </div>
                         </button>
 
                         <button type="button" id="schoolNewsTabBtn_meals" onclick="SchoolNewsEngine.switchTab('meals')"
                                 class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-base">🍱</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Thực Đơn Bán Trú</div>
-                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Ảnh HD &amp; Tải PDF</div>
+                                <div class="text-xs sm:text-[13px] font-bold leading-tight">Thực Đơn</div>
+                                <div class="hidden md:block text-[10.5px] opacity-65 mt-0.5">Ảnh HD &amp; Tải PDF</div>
                             </div>
                         </button>
 
                         <button type="button" id="schoolNewsTabBtn_general" onclick="SchoolNewsEngine.switchTab('general')"
                                 class="schoolNewsSidebarBtn shrink-0 md:w-full px-3.5 py-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer">
-                            <span class="text-base">📢</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
                             <div class="min-w-0 text-left">
-                                <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Thông Báo Chung</div>
-                                <div class="hidden md:block text-[10px] opacity-70 mt-0.5">Văn bản chỉ đạo BGH</div>
+                                <div class="text-xs sm:text-[13px] font-bold leading-tight">Thông Báo Chung</div>
+                                <div class="hidden md:block text-[10.5px] opacity-65 mt-0.5">Văn bản chỉ đạo BGH</div>
                             </div>
                         </button>
                     </div>
                 </div>
 
-                <!-- Left Sidebar Bottom Actions (Desktop Only) -->
-                <div class="hidden md:flex flex-col gap-2 pt-4 border-t border-slate-200/80 dark:border-white/[0.08]">
-                    <button type="button" onclick="SchoolNewsEngine.fetchNews(true)" 
-                            class="aseta-tap-btn w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all flex items-center justify-between gap-2 cursor-pointer">
-                        <span class="flex items-center gap-1.5">
-                            <svg id="schoolNewsRefreshIcon" class="w-3.5 h-3.5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            <span>Làm mới ngay</span>
+                <!-- Sidebar Bottom Actions -->
+                <div class="hidden md:flex flex-col gap-2 pt-4 border-t border-[var(--cb-line)]">
+                    <button type="button" onclick="SchoolNewsEngine.fetchNews(true)"
+                            class="cb-btn cb-btn-sm w-full !justify-between">
+                        <span class="flex items-center gap-2">
+                            <svg id="schoolNewsRefreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <span>Làm mới</span>
                         </span>
-                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">Live</span>
+                        <span class="text-[10px] font-bold" style="color:var(--cb-up)">Live</span>
                     </button>
 
                     <a href="https://thpttranvangiau.hcm.edu.vn" target="_blank" rel="noopener noreferrer"
-                       class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] hover:bg-slate-200 dark:hover:bg-white/10 text-sky-600 dark:text-sky-400 text-xs font-semibold border border-slate-200/80 dark:border-white/10 transition-colors flex items-center justify-between">
-                        <span>Trang gốc THPT TVG</span>
-                        <span>↗</span>
+                       class="cb-btn cb-btn-sm w-full !justify-between">
+                        <span>Trang gốc TVG</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
                     </a>
                 </div>
 
             </div>
 
             <!-- RIGHT WORKSPACE AREA -->
-            <div class="flex-1 h-full min-w-0 flex flex-col bg-slate-50/90 dark:bg-[#0a0d16] overflow-hidden">
-                
+            <div class="cb-news-body flex-1 h-full min-w-0 flex flex-col overflow-hidden">
+
                 <!-- Right Top Bar -->
-                <div class="px-4 py-3 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0d111c] flex items-center justify-between gap-3 shrink-0">
+                <div class="px-5 py-3.5 sm:px-6 border-b border-[var(--cb-line)] flex items-center justify-between gap-3 shrink-0">
                     <div id="schoolNewsRightHeader" class="flex items-center gap-2.5 min-w-0">
-                        <span id="schoolNewsTabIcon" class="text-lg">⚡</span>
-                        <h3 id="schoolNewsTabTitle" class="text-sm sm:text-base font-black text-slate-900 dark:text-white tracking-tight truncate">
+                        <span id="schoolNewsTabIcon" class="hidden"></span>
+                        <h3 id="schoolNewsTabTitle" class="text-base sm:text-lg font-bold text-[var(--cb-text)] tracking-tight truncate">
                             Hôm Nay
                         </h3>
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0">
-                        <!-- Desktop Close Button -->
-                        <button type="button" onclick="SchoolNewsEngine.closeModal()" 
-                                class="aseta-tap-btn hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-rose-500/15 text-slate-600 dark:text-slate-300 hover:text-rose-500 text-xs font-bold transition-colors cursor-pointer border border-slate-200/80 dark:border-white/10" 
-                                title="Đóng modal (Phím Esc)">
+                        <button type="button" onclick="SchoolNewsEngine.closeModal()"
+                                class="hidden md:inline-flex cb-btn cb-btn-sm !gap-1.5"
+                                title="Đóng (Esc)">
                             <span>Đóng</span>
-                            <span class="text-[10px] opacity-60">✕</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                         </button>
                     </div>
                 </div>
 
                 <!-- Right Content Body -->
-                <div id="schoolNewsContentArea" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 bg-slate-50/90 dark:bg-[#0a0d16]">
+                <div id="schoolNewsContentArea" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
                     <!-- Dynamically injected content -->
                 </div>
 
@@ -2218,7 +2182,7 @@
     <script src="js/smart_parser.js"></script>
     <script src="js/progress_cloud_engine.js?v=20261210_2"></script>
     <script src="js/social_profile_engine.js?v=20261210_2"></script>
-    <script src="js/online_presence_engine.js?v=20261210_2"></script>
+    <script src="js/online_presence_engine.js?v=20261210_5"></script>
     <script src="js/exam_engine.js?v=20261210_1"></script>
     <script src="js/essay_engine.js?v=20261203_5"></script>
     <script src="js/dock.js"></script>
@@ -2226,16 +2190,16 @@
     <script src="js/timetable_engine.js?v=6"></script>
     <script src="js/vocab_engine.js?v=20261210_1"></script>
     <script src="js/grade_calc_engine.js?v=6"></script>
-    <script src="js/school_news_engine.js?v=20261207_1"></script>
-    <script src="js/exam_schedule_engine.js?v=20261210_1"></script>
-    <script src="js/dashboard_hub_engine.js?v=20261210_1"></script>
+    <script src="js/school_news_engine.js?v=20261214_3"></script>
+    <script src="js/exam_schedule_engine.js?v=20261214_2"></script>
+    <script src="js/dashboard_hub_engine.js?v=20261214_2"></script>
     <script src="js/class11a7_journal_engine.js?v=20261210_1"></script>
-    <script src="js/app-v4.js?v=20261210_3"></script>
+    <script src="js/app-v4.js?v=20261214_2"></script>
 
     <!-- DIRECT INLINE RUNTIME FAIL-SAFE FOR file:/// BROWSER CACHE & 3D TILT EFFECT -->
     <script>
         (function() {
-            var FULL_GATE_STYLE = "position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100vh !important; min-width: 100vw !important; min-height: 100vh !important; max-width: 100vw !important; max-height: 100vh !important; z-index: 999999 !important; background-color: #000000 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;";
+            var FULL_GATE_STYLE = "position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100vh !important; min-width: 100vw !important; min-height: 100vh !important; max-width: 100vw !important; max-height: 100vh !important; z-index: 999999 !important; background-color: #09090b !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;";
 
             // Synchronize visibility of the 3D Auth Gate
             function syncAuthVisibility() {
@@ -2264,32 +2228,59 @@
                 } catch(e) {}
             }
 
-            // 3. Instant 3D Tilting Card Mouse Tracking (Native & Smooth)
+            // 3. Minimalist Rising Particle Field for Login Canvas (Auto-pauses when gate hidden)
             function init3DCardInline() {
-                var wrapper = document.getElementById("loginCardWrapper");
-                var card = document.getElementById("loginCard3D");
-                if (!wrapper || !card || wrapper._hasInline3D) return;
-                wrapper._hasInline3D = true;
+                var canvas = document.getElementById("asetaLoginParticles");
+                if (!canvas || canvas._hasParticleLoop) return;
+                var ctx = canvas.getContext && canvas.getContext("2d");
+                if (!ctx) return;
+                canvas._hasParticleLoop = true;
 
-                wrapper.addEventListener("mousemove", function(e) {
-                    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
-                    if (window.AsetaPerfEngine && !window.AsetaPerfEngine.isEnabled("tilt3d")) return;
-                    var rect = card.getBoundingClientRect();
-                    var mouseX = e.clientX - rect.left - rect.width / 2;
-                    var mouseY = e.clientY - rect.top - rect.height / 2;
-                    var rotX = -(mouseY / (rect.height / 2)) * 10;
-                    var rotY = (mouseX / (rect.width / 2)) * 10;
-                    card.style.transform = "perspective(1500px) rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg) translateZ(10px)";
-                });
+                var ps = [];
+                function setSize() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                function make() {
+                    return {
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        v: Math.random() * 0.25 + 0.05,
+                        o: Math.random() * 0.35 + 0.15
+                    };
+                }
+                function initParticles() {
+                    ps = [];
+                    var count = Math.min(180, Math.floor((canvas.width * canvas.height) / 9000));
+                    for (var i = 0; i < count; i++) ps.push(make());
+                }
+                setSize();
+                initParticles();
+                window.addEventListener("resize", function() { setSize(); initParticles(); });
 
-                wrapper.addEventListener("mouseleave", function() {
-                    card.style.transition = "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
-                    card.style.transform = "perspective(1500px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
-                });
-
-                wrapper.addEventListener("mouseenter", function() {
-                    card.style.transition = "transform 0.1s ease-out";
-                });
+                function draw() {
+                    var gate = document.getElementById("authGateView");
+                    var visible = gate && !gate.classList.contains("hidden") && !gate.classList.contains("opacity-0");
+                    if (visible && !document.hidden) {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        for (var i = 0; i < ps.length; i++) {
+                            var p = ps[i];
+                            p.y -= p.v;
+                            if (p.y < 0) {
+                                p.x = Math.random() * canvas.width;
+                                p.y = canvas.height + Math.random() * 40;
+                                p.v = Math.random() * 0.25 + 0.05;
+                                p.o = Math.random() * 0.35 + 0.15;
+                            }
+                            ctx.fillStyle = "rgba(250,250,250," + p.o + ")";
+                            ctx.fillRect(p.x, p.y, 0.7, 2.2);
+                        }
+                    }
+                    requestAnimationFrame(draw);
+                }
+                if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+                    requestAnimationFrame(draw);
+                }
             }
 
             // 4. Ensure window.AuthGate helpers and logout are bulletproof

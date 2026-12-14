@@ -216,7 +216,7 @@
                     ? window.ExamScheduleEngine.getDaysRemaining()
                     : { days: 18, hours: 0, mins: 0, secs: 0, started: false };
                 if (c.started) {
-                    slot.textContent = 'ĐANG TRONG ĐỢT THI HK1';
+                    slot.textContent = 'Đang diễn ra';
                 } else {
                     slot.textContent = `${String(c.days).padStart(2, '0')}d : ${String(c.hours).padStart(2, '0')}h : ${String(c.mins).padStart(2, '0')}m : ${String(c.secs).padStart(2, '0')}s`;
                 }
@@ -244,11 +244,7 @@
             this.lbFilter = mode || 'all';
             document.querySelectorAll('.dash-lb-filter-btn').forEach(b => {
                 const isAct = b.getAttribute('data-mode') === this.lbFilter;
-                b.className = `dash-lb-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
-                    isAct
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-xs'
-                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`;
+                b.className = `dash-lb-filter-btn cb-seg-btn ${isAct ? 'is-active' : ''}`;
             });
             this.renderLeaderboardRowsOnly();
         },
@@ -296,15 +292,15 @@
             }
             slot.innerHTML = list.map((n, idx) => `
                 <a href="${n.link}" target="_blank" rel="noopener noreferrer"
-                   class="group flex items-start gap-2.5 p-2.5 rounded-2xl bg-black/5 dark:bg-white/[0.03] hover:bg-black/10 dark:hover:bg-white/[0.08] border border-slate-200/70 dark:border-white/5 hover:translate-x-1 transition-all duration-200">
-                    <span class="w-5 h-5 rounded-lg ${idx === 0 ? 'bg-rose-500/20 text-rose-400' : 'bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-slate-300'} flex items-center justify-center text-[10px] font-black shrink-0 mt-0.5">
+                   class="cb-row group flex items-start gap-2.5 p-2.5 rounded-[14px] border border-[var(--cb-line)] hover:translate-x-0.5 transition-all">
+                    <span class="w-5 h-5 rounded-full ${idx === 0 ? 'bg-[var(--cb-down-soft)] text-[var(--cb-down)]' : 'cb-well cb-muted'} flex items-center justify-center text-[10px] font-extrabold shrink-0 mt-0.5">
                         ${idx + 1}
                     </span>
                     <div class="min-w-0 flex-1">
-                        <p class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-500 dark:group-hover:text-sky-400 line-clamp-2 leading-snug transition-colors">
+                        <p class="text-[12.5px] font-semibold text-[var(--cb-text)] group-hover:text-[var(--cb-primary-ink)] line-clamp-2 leading-snug transition-colors">
                             ${n.title}
                         </p>
-                        ${idx === 0 ? '<span class="inline-flex items-center gap-1 mt-1 text-[9px] font-black uppercase tracking-wider text-rose-500 dark:text-rose-400"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> Mới nhất</span>' : ''}
+                        ${idx === 0 ? '<span class="inline-flex items-center gap-1 mt-1 text-[10px] font-bold text-[var(--cb-down)]"><span class="w-1.5 h-1.5 rounded-full bg-current"></span> Mới nhất</span>' : ''}
                     </div>
                 </a>
             `).join('');
@@ -350,17 +346,17 @@
                     ? Math.max(10, Math.min(100, Math.round(((st.points || 0) / maxExp) * 100)))
                     : 0;
                 const rowCls = st.isCurrentUser
-                    ? 'bg-blue-600 text-white dark:bg-white dark:text-slate-950 border-blue-500 dark:border-transparent shadow-md'
-                    : 'bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.07] border-slate-200/85 dark:border-white/5 text-slate-900 dark:text-white';
+                    ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)] border-transparent shadow-sm'
+                    : 'cb-row border-[var(--cb-line)] text-[var(--cb-text)]';
                 const subTextCls = st.isCurrentUser
-                    ? 'text-blue-100 dark:text-slate-600'
-                    : 'text-slate-500 dark:text-slate-400';
+                    ? 'opacity-70'
+                    : 'cb-faint';
                 const expTextCls = st.isCurrentUser
-                    ? 'text-white dark:text-slate-950'
-                    : 'text-slate-900 dark:text-white';
+                    ? 'text-[var(--cb-on-pill)]'
+                    : 'text-[var(--cb-text)]';
                 const barFillCls = st.isCurrentUser
-                    ? 'bg-white/15 dark:bg-slate-950/10'
-                    : 'bg-blue-500/[0.07] dark:bg-white/[0.03]';
+                    ? 'bg-white/10'
+                    : 'bg-[var(--cb-primary-soft)] opacity-45';
                 const adminPill = st.isAdmin
                     ? '<span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-400/30">Admin</span>'
                     : '';
@@ -433,8 +429,108 @@
             this.renderLeaderboardRowsOnly();
         },
 
+        activeSubjectIdx: 0,
+        _subjectSeriesCache: null,
+
+        getSubjectBreakdown: function() {
+            const exams = Array.isArray(window.INITIAL_EXAMS) ? window.INITIAL_EXAMS : [];
+            const defs = [
+                { key: 'Địa Lí', short: 'Địa Lí', icon: '🌍', targetAction: "AzotaApp.openFileExplorer('Địa Lí')" },
+                { key: 'Tiếng Anh', short: 'Tiếng Anh', icon: '🇬🇧', targetAction: "AzotaApp.openVocabHub('topics')" },
+                { key: 'Lịch Sử', short: 'Lịch Sử', icon: '🏛️', targetAction: "AzotaApp.openFileExplorer('Lịch Sử')" },
+                { key: 'GDKT&PL', short: 'GDKT&PL', icon: '⚖️', targetAction: "AzotaApp.openFileExplorer('GDKT&PL')" },
+                { key: 'Tin Học', short: 'Tin Học', icon: '💻', targetAction: "AzotaApp.openFileExplorer('Tin Học')" },
+                { key: 'Học Tự Luận', short: 'Tự Luận', icon: '✍️', targetAction: "AzotaApp.openEssayStudy()" }
+            ];
+            const history = (window.AsetaStorage && window.AsetaStorage.getExamHistory)
+                ? window.AsetaStorage.getExamHistory(false)
+                : [];
+            const vocabStats = (window.VocabHub && window.VocabHub.getSummary)
+                ? window.VocabHub.getSummary()
+                : { totalWords: 192, masteredCount: 0 };
+
+            const series = defs.map(d => {
+                const subExams = exams.filter(e => e && e.subject === d.key);
+                const qCount = d.key === 'Tiếng Anh'
+                    ? (subExams.reduce((s, e) => s + ((e.questions && e.questions.length) || 0), 0) + (vocabStats.totalWords || 192))
+                    : subExams.reduce((s, e) => s + ((e.questions && e.questions.length) || 0), 0);
+                const myAttempts = history.filter(h => h && h.subject === d.key);
+                const avgScore = myAttempts.length > 0
+                    ? Number((myAttempts.reduce((s, h) => s + (Number(h.score) || 0), 0) / myAttempts.length).toFixed(1))
+                    : 0;
+                return {
+                    ...d,
+                    examCount: subExams.length,
+                    qCount: Math.max(10, qCount),
+                    attempts: myAttempts.length,
+                    avgScore
+                };
+            });
+            this._subjectSeriesCache = series;
+            return series;
+        },
+
+        selectSubjectBar: function(idx, openOnClick = false) {
+            const series = this._subjectSeriesCache || this.getSubjectBreakdown();
+            if (!series[idx]) return;
+            if (openOnClick && this.activeSubjectIdx === idx) {
+                try { new Function(series[idx].targetAction)(); } catch (_) {}
+                return;
+            }
+            this.activeSubjectIdx = idx;
+            const rawTop = Math.max(100, ...series.map(s => s.qCount));
+            const yStep = [25, 50, 100, 150, 200].find(st => st * 4 >= rawTop * 1.08) || 100;
+            const maxQ = yStep * 4;
+            const item = series[idx];
+            const fillPct = Math.max(12, Math.min(96, Math.round((item.qCount / maxQ) * 100)));
+
+            const lensWrap = document.getElementById('cbSubjectLensWrap');
+            const lensFill = document.getElementById('cbSubjectLensFill');
+            const detailBar = document.getElementById('cbSubjectDetailBar');
+
+            if (lensWrap) lensWrap.style.transform = `translateX(${idx * 100}%)`;
+            if (lensFill) lensFill.style.transform = `translateY(${100 - fillPct}%)`;
+
+            if (detailBar) {
+                detailBar.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 font-bold text-[13.5px] text-[var(--cb-text)]">
+                            <span>${item.icon}</span><span>${item.short}</span>
+                        </span>
+                        <span class="cb-faint text-xs">•</span>
+                        <span class="text-xs cb-muted"><strong class="font-mono text-[var(--cb-text)]">${item.examCount}</strong> đề</span>
+                        <span class="cb-faint text-xs">•</span>
+                        <span class="text-xs cb-muted"><strong class="font-mono text-[var(--cb-text)]">${item.qCount}</strong> câu/từ</span>
+                        <span class="cb-faint text-xs hidden sm:inline">•</span>
+                        <span class="text-xs cb-muted hidden sm:inline">Đã luyện: <strong class="font-mono text-[var(--cb-text)]">${item.attempts}</strong> lượt</span>
+                        <span class="cb-faint text-xs hidden md:inline">•</span>
+                        <span class="text-xs cb-muted hidden md:inline">TB: <strong class="font-mono text-[var(--cb-text)]">${item.avgScore > 0 ? item.avgScore + 'đ' : 'Chưa thi'}</strong></span>
+                    </div>
+                    <button type="button" onclick="DashboardHubEngine.openSubjectAction(${idx})" class="cb-btn cb-btn-ink cb-btn-sm shrink-0">
+                        <span>Vào ôn ${item.short}</span><span>→</span>
+                    </button>
+                `;
+            }
+            document.querySelectorAll('[data-cb-subj-lbl]').forEach((el, i) => {
+                el.classList.toggle('font-bold', i === idx);
+                el.classList.toggle('text-[var(--cb-text)]', i === idx);
+                el.classList.toggle('cb-faint', i !== idx);
+            });
+            document.querySelectorAll('[data-cb-subj-val]').forEach((el, i) => {
+                el.classList.toggle('font-bold', i === idx);
+                el.classList.toggle('text-[var(--cb-primary-ink)]', i === idx);
+                el.classList.toggle('cb-faint', i !== idx);
+            });
+        },
+
+        openSubjectAction: function(idx) {
+            const series = this._subjectSeriesCache || this.getSubjectBreakdown();
+            if (!series[idx]) return;
+            try { new Function(series[idx].targetAction)(); } catch (_) {}
+        },
+
         // =========================================================================
-        // VIEW 1: ANIMATED STATSBENTO DASHBOARD (REAL CLOUD EXP + REAL DAY STREAK)
+        // VIEW 1: CORBEL FLAGSHIP ANALYTICS & STUDY DASHBOARD (100% REAL CLOUD DATA)
         // =========================================================================
         renderDashboard: function(containerId = 'dashboardHubContainer') {
             const container = document.getElementById(containerId);
@@ -447,295 +543,331 @@
             const weekDays = this.getWeekDaysStrip(streak);
             const bars = this.getAnalyticsBars();
             const hasRealExams = bars.length > 0;
-            const defaultSparkText = hasRealExams
-                ? `Dữ liệu thật từ ${bars.length} bài thi gần nhất`
-                : 'Chưa có bài làm • Vào Kho Đề để bắt đầu';
-            const primaryDescHtml = (payload.doneCount || 0) > 0
-                ? `Tài khoản <strong class="opacity-100">@${u.nickname || 'NgocBinh'}</strong> (${u.grade || 'Lớp 11'}) đang đứng <strong>Hạng #${payload.rank}</strong> với <strong>${payload.doneCount} đề</strong> đã làm và điểm TB <strong>${payload.gpa}đ</strong>.`
-                : ((payload.exp || 0) > 0
-                    ? `Tài khoản <strong class="opacity-100">@${u.nickname || 'NgocBinh'}</strong> đang đứng <strong>Hạng #${payload.rank}</strong> với <strong>${payload.exp} EXP</strong> thật đồng bộ đám mây!`
-                    : `Tài khoản <strong class="opacity-100">@${u.nickname || 'NgocBinh'}</strong> (${u.grade || 'Lớp 11'}) đang ở <strong>Hạng #${payload.rank}</strong>. Hoàn thành đề thi, từ vựng hoặc tự luận để tích lũy EXP thật!`);
-            const analyticsBarsHtml = hasRealExams
-                ? bars.map((b, i) => `
-                    <div class="bento-spark-bar flex-1 max-w-[26px] rounded-full cursor-pointer ${i === bars.length - 1 ? 'bg-sky-500 dark:bg-sky-400' : 'bg-slate-800/75 dark:bg-white/75 hover:bg-sky-400'}"
-                         style="height: ${b.h}%; animation-delay: ${180 + i * 42}ms"
-                         onmouseenter="DashboardHubEngine.hoverSparkBar('${b.label.replace(/'/g, '')}')"
-                         title="${b.label}"></div>
-                  `).join('')
-                : `
-                    <div class="w-full h-full rounded-2xl border border-dashed border-slate-300 dark:border-white/10 bg-slate-100/60 dark:bg-white/[0.02] flex items-center justify-between px-3 gap-2">
-                        <span class="text-[11px] font-semibold text-slate-400 truncate">Chưa có dữ liệu điểm</span>
-                        <button type="button" onclick="AzotaApp.openFileExplorer('root')"
-                                class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-500 dark:text-sky-300 text-[10px] font-black transition-colors cursor-pointer shrink-0">
-                            Kho Đề ➔
-                        </button>
-                    </div>
-                  `;
+            const totalExamsCatalog = Array.isArray(window.INITIAL_EXAMS) ? window.INITIAL_EXAMS.length : 18;
+            const doneCount = Number(payload.doneCount) || 0;
+            const doneShare = Math.min(1, doneCount / Math.max(1, totalExamsCatalog));
+            const vocabStats = (window.VocabHub && window.VocabHub.getSummary)
+                ? window.VocabHub.getSummary()
+                : { totalWords: 192, masteredCount: 0 };
 
-            const streakStatusText = streak.didStudyToday
-                ? 'Đã giữ chuỗi hôm nay ✓'
-                : (streak.atRisk
-                    ? 'Làm 1 bài hôm nay để giữ chuỗi!'
-                    : 'Chưa học hôm nay • Làm 1 bài để thắp lửa!');
-            const streakStatusCls = streak.didStudyToday
-                ? 'text-emerald-500 dark:text-emerald-400'
-                : (streak.atRisk ? 'text-amber-500 dark:text-amber-300 animate-pulse' : 'text-slate-400');
-            const flameBoxCls = streak.didStudyToday
-                ? 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 shadow-lg shadow-orange-500/35'
-                : (streak.atRisk
-                    ? 'bg-gradient-to-br from-amber-500/80 to-orange-600/80 shadow-md shadow-amber-500/20'
-                    : 'bg-slate-200 dark:bg-white/10 grayscale opacity-75');
+            // Compute Corbel 0-100 Performance Score from real GPA, accuracy, completion & streak
+            const rawScore = hasRealExams
+                ? Math.min(100, Math.round((Number(payload.gpa || 0) * 6.5) + (Number(payload.accuracy || 0) * 0.22) + Math.min(13, (streak.count || 0) * 3 + doneCount * 1.5)))
+                : Math.min(100, Math.round(Math.min(45, (payload.exp || 0) / 10) + (streak.count || 0) * 5 + (vocabStats.masteredCount || 0) * 0.3));
+            const perfScore = Math.max(0, Math.min(100, rawScore));
 
-            const weekStripHtml = weekDays.map(d => {
-                let pillCls = 'bg-slate-100 dark:bg-white/[0.04] text-slate-400 border border-slate-200/70 dark:border-white/5 font-bold';
-                let iconGlyph = '·';
-                if (d.isActive && d.isToday) {
-                    pillCls = 'bg-gradient-to-b from-amber-400 to-orange-500 text-slate-950 font-black shadow-lg shadow-orange-500/35 ring-2 ring-amber-300/80 scale-105';
-                    iconGlyph = '🔥';
-                } else if (d.isActive) {
-                    pillCls = 'bg-amber-500/20 text-amber-500 dark:text-amber-300 border border-amber-500/40 font-extrabold';
-                    iconGlyph = '🔥';
-                } else if (d.isToday) {
-                    pillCls = 'bg-orange-500/10 text-orange-500 dark:text-amber-300 border border-dashed border-orange-400/70 font-black';
-                    iconGlyph = '○';
-                }
+            const perfHeadline = perfScore >= 85
+                ? 'Vượt tiến độ ôn tập'
+                : (perfScore >= 60 ? 'Phong độ ổn định' : (doneCount > 0 || (payload.exp || 0) > 0 ? 'Đang tăng tốc học tập' : 'Sẵn sàng khởi động CK1'));
+            const perfNote = hasRealExams
+                ? `Trung bình ${payload.gpa}đ (${payload.accuracy}% chính xác) qua ${doneCount} đề. Tiếp tục giữ nhịp nhé!`
+                : 'Làm thử 1 đề trắc nghiệm hoặc khảo 10 từ vựng Anh để kích hoạt điểm hiệu suất & chuỗi ngày học!';
+
+            // Build Corbel 31-tick Gauge SVG geometry
+            const TICKS = 31;
+            const litTicks = perfScore > 0 ? Math.round((perfScore / 100) * (TICKS - 1)) : -1;
+            const tickSvg = Array.from({ length: TICKS }, (_, i) => {
+                const a = Math.PI - (i / (TICKS - 1)) * Math.PI;
+                const r1 = 104, r2 = i % 5 === 0 ? 113 : 109;
+                const x1 = (120 + r1 * Math.cos(a)).toFixed(1);
+                const y1 = (125 - r1 * Math.sin(a)).toFixed(1);
+                const x2 = (120 + r2 * Math.cos(a)).toFixed(1);
+                const y2 = (125 - r2 * Math.sin(a)).toFixed(1);
+                return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--cb-primary)" stroke-width="2" stroke-linecap="round" opacity="${i <= litTicks ? '0.88' : '0.16'}" />`;
+            }).join('');
+
+            const knobAngle = Math.PI - (perfScore / 100) * Math.PI;
+            const kx = (120 + 90 * Math.cos(knobAngle)).toFixed(1);
+            const ky = (125 - 90 * Math.sin(knobAngle)).toFixed(1);
+            const arcDash = `${perfScore} 100`;
+
+            // Sparkline points for Tile 2 (GPA)
+            const sparkPts = hasRealExams
+                ? bars.slice(-7).map(b => Math.max(15, Math.min(100, b.h || 50)))
+                : [28, 36, 32, 48, 44, 58, 66];
+            const sparkXY = sparkPts.map((v, i) => [4 + i * (76 / Math.max(1, sparkPts.length - 1)), 35 - (v / 100) * 28]);
+            const sparkPath = sparkXY.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+            const sparkEnd = sparkXY[sparkXY.length - 1] || [80, 18];
+
+            // MiniBars for Tile 1 (EXP progression)
+            const expMiniBars = [
+                Math.max(22, Math.round(lv.pct * 0.45)),
+                Math.max(38, Math.round(lv.pct * 0.72)),
+                Math.max(55, Math.min(96, lv.pct || 62))
+            ];
+
+            // 7-Day Equaliser bars for Tile 4 (Day Streak)
+            const eqHeights = weekDays.map(d => d.isActive ? 92 : (d.isToday ? 46 : 22));
+
+            // Subject breakdown (clean 2x3 interactive cards — zero busy axes!)
+            const subjSeries = this.getSubjectBreakdown();
+            const firstName = String(u.name || 'Học Sinh').replace(/\s*\([^)]*\)\s*/g, '').trim();
+            const expNeedNext = Math.max(1, (lv.xpPerLevel || 500) - (lv.currentInLevel || 0));
+
+            // Monochrome Lucide SVG icon per subject for ultra-clean Corbel look
+            const subjIcons = {
+                'Địa Lí': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+                'Tiếng Anh': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>',
+                'Lịch Sử': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+                'GDKT&PL': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+                'Tin Học': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+                'Tự Luận': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>'
+            };
+
+            // Minimalist 7-day dot strip for Focus Card
+            const miniWeekDotsHtml = weekDays.map(d => {
+                const activeBg = d.isActive ? 'var(--cb-oc-2)' : (d.isToday ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.09)');
+                const textColor = d.isActive ? '#14202a' : 'rgba(243,247,248,0.75)';
                 return `
-                    <div class="flex flex-col items-center gap-1 flex-1 min-w-0" title="${d.label} (${d.dateNum}) ${d.isActive ? '• Đã hoàn thành học tập 🔥' : (d.isToday ? '• Hôm nay chưa học' : '• Chưa có hoạt động')}">
-                        <div class="w-full py-1.5 rounded-xl text-[10px] text-center transition-all ${pillCls}">
-                            <div>${d.label}</div>
-                            <div class="text-[11px] mt-0.5 leading-none">${iconGlyph}</div>
-                        </div>
+                    <div class="flex flex-col items-center gap-1.5 flex-1" title="${d.label} (${d.dateNum}) ${d.isActive ? '• Đã học' : (d.isToday ? '• Hôm nay' : '• Chưa học')}">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-[10.5px] font-bold transition-transform"
+                              style="background:${activeBg}; color:${textColor}; ${d.isToday && !d.isActive ? 'box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.55);' : ''}">
+                            ${d.label.replace('T', '')}
+                        </span>
                     </div>
                 `;
             }).join('');
 
             container.innerHTML = `
-                <div class="max-w-7xl mx-auto space-y-4">
-                    <!-- TOP STATSBENTO 6-COLUMN ANIMATED GRID (Mobile: 3-col balanced so Analytics + Rank sit side-by-side) -->
-                    <div class="grid grid-cols-3 md:grid-cols-6 md:grid-rows-2 gap-3 sm:gap-4">
-
-                        <!-- 1. PRIMARY STAT (col-span-3 row-span-2): Luminous Royal Indigo in Light Mode / Crisp Editorial White in Dark Mode -->
-                        <div style="animation-delay: 0ms"
-                             data-light-hero="true"
-                             class="bento-card-enter bento-interactive bento-interactive-light col-span-3 md:row-span-2 bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] text-white dark:bg-none dark:bg-[#f4f5f7] dark:text-slate-950 rounded-3xl p-6 sm:p-9 flex flex-col justify-between relative shadow-xl border border-blue-600/30 dark:border-white/40 min-h-[250px] sm:min-h-[290px]">
-                            <div class="bento-hatch-overlay"></div>
-
-                            <div class="relative z-10 flex items-center justify-between gap-2.5 flex-wrap">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 dark:bg-slate-950/10 rounded-full text-[10px] font-black uppercase tracking-widest text-white/85 dark:text-slate-950/75">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                    <span>Tổng EXP Học Tập • LV.${lv.level}</span>
-                                </span>
-                                <button type="button" onclick="AzotaApp.handleProfileClick()"
-                                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 dark:bg-slate-950/10 dark:hover:bg-slate-950/15 transition-all hover:scale-105 cursor-pointer">
-                                    <span class="text-sm leading-none">${u.avatar || '👦'}</span>
-                                    <span class="text-xs font-extrabold truncate max-w-[140px]">${u.name || 'Học Sinh Aseta'}</span>
-                                    <span class="text-[10px] opacity-60">✏️</span>
+                <div class="space-y-6">
+                    <!-- ROW 0: AIRY EDITORIAL WELCOME HEADER -->
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <h1 class="text-[30px] sm:text-[36px] font-bold leading-[1.05] tracking-[-0.03em] text-[var(--cb-text)]">
+                                Chào, ${firstName}
+                            </h1>
+                            <div class="flex flex-wrap items-center gap-2 text-[13px] cb-faint">
+                                <span>Lớp 11A7</span>
+                                <span>•</span>
+                                <span>Hạng <strong class="text-[var(--cb-text)]">#${payload.rank}</strong></span>
+                                <span class="hidden sm:inline">•</span>
+                                <button type="button" onclick="AzotaApp.showView('examSchedule')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full cb-well text-[12px] font-semibold text-[var(--cb-text)] hover:opacity-80 transition-opacity cursor-pointer">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background:var(--cb-warn)"></span>
+                                    <span>HK1:</span>
+                                    <span id="dashHk1LiveClock" class="font-mono">03d : 12h</span>
                                 </button>
                             </div>
-
-                            <div class="relative z-10 my-4 sm:my-5">
-                                <div class="flex items-baseline gap-2.5 flex-wrap">
-                                    <h3 id="dashAnimatedExp" class="text-5xl sm:text-6xl font-black tracking-tighter font-mono leading-none">
-                                        ${(payload.exp || 0).toLocaleString('vi-VN')}
-                                    </h3>
-                                    <span class="text-sm sm:text-base font-black uppercase tracking-widest opacity-55">EXP</span>
-                                </div>
-                                <div class="mt-4 max-w-sm space-y-1.5">
-                                    <div class="bento-shimmer-track w-full h-2.5 rounded-full bg-white/15 dark:bg-slate-950/10 overflow-hidden">
-                                        <div id="dashExpBarFill" class="h-full rounded-full bg-white dark:bg-slate-950 transition-all duration-1000 ease-out" style="width: 0%"></div>
-                                    </div>
-                                    <div class="flex items-center justify-between text-[11px] font-bold opacity-70">
-                                        <span>${lv.title}</span>
-                                        <span>${lv.currentInLevel} / ${lv.xpPerLevel} EXP → LV.${lv.level + 1}</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <p class="relative z-10 text-xs sm:text-sm opacity-65 max-w-md leading-relaxed">
-                                ${primaryDescHtml}
-                            </p>
                         </div>
 
-                        <!-- 2. BIG PROMINENT DAY STREAK CARD (col-span-3 — To, Rõ, Động 60fps!) -->
-                        <div style="animation-delay: 80ms"
-                             class="bento-card-enter bento-interactive col-span-3 bg-gradient-to-br from-orange-500/10 via-white to-amber-500/5 dark:from-[#1b1411] dark:via-[#14151d] dark:to-[#181316] rounded-3xl p-5 sm:p-7 border border-orange-500/25 dark:border-amber-500/25 flex flex-col justify-between gap-4 shadow-md relative">
-                            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 92% 10%, rgba(249,115,22,0.18), transparent 48%);"></div>
-
-                            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${flameBoxCls} flex items-center justify-center text-2xl sm:text-3xl shrink-0 transition-all">
-                                        <span class="${streak.didStudyToday ? 'bento-flame-live' : ''}">🔥</span>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="text-[10px] font-black uppercase tracking-widest text-orange-500 dark:text-amber-400">
-                                            Day Streak • Thực Tế
-                                        </p>
-                                        <div class="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
-                                            <span id="dashAnimatedStreak" class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white font-mono tracking-tight">
-                                                ${streak.count}
-                                            </span>
-                                            <span class="text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-300">
-                                                ngày liên tiếp
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="text-left sm:text-right">
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 text-[10px] font-black">
-                                        <span>🏆</span> <span>Kỷ lục: ${streak.best || streak.count}</span>
-                                    </span>
-                                    <p class="text-[10px] mt-1 font-bold ${streakStatusCls}">${streakStatusText}</p>
-                                </div>
-                            </div>
-
-                            <!-- 7-Day Interactive Calendar Streak Strip -->
-                            <div class="relative z-10 flex items-center gap-1.5 sm:gap-2">
-                                ${weekStripHtml}
-                            </div>
-                        </div>
-
-                        <!-- 3. ANALYTICS & INTERACTIVE SPARKLINE (col-span-2 — sits right next to Rank on Mobile too!) -->
-                        <div style="animation-delay: 150ms"
-                             class="bento-card-enter bento-interactive col-span-2 bg-white dark:bg-[#14161f] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/10 flex flex-col justify-between gap-2 shadow-sm">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                                        Phân Tích
-                                    </p>
-                                    <div class="flex items-baseline gap-1.5 mt-0.5">
-                                        <p id="dashAnimatedAcc" class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white font-mono">
-                                            ${hasRealExams ? `${payload.accuracy}%` : '—'}
-                                        </p>
-                                        <span class="text-[11px] font-extrabold ${hasRealExams ? 'text-emerald-500' : 'text-slate-400'}">
-                                            ${hasRealExams ? `TB ${payload.gpa}đ` : '0 đề'}
-                                        </span>
-                                    </div>
-                                </div>
-                                <span class="px-2 py-0.5 rounded-lg ${hasRealExams ? 'bg-sky-500/15 text-sky-500 dark:text-sky-300' : 'bg-slate-200/80 dark:bg-white/10 text-slate-500 dark:text-slate-400'} text-[9px] font-black uppercase">
-                                    ${hasRealExams ? `${bars.length} bài` : 'Thực tế'}
-                                </span>
-                            </div>
-
-                            <div class="flex gap-1.5 items-end h-9 w-full" onmouseleave="DashboardHubEngine.resetSparkBar('${defaultSparkText}')">
-                                ${analyticsBarsHtml}
-                            </div>
-
-                            <p id="dashSparkReadout" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
-                                ${defaultSparkText}
-                            </p>
-                        </div>
-
-                        <!-- 4. RANK & RATING STAR TILE (col-span-1) -->
-                        <div style="animation-delay: 210ms"
-                             class="bento-card-enter bento-interactive col-span-1 bg-white dark:bg-[#0e1017] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/10 flex flex-col items-center justify-center text-center gap-1.5 shadow-sm">
-                            <div class="w-10 h-10 text-lg rounded-full bg-amber-500/15 text-amber-600 dark:bg-white/10 dark:text-amber-400 border border-amber-500/30 dark:border-white/10 flex items-center justify-center shadow-sm">
-                                <span class="bento-star-live">★</span>
-                            </div>
-                            <p id="dashLiveRankNum" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-mono leading-none mt-1">
-                                #${payload.rank}
-                            </p>
-                            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                                Hạng Lớp
-                            </p>
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" onclick="AzotaApp.openFileExplorer('root')" class="cb-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+                                <span>Kho Đề</span>
+                            </button>
+                            <button type="button" onclick="AzotaApp.startRandomMockQuiz()" class="cb-btn cb-btn-ink">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                                <span>Luyện Đề Ngay</span>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- BOTTOM BENTO ROW: LEADERBOARD (col-span-4) + LIVE HK1 COUNTDOWN & NOTICES (col-span-2) -->
-                    <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
-
-                        <!-- BẢNG XẾP HẠNG (col-span-4) -->
-                        <div style="animation-delay: 300ms"
-                             class="bento-card-enter bento-interactive md:col-span-4 bg-white dark:bg-[#0e1017] rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <!-- ROW 1: 3 SPACIOUS MINIMALIST METRIC CARDS (ZERO CLUTTER) -->
+                    <section aria-label="Tổng quan nhanh" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Card 1: EXP & Level -->
+                        <article onclick="AzotaApp.openLeaderboard()" class="cb-tile cb-sky cb-land flex flex-col justify-between gap-4 p-5 sm:p-6 cursor-pointer" style="animation-delay:40ms">
+                            <div class="flex items-center justify-between">
+                                <span class="cb-muted text-[13px] font-semibold">Điểm kinh nghiệm</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full cb-well">Cấp ${lv.level}</span>
+                            </div>
+                            <div class="flex items-end justify-between gap-3">
                                 <div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                                            Leaderboard • Thời Gian Thực
-                                        </p>
-                                        <span data-progress-sync-badge class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                            <span>Cloud Live</span>
-                                        </span>
-                                        <button type="button" onclick="window.AsetaProgressCloud && window.AsetaProgressCloud.manualSync()"
-                                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-                                                title="Đồng bộ EXP & BXH mới nhất từ đám mây">
-                                            🔄
-                                        </button>
-                                    </div>
-                                    <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight mt-1 flex items-center gap-2">
-                                        <span>🏆</span> <span>Bảng Xếp Hạng Học Tập</span>
-                                    </h3>
+                                    <p class="text-[32px] font-bold leading-none tracking-[-0.03em] font-mono">
+                                        <span id="dashAnimatedExp">${(payload.exp || 0).toLocaleString('vi-VN')}</span><span class="text-sm font-semibold ml-1 opacity-70">EXP</span>
+                                    </p>
+                                    <p class="cb-faint text-xs mt-2">Còn ${expNeedNext} EXP lên Cấp ${lv.level + 1}</p>
                                 </div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <div class="inline-flex p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10">
-                                        <button type="button" data-mode="all" onclick="DashboardHubEngine.setLeaderboardFilter('all')" class="dash-lb-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-xs">Tất cả (${(payload.leaderboard || []).length})</button>
-                                        <button type="button" data-mode="active" onclick="DashboardHubEngine.setLeaderboardFilter('active')" class="dash-lb-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer text-slate-500 dark:text-slate-400">Đã làm đề</button>
-                                        <button type="button" data-mode="aroundMe" onclick="DashboardHubEngine.setLeaderboardFilter('aroundMe')" class="dash-lb-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer text-slate-500 dark:text-slate-400">Gần tôi</button>
-                                    </div>
-                                    <div class="relative w-full sm:w-44">
+                                <div class="flex h-[36px] items-stretch gap-[5px] shrink-0" aria-hidden="true">
+                                    ${expMiniBars.map((h, i) => `
+                                        <span class="cb-well relative w-[10px] overflow-hidden rounded-[5px]">
+                                            <span class="absolute inset-x-0 bottom-0 rounded-[5px]" style="height:${h}%; background:${i === 2 ? 'var(--cb-primary)' : 'var(--cb-c2)'}"></span>
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Card 2: Average Score & Class Rank -->
+                        <article onclick="AzotaApp.showView('history')" class="cb-tile cb-mint cb-land flex flex-col justify-between gap-4 p-5 sm:p-6 cursor-pointer" style="animation-delay:95ms">
+                            <div class="flex items-center justify-between">
+                                <span class="cb-muted text-[13px] font-semibold">Điểm trung bình</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full cb-well whitespace-nowrap">Hạng <span id="dashLiveRankNum">#${payload.rank}</span></span>
+                            </div>
+                            <div class="flex items-end justify-between gap-3">
+                                <div>
+                                    <p id="dashAnimatedAcc" class="text-[30px] font-bold leading-none tracking-[-0.03em] ${hasRealExams ? 'font-mono' : ''}">
+                                        ${hasRealExams ? `${payload.gpa}đ` : 'Chưa thi'}
+                                    </p>
+                                    <p class="cb-faint text-xs mt-2">${hasRealExams ? `Chính xác ${payload.accuracy}%` : 'Làm 1 đề để có điểm'}</p>
+                                </div>
+                                <svg viewBox="0 0 84 40" class="h-9 w-[76px] overflow-visible shrink-0" aria-hidden="true">
+                                    <path d="${sparkPath} L80 40 L4 40 Z" fill="var(--cb-c1)" opacity="0.14" />
+                                    <path d="${sparkPath}" fill="none" stroke="var(--cb-c1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                    <circle cx="${sparkEnd[0].toFixed(1)}" cy="${sparkEnd[1].toFixed(1)}" r="3.2" fill="var(--cb-surface)" stroke="var(--cb-c1)" stroke-width="2.2" />
+                                </svg>
+                            </div>
+                        </article>
+
+                        <!-- Card 3: Exam Progress & Streak -->
+                        <article onclick="AzotaApp.openFileExplorer('root')" class="cb-tile cb-lemon cb-land flex flex-col justify-between gap-4 p-5 sm:p-6 cursor-pointer" style="animation-delay:150ms">
+                            <div class="flex items-center justify-between">
+                                <span class="cb-muted text-[13px] font-semibold">Tiến độ ôn thi</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full cb-well font-mono">Chuỗi <span id="dashAnimatedStreak">${streak.count}</span> ngày</span>
+                            </div>
+                            <div class="flex items-end justify-between gap-3">
+                                <div>
+                                    <p class="text-[32px] font-bold leading-none tracking-[-0.03em] font-mono">
+                                        ${doneCount}<span class="text-base font-semibold opacity-65">/${totalExamsCatalog}</span>
+                                    </p>
+                                    <p class="cb-faint text-xs mt-2">Đề thi đã hoàn thành</p>
+                                </div>
+                                <span class="relative h-[44px] w-[44px] shrink-0" aria-hidden="true">
+                                    <svg viewBox="0 0 44 44" class="h-full w-full -rotate-90">
+                                        <circle cx="22" cy="22" r="17" fill="none" stroke-width="5" stroke="var(--cb-well)" />
+                                        <circle cx="22" cy="22" r="17" fill="none" stroke-width="5" stroke="var(--cb-c3)" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(doneShare * 100))} 100" />
+                                    </svg>
+                                    <b class="absolute inset-0 grid place-items-center text-[11px] font-bold">${Math.round(doneShare * 100)}%</b>
+                                </span>
+                            </div>
+                        </article>
+                    </section>
+
+                    <!-- ROW 2 (12-COL): 2x3 CLEAN SUBJECT CARDS (7) + DARK OCEAN FOCUS CARD (5) -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <!-- Left 7: Inviting 1-Click Subject Bento Grid -->
+                        <section class="cb-pane cb-land xl:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4" style="animation-delay:210ms">
+                            <header class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h2 class="text-[16px] font-bold tracking-tight">Chọn môn ôn tập</h2>
+                                    <p class="cb-faint text-xs mt-0.5">Chạm vào môn bất kỳ để mở kho đề ngay</p>
+                                </div>
+                                <button type="button" onclick="AzotaApp.openFileExplorer('root')" class="cb-btn cb-btn-sm">
+                                    <span>Tất cả</span>
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                                </button>
+                            </header>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                ${subjSeries.map((s, idx) => `
+                                    <button type="button"
+                                            onclick="DashboardHubEngine.openSubjectAction(${idx})"
+                                            class="cb-subj-card group text-left p-4 flex flex-col justify-between gap-4 cursor-pointer">
+                                        <div class="flex items-center justify-between">
+                                            <span class="w-9 h-9 rounded-xl cb-well flex items-center justify-center text-[var(--cb-text)] group-hover:scale-105 transition-transform">
+                                                ${subjIcons[s.short] || subjIcons['Tự Luận']}
+                                            </span>
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cb-faint opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="text-[14.5px] font-bold text-[var(--cb-text)] leading-tight">${s.short}</div>
+                                            <div class="text-[12px] cb-faint mt-1 font-mono">${s.examCount} đề • ${s.qCount} câu</div>
+                                        </div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- Right 5: Sleek Dark Ocean Readiness & Weekly Cadence Card -->
+                        <section class="cb-ocean cb-land xl:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4" style="animation-delay:260ms">
+                            <header class="flex items-center justify-between">
+                                <h2 class="text-[15.5px] font-bold">Mức độ sẵn sàng</h2>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-full cb-well font-semibold">${perfHeadline}</span>
+                            </header>
+
+                            <div class="relative mx-auto w-full max-w-[235px]">
+                                <svg viewBox="0 0 240 136" class="block h-auto w-full overflow-visible" role="img" aria-label="Mức độ sẵn sàng ${perfScore} trên 100">
+                                    <defs>
+                                        <linearGradient id="cbGaugeGrad" x1="0" x2="1" y1="0" y2="0">
+                                            <stop offset="0%" style="stop-color:var(--cb-c2)" />
+                                            <stop offset="55%" style="stop-color:var(--cb-c1)" />
+                                            <stop offset="100%" style="stop-color:var(--cb-c4)" />
+                                        </linearGradient>
+                                    </defs>
+                                    <g>${tickSvg}</g>
+                                    <path d="M30 125 A90 90 0 0 1 210 125" fill="none" stroke="var(--cb-well)" stroke-width="15" stroke-linecap="round" />
+                                    <path d="M30 125 A90 90 0 0 1 210 125" fill="none" stroke="url(#cbGaugeGrad)" stroke-width="15" stroke-linecap="round" pathLength="100" stroke-dasharray="${arcDash}" />
+                                    <circle r="9.5" cx="${kx}" cy="${ky}" fill="var(--cb-surface)" stroke="var(--cb-primary)" stroke-width="3" />
+                                    <circle r="3.8" cx="${kx}" cy="${ky}" fill="var(--cb-primary)" />
+                                </svg>
+                                <div class="absolute inset-x-0 bottom-0 grid justify-items-center">
+                                    <p class="flex items-baseline gap-1">
+                                        <b class="text-[36px] font-bold leading-none tracking-[-0.035em] font-mono">${perfScore}</b>
+                                        <span class="cb-faint text-xs font-mono">/ 100</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Minimal 7-Day Study Dots -->
+                            <div class="space-y-2 pt-3 border-t border-[var(--cb-line)]">
+                                <div class="flex items-center justify-between text-[11px] cb-faint">
+                                    <span>Tuần này</span>
+                                    <span>${streak.didStudyToday ? 'Hôm nay đã học' : 'Hôm nay chưa học'}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-1">
+                                    ${miniWeekDotsHtml}
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="AzotaApp.startRandomMockQuiz()" class="w-full py-2.5 px-4 rounded-full bg-white text-[#14202a] hover:opacity-90 font-bold text-xs flex items-center justify-center gap-1.5 transition-opacity cursor-pointer">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                                <span>Làm thử 1 đề ngay</span>
+                            </button>
+                        </section>
+                    </div>
+
+                    <!-- ROW 3 (12-COL): CLEAN LEADERBOARD (7) + SCHOOL NOTICES & EXAM SCHEDULE (5) -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <!-- Left 7: Minimalist Class 11A7 Leaderboard -->
+                        <section class="cb-pane cb-land xl:col-span-7 p-5 sm:p-6 space-y-4" style="animation-delay:310ms">
+                            <div class="flex items-center justify-between gap-3 flex-wrap">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-[15.5px] font-bold tracking-tight">Bảng Xếp Hạng 11A7</h3>
+                                    <span data-progress-sync-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--cb-up-soft); color:var(--cb-up)">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                        <span>Live</span>
+                                    </span>
+                                    <button type="button" onclick="window.AsetaProgressCloud && window.AsetaProgressCloud.manualSync()" class="cb-btn cb-btn-sm !h-7 !w-7 !p-0" title="Làm mới BXH" aria-label="Làm mới BXH">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <div class="relative w-36 sm:w-44">
                                         <input type="text"
                                                value="${this.lbSearch}"
                                                oninput="DashboardHubEngine.setLeaderboardSearch(this.value)"
                                                placeholder="Tìm bạn..."
-                                               class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 focus:border-sky-500/50 text-xs text-slate-900 dark:text-white placeholder-slate-400 outline-none">
-                                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">🔍</span>
+                                               class="cb-input !h-8 !pl-8 !text-xs">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-2.5 top-1/2 -translate-y-1/2 cb-faint pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                                     </div>
                                 </div>
                             </div>
 
-                            <div id="dashboardLeaderboardList" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
-                        </div>
+                            <div id="dashboardLeaderboardList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1 school-scrollbar"></div>
+                        </section>
 
-                        <!-- THÔNG BÁO & ĐỒNG HỒ ĐẾM NGƯỢC HK1 ĐỘNG (col-span-2) -->
-                        <div class="md:col-span-2 flex flex-col gap-4">
-                            <!-- Live Ticking Exam Countdown Tile -->
-                            <button type="button" onclick="AzotaApp.showView('examSchedule')"
-                                    style="animation-delay: 360ms"
-                                    class="bento-card-enter bento-interactive group text-left bg-white dark:bg-[#14161f] hover:border-amber-500/50 rounded-3xl p-5 border border-slate-200/80 dark:border-white/10 shadow-sm cursor-pointer space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <p class="text-[10px] font-black uppercase tracking-widest text-amber-500 flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-                                        <span>🗓️ Cuối Học Kỳ I</span>
-                                    </p>
-                                    <span class="text-xs font-black text-amber-400 group-hover:translate-x-1 transition-transform">➔</span>
+                        <!-- Right 5: Clean School Notices & Quick Exam Schedule -->
+                        <section class="cb-pane cb-land xl:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4" style="animation-delay:350ms">
+                            <div class="space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="text-[15.5px] font-bold tracking-tight">Tin THPT Trần Văn Giàu</h3>
+                                    <button type="button" onclick="window.SchoolNewsEngine && window.SchoolNewsEngine.openModal()" class="cb-btn cb-btn-sm">
+                                        <span>Tất cả</span>
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                                    </button>
                                 </div>
-                                <p id="dashHk1LiveClock" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight font-mono">
-                                    18d : 09h : 00m : 00s
-                                </p>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                                    14/12 – 22/12 • 14 đề cương TVG
-                                </p>
-                            </button>
 
-                            <!-- Live School Notices Feed Tile -->
-                            <div style="animation-delay: 420ms"
-                                 class="bento-card-enter bento-interactive flex-1 bg-white dark:bg-[#0e1017] rounded-3xl p-5 border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between gap-3">
-                                <div class="relative z-10 space-y-3">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <div>
-                                            <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-500 flex items-center gap-1.5">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                                <span>Thông Báo TVG</span>
-                                            </p>
-                                            <h4 class="text-sm font-black text-slate-900 dark:text-white mt-0.5">Tin Mới Từ Trường</h4>
-                                        </div>
-                                        <button type="button" onclick="window.SchoolNewsEngine && window.SchoolNewsEngine.openModal()"
-                                                class="text-[11px] font-bold text-sky-500 hover:text-sky-400 cursor-pointer shrink-0">
-                                            Xem hết ↗
-                                        </button>
+                                <!-- Compact HK1 Schedule Shortcut -->
+                                <button type="button" onclick="AzotaApp.showView('examSchedule')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl cb-well hover:opacity-90 transition-opacity text-left cursor-pointer">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-75" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                                        <span class="text-xs font-semibold truncate">Lịch thi HK1 (14/12 – 22/12)</span>
                                     </div>
-                                    <div id="dashboardNoticesList" class="space-y-2"></div>
-                                </div>
-
-                                <button type="button" onclick="AzotaApp.showView('utilities')"
-                                        class="relative z-10 w-full py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-slate-800 dark:text-slate-200 text-xs font-extrabold transition-colors cursor-pointer flex items-center justify-between">
-                                    <span>🧩 Mở Kho Chức Năng</span>
-                                    <span>➔</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 cb-faint" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </button>
-                            </div>
-                        </div>
 
+                                <div id="dashboardNoticesList" class="space-y-2"></div>
+                            </div>
+                        </section>
                     </div>
                 </div>
             `;
@@ -743,28 +875,18 @@
             this.renderLeaderboardRowsOnly();
             this.renderNoticesSlotOnly();
             this.ensureNoticesLoaded();
-            this.attachBentoSpotlight(container);
             this.startDashboardHk1Ticker();
+
             if (window.AsetaProgressCloud && typeof window.AsetaProgressCloud.syncFromCloud === 'function') {
                 window.AsetaProgressCloud.syncFromCloud(true);
             }
 
-            // Trigger smooth live animations after paint (STRICTLY 0 when streak.count === 0!)
+            // Smooth count-up on EXP & Streak
             requestAnimationFrame(() => {
-                this.animateCountUp(document.getElementById('dashAnimatedExp'), payload.exp || 0, 900);
-                if (hasRealExams) {
-                    this.animateCountUp(document.getElementById('dashAnimatedAcc'), payload.accuracy || 0, 800, (v) => `${v}%`);
-                }
+                this.animateCountUp(document.getElementById('dashAnimatedExp'), payload.exp || 0, 850);
                 const realStreakCount = Number(streak.count) || 0;
                 if (realStreakCount > 0) {
-                    this.animateCountUp(document.getElementById('dashAnimatedStreak'), realStreakCount, 650, (v) => String(v));
-                } else {
-                    const stEl = document.getElementById('dashAnimatedStreak');
-                    if (stEl) stEl.textContent = '0';
-                }
-                const barFill = document.getElementById('dashExpBarFill');
-                if (barFill) {
-                    setTimeout(() => { barFill.style.width = `${lv.pct}%`; }, 80);
+                    this.animateCountUp(document.getElementById('dashAnimatedStreak'), realStreakCount, 600, (v) => String(v));
                 }
             });
         },
@@ -797,142 +919,135 @@
 
             const vocabSummary = (window.VocabHub && window.VocabHub.getSummary)
                 ? window.VocabHub.getSummary()
-                : { totalWords: 197, masteredCount: 0 };
+                : { totalWords: 192, masteredCount: 0 };
+
+            const svg = {
+                book: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+                calendar: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>',
+                calc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
+                camera: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+                pen: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>',
+                bookmark: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+                clock: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+                bell: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+                image: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+                sliders: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>',
+                lang: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>',
+                arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+            };
 
             const quickShortcuts = [
                 {
-                    title: 'Cô Khảo 197 Từ Anh',
-                    sub: `Đã thuộc ${vocabSummary.masteredCount}/${vocabSummary.totalWords} từ • 9 chủ đề`,
-                    icon: '👩‍🏫',
-                    gradient: 'from-rose-600 via-pink-600 to-purple-600',
-                    action: "if(window.VocabHub){window.VocabHub.openOralTest('all');}else{AzotaApp.openFileExplorer('Tiếng Anh');}"
-                },
-                {
                     title: 'Thời Khóa Biểu & Balo',
-                    sub: 'Xem tiết học & soạn cặp 11A7',
-                    icon: '📅',
-                    gradient: 'from-blue-600 to-indigo-600',
+                    sub: 'Lịch học 11A7 & soạn sách vở',
+                    icon: svg.calendar,
+                    tone: 'sky',
                     action: 'AzotaApp.openTimetable()'
                 },
                 {
                     title: 'Tính Điểm VietSchool',
                     sub: 'Tính ĐTB môn & xếp loại TT22',
-                    icon: '🧮',
-                    gradient: 'from-amber-500 to-orange-600',
+                    icon: svg.calc,
+                    tone: 'mint',
                     action: "AzotaApp.showView('gradeCalc')"
+                },
+                {
+                    title: 'Học Từ Vựng Anh 11',
+                    sub: `Đã thuộc ${vocabSummary.masteredCount}/${vocabSummary.totalWords} từ`,
+                    icon: svg.lang,
+                    tone: 'lemon',
+                    action: "if(window.VocabHub){window.VocabHub.open('topics');}else{AzotaApp.openFileExplorer('Tiếng Anh');}"
                 }
             ];
 
             const allCards = [
                 {
                     cat: 'study',
-                    title: 'Học 197 Từ Vựng Anh 11',
-                    desc: 'Global Success Units 3–4–5 chia 9 chủ đề, Cô khảo & Thẻ 3D.',
-                    icon: '<svg class="w-7 h-7 rounded-full overflow-hidden shadow-xs ring-1 ring-white/30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#012169"/><path d="M0 0L64 64M64 0L0 64" stroke="#FFF" stroke-width="11"/><path d="M0 0L64 64M64 0L0 64" stroke="#C8102E" stroke-width="6"/><path d="M32 0V64M0 32H64" stroke="#FFF" stroke-width="18"/><path d="M32 0V64M0 32H64" stroke="#C8102E" stroke-width="10"/></svg>',
-                    badge: `${vocabSummary.masteredCount}/${vocabSummary.totalWords} từ`,
-                    badgeClass: 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/25',
-                    gradient: 'from-rose-600 to-pink-600',
-                    action: "if(window.VocabHub){window.VocabHub.open('topics');}else{AzotaApp.openFileExplorer('Tiếng Anh');}"
-                },
-                {
-                    cat: 'study',
                     title: 'Kho Lời Giải & Bài Mẫu',
-                    desc: 'Ảnh bài giải theo môn, cập nhật thời gian thực.',
-                    icon: '📸',
-                    badge: 'Live Sync',
-                    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
-                    gradient: 'from-emerald-500 to-teal-600',
+                    desc: 'Ảnh bài giải theo môn, cập nhật trực tiếp.',
+                    icon: svg.camera,
+                    badge: 'Live',
                     action: "AzotaApp.showView('solutions')"
                 },
                 {
                     cat: 'study',
-                    title: 'Học Tự Luận Siêu Tốc',
-                    desc: 'Ghi nhớ từ khóa trọng tâm & khung trả lời chuẩn.',
-                    icon: '📝',
-                    badge: 'Tự Luận',
-                    badgeClass: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/25',
-                    gradient: 'from-cyan-500 to-blue-600',
-                    action: "AzotaApp.openFileExplorer('Hoc_Tu_Luan')"
+                    title: 'Học Tự Luận',
+                    desc: 'Flashcard từ khóa, điền chỗ trống & chấm điểm.',
+                    icon: svg.pen,
+                    badge: 'Tự luận',
+                    action: "AzotaApp.openEssayStudy()"
+                },
+                {
+                    cat: 'study',
+                    title: 'Từ Vựng Anh 11',
+                    desc: '9 chủ đề Units 3–4–5, Cô khảo & Flashcard.',
+                    icon: svg.lang,
+                    badge: `${vocabSummary.masteredCount}/${vocabSummary.totalWords}`,
+                    action: "if(window.VocabHub){window.VocabHub.open('topics');}else{AzotaApp.openFileExplorer('Tiếng Anh');}"
                 },
                 {
                     cat: 'study',
                     title: 'Sổ Tay Câu Hay Sai',
                     desc: 'Ôn nhanh những câu khó & câu đã đánh dấu.',
-                    icon: '📖',
-                    badge: 'Ôn Lỗi Sai',
-                    badgeClass: 'bg-pink-500/15 text-pink-700 dark:text-pink-300 border-pink-500/25',
-                    gradient: 'from-pink-600 to-rose-600',
+                    icon: svg.bookmark,
+                    badge: 'Ôn lỗi',
                     action: "AzotaApp.showView('notebook')"
                 },
                 {
                     cat: 'study',
                     title: 'Lịch Sử Làm Bài',
                     desc: 'Xem điểm số, thời gian & đáp án chi tiết.',
-                    icon: '📜',
+                    icon: svg.clock,
                     badge: `${attemptsCount} lượt`,
-                    badgeClass: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/25',
-                    gradient: 'from-sky-500 to-indigo-600',
                     action: "AzotaApp.showView('history')"
                 },
                 {
                     cat: 'school',
                     title: 'Lịch Thi & Đề Cương HK1',
-                    desc: 'Lịch thi 14/12 – 22/12 & trọn bộ 14 đề cương TVG.',
-                    icon: '🗓️',
+                    desc: 'Lịch thi 14/12 – 22/12 & trọn bộ 14 đề cương.',
+                    icon: svg.calendar,
                     badge: countdownLabel,
                     badgeId: 'dashboardHk1Countdown',
-                    badgeClass: 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/25',
-                    gradient: 'from-rose-600 via-orange-500 to-amber-500',
                     action: "AzotaApp.showView('examSchedule')"
                 },
                 {
                     cat: 'school',
                     title: 'Thông Báo THPT TVG',
-                    desc: 'Lịch công tác tuần, thực đơn bán trú & văn bản BGH.',
-                    icon: '📢',
-                    badge: 'Trường TVG',
-                    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
-                    gradient: 'from-red-600 to-orange-600',
+                    desc: 'Lịch công tác tuần, thực đơn bán trú & BGH.',
+                    icon: svg.bell,
+                    badge: 'TVG',
                     action: "window.SchoolNewsEngine ? window.SchoolNewsEngine.openModal() : AzotaApp.openSchoolNews()"
                 },
                 {
                     cat: 'school',
-                    title: 'Thời Khóa Biểu & Balo 11A7',
-                    desc: 'Lịch học 2 buổi & tick sách vở cần mang.',
-                    icon: '📅',
+                    title: 'Thời Khóa Biểu 11A7',
+                    desc: 'Lịch học 2 buổi & danh sách sách vở cần mang.',
+                    icon: svg.book,
                     badge: '11A7',
-                    badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/25',
-                    gradient: 'from-blue-600 to-indigo-600',
                     action: 'AzotaApp.openTimetable()'
                 },
                 {
                     cat: 'school',
-                    title: 'Kỷ Niệm A7 — Sổ Lưu Bút',
-                    desc: 'Album ảnh & thước phim thanh xuân 10A7 – 11A7.',
-                    icon: '🎞️',
-                    badge: 'Album A7',
-                    badgeClass: 'bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/25',
-                    gradient: 'from-pink-500 via-purple-500 to-amber-500',
+                    title: 'Kỷ Niệm Lớp 11A7',
+                    desc: 'Album ảnh & thước phim lưu bút 10A7 – 11A7.',
+                    icon: svg.image,
+                    badge: 'Album',
                     action: "window.Class11A7JournalEngine ? window.Class11A7JournalEngine.openModal() : AzotaApp.open11A7Journal()"
                 },
                 {
                     cat: 'tools',
-                    title: 'Tính Điểm & Xếp Loại TT22',
+                    title: 'Tính Điểm & Xếp Loại',
                     desc: 'Bảng điểm VietSchool tính ĐTB môn & cả năm.',
-                    icon: '🧮',
-                    badge: 'Thông Tư 22',
-                    badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30',
-                    gradient: 'from-amber-500 to-orange-600',
+                    icon: svg.calc,
+                    badge: 'TT22',
                     action: "AzotaApp.showView('gradeCalc')"
                 },
                 {
                     cat: 'tools',
-                    title: 'Đồ Họa & Chống Lag',
-                    desc: 'Chọn Siêu Mượt / Cân Bằng / Đầy Đủ hoặc tắt từng hiệu ứng.',
-                    icon: '⚙️',
-                    badge: 'Cài Đặt',
-                    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
-                    gradient: 'from-emerald-500 to-teal-600',
+                    title: 'Đồ Họa & Hiệu Năng',
+                    desc: 'Chỉnh chế độ Siêu Mượt / Cân Bằng / Đầy Đủ.',
+                    icon: svg.sliders,
+                    badge: 'Cài đặt',
                     action: "window.AsetaPerfEngine && window.AsetaPerfEngine.openSettingsModal()"
                 }
             ];
@@ -941,89 +1056,83 @@
             const visibleCards = activeCat === 'all' ? allCards : allCards.filter(c => c.cat === activeCat);
 
             const filterPills = [
-                { id: 'all', label: `✨ Tất cả (${allCards.length})` },
-                { id: 'study', label: '📚 Học tập' },
-                { id: 'school', label: '🏫 Trường & Lớp' },
-                { id: 'tools', label: '⚙️ Công cụ' }
+                { id: 'all', label: `Tất cả (${allCards.length})` },
+                { id: 'study', label: 'Học tập' },
+                { id: 'school', label: 'Trường & Lớp' },
+                { id: 'tools', label: 'Công cụ' }
             ];
 
             container.innerHTML = `
-                <div class="space-y-5 aseta-panel-enter">
-                    <!-- Compact Header + Big Back Button -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <button type="button" onclick="AzotaApp.openDashboard()"
-                                    class="aseta-tap-btn px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-black text-xs sm:text-sm shadow-md flex items-center gap-2 cursor-pointer shrink-0">
-                                <span>←</span><span>Quay Lại</span>
-                            </button>
-                            <div class="min-w-0">
-                                <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate">
-                                    🧩 Kho Chức Năng &amp; Tiện Ích
-                                </h2>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
-                                    Chọn nhanh công cụ học tập &amp; lịch trường — tối ưu 1 chạm
-                                </p>
-                            </div>
+                <div class="space-y-6">
+                    <!-- Minimalist Corbel Header -->
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div class="space-y-1">
+                            <h1 class="text-[28px] sm:text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--cb-text)]">
+                                Tiện Ích
+                            </h1>
+                            <p class="text-[13px] cb-faint">
+                                Công cụ học tập, lịch trường và cài đặt hệ thống
+                            </p>
                         </div>
-                        <div class="flex items-center gap-1.5 overflow-x-auto aseta-chip-strip pb-0.5">
-                            ${filterPills.map(p => {
-                                const on = activeCat === p.id;
-                                return `<button type="button" onclick="DashboardHubEngine.setUtilitiesCategory('${p.id}')"
-                                                class="aseta-tap-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer border shrink-0 ${on
-                                                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-blue-400'}">${p.label}</button>`;
-                            }).join('')}
+
+                        <div class="cb-seg">
+                            ${filterPills.map(p => `
+                                <button type="button" onclick="DashboardHubEngine.setUtilitiesCategory('${p.id}')"
+                                        class="cb-seg-btn ${activeCat === p.id ? 'is-active' : ''}">
+                                    ${p.label}
+                                </button>
+                            `).join('')}
                         </div>
                     </div>
 
                     ${activeCat === 'all' ? `
-                    <!-- Featured 3 Daily Shortcuts (Big Comfortable Tap Targets) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- 3 Signature Corbel Quick Tiles (Matches Home Row 1) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         ${quickShortcuts.map((q, idx) => `
                             <button type="button" onclick="${q.action}"
-                                    data-light-hero="true"
-                                    style="animation-delay:${idx * 45}ms"
-                                    class="aseta-stagger-card aseta-spring-card text-left p-4 rounded-2xl bg-gradient-to-r ${q.gradient} text-white shadow-lg border border-white/15 flex items-center gap-3.5 cursor-pointer min-h-[76px]">
-                                <div class="w-12 h-12 rounded-2xl bg-white/18 flex items-center justify-center text-2xl shrink-0 shadow-inner">
-                                    ${q.icon}
+                                    style="animation-delay:${idx * 55}ms"
+                                    class="cb-tile cb-${q.tone} cb-land group text-left p-5 flex items-center justify-between gap-3.5 cursor-pointer">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <span class="w-10 h-10 rounded-xl cb-well flex items-center justify-center shrink-0">
+                                        ${q.icon}
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="text-[14.5px] font-bold leading-tight truncate">${q.title}</div>
+                                        <div class="cb-faint text-xs mt-0.5 truncate">${q.sub}</div>
+                                    </div>
                                 </div>
-                                <div class="min-w-0 flex-1">
-                                    <div class="text-sm font-black text-white leading-tight truncate">${q.title}</div>
-                                    <div class="text-[11px] text-white/85 mt-0.5 truncate">${q.sub}</div>
-                                </div>
-                                <span class="text-white/80 font-black text-base shrink-0">›</span>
+                                <span class="cb-muted opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0">${svg.arrow}</span>
                             </button>
                         `).join('')}
                     </div>` : ''}
 
-                    <!-- Clean Compact Grid (High Readability & Easy Thumb Tapping) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        ${visibleCards.map((c, idx) => `
-                            <button type="button" onclick="${c.action}"
-                                    style="animation-delay:${Math.min(idx * 35, 240)}ms"
-                                    class="aseta-stagger-card aseta-spring-card group text-left p-4 rounded-2xl bg-white dark:bg-[#0f1320] hover:border-blue-500/45 border border-slate-200/90 dark:border-white/10 shadow-xs flex items-center gap-3.5 cursor-pointer min-h-[84px]">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-2xl shadow-md shrink-0 border border-white/15 group-hover:scale-105 transition-transform">
-                                    ${c.icon}
-                                </div>
-                                <div class="min-w-0 flex-1">
+                    <!-- Minimalist Corbel Utilities Grid -->
+                    <section class="cb-pane cb-land p-5 sm:p-6" style="animation-delay:160ms">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            ${visibleCards.map(c => `
+                                <button type="button" onclick="${c.action}"
+                                        class="cb-subj-card group text-left p-4 flex flex-col justify-between gap-3.5 cursor-pointer">
                                     <div class="flex items-center justify-between gap-2">
-                                        <h4 class="text-sm font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors truncate">
-                                            ${c.title}
-                                        </h4>
-                                        <span ${c.badgeId ? `id="${c.badgeId}"` : ''} class="px-2 py-0.5 rounded-full text-[10px] font-black border ${c.badgeClass} shrink-0">
+                                        <span class="w-9 h-9 rounded-xl cb-well flex items-center justify-center text-[var(--cb-text)] group-hover:scale-105 transition-transform shrink-0">
+                                            ${c.icon}
+                                        </span>
+                                        <span ${c.badgeId ? `id="${c.badgeId}"` : ''} class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full cb-well cb-muted">
                                             ${c.badge}
                                         </span>
                                     </div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-snug line-clamp-2">
-                                        ${c.desc}
-                                    </p>
-                                </div>
-                            </button>
-                        `).join('')}
-                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <h4 class="text-[14px] font-bold text-[var(--cb-text)] truncate">${c.title}</h4>
+                                            <span class="cb-faint opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0">${svg.arrow}</span>
+                                        </div>
+                                        <p class="cb-faint text-xs mt-1 leading-relaxed line-clamp-2">${c.desc}</p>
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </section>
                 </div>
             `;
-            this.attachBentoSpotlight(container);
         },
 
         render: function(containerId = 'dashboardHubContainer') {

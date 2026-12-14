@@ -1727,12 +1727,12 @@ window.AzotaApp = (function() {
             html.classList.add("dark");
             body.classList.remove("text-slate-800");
             body.classList.add("text-slate-100");
-            if (themeBtn) themeBtn.innerHTML = `<span>☀️</span> <span class="hidden sm:inline">Nền Sáng</span>`;
+            if (themeBtn) themeBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
         } else {
             html.classList.remove("dark");
             body.classList.remove("text-slate-100");
             body.classList.add("text-slate-800");
-            if (themeBtn) themeBtn.innerHTML = `<span>🌙</span> <span class="hidden sm:inline">Nền Tối</span>`;
+            if (themeBtn) themeBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
         }
 
         localStorage.setItem("azota_theme", appTheme);
@@ -1893,10 +1893,8 @@ window.AzotaApp = (function() {
         activeAppName = name;
         const appLabel = document.getElementById("osActiveAppName");
         const windowTitle = document.getElementById("osWindowTitle");
-        const navbarTitle = document.getElementById("appNavbarTitle");
         if (appLabel) appLabel.textContent = name;
         if (windowTitle) windowTitle.textContent = `Aseta — ${name}`;
-        if (navbarTitle) navbarTitle.textContent = name;
         document.title = `${name} • Aseta`;
     }
 
@@ -2246,8 +2244,8 @@ window.AzotaApp = (function() {
         const gridBtn = document.getElementById("explorerGridBtn");
         const listBtn = document.getElementById("explorerListBtn");
         if (gridBtn && listBtn) {
-            const activeClass = "nimbus-pill-btn p-1.5 sm:p-2 rounded-lg bg-white/95 dark:bg-slate-700 text-blue-600 dark:text-sky-400 shadow-xs cursor-pointer transition-all active:scale-95";
-            const inactiveClass = "nimbus-pill-btn p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-sky-400 cursor-pointer transition-all active:scale-95";
+            const activeClass = "cb-seg-btn is-active !px-2.5 !h-7 flex items-center justify-center";
+            const inactiveClass = "cb-seg-btn !px-2.5 !h-7 flex items-center justify-center";
             if (layout === 'grid') {
                 gridBtn.className = activeClass;
                 listBtn.className = inactiveClass;
@@ -2412,82 +2410,40 @@ window.AzotaApp = (function() {
     }
 
     function buildGlassFolderCard(subjectData) {
-        const { id, title, meta, art, sheets } = subjectData;
+        const { id, title, meta, sheets } = subjectData;
         const folder = document.createElement("div");
-        folder.className = "gf-root";
-        folder.setAttribute("data-tone", "dark");
-        folder.setAttribute("data-place", "bottom-left");
+        folder.className = "cb-pane cb-subj-card group w-full p-5 flex flex-col justify-between gap-4 cursor-pointer";
+        folder.onclick = () => handleGlassFolderClick(id);
 
-        const sheetsHtml = sheets.map((sheet, index) => {
-            const depth = sheets.length - 1 - index;
-            const slot = (index === 0) ? -1 : (index === 1 ? 0 : 1);
-            const jx = (index === 0 ? -5 : (index === 2 ? 5 : 0));
-            const jr = (index === 0 ? -2 : (index === 2 ? 2 : 0));
-            const isArt = !!sheet.art;
-            const artClass = sheet.art ? ('gf-art--' + sheet.art) : '';
-
-            return `
-                <div class="gf-sheet-slot">
-                    <button type="button" 
-                            class="gf-sheet ${isArt ? 'gf-sheet--art' : ''}" 
-                            style="--gf-depth: ${depth}; --gf-slot: ${slot}; --gf-jx: ${jx}px; --gf-jr: ${jr}deg;"
-                            onclick="event.stopPropagation(); ${sheet.isEmpty ? ('AzotaApp.openFileExplorer(\'' + (subjectData.subjectName || subjectData.id) + '\')') : (sheet.isEssay ? ('AzotaApp.openEssayStudy(\'' + sheet.id + '\')') : 'AzotaApp.startExam(\'' + sheet.id + '\', \'practice\')')};"
-                            title="👉 Bấm để vào làm ngay: ${sheet.name}">
-                        ${isArt ? '<div class="gf-sheet-art-bg ' + artClass + '"></div>' : ''}
-                        <div class="gf-sheet-head">
-                            <span class="gf-sheet-name">${sheet.name}</span>
-                            <span class="gf-sheet-meta">${sheet.meta}</span>
-                        </div>
-                        ${!isArt || sheet.lines ? '<div class="gf-lines"><i></i><i></i><i></i></div>' : ''}
+        const realSheets = (sheets || []).filter(sh => !sh.isEmpty).slice(0, 2);
+        const quickPillsHtml = realSheets.length > 0
+            ? `<div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--cb-line)]">
+                ${realSheets.map(sheet => `
+                    <button type="button"
+                            onclick="event.stopPropagation(); ${sheet.isEssay ? ('AzotaApp.openEssayStudy(\'' + sheet.id + '\')') : ('AzotaApp.startExam(\'' + sheet.id + '\', \'practice\')')};"
+                            class="text-[11px] font-semibold px-2.5 py-1 rounded-full cb-well cb-muted hover:text-[var(--cb-text)] transition-colors truncate max-w-full cursor-pointer"
+                            title="Mở nhanh: ${sheet.name}">
+                        ${sheet.name}
                     </button>
-                </div>
-            `;
-        }).join("");
+                `).join("")}
+               </div>`
+            : `<div class="pt-2 border-t border-[var(--cb-line)] text-[11px] cb-faint">Đang cập nhật thêm đề thi</div>`;
 
         folder.innerHTML = `
-            <div class="gf-stage">
-                <div class="gf-tilt">
-                    <div class="gf-shadow" aria-hidden="true"></div>
-
-                    <!-- Back panel and its artwork -->
-                    <div class="gf-back" aria-hidden="true">
-                        <div class="gf-art gf-art--${art}"></div>
-                        <div class="gf-back-sheen"></div>
-                    </div>
-                    <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true">
-                        <path d="M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z"></path>
-                    </svg>
-
-                    <!-- Files lifting out of the pocket -->
-                    <div class="gf-files" role="list">
-                        ${sheetsHtml}
-                    </div>
-
-                    <!-- Frosted front glass panel -->
-                    <div class="gf-front">
-                        <div class="gf-tint" aria-hidden="true"></div>
-                        <div class="gf-spec" aria-hidden="true"></div>
-                        <svg class="gf-rim gf-front-rim" viewBox="0 0 340 198" aria-hidden="true">
-                            <path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z"></path>
-                        </svg>
-                        <button type="button" class="gf-hit" onclick="AzotaApp.handleGlassFolderClick('${id}')" title="Mở thư mục môn ${title}"></button>
-                        <div class="gf-label">
-                            <span class="gf-title">${title}</span>
-                            <span class="gf-meta">${meta}</span>
-                        </div>
-                    </div>
-
-                    <!-- The key button with vector SVG forward arrow -->
-                    <button type="button" class="gf-key" onclick="event.stopPropagation(); AzotaApp.handleGlassFolderClick('${id}')" title="Xem danh sách đề thi môn ${title}">
-                        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-                        </svg>
-                    </button>
-                </div>
+            <div class="flex items-start justify-between gap-3">
+                <span class="w-10 h-10 rounded-xl cb-well flex items-center justify-center text-[var(--cb-text)] group-hover:scale-105 transition-transform shrink-0">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+                </span>
+                <span class="w-8 h-8 rounded-full cb-well flex items-center justify-center cb-faint group-hover:text-[var(--cb-text)] group-hover:translate-x-0.5 transition-all shrink-0">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
             </div>
+            <div>
+                <h4 class="text-[15.5px] font-bold text-[var(--cb-text)] tracking-tight leading-snug">${title}</h4>
+                <p class="text-xs cb-faint mt-1 font-mono">${meta}</p>
+            </div>
+            ${quickPillsHtml}
         `;
-
-        attachGlassFolderEvents(folder);
         return folder;
     }
 
@@ -2719,18 +2675,18 @@ window.AzotaApp = (function() {
             });
         }
 
-        // Section Title & Counter
+        // Section Title & Counter (Minimalist Corbel Header)
         const headerDiv = document.createElement("div");
-        headerDiv.className = "flex items-center justify-between mb-5 flex-wrap gap-2";
+        headerDiv.className = "flex items-end justify-between mb-4 flex-wrap gap-2";
         headerDiv.innerHTML = `
             <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span>Danh Sách Đề Thi Theo Môn</span>
-                    <span class="text-xs text-slate-400 font-normal hidden sm:inline">(Nhấp để mở thư mục & xem danh sách đề)</span>
-                </h3>
+                <h2 class="text-[24px] sm:text-[28px] font-bold tracking-[-0.03em] text-[var(--cb-text)] leading-tight">
+                    Kho Đề Thi
+                </h2>
+                <p class="text-xs cb-faint mt-1">Chọn môn học hoặc mở nhanh đề thi bên dưới</p>
             </div>
-            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold" id="explorerFolderCountDisplay">
-                Hiển thị ${activeSubjects.length} / ${GLASS_FOLDER_SUBJECTS.length} thư mục môn học 3D
+            <div class="text-xs font-semibold cb-faint font-mono" id="explorerFolderCountDisplay">
+                ${activeSubjects.length} / ${GLASS_FOLDER_SUBJECTS.length} môn học
             </div>
         `;
         // Mini Timetable Banner for Today
@@ -2742,51 +2698,39 @@ window.AzotaApp = (function() {
 
         container.appendChild(headerDiv);
 
-        // HERO CARD: GLOBAL SUCCESS 11 — TRỌN BỘ 197 TỪ VỰNG UNITS 3, 4, 5 (CHIA 9 CHỦ ĐỀ)
+        // FEATURED CARD: CORBEL DARK OCEAN — GLOBAL SUCCESS 11 (Matches Home Focus Card)
         const unit4Hero = document.createElement("div");
-        unit4Hero.setAttribute("data-light-hero", "true");
-        unit4Hero.className = "mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#1e3a8a] via-[#312e81] to-[#4338ca] dark:from-blue-900/40 dark:via-indigo-950/60 dark:to-purple-900/40 border border-blue-500/35 shadow-xl backdrop-blur-md relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-5";
+        unit4Hero.className = "cb-ocean cb-land mb-6 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4";
         unit4Hero.innerHTML = `
-            <div class="flex items-start gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/30 shrink-0 select-none">
-                    <svg class="w-9 h-9 rounded-full overflow-hidden shadow-md ring-2 ring-white/30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#012169"/><path d="M0 0L64 64M64 0L0 64" stroke="#FFF" stroke-width="11"/><path d="M0 0L64 64M64 0L0 64" stroke="#C8102E" stroke-width="6"/><path d="M32 0V64M0 32H64" stroke="#FFF" stroke-width="18"/><path d="M32 0V64M0 32H64" stroke="#C8102E" stroke-width="10"/></svg>
+            <div class="space-y-1.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full cb-well">Global Success 11</span>
+                    <span class="text-xs cb-faint">Units 3, 4, 5 • 9 chủ đề</span>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2 flex-wrap mb-1">
-                        <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow-xs">
-                            CẬP NHẬT MỚI NHẤT
-                        </span>
-                        <span class="text-xs font-bold text-sky-300">
-                            Global Success 11 • Units 3, 4, 5
-                        </span>
-                    </div>
-                    <h2 class="text-lg sm:text-xl font-black text-white tracking-tight">
-                        Trọn Bộ 197 Từ Vựng Tiếng Anh 11 — Chia 9 Chủ Đề Dễ Học
-                    </h2>
-                    <p class="text-xs text-slate-200 mt-1 max-w-xl leading-relaxed">
-                        Thay thế toàn bộ bộ từ vựng cũ bằng tài liệu mới đầy đủ nhất (Unit 3: Cities of the Future, Unit 4: ASEAN &amp; Viet Nam, Unit 5: Global Warming). Nâng cấp Cô Khảo Bài FULL 197 từ tự lưu tiến độ &amp; lặp câu sai!
-                    </p>
-                </div>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight">
+                    Trọn Bộ 192 Từ Vựng Tiếng Anh 11
+                </h3>
+                <p class="text-xs cb-muted max-w-xl leading-relaxed">
+                    Học theo chủ đề, ôn Flashcard 3D hoặc để Cô Khảo đọc chấm điểm tự động.
+                </p>
             </div>
 
-            <div class="flex items-center gap-2.5 flex-wrap shrink-0">
-                <button type="button" 
-                        onclick="if(window.VocabHub){window.VocabHub.openOralTest('all');}else{AzotaApp.openUnit4VocabCheatSheet();}" 
-                        class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-md shadow-rose-500/25 transition-all cursor-pointer flex items-center gap-2 active:scale-95">
-                    <span>👩‍🏫</span>
-                    <span>Cô Khảo FULL (197 Từ)</span>
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+                <button type="button"
+                        onclick="if(window.VocabHub){window.VocabHub.openOralTest('all');}else{AzotaApp.openUnit4VocabCheatSheet();}"
+                        class="h-9 px-4 rounded-full bg-white text-[#14202a] hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 transition-opacity cursor-pointer">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span>Cô Khảo Anh</span>
                 </button>
-                <button type="button" 
-                        onclick="if(window.VocabHub){window.VocabHub.open('topics');}else{AzotaApp.openUnit4VocabCheatSheet();}" 
-                        class="px-3.5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-md transition-all cursor-pointer flex items-center gap-2 active:scale-95">
-                    <span>📚</span>
-                    <span>Học 9 Chủ Đề</span>
+                <button type="button"
+                        onclick="if(window.VocabHub){window.VocabHub.open('topics');}else{AzotaApp.openUnit4VocabCheatSheet();}"
+                        class="h-9 px-3.5 rounded-full cb-well hover:opacity-85 text-xs font-semibold inline-flex items-center gap-1.5 transition-opacity cursor-pointer">
+                    <span>9 Chủ Đề</span>
                 </button>
-                <button type="button" 
-                        onclick="if(window.VocabHub){window.VocabHub.openFlashcards('all');}else{AzotaApp.openUnit4VocabCheatSheet();}" 
-                        class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-md transition-all cursor-pointer flex items-center gap-2 active:scale-95">
-                    <span>🎴</span>
-                    <span>Flashcard 3D</span>
+                <button type="button"
+                        onclick="if(window.VocabHub){window.VocabHub.openFlashcards('all');}else{AzotaApp.openUnit4VocabCheatSheet();}"
+                        class="h-9 px-3.5 rounded-full cb-well hover:opacity-85 text-xs font-semibold inline-flex items-center gap-1.5 transition-opacity cursor-pointer">
+                    <span>Flashcard</span>
                 </button>
             </div>
         `;
@@ -2794,12 +2738,11 @@ window.AzotaApp = (function() {
 
         if (activeSubjects.length === 0) {
             const emptyDiv = document.createElement("div");
-            emptyDiv.className = "p-12 text-center rounded-2xl bg-white/40 dark:bg-slate-800/30 border border-slate-200/60 dark:border-white/5 space-y-3";
+            emptyDiv.className = "cb-pane p-12 text-center space-y-3";
             emptyDiv.innerHTML = `
-                <div class="text-4xl">🔍</div>
-                <h4 class="font-bold text-slate-700 dark:text-slate-200 text-sm">Không tìm thấy thư mục môn học phù hợp</h4>
-                <p class="text-xs text-slate-500">Hãy thử tìm từ khóa khác hoặc chuyển danh mục bộ lọc về "Tất cả".</p>
-                <button type="button" onclick="AzotaApp.setExplorerCategoryFilter('all')" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white cursor-pointer hover:bg-sky-500">
+                <h4 class="font-bold text-sm text-[var(--cb-text)]">Không tìm thấy môn học phù hợp</h4>
+                <p class="text-xs cb-faint">Hãy thử từ khóa khác hoặc xem lại toàn bộ danh sách.</p>
+                <button type="button" onclick="AzotaApp.setExplorerCategoryFilter('all')" class="cb-btn cb-btn-ink cb-btn-sm">
                     Xem tất cả môn học
                 </button>
             `;
@@ -2809,53 +2752,32 @@ window.AzotaApp = (function() {
 
         if (explorerLayout === 'list') {
             const listGrid = document.createElement("div");
-            listGrid.className = "space-y-3";
+            listGrid.className = "space-y-2.5";
             activeSubjects.forEach(sub => {
-                const folderMeta = SUBJECT_FOLDERS.find(f => f.title === sub.title || f.id === sub.subjectName || f.id === sub.id) || {};
-                const progressPercent = folderMeta.defaultProgress || 75;
-                const card = document.createElement("div");
-                card.className = "subject-folder-card group";
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "cb-pane cb-subj-card group w-full text-left px-5 py-4 flex items-center justify-between gap-3 cursor-pointer";
                 card.onclick = () => handleGlassFolderClick(sub.id);
 
                 card.innerHTML = `
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="relative w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-md ${folderMeta.folderBoxBg || 'bg-slate-800 text-sky-400'} group-hover:scale-105 transition-transform">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
-                                </svg>
-                                <span class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-md text-[9px] font-black tracking-tight ${folderMeta.badgeBg || 'bg-sky-500 text-white'} shadow-sm">
-                                    ${folderMeta.abbr || '11'}
-                                </span>
-                            </div>
-                            <div class="min-w-0">
-                                <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate group-hover:text-sky-400 transition-colors">
-                                    ${sub.title}
-                                </h4>
-                                <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-2 mt-0.5 flex-wrap">
-                                    <span>${sub.meta}</span>
-                                    <span>•</span>
-                                    <span class="text-emerald-400 font-bold">Đã ôn ${progressPercent}%</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all pr-2">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
-                            </svg>
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-10 h-10 rounded-xl cb-well flex items-center justify-center text-[var(--cb-text)] shrink-0">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-sm sm:text-[15px] text-[var(--cb-text)] truncate">${sub.title}</h4>
+                            <div class="text-xs cb-faint font-mono mt-0.5">${sub.meta}</div>
                         </div>
                     </div>
-                    <div class="mt-3.5 w-full h-1 rounded-full bg-slate-200 dark:bg-slate-800/80 overflow-hidden">
-                        <div class="h-full rounded-full ${folderMeta.lineBg || 'bg-sky-500'}" style="width: ${progressPercent}%"></div>
-                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cb-faint group-hover:text-[var(--cb-text)] group-hover:translate-x-0.5 transition-all shrink-0"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 `;
                 listGrid.appendChild(card);
             });
             container.appendChild(listGrid);
         } else {
-            // Default: 3D Glass Folders (Responsive Grid)
+            // Minimalist Corbel Subject Grid
             const grid = document.createElement("div");
-            grid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 justify-items-center py-2";
+            grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
             activeSubjects.forEach(sub => {
                 const folderCard = buildGlassFolderCard(sub);
                 grid.appendChild(folderCard);
