@@ -1,3 +1,7 @@
+// =========================================================================
+// ASETA EXAM DATABASE — AUTO-VALIDATED
+// Includes Tin Học 11 CK1 (100 questions + 5 topic sets)
+// =========================================================================
 window.INITIAL_EXAMS = [
   {
     "id": "dia-11-ck1-tu-luan",
@@ -2281,6 +2285,2872 @@ window.INITIAL_EXAMS = [
             "explain": "SAI: Công nghiệp CHLB Đức có sức cạnh tranh cao chủ yếu nhờ trình độ khoa học – công nghệ hiện đại (Công nghiệp 4.0), lao động lành nghề và thương hiệu uy tín (tài nguyên khoáng sản Đức không quá dồi dào)."
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "th-11-ck1-full",
+    "title": "Tin Học 11 — TRỌN BỘ 100 CÂU ÔN THI CUỐI KÌ I (Bài 10–13 + 20 CSDL)",
+    "subject": "Tin Học",
+    "grade": "11",
+    "duration": 60,
+    "description": "Bộ đề cương ôn thi cuối học kì I đầy đủ 100 câu trắc nghiệm kèm lời giải chi tiết: Bài 10, 11, 12, 13 và 20 bài toán phân tích CSDL quan hệ.",
+    "author": "Đề Cương CK1 — Tin Học 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Trong các bài toán quản lí trên máy tính, thao tác thêm, xóa và chỉnh sửa dữ liệu được thực hiện thường xuyên. Khái niệm nào sau đây mô tả ĐÚNG tên gọi chung của nhóm công việc này?",
+        "options": [
+          "Cập nhật dữ liệu.",
+          "Khai thác dữ liệu.",
+          "Truy xuất dữ liệu.",
+          "Thu thập dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Truy xuất dữ liệu là tìm kiếm, sắp xếp, lọc; còn thêm, xóa, chỉnh sửa là cập nhật dữ liệu."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Về mục đích của việc ghi chép và lưu trữ điểm học tập của học sinh trong nhà trường. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Có thể lọc danh sách học sinh đạt điểm trên một ngưỡng nào đó từ dữ liệu đã ghi chép.",
+          "Dữ liệu điểm có thể dùng để lập danh sách học sinh theo thứ tự điểm từ cao xuống thấp.",
+          "Việc ghi chép điểm chỉ để lưu trữ cố định hoặc in báo cáo, không dùng để lọc dữ liệu.",
+          "Việc ghi chép điểm nhằm mục đích lưu trữ và truy xuất dữ liệu khi cần."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Đề cương nêu rõ ghi chép điểm không chỉ để lưu trữ mà còn để truy xuất (sắp xếp, lọc theo ngưỡng)."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Khi làm việc với dữ liệu quản lí đã có sẵn, chúng ta thường thực hiện tìm kiếm, sắp xếp và lọc dữ liệu theo các tiêu chí đặt ra. Hoạt động này được gọi ĐÚNG là gì?",
+        "options": [
+          "Mã hóa dữ liệu.",
+          "Truy xuất dữ liệu.",
+          "Sao lưu dữ liệu.",
+          "Cập nhật dữ liệu."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cập nhật dữ liệu là thêm, xóa, sửa; còn tìm kiếm, sắp xếp, lọc theo tiêu chí là truy xuất dữ liệu."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Trong bối cảnh hiện nay, dữ liệu trở thành đối tượng nghiên cứu của một ngành khoa học riêng biệt. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Bệnh viện, ngân hàng và trung tâm dự báo thời tiết có khối lượng dữ liệu lưu trữ rất lớn.",
+          "Dữ liệu là đối tượng nghiên cứu của ngành Khoa học dữ liệu.",
+          "Quản lí kết quả học tập là một ví dụ về nhu cầu lưu trữ dữ liệu và khai thác thông tin.",
+          "Dữ liệu là đối tượng nghiên cứu riêng của ngành Công nghệ phần mềm, không liên quan đến Khoa học dữ liệu."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Dữ liệu là đối tượng nghiên cứu của Khoa học dữ liệu, dễ nhầm với Khoa học máy tính hoặc Công nghệ phần mềm."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "So với phương thức quản lí hiện đại có sự hỗ trợ của máy tính, hoạt động quản lí truyền thống thu thập dữ liệu chủ yếu theo cách nào?",
+        "options": [
+          "Nhập dữ liệu hoàn toàn tự động qua cảm biến.",
+          "Thu thập dữ liệu trực tiếp qua đầu đọc mã vạch.",
+          "Nhập dữ liệu thủ công bằng tay.",
+          "Truyền dữ liệu tức thời qua công tơ điện tử."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các phương án khác đều là hình thức thu thập dữ liệu tự động trên cơ sở máy tính."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Tại các siêu thị hiện đại, việc ứng dụng mã vạch và đầu đọc mã vạch giúp tự động hóa khâu quản lí hàng hóa. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Toàn bộ dữ liệu hàng hóa và doanh thu được lưu trữ tự động để lập báo cáo, thống kê.",
+          "Mã vạch được dùng để lưu và nhận dạng thông tin của sản phẩm.",
+          "Đầu đọc mã vạch giúp thu thập thông tin sản phẩm tại quầy thanh toán.",
+          "Mã vạch chỉ dùng để trang trí bao bì sản phẩm và kiểm tra hạn sử dụng thủ công."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Mã vạch dùng để lưu và nhận dạng thông tin sản phẩm tự động, không phải chỉ để trang trí."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Trong ngành điện lực, thiết bị nào sau đây được lắp đặt để thay thế dần các đồng hồ đo điện có hộp số cơ khí truyền thống?",
+        "options": [
+          "Máy phát điện.",
+          "Đồng hồ bấm giờ.",
+          "Công tơ điện tử.",
+          "Bộ lưu điện."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các thiết bị điện khác không có chức năng đo và gửi chỉ số tiêu thụ điện về công ty điện lực."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Về cơ chế hoạt động của công tơ điện tử trong hệ thống thu thập dữ liệu tự động của ngành điện. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Công tơ điện tử chỉ gửi dữ liệu về cửa hàng điện máy hoặc nhà sản xuất công tơ.",
+          "Nhân viên điện lực không cần đến từng nhà ghi số thủ công như trước.",
+          "Công tơ điện tử gửi các giá trị tức thời của điện áp, dòng, tần số và độ lệch pha.",
+          "Dữ liệu từ công tơ điện tử được gửi tự động về công ty điện lực."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Dữ liệu công tơ điện tử gửi về công ty điện lực để quản lí kĩ thuật và tính chỉ số tiêu thụ."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Việc chuyển từ nhập liệu thủ công sang thu thập dữ liệu tự động bằng các thiết bị điện tử mang lại kết quả trực tiếp nào sau đây?",
+        "options": [
+          "Giảm độ chính xác của dữ liệu vì thiếu kiểm tra bằng tay.",
+          "Làm tăng chi phí quản lí do phải nhập lại dữ liệu nhiều lần.",
+          "Tiết kiệm thời gian và công sức trong quá trình nhập liệu.",
+          "Tăng số lượng nhân viên phải đi ghi chép sổ sách."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các phương án còn lại đều đảo ngược lợi ích thực tế của thu thập dữ liệu tự động."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Xét các nhóm thông số kĩ thuật mà công tơ điện tử gửi về công ty điện lực. Danh sách nào sau đây nêu SAI các đại lượng được công tơ điện tử gửi đi?",
+        "options": [
+          "Giá trị tức thời của tần số và độ lệch pha.",
+          "Các thông số điện áp, dòng, tần số, độ lệch pha giúp quản lí kĩ thuật.",
+          "Giá trị tức thời của điện áp và dòng điện.",
+          "Chỉ gửi họ tên chủ hộ và số điện thoại khách hàng, không gửi thông số điện."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Đề cương nêu rõ công tơ điện tử gửi giá trị tức thời của điện áp, dòng, tần số và độ lệch pha."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Trong quản lí thông tin học sinh hoặc bán hàng, vì sao chúng ta cần thực hiện thao tác cập nhật dữ liệu (thêm, xóa, sửa) một cách thường xuyên?",
+        "options": [
+          "Để giảm tốc độ xử lí của phần mềm quản lí khi tìm kiếm.",
+          "Để tạo thêm nhiều bản sao dữ liệu rời rạc trên máy tính.",
+          "Để dữ liệu luôn chính xác và phản ánh đúng tình hình thực tế.",
+          "Để tăng dung lượng chiếm dụng của tệp dữ liệu trên ổ đĩa."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Cập nhật dữ liệu không nhằm tăng dung lượng hay tạo bản sao, mà giúp dữ liệu đúng với thực tế hiện tại."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Khi phân tích vai trò của việc truy xuất dữ liệu trong công tác quản lí kết quả học tập ở trường học. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Giúp lọc ra những học sinh có điểm đạt trên một ngưỡng quy định.",
+          "Giúp sắp xếp danh sách học sinh theo thứ tự điểm từ cao xuống thấp.",
+          "Giúp tự động thay đổi quy chế tính điểm của Bộ Giáo dục.",
+          "Giúp tìm kiếm nhanh thông tin điểm số của một học sinh theo tiêu chí."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Truy xuất chỉ tìm kiếm, sắp xếp, lọc từ dữ liệu đã có, không làm thay đổi hay tạo ra quy chế mới."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Lí do chính khiến các siêu thị lớn đồng loạt sử dụng mã vạch và đầu đọc mã vạch tại quầy thu ngân là gì?",
+        "options": [
+          "Để tăng giá bán sản phẩm và trang trí cho quầy hàng đẹp hơn.",
+          "Để nhập dữ liệu hàng hóa nhanh chóng, chính xác và tự động lưu doanh thu.",
+          "Để thay thế hoàn toàn việc kiểm kê hàng hóa trong kho bằng cách xóa dữ liệu.",
+          "Để khách hàng tự sửa giá bán của sản phẩm ngay tại quầy."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các phương án nhiễu nhầm mục đích sang tăng giá, trang trí hoặc xóa dữ liệu trong kho."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "So sánh giữa công tơ điện tử và đồng hồ đo điện hộp số cơ khí truyền thống trong quản lí điện năng. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Công tơ điện tử cần nhiều nhân viên đến từng hộ ghi số bằng sổ tay hơn đồng hồ cơ khí.",
+          "Đồng hồ cơ khí truyền thống đòi hỏi nhân viên phải trực tiếp đến đọc và ghi số thủ công.",
+          "Công tơ điện tử giúp giảm công việc ghi chỉ số thủ công cho nhân viên.",
+          "Công tơ điện tử liên tục gửi dữ liệu về giúp công ty điện lực ra quyết định kĩ thuật."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Công tơ điện tử giúp giảm chứ không phải tăng số nhân viên đi ghi chỉ số thủ công."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Tại sao các tổ chức như bệnh viện, ngân hàng hay trung tâm dự báo thời tiết phải lưu trữ một khối lượng dữ liệu rất lớn và thường xuyên?",
+        "options": [
+          "Để phục vụ công tác quản lí, phân tích thông tin và hỗ trợ ra quyết định chính xác.",
+          "Để hạn chế việc tìm kiếm và lọc thông tin khi có nhu cầu khẩn cấp.",
+          "Để chiếm hết dung lượng bộ nhớ của các máy chủ chuyên dụng.",
+          "Để tăng số lượng nhân viên thực hiện nhập liệu bằng tay hằng ngày."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Dữ liệu lớn không phải để chiếm bộ nhớ hay làm chậm tìm kiếm, mà để phân tích và ra quyết định."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Khi đánh giá hiệu quả của việc thu thập dữ liệu tự động so với thu thập dữ liệu thủ công. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Giảm bớt gánh nặng lao động thủ công lặp đi lặp lại cho nhân viên quản lí.",
+          "Thu thập dữ liệu tự động làm tăng tỉ lệ sai sót khi nhập liệu và tốn nhiều thời gian hơn.",
+          "Dữ liệu được cập nhật nhanh chóng, liên tục và giảm thiểu sai sót do con người.",
+          "Máy tính có thể dựa vào dữ liệu tự động để lập báo cáo, thống kê và phân tích."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Thu thập tự động làm giảm sai sót và tiết kiệm thời gian, không phải làm tăng sai sót."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Trong hệ thống quản lí bán hàng của siêu thị, mối liên hệ giữa đầu đọc mã vạch và phần mềm thống kê doanh thu được thể hiện ĐÚNG như thế nào?",
+        "options": [
+          "Phần mềm thống kê tự in ra mã vạch mới để thay đổi nguồn gốc xuất xứ sản phẩm.",
+          "Nhân viên phải đọc mã số từ đầu đọc rồi gõ tay lại vào phần mềm thống kê cuối ngày.",
+          "Đầu đọc mã vạch tự động thu thập thông tin hàng hóa để máy tính lưu trữ và tổng hợp báo cáo.",
+          "Đầu đọc mã vạch chỉ hiển thị tên hàng lên màn hình rồi tự động xóa ngay sau khi thanh toán."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Dữ liệu hàng hóa và doanh thu được lưu trữ tự động ngay khi quét mã để phục vụ thống kê."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Giáo viên chủ nhiệm cần lập danh sách các học sinh đạt điểm trung bình từ 8,0 trở lên để khen thưởng cuối học kì từ bảng điểm điện tử của lớp. Thao tác nào sau đây KHÔNG phù hợp (SAI) với yêu cầu trên?",
+        "options": [
+          "Thực hiện truy xuất dữ liệu bằng cách lọc theo tiêu chí điểm từ 8,0 trở lên.",
+          "Sử dụng công cụ truy xuất dữ liệu theo điều kiện để xuất danh sách cần thiết.",
+          "Xóa toàn bộ các dòng điểm dưới 8,0 khỏi cơ sở dữ liệu gốc của nhà trường.",
+          "Kết hợp sắp xếp bảng điểm theo thứ tự giảm dần rồi lọc ngưỡng từ 8,0."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Xóa dữ liệu gốc là thao tác cập nhật làm mất dữ liệu điểm của các học sinh khác, không phải truy xuất."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Một chuỗi siêu thị muốn rút ngắn thời gian thanh toán cho khách hàng vào giờ cao điểm và có số liệu doanh thu tức thời cuối ngày. Giải pháp công nghệ nào sau đây là ĐÚNG và hiệu quả nhất?",
+        "options": [
+          "Tăng gấp đôi số lượng nhân viên ghi chép sổ tay tại mỗi quầy thu ngân.",
+          "Ghi giá từng sản phẩm bằng tay lên hóa đơn giấy rồi cuối tuần nhập vào máy tính.",
+          "Chỉ ghi nhận tổng tiền thu được cuối ngày mà không lưu chi tiết từng mặt hàng.",
+          "Sử dụng mã vạch trên sản phẩm kết hợp đầu đọc mã vạch để thu thập dữ liệu tự động."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Ghi hóa đơn giấy hay tăng nhân viên vẫn là thủ công; chỉ ghi tổng tiền cuối ngày làm mất chi tiết mặt hàng."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Tại phòng tiếp nhận của một bệnh viện lớn, nhân viên y tế cần tìm ngay hồ sơ bệnh án của bệnh nhân thông qua số căn cước công dân. Cách xử lí nào sau đây là SAI mục đích nghiệp vụ?",
+        "options": [
+          "Thực hiện lọc dữ liệu hồ sơ bệnh án trùng khớp với mã căn cước công dân đã nhập.",
+          "Khai thác công cụ truy xuất dữ liệu trên hệ thống quản lí hồ sơ của bệnh viện.",
+          "Thực hiện xóa hồ sơ cũ và nhập mới lại toàn bộ thông tin bệnh nhân từ đầu.",
+          "Sử dụng chức năng tìm kiếm trong truy xuất dữ liệu theo số căn cước công dân."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Xóa và nhập lại là thao tác cập nhật dữ liệu sai chỗ, gây mất lịch sử khám bệnh."
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "question": "Khi tổ chức lưu trữ dữ liệu trên máy tính phục vụ quản lí, yêu cầu khoa học đầu tiên đặt ra nhằm tránh sai lệch thông tin là gì?",
+        "options": [
+          "Hạn chế dữ liệu trùng lặp và khắc phục lỗi không nhất quán.",
+          "Tăng dung lượng lưu trữ càng nhiều càng tốt.",
+          "Giữ nguyên thói quen lưu trữ tự do của từng cá nhân.",
+          "Tách mỗi loại thông tin thành thật nhiều tệp tin rời rạc."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Lưu trữ tự do theo thói quen cá nhân hoặc tạo nhiều tệp rời rạc chính là nguyên nhân gây dư thừa và không nhất quán."
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "question": "Về ví dụ tổ chức dữ liệu bảng điểm học tập được trình bày trong Bài 11. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Ngôn ngữ lập trình Python được nêu làm ví dụ khi xây dựng các mô đun phần mềm xử lí tệp.",
+          "Để tránh dư thừa, mỗi giáo viên phải lưu một bảng điểm lớp học riêng biệt không liên quan đến điểm môn.",
+          "Giải pháp lưu trữ dữ liệu đơn giản nhất được nêu trong bài là dùng hệ thống tệp văn bản (text).",
+          "Bảng điểm lớp học có thể được tạo ra bằng cách ghép dữ liệu từ các bảng điểm môn học."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Đề cương chỉ ra không nên lưu trùng lặp mà ghép bảng điểm lớp từ dữ liệu các môn học."
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "question": "Trong tin học, khái niệm Cơ sở dữ liệu (CSDL) được định nghĩa chính xác nhất theo phương án nào sau đây?",
+        "options": [
+          "Là tập hợp các dữ liệu liên quan, được lưu trữ có tổ chức trên hệ thống máy tính.",
+          "Là một phần mềm chuyên dụng dùng để soạn thảo văn bản hành chính.",
+          "Là một ngôn ngữ lập trình bậc cao dùng để thiết kế giao diện trang web.",
+          "Là một thiết bị phần cứng gắn ngoài dùng để sao lưu các tệp tin cá nhân."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Tránh nhầm lẫn CSDL (tập hợp dữ liệu) với phần mềm soạn thảo, thiết bị lưu trữ hay ngôn ngữ lập trình."
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "question": "Khi nói về các ví dụ minh họa cho khái niệm Cơ sở dữ liệu trong đời sống thực tế. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Bảng điểm các môn học của học sinh là một ví dụ về cơ sở dữ liệu.",
+          "Thông tin tài khoản ngân hàng gồm tên chủ tài khoản, số căn cước công dân và số dư là một CSDL.",
+          "Cơ sở dữ liệu chỉ tồn tại dưới dạng giấy tờ viết tay trong tủ hồ sơ, không lưu trên máy tính.",
+          "Dữ liệu trong cơ sở dữ liệu được tổ chức sao cho có thể khai thác thuận tiện cho nhiều mục đích."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Theo định nghĩa, CSDL được lưu trữ có tổ chức trên hệ thống máy tính."
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "question": "Thuộc tính cơ bản nào của CSDL giúp giới hạn việc lưu trữ dữ liệu trùng lặp và thu được thông tin dễ dàng khi khai thác?",
+        "options": [
+          "Tính toàn vẹn.",
+          "Tính nhất quán.",
+          "Tính bảo mật và an toàn.",
+          "Tính không dư thừa."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Học sinh dễ nhầm tính không dư thừa (hạn chế trùng lặp) với tính nhất quán (đúng đắn sau cập nhật)."
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "question": "Về thuộc tính 'Tính độc lập dữ liệu' của một cơ sở dữ liệu. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Dữ liệu không phụ thuộc vào cách tổ chức hoặc cách lưu trữ dữ liệu cụ thể.",
+          "Tính độc lập dữ liệu quy định mỗi phần mềm chỉ được đọc một tệp văn bản cố định duy nhất.",
+          "Tổ chức dữ liệu độc lập với phần mềm là một ý tưởng quan trọng của CSDL.",
+          "CSDL được thiết kế để phục vụ nhiều mục đích quản lí khác nhau."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Phương án sai mô tả sự phụ thuộc giữa phần mềm và dữ liệu, trái ngược hoàn toàn với tính độc lập dữ liệu."
+      },
+      {
+        "id": 27,
+        "type": "mcq",
+        "question": "Thuộc tính nào của cơ sở dữ liệu yêu cầu các giá trị dữ liệu nhập vào phải tuân thủ các ràng buộc cụ thể của thực tế?",
+        "options": [
+          "Tính độc lập dữ liệu.",
+          "Tính không dư thừa.",
+          "Tính toàn vẹn.",
+          "Tính bảo mật và an toàn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Ràng buộc thực tế (như điểm từ 0 đến 10) thuộc tính toàn vẹn; dễ nhầm với tính nhất quán."
+      },
+      {
+        "id": 28,
+        "type": "mcq",
+        "question": "Về thuộc tính 'Tính nhất quán' của cơ sở dữ liệu trong quá trình vận hành. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Hạn chế lưu trữ trùng lặp cũng góp phần khắc phục lỗi không nhất quán của dữ liệu.",
+          "Tính nhất quán cho phép cùng một thông tin có nhiều giá trị mâu thuẫn nhau ở các nơi lưu trữ.",
+          "Cần tránh các sự cố làm ảnh hưởng đến sự thống nhất của dữ liệu.",
+          "Dữ liệu phải được đảm bảo đúng đắn sau khi thực hiện các thao tác cập nhật."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tính nhất quán nhằm loại bỏ chứ không cho phép các giá trị mâu thuẫn nhau."
+      },
+      {
+        "id": 29,
+        "type": "mcq",
+        "question": "Thuộc tính nào của CSDL đảm bảo ngăn chặn việc truy cập trái phép và giúp khôi phục dữ liệu khi có sự cố xảy ra?",
+        "options": [
+          "Tính không dư thừa.",
+          "Tính độc lập dữ liệu.",
+          "Tính toàn vẹn.",
+          "Tính bảo mật và an toàn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Ngăn truy cập trái phép là bảo mật; khôi phục khi sự cố là an toàn."
+      },
+      {
+        "id": 30,
+        "type": "mcq",
+        "question": "Điểm lại năm thuộc tính cơ bản của CSDL được học trong Bài 11. Nhóm thuộc tính nào sau đây nêu SAI hoặc thừa thuộc tính không có trong bài?",
+        "options": [
+          "Tính bảo mật và an toàn.",
+          "Tính không dư thừa và tính độc lập dữ liệu.",
+          "Tính phụ thuộc phần mềm và tính trùng lặp dữ liệu.",
+          "Tính toàn vẹn và tính nhất quán."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Phụ thuộc phần mềm và trùng lặp là nhược điểm cần khắc phục, không phải thuộc tính của CSDL."
+      },
+      {
+        "id": 31,
+        "type": "mcq",
+        "question": "Vì sao trong quản lí nhà trường, chúng ta không nên lưu trữ cố định bảng điểm tổng kết lớp học tách rời hoàn toàn với bảng điểm các môn học?",
+        "options": [
+          "Vì bảng điểm lớp học không thể hiển thị được trên màn hình máy tính.",
+          "Vì phần mềm chỉ đọc được bảng điểm môn học mà không in được bảng điểm lớp.",
+          "Vì bảng điểm các môn học có dung lượng nhỏ hơn nên không cần lưu trữ.",
+          "Vì dữ liệu điểm bị lưu trùng lặp ở hai nơi, dễ gây không nhất quán khi sửa điểm môn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Có thể tạo bảng điểm lớp từ dữ liệu các môn, vừa tránh dư thừa vừa tránh lệch số liệu khi cập nhật."
+      },
+      {
+        "id": 32,
+        "type": "mcq",
+        "question": "Khi lưu trữ dữ liệu bằng các tệp văn bản (text) thông thường cho một chương trình viết bằng Python, nhược điểm lớn nhất về sự phụ thuộc phần mềm và dữ liệu là gì? Chọn phát biểu SAI.",
+        "options": [
+          "Khi thay đổi cấu trúc dữ liệu trong tệp, chúng ta phải sửa lại các mô đun phần mềm liên quan.",
+          "Phần mềm phải biết chính xác cấu trúc của tệp văn bản mới đọc và xử lí được dữ liệu.",
+          "Việc sửa lại nhiều mô đun phần mềm gây tốn thời gian và công sức bảo trì.",
+          "Khi thay đổi cấu trúc tệp văn bản, tất cả các mô đun phần mềm cũ tự động thích ứng mà không cần sửa."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khi dùng tệp văn bản thuần, thay đổi cấu trúc tệp buộc phải sửa các mô đun phần mềm đọc tệp đó."
+      },
+      {
+        "id": 33,
+        "type": "mcq",
+        "question": "Mục đích cốt lõi của việc thiết kế dữ liệu độc lập với phần mềm ứng dụng trong hệ thống CSDL là gì?",
+        "options": [
+          "Làm tăng số lượng tệp tin và tăng mức độ phụ thuộc giữa chương trình với phần cứng.",
+          "Giúp phần mềm ít bị ảnh hưởng khi thay đổi cách tổ chức hoặc lưu trữ dữ liệu, tiết kiệm công sức chỉnh sửa.",
+          "Hạn chế khả năng khai thác cùng một nguồn dữ liệu cho nhiều mục đích quản lí khác nhau.",
+          "Bắt buộc mỗi phần mềm chỉ phục vụ duy nhất một người dùng tại một thời điểm."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tính độc lập giúp giảm phụ thuộc và phục vụ nhiều mục đích khai thác dữ liệu."
+      },
+      {
+        "id": 34,
+        "type": "mcq",
+        "question": "Giải thích về vai trò của 'Tính toàn vẹn' đối với chất lượng dữ liệu trong CSDL. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Giúp đảm bảo các giá trị dữ liệu phản ánh đúng các quy tắc và ràng buộc thực tế.",
+          "Là một trong năm thuộc tính cơ bản giúp CSDL đáng tin cậy khi khai thác.",
+          "Giúp giảm bớt số lượng bản ghi bằng cách tự động xóa bớt các đối tượng hợp lệ.",
+          "Ngăn ngừa việc nhập vào những giá trị vô lí trái với quy định nghiệp vụ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Tính toàn vẹn kiểm soát ràng buộc giá trị chứ không tự động xóa dữ liệu hợp lệ."
+      },
+      {
+        "id": 35,
+        "type": "mcq",
+        "question": "Trong thực tế vận hành, thuộc tính 'Bảo mật và an toàn' của CSDL mang lại hai lợi ích song hành nào sau đây?",
+        "options": [
+          "Bảo vệ dữ liệu khỏi truy cập trái phép và đảm bảo khôi phục được dữ liệu khi xảy ra sự cố.",
+          "Cho phép mọi người dùng trên mạng đều có quyền sửa dữ liệu và tăng tốc độ Internet.",
+          "Giảm bớt số lượng trường trong mỗi bảng và bỏ qua việc kiểm tra kiểu dữ liệu.",
+          "Làm giao diện bảng dữ liệu đẹp hơn và tự động sắp xếp dữ liệu theo bảng chữ cái."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Bảo mật = chống truy cập trái phép; An toàn = khôi phục khi có sự cố."
+      },
+      {
+        "id": 36,
+        "type": "mcq",
+        "question": "Phân biệt giữa 'Tính không dư thừa' và 'Tính nhất quán' trong một CSDL quản lí. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Tính không dư thừa và tính nhất quán hoàn toàn đồng nghĩa với tính bảo mật chống lộ mật khẩu.",
+          "Nếu dữ liệu bị lưu trùng lặp nhiều nơi, việc sửa thiếu một nơi sẽ làm mất tính nhất quán.",
+          "Tính nhất quán đảm bảo dữ liệu luôn đúng đắn và thống nhất sau khi cập nhật.",
+          "Tính không dư thừa tập trung vào việc hạn chế lưu trữ dữ liệu trùng lặp."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Bảo mật chống truy cập trái phép là thuộc tính riêng, khác với tính không dư thừa và nhất quán."
+      },
+      {
+        "id": 37,
+        "type": "mcq",
+        "question": "Vì sao trong định nghĩa CSDL thông tin tài khoản ngân hàng, dữ liệu cần bao gồm đồng thời tên chủ tài khoản, số căn cước công dân và số dư?",
+        "options": [
+          "Vì ngân hàng chỉ cần lưu tên chủ tài khoản là đủ, các thông tin khác chỉ để trang trí.",
+          "Vì số dư tài khoản không thuộc kiểu dữ liệu số nên phải ghép chung vào tên chủ tài khoản.",
+          "Vì đó là các dữ liệu có liên quan đến nhau về cùng một đối tượng khách hàng, được lưu trữ có tổ chức.",
+          "Vì quy định của ngôn ngữ Python bắt buộc mọi CSDL phải có đúng ba thông tin này."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. CSDL là tập hợp các dữ liệu có liên quan, được lưu trữ có tổ chức."
+      },
+      {
+        "id": 38,
+        "type": "mcq",
+        "question": "Một trường học đang lưu riêng tệp bảng điểm từng môn và tệp bảng điểm tổng kết. Khi giáo viên sửa điểm môn Toán nhưng quên sửa ở bảng điểm tổng kết, dẫn đến hai bảng có số liệu khác nhau. Cách xử lí nào sau đây là SAI?",
+        "options": [
+          "Chỉ lưu trữ dữ liệu gốc của từng môn học và tổng hợp bảng điểm lớp khi cần khai thác.",
+          "Tiếp tục giữ nguyên hai tệp độc lập và yêu cầu giáo viên tự nhớ sửa thủ công ở cả hai nơi.",
+          "Tổ chức lưu trữ dữ liệu có liên kết để đảm bảo dữ liệu thống nhất sau khi cập nhật.",
+          "Áp dụng giải pháp hạn chế dư thừa để khắc phục lỗi dữ liệu không nhất quán."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tiếp tục lưu trùng lặp và sửa thủ công ở hai nơi sẽ tái diễn lỗi không nhất quán."
+      },
+      {
+        "id": 39,
+        "type": "mcq",
+        "question": "Một công ty phần mềm khi nâng cấp cấu trúc tệp dữ liệu văn bản đã phải tốn nhiều tuần để sửa hàng loạt mô đun chương trình đang chạy. Nếu chuyển sang tổ chức theo mô hình CSDL, tình huống này được giải quyết nhờ thuộc tính nào?",
+        "options": [
+          "Tính độc lập dữ liệu.",
+          "Tính bảo mật và an toàn.",
+          "Tính toàn vẹn dữ liệu.",
+          "Tính phụ thuộc phần mềm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Sửa cấu trúc lưu trữ mà phần mềm ít bị ảnh hưởng là biểu hiện của tính độc lập dữ liệu."
+      },
+      {
+        "id": 40,
+        "type": "mcq",
+        "question": "Trong hệ thống giao dịch của một ngân hàng: (1) số dư tài khoản không bao giờ được nhỏ hơn mức quy định tối thiểu; (2) khi mất điện đột ngột giữa giao dịch, hệ thống vẫn khôi phục lại trạng thái dữ liệu an toàn và ngăn người lạ xem trộm. Nhận định nào sau đây là SAI về hai yêu cầu trên?",
+        "options": [
+          "Yêu cầu (1) thể hiện tính toàn vẹn vì dữ liệu phải tuân thủ ràng buộc thực tế.",
+          "Yêu cầu (2) thể hiện tính bảo mật và an toàn của cơ sở dữ liệu.",
+          "Yêu cầu (1) thể hiện tính không dư thừa và yêu cầu (2) thể hiện tính độc lập dữ liệu.",
+          "Cả hai yêu cầu (1) và (2) đều thuộc các thuộc tính cơ bản cần có của CSDL ngân hàng."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Phương án này đánh tráo tên hai cặp thuộc tính: (1) là toàn vẹn, (2) là bảo mật và an toàn."
+      },
+      {
+        "id": 41,
+        "type": "mcq",
+        "question": "Hệ quản trị cơ sở dữ liệu (Database Management System - hệ QTCSDL) được xây dựng nhằm mục đích cơ bản nào sau đây?",
+        "options": [
+          "Hỗ trợ tạo lập, cập nhật, khai thác và quản lí các cơ sở dữ liệu.",
+          "Quét và tiêu diệt các phần mềm độc hại lây lan qua mạng.",
+          "Thay thế hoàn toàn hệ điều hành để điều khiển phần cứng máy tính.",
+          "Soạn thảo văn bản hành chính và trình chiếu bài giảng đa phương tiện."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Không nhầm hệ QTCSDL với hệ điều hành, phần mềm văn phòng hoặc phần mềm diệt virus."
+      },
+      {
+        "id": 42,
+        "type": "mcq",
+        "question": "Về 4 nhóm chức năng của hệ QTCSDL được học trong Bài 12. Nhóm chức năng nào sau đây được mô tả SAI?",
+        "options": [
+          "Nhóm định nghĩa dữ liệu: khai báo, quản trị nhiều CSDL, tạo lập, sửa đổi kiến trúc và cài đặt ràng buộc toàn vẹn.",
+          "Nhóm cập nhật và truy xuất dữ liệu: thêm, xóa, sửa dữ liệu và truy xuất dữ liệu theo nhiều tiêu chí.",
+          "Nhóm bảo mật, an toàn CSDL: kiểm soát quyền truy cập, kiểm soát giao dịch, sao lưu dự phòng và khôi phục.",
+          "Nhóm giao diện lập trình ứng dụng: tự động thiết kế phần cứng máy chủ và lắp đặt đường truyền mạng."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Giao diện lập trình ứng dụng cung cấp phương thức và công cụ để gửi truy vấn từ ứng dụng đến CSDL."
+      },
+      {
+        "id": 43,
+        "type": "mcq",
+        "question": "Danh sách nào sau đây chỉ gồm các hệ quản trị cơ sở dữ liệu phổ biến được nêu trong tài liệu ôn tập Bài 12?",
+        "options": [
+          "DB2, PostGreSQL, Windows 11, Photoshop, Microsoft Access.",
+          "MySQL, Microsoft Word, Google Chrome, SQL Server, PowerPoint.",
+          "Oracle, Python, Scratch, SQLite, Microsoft Excel.",
+          "Oracle, MySQL, SQL Server, DB2, PostGreSQL, SQLite, Microsoft Access."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Các phương án nhiễu đều trộn lẫn phần mềm văn phòng, trình duyệt, ngôn ngữ lập trình hoặc hệ điều hành."
+      },
+      {
+        "id": 44,
+        "type": "mcq",
+        "question": "Khi đánh giá về phần mềm Microsoft Access trong vai trò là một hệ quản trị cơ sở dữ liệu. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Microsoft Access là hệ QTCSDL có hiệu suất cao nhất, chuyên dùng cho Facebook và Amazon.",
+          "Microsoft Access là một hệ QTCSDL có thể dùng cho CSDL một người dùng trên một máy tính.",
+          "Microsoft Access không thích hợp cho các ứng dụng trực tuyến phức tạp.",
+          "Microsoft Access có nhiều hạn chế về hiệu suất so với các hệ QTCSDL lớn."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Đề cương nêu rõ Access hạn chế hiệu suất, không hợp ứng dụng trực tuyến phức tạp; Facebook/Amazon dùng hệ CSDL phân tán."
+      },
+      {
+        "id": 45,
+        "type": "mcq",
+        "question": "Trong mô hình hai thành phần của các hệ QTCSDL nhiều người dùng, hai thành phần đó được gọi là gì và nhiệm vụ ra sao?",
+        "options": [
+          "Phần 'chủ' chỉ hiển thị giao diện người dùng; phần 'khách' lưu trữ và xử lí toàn bộ dữ liệu.",
+          "Phần 'chủ' dùng để soạn thảo văn bản; phần 'khách' dùng để kết nối Internet.",
+          "Cả phần 'chủ' và phần 'khách' đều chỉ hiển thị giao diện mà không xử lí dữ liệu.",
+          "Phần 'chủ' thực hiện tính toán và xử lí dữ liệu; phần 'khách' tổ chức giao diện tương tác và gửi yêu cầu."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Cần phân biệt rõ phần 'chủ' (server - xử lí) và phần 'khách' (client - giao diện, gửi yêu cầu)."
+      },
+      {
+        "id": 46,
+        "type": "mcq",
+        "question": "Về khái niệm và ví dụ của 'Phần mềm ứng dụng CSDL'. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Phần mềm ứng dụng CSDL hoạt động độc lập hoàn toàn, không cần tương tác với hệ QTCSDL.",
+          "Phần mềm ứng dụng CSDL là phần mềm tương tác với hệ QTCSDL để hỗ trợ người dùng khai thác thông tin.",
+          "Các ứng dụng mua bán trực tuyến, đặt xe công nghệ, thanh toán điện tử là phần mềm ứng dụng CSDL.",
+          "Ứng dụng tra cứu điểm thi kết nối với hệ QTCSDL quản lí điểm để hiển thị kết quả cho người dùng."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Phần mềm ứng dụng CSDL phải kết nối và tương tác với hệ QTCSDL."
+      },
+      {
+        "id": 47,
+        "type": "mcq",
+        "question": "Hệ cơ sở dữ liệu tập trung được định nghĩa đúng theo đặc điểm lưu trữ nào sau đây?",
+        "options": [
+          "Là hệ CSDL lưu trữ dữ liệu tập trung trên một máy tính.",
+          "Là hệ CSDL phân tán dữ liệu trên nhiều trạm khác nhau của mạng máy tính.",
+          "Là hệ CSDL bắt buộc phải đặt dữ liệu ở ít nhất hai quốc gia khác nhau.",
+          "Là hệ CSDL chỉ hoạt động trên điện thoại di động thông minh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Không nhầm lẫn giữa hệ CSDL tập trung (trên một máy tính) và hệ CSDL phân tán (trên nhiều máy trong mạng)."
+      },
+      {
+        "id": 48,
+        "type": "mcq",
+        "question": "Khi tìm hiểu về cấu trúc của một hệ cơ sở dữ liệu phân tán. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Dữ liệu được phân tán trên các trạm khác nhau của một mạng máy tính.",
+          "Toàn bộ dữ liệu chỉ được phép lưu duy nhất trên một máy tính cá nhân không kết nối mạng.",
+          "Mỗi trạm lưu trữ một CSDL cục bộ và thực hiện ứng dụng cục bộ.",
+          "Ứng dụng toàn cục sử dụng dữ liệu của ít nhất hai trạm để cho ra kết quả cuối cùng."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Phương án sai mô tả hệ CSDL tập trung đơn lẻ, trái với hệ CSDL phân tán."
+      },
+      {
+        "id": 49,
+        "type": "mcq",
+        "question": "Mô hình 'máy chủ tệp' (file server) được phân loại và mô tả ĐÚNG như thế nào trong tài liệu Bài 12?",
+        "options": [
+          "Là hệ CSDL tập trung nhưng xử lí dữ liệu phân tán: dữ liệu đặt trên máy chủ tệp, các máy trạm xử lí dữ liệu chuyển qua mạng.",
+          "Là hệ CSDL trong đó mỗi máy trạm tự lưu một bản CSDL riêng và không trao đổi dữ liệu với máy chủ.",
+          "Là tên gọi khác của phần mềm Microsoft Word khi chia sẻ tệp qua USB.",
+          "Là hệ CSDL phân tán hoàn toàn nhưng không cần bất kì kết nối mạng nào giữa các máy trạm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Học sinh hay nhầm mô hình máy chủ tệp là CSDL phân tán; thực chất CSDL vẫn tập trung trên máy chủ tệp, chỉ có xử lí là phân tán."
+      },
+      {
+        "id": 50,
+        "type": "mcq",
+        "question": "Trong hệ CSDL phân tán, mỗi trạm dữ liệu thường bao gồm các thành phần hợp thành nào? Phương án nào nêu SAI?",
+        "options": [
+          "Các chương trình ứng dụng.",
+          "CSDL cục bộ tại trạm đó.",
+          "Hệ quản trị CSDL.",
+          "Bộ công cụ soạn thảo văn bản ngoại tuyến không cần mạng."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Chương trình ứng dụng, hệ QTCSDL và CSDL của mỗi trạm hình thành nên hệ CSDL phân tán."
+      },
+      {
+        "id": 51,
+        "type": "mcq",
+        "question": "Vì sao trong nhóm chức năng bảo mật, an toàn CSDL, hệ QTCSDL phải thực hiện đồng thời việc kiểm soát giao dịch và sao lưu dự phòng?",
+        "options": [
+          "Để thay thế hoàn toàn chức năng định nghĩa cấu trúc bảng dữ liệu.",
+          "Để làm tăng dung lượng CSDL và cho phép mọi người dùng đều sửa được dữ liệu của nhau.",
+          "Để đảm bảo tính nhất quán của dữ liệu trong giao dịch và có thể khôi phục dữ liệu khi xảy ra sự cố.",
+          "Để giảm tốc độ truy vấn dữ liệu từ các phần mềm ứng dụng CSDL."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Kiểm soát giao dịch -> tính nhất quán; sao lưu dự phòng -> khôi phục khi sự cố."
+      },
+      {
+        "id": 52,
+        "type": "mcq",
+        "question": "Phân tích sự khác biệt về vai trò của người dùng trong hệ CSDL tập trung một người dùng (như Microsoft Access) so với hệ thống lớn. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Hệ CSDL tập trung một người dùng bắt buộc phải có hàng trăm trạm dữ liệu nối mạng toàn cầu.",
+          "Người dùng đó cũng có thể tự viết phần mềm ứng dụng CSDL để phục vụ công việc.",
+          "Một người dùng có thể kiêm nhiệm việc thiết kế, tạo lập và bảo trì CSDL.",
+          "Người dùng đồng thời đóng vai trò người dùng đầu cuối khai thác thông tin."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Hàng trăm trạm nối mạng toàn cầu là đặc điểm của hệ CSDL phân tán lớn."
+      },
+      {
+        "id": 53,
+        "type": "mcq",
+        "question": "Vì sao các chức năng của hệ QTCSDL lại được xây dựng một cách tổng quát, không phụ thuộc vào một CSDL hay ứng dụng cụ thể nào?",
+        "options": [
+          "Để mỗi lần tạo một bảng dữ liệu mới, chúng ta phải lập trình lại toàn bộ hệ QTCSDL từ đầu.",
+          "Để ngăn không cho các phần mềm ứng dụng bên ngoài gửi truy vấn vào CSDL.",
+          "Để chỉ chạy được duy nhất cho bài toán tra cứu điểm thi trung học phổ thông.",
+          "Để một hệ QTCSDL có thể tạo lập, quản trị và phục vụ nhiều CSDL cùng nhiều ứng dụng khác nhau."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Tính tổng quát của hệ QTCSDL giúp quản trị nhiều CSDL khác nhau, khác với phần mềm ứng dụng CSDL chuyên biệt."
+      },
+      {
+        "id": 54,
+        "type": "mcq",
+        "question": "Khi so sánh giữa hệ CSDL phân tán và hệ CSDL tập trung về chi phí, độ phức tạp và độ tin cậy. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Hệ CSDL phân tán có cấu trúc phức tạp và chi phí đầu tư đắt đỏ hơn hệ CSDL tập trung.",
+          "Hệ CSDL phân tán luôn đơn giản, chi phí rẻ hơn nhiều so với hệ CSDL tập trung trên một máy.",
+          "Hệ CSDL phân tán dễ dàng mở rộng và bổ sung thêm trạm dữ liệu mới vào hệ thống.",
+          "Hệ CSDL phân tán nâng cao tính sẵn sàng nhờ sao lưu dữ liệu ở nhiều trạm khác nhau."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Hệ CSDL phân tán phức tạp và đắt đỏ hơn chứ không hề rẻ và đơn giản hơn hệ tập trung."
+      },
+      {
+        "id": 55,
+        "type": "mcq",
+        "question": "Vì sao các tập đoàn công nghệ lớn như Facebook, Google, Amazon đều lựa chọn tổ chức dữ liệu theo mô hình hệ CSDL phân tán?",
+        "options": [
+          "Để gom toàn bộ dữ liệu người dùng toàn cầu vào duy nhất một máy tính cá nhân.",
+          "Để tối ưu hóa tốc độ truy cập, giảm tải đường truyền mạng và nâng cao tính sẵn sàng của hệ thống.",
+          "Để tiết kiệm chi phí bằng cách không cần sử dụng mạng máy tính.",
+          "Để giảm số lượng người dùng truy cập đồng thời vào hệ thống của họ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các tổ chức lớn cần tối ưu tốc độ, giảm tải đường truyền và đảm bảo hệ thống không gián đoạn."
+      },
+      {
+        "id": 56,
+        "type": "mcq",
+        "question": "Xét mối quan hệ giữa 'Phần mềm ứng dụng CSDL' và 'Hệ QTCSDL' trong mô hình hai thành phần. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Phần mềm ứng dụng CSDL thay thế hoàn toàn hệ QTCSDL để trực tiếp quản lí vật lí ổ đĩa.",
+          "Phần mềm ứng dụng CSDL gửi truy vấn thông qua nhóm chức năng giao diện lập trình ứng dụng.",
+          "Hệ QTCSDL cung cấp công cụ để phát triển phần mềm khách chuyên biệt gọi là phần mềm ứng dụng CSDL.",
+          "Phần 'chủ' trong gói cài đặt thường chính là hệ QTCSDL thực hiện xử lí dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Phần mềm ứng dụng CSDL chỉ tương tác với hệ QTCSDL, không thay thế hệ QTCSDL."
+      },
+      {
+        "id": 57,
+        "type": "mcq",
+        "question": "Trong hệ thống tra cứu điểm thi trực tuyến, vì sao cần xây dựng một phần mềm ứng dụng CSDL riêng có giao diện đơn giản thay vì đưa thẳng hệ QTCSDL cho thí sinh thao tác?",
+        "options": [
+          "Vì hệ QTCSDL không thể cài đặt trên các máy chủ có kết nối mạng.",
+          "Vì phần mềm ứng dụng CSDL giúp thí sinh có thể tự sửa lại điểm thi của mình nhanh hơn.",
+          "Để thí sinh dễ dàng tra cứu kết quả theo giao diện thân thiện mà vẫn đảm bảo kiểm soát quyền truy cập an toàn cho CSDL gốc.",
+          "Vì hệ QTCSDL không có khả năng tìm kiếm và lọc điểm thi của thí sinh."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hệ QTCSDL có đủ chức năng tìm kiếm, nhưng người dùng cuối dùng ứng dụng CSDL để đảm bảo tiện lợi và bảo mật."
+      },
+      {
+        "id": 58,
+        "type": "mcq",
+        "question": "Một trường học có nhu cầu cho nhiều giáo viên cùng lúc cập nhật điểm qua mạng và hàng nghìn học sinh tra cứu điểm trực tuyến cuối kì. Lựa chọn giải pháp nào sau đây là SAI hoặc không đáp ứng được thực tế?",
+        "options": [
+          "Lưu mỗi lớp thành một tệp Microsoft Access hoặc bảng tính riêng trên một máy cá nhân không nối mạng.",
+          "Phân quyền truy cập: giáo viên được cập nhật điểm môn mình dạy, học sinh chỉ được quyền xem.",
+          "Tổ chức mô hình 'chủ' - 'khách' để giáo viên nhập điểm và học sinh tra cứu trực tuyến.",
+          "Sử dụng hệ QTCSDL có hỗ trợ nhiều người dùng như MySQL hoặc SQL Server kết hợp phần mềm ứng dụng CSDL."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Lưu rời rạc trên máy không nối mạng hoặc dùng Access không phù hợp ứng dụng trực tuyến nhiều người dùng."
+      },
+      {
+        "id": 59,
+        "type": "mcq",
+        "question": "Trong một doanh nghiệp có nhiều chi nhánh ở các tỉnh khác nhau dùng hệ CSDL phân tán, khi một máy chủ ở chi nhánh miền Trung gặp sự cố mất kết nối thì toàn hệ thống vẫn hoạt động bình thường nhờ dữ liệu được sao lưu ở các trạm khác. Tình huống này minh họa trực tiếp ưu điểm nào?",
+        "options": [
+          "Không cần sử dụng bất kì hệ quản trị CSDL nào tại các chi nhánh.",
+          "Chi phí đầu tư ban đầu thấp hơn nhiều so với việc dùng một máy tính đơn lẻ.",
+          "Cấu trúc quản trị đơn giản vì không cần đồng bộ dữ liệu giữa các trạm.",
+          "Tính sẵn sàng cao và độ tin cậy của hệ thống, giảm thiểu mất mát dữ liệu khi một trạm gặp sự cố."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Các phương án nhiễu đều nêu sai bản chất phức tạp và tốn kém hơn của hệ CSDL phân tán."
+      },
+      {
+        "id": 60,
+        "type": "mcq",
+        "question": "Trong một công ty, nhân viên kế toán chỉ được phép xem dữ liệu hợp đồng nhưng tuyệt đối không được phép sửa hoặc xóa dữ liệu. Nếu thiết lập bằng hệ QTCSDL, nhận định nào sau đây là SAI?",
+        "options": [
+          "Cần sử dụng nhóm chức năng bảo mật, an toàn CSDL để kiểm soát quyền truy cập.",
+          "Tính năng kiểm soát quyền truy cập là một phần quan trọng của hệ QTCSDL.",
+          "Việc cấp quyền chỉ xem giúp ngăn chặn thay đổi dữ liệu trái phép hoặc ngoài ý muốn.",
+          "Để làm được điều này chỉ cần dùng nhóm chức năng định nghĩa dữ liệu tạo thêm thật nhiều bảng mới."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Tạo thêm bảng thuộc nhóm định nghĩa dữ liệu, không giải quyết được việc phân quyền xem/sửa."
+      },
+      {
+        "id": 61,
+        "type": "mcq",
+        "question": "Trong mô hình dữ liệu quan hệ, dữ liệu của một CSDL quan hệ được tổ chức và lưu trữ dưới dạng cấu trúc nào sau đây?",
+        "options": [
+          "Các đoạn văn bản tự do nối tiếp nhau trong một tệp.",
+          "Các biểu đồ hình cột và hình tròn độc lập.",
+          "Cây thư mục phân cấp nhiều tầng không có liên kết ngang.",
+          "Các bảng dữ liệu gồm hàng và cột có mối quan hệ với nhau."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Mô hình CSDL quan hệ tổ chức dữ liệu thành các bảng có quan hệ với nhau, khác với cây thư mục hay văn bản."
+      },
+      {
+        "id": 62,
+        "type": "mcq",
+        "question": "Về các thuật ngữ cơ bản trong một bảng của CSDL quan hệ (hàng và cột). Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Mỗi cột trong bảng được gọi là một trường.",
+          "Mỗi bản ghi chứa thông tin về một đối tượng cụ thể.",
+          "Mỗi hàng trong bảng gọi là một trường, còn mỗi cột gọi là một bản ghi.",
+          "Mỗi hàng trong bảng được gọi là một bản ghi."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Đây là cặp thuật ngữ hay bị đảo ngược nhất: Hàng = Bản ghi; Cột = Trường."
+      },
+      {
+        "id": 63,
+        "type": "mcq",
+        "question": "Khái niệm 'Khóa chính' của một bảng trong cơ sở dữ liệu quan hệ được định nghĩa ĐÚNG là gì?",
+        "options": [
+          "Trường dùng để lưu giữ mật khẩu đăng nhập của người quản trị CSDL.",
+          "Trường hoặc nhóm trường được chọn từ các khóa dùng để phân biệt các bản ghi trong bảng, thường có số trường ít nhất.",
+          "Trường bắt buộc phải chứa dữ liệu kiểu văn bản không dấu để dễ sắp xếp.",
+          "Trường bất kì trong bảng cho phép nhận nhiều giá trị trùng lặp giống hệt nhau."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khóa chính dùng để phân biệt các bản ghi nên giá trị không được trùng lặp, thường chọn khóa ít trường nhất."
+      },
+      {
+        "id": 64,
+        "type": "mcq",
+        "question": "Về khái niệm 'Khóa ngoài' trong cơ sở dữ liệu quan hệ. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Hai bảng A và B được gọi là có quan hệ với nhau qua khóa ngoài k của bảng A.",
+          "Khóa ngoài bắt buộc phải là trường nằm độc lập trong một bảng duy nhất và không liên quan đến bảng nào khác.",
+          "Trong ví dụ CSDL Âm nhạc, trường Aid trong bảng Bản nhạc là khóa ngoài vì nó là khóa chính ở bảng Nhạc sĩ.",
+          "Bảng A có thể có khóa ngoài là trường hay nhóm trường k lấy từ bảng khác (bảng B)."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Bản chất của khóa ngoài là tạo mối liên hệ giữa hai bảng dựa trên khóa chính của bảng kia."
+      },
+      {
+        "id": 65,
+        "type": "mcq",
+        "question": "Thao tác ghép nối dữ liệu giữa hai bảng trong CSDL quan hệ thông qua khóa ngoài được gọi ĐÚNG là gì?",
+        "options": [
+          "Liên kết (join) dữ liệu.",
+          "Sắp xếp dữ liệu.",
+          "Sao lưu dữ liệu.",
+          "Cập nhật dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Liên kết (join) dữ liệu theo khóa khác với sắp xếp, cập nhật hay sao lưu."
+      },
+      {
+        "id": 66,
+        "type": "mcq",
+        "question": "Xét ví dụ CSDL Âm nhạc được giới thiệu trong tài liệu Bài 13. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Trường Sid trong bảng Ca sĩ đóng vai trò là khóa chính của bảng Ca sĩ.",
+          "Trường Aid trong bảng Bản nhạc là khóa chính duy nhất của bảng Bản nhạc, không phải khóa ngoài.",
+          "Trường Aid trong bảng Nhạc sĩ đóng vai trò là khóa chính của bảng Nhạc sĩ.",
+          "Có thể liên kết bảng Bản nhạc và bảng Nhạc sĩ theo trường Aid để biết tên nhạc sĩ sáng tác."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Trong bảng Bản nhạc, Aid là khóa ngoài (tham chiếu tới khóa chính Aid của bảng Nhạc sĩ)."
+      },
+      {
+        "id": 67,
+        "type": "mcq",
+        "question": "Trong ví dụ bảng bangdiem (gồm các trường sbd, hoten, ngaysinh, gt, diem) của Bài 13, kiểu dữ liệu tương ứng của các trường nào sau đây là ĐÚNG?",
+        "options": [
+          "sbd kiểu xâu cố định; hoten kiểu số thực; gt kiểu ngày tháng; ngaysinh kiểu logic; diem kiểu số nguyên.",
+          "sbd kiểu số nguyên; hoten kiểu xâu kí tự tối đa 64 kí tự; gt kiểu logic; ngaysinh kiểu ngày tháng; diem kiểu số thập phân.",
+          "sbd kiểu logic; hoten kiểu ngày tháng; gt kiểu số thập phân; ngaysinh kiểu số nguyên; diem kiểu xâu kí tự.",
+          "Tất cả các trường trong bảng bangdiem đều bắt buộc dùng chung một kiểu dữ liệu là xâu kí tự."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các phương án sai đã tráo đổi kiểu dữ liệu giữa các trường sbd, gt, ngaysinh và diem."
+      },
+      {
+        "id": 68,
+        "type": "mcq",
+        "question": "Về vai trò của việc xác định kiểu dữ liệu phù hợp cho từng trường trong bảng của CSDL quan hệ. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Giúp kiểm soát tính đúng đắn về mặt logic của dữ liệu khi nhập vào bảng.",
+          "Giúp phân loại đúng bản chất giá trị (số, xâu, ngày tháng, logic) cho từng thuộc tính.",
+          "Giúp hạn chế lãng phí dung lượng lưu trữ dữ liệu trên thiết bị nhớ.",
+          "Giúp tự động biến mọi trường trong bảng thành khóa chính mà không cần kiểm tra trùng lặp."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Xác định kiểu dữ liệu tiết kiệm bộ nhớ và kiểm soát tính đúng đắn, không liên quan đến việc biến trường thành khóa chính."
+      },
+      {
+        "id": 69,
+        "type": "mcq",
+        "question": "Trong CSDL quan hệ, vì sao việc thực hiện các thao tác trên dữ liệu trở nên đơn giản và thuận tiện hơn?",
+        "options": [
+          "Vì CSDL quan hệ không cần phân biệt các bản ghi với nhau.",
+          "Vì toàn bộ dữ liệu chỉ được lưu trong một ô duy nhất mà không chia thành cột.",
+          "Vì CSDL quan hệ không cho phép thay đổi hoặc cập nhật dữ liệu sau khi đã nhập.",
+          "Nhờ vào sự nhất quán về cấu trúc của các bảng (hàng và cột) trong CSDL quan hệ."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Cấu trúc bảng nhất quán (hàng là bản ghi, cột là trường) giúp thao tác dữ liệu đơn giản và chuẩn hóa."
+      },
+      {
+        "id": 70,
+        "type": "mcq",
+        "question": "Khi lựa chọn khóa chính cho một bảng dữ liệu có nhiều trường hoặc nhóm trường có thể làm khóa. Tiêu chí lựa chọn nào sau đây là SAI?",
+        "options": [
+          "Khóa chính dùng để phân biệt các bản ghi khác nhau trong cùng một bảng.",
+          "Nên chọn khóa có nhiều trường nhất có thể, kể cả các trường dễ trùng nhau như giới tính.",
+          "Mỗi bảng thường chọn khóa có số trường ít nhất để làm khóa chính.",
+          "Một bảng có thể có khóa chính gồm một trường hoặc một nhóm trường."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Luôn ưu tiên khóa có số trường ít nhất và đảm bảo giá trị phân biệt duy nhất từng bản ghi."
+      },
+      {
+        "id": 71,
+        "type": "mcq",
+        "question": "Vì sao trong CSDL quan hệ, dữ liệu thường được tách thành nhiều bảng có liên kết với nhau thay vì dồn tất cả vào một bảng khổng lồ duy nhất?",
+        "options": [
+          "Để người dùng gặp nhiều khó khăn hơn khi muốn tìm kiếm thông tin tổng hợp.",
+          "Để giảm thiểu dữ liệu trùng lặp (không dư thừa) và đảm bảo tính nhất quán khi cập nhật.",
+          "Để làm tăng số lượng bản ghi trùng lặp và giúp tệp CSDL chiếm nhiều bộ nhớ hơn.",
+          "Để không cần sử dụng khóa chính hay khóa ngoài trong quá trình thiết kế."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nếu dồn vào một bảng lớn (ví dụ lặp lại tên, ngày sinh nhạc sĩ ở mỗi bản nhạc) sẽ gây dư thừa và mất nhất quán."
+      },
+      {
+        "id": 72,
+        "type": "mcq",
+        "question": "Phân tích lợi ích của việc liên kết dữ liệu giữa hai bảng qua khóa ngoài khi cần sửa đổi thông tin gốc (ví dụ đổi tên một tác giả hoặc nhạc sĩ). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Bắt buộc phải đi sửa thủ công tên tác giả ở từng dòng trong tất cả các bảng đang liên kết.",
+          "Giúp tránh tình trạng sửa sót ở một số bản ghi dẫn đến dữ liệu không nhất quán.",
+          "Chỉ cần chỉnh sửa tên ở bảng gốc (bảng Tác giả hoặc bảng Nhạc sĩ).",
+          "Các bảng liên kết qua khóa ngoài sẽ tự động sử dụng được dữ liệu mới qua thao tác join."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Nhờ liên kết khóa ngoài, chỉ lưu tên ở bảng gốc và chỉ sửa một lần ở bảng gốc."
+      },
+      {
+        "id": 73,
+        "type": "mcq",
+        "question": "Trong bảng bangdiem, vì sao trường giới tính (gt) thường được thiết kế lưu bằng giá trị logic 0 và 1 thay vì lưu nguyên chữ 'Nam' hoặc 'Nữ'?",
+        "options": [
+          "Vì hệ QTCSDL không có khả năng lưu trữ các từ tiếng Việt có dấu.",
+          "Để làm tăng kích thước tệp dữ liệu nhằm kiểm tra hiệu suất của phần cứng.",
+          "Để người xem bảng điểm khó hiểu hơn khi tra cứu thông tin học sinh.",
+          "Để tiết kiệm dung lượng lưu trữ và thuận tiện hơn cho máy tính khi xử lí dữ liệu."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Kiểu logic (0/1) tốn rất ít dung lượng so với xâu kí tự và xử lí logic nhanh hơn."
+      },
+      {
+        "id": 74,
+        "type": "mcq",
+        "question": "Khi xác định kiểu dữ liệu cho trường điểm (diem) là số thập phân, điều gì xảy ra nếu người dùng cố tình nhập chữ 'Mười' vào trường này? Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Hệ QTCSDL tự động chuyển chữ 'Mười' thành một bảng mới và biến nó thành khóa chính.",
+          "Hệ quản trị CSDL sẽ kiểm soát và báo lỗi vì dữ liệu không đúng kiểu quy định.",
+          "Đây là một tác dụng trực tiếp của việc xác định kiểu dữ liệu đúng đắn cho các trường.",
+          "Việc báo lỗi giúp ngăn chặn dữ liệu sai lệch lọt vào cơ sở dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Hệ QTCSDL sẽ báo lỗi nhập sai kiểu, không thể tự biến chuỗi chữ thành bảng mới hay khóa chính."
+      },
+      {
+        "id": 75,
+        "type": "mcq",
+        "question": "Để liên kết (join) dữ liệu giữa hai bảng A và B trong CSDL quan hệ một cách chính xác, điều kiện cần thiết là gì?",
+        "options": [
+          "Tất cả các trường trong bảng A đều phải có tên khác hoàn toàn với các trường trong bảng B.",
+          "Hai bảng phải có số lượng bản ghi (hàng) và số lượng trường (cột) bằng hệt nhau.",
+          "Hai bảng phải có mối liên hệ thông qua trường chung đóng vai trò khóa ngoài ở bảng này và khóa chính ở bảng kia.",
+          "Hai bảng không được phép chứa dữ liệu số mà chỉ được chứa dữ liệu xâu kí tự."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Liên kết dựa trên cặp khóa chính – khóa ngoài, không phụ thuộc số lượng hàng hay cột bằng nhau."
+      },
+      {
+        "id": 76,
+        "type": "mcq",
+        "question": "Khi thiết kế bảng HocSinh gồm các trường (MaHS, HoTen, NgaySinh, GioiTinh, QueQuan) cho một trường học hàng nghìn học sinh. Nhận định nào sau đây là SAI khi chọn khóa chính?",
+        "options": [
+          "Không nên chọn trường HoTen làm khóa chính vì nhiều học sinh có thể trùng họ và tên.",
+          "Nên chọn trường MaHS làm khóa chính vì mỗi học sinh có một mã số duy nhất không trùng nhau.",
+          "Không nên chọn trường NgaySinh làm khóa chính vì nhiều học sinh có thể sinh cùng ngày.",
+          "Nên chọn trường GioiTinh làm khóa chính vì nó chỉ có hai giá trị rất ngắn gọn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khóa chính bắt buộc phải phân biệt được từng bản ghi; GioiTinh chỉ có 2 giá trị nên trùng lặp hàng loạt."
+      },
+      {
+        "id": 77,
+        "type": "mcq",
+        "question": "Trong một CSDL quan hệ, nếu bảng Con có trường MaCha là khóa ngoài tham chiếu tới khóa chính MaCha của bảng Cha, phát biểu nào sau đây ĐÚNG về mối quan hệ này?",
+        "options": [
+          "Giá trị MaCha ở bảng Cha được phép trùng nhau nhiều lần trong chính bảng Cha.",
+          "Hai bảng Cha và Con không có bất kì liên hệ dữ liệu nào với nhau.",
+          "Cột MaCha ở bảng Con không bao giờ được phép chứa giá trị nào trùng nhau.",
+          "Một giá trị MaCha ở bảng Cha có thể xuất hiện lặp lại nhiều lần ở cột MaCha của bảng Con để thể hiện mối liên kết."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khóa chính ở bảng Cha là duy nhất, nhưng khi sang làm khóa ngoài ở bảng Con thì có thể xuất hiện nhiều lần (quan hệ 1-nhiều)."
+      },
+      {
+        "id": 78,
+        "type": "mcq",
+        "question": "Tại sao khi thiết kế trường hoten với kiểu xâu kí tự, người ta thường giới hạn độ dài hợp lí (ví dụ tối đa 64 kí tự) thay vì cấp phát độ dài tùy tiện hàng nghìn kí tự? Chọn phát biểu SAI.",
+        "options": [
+          "Để góp phần tối ưu hóa kích thước lưu trữ của toàn bộ bảng dữ liệu.",
+          "Để hạn chế lãng phí dung lượng lưu trữ cho những vùng nhớ trống không dùng tới.",
+          "Để bắt buộc mọi học sinh đều phải có họ tên dài đúng bằng 64 kí tự.",
+          "Để kiểm soát tính hợp lí của dữ liệu họ tên nhập vào bảng."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. 'Không quá 64 kí tự' là giới hạn tối đa để tiết kiệm dung lượng, không phải bắt buộc dài đủ 64 kí tự."
+      },
+      {
+        "id": 79,
+        "type": "mcq",
+        "question": "Trong trường hợp không có một trường đơn lẻ nào đủ để phân biệt các bản ghi trong bảng (ví dụ bảng ChiTietHoaDon gồm MaHD, MaSP, SoLuong, DonGia), cách giải quyết ĐÚNG trong CSDL quan hệ là gì?",
+        "options": [
+          "Bỏ trống không cần khóa chính và xóa bớt cột MaSP khỏi bảng.",
+          "Gộp tất cả các hóa đơn của khách hàng thành một bản ghi duy nhất.",
+          "Lấy trường SoLuong làm khóa chính vì đó là trường kiểu số nguyên.",
+          "Chọn nhóm trường (MaHD, MaSP) làm khóa chính cho bảng để phân biệt từng dòng chi tiết sản phẩm trong mỗi hóa đơn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Một hóa đơn có nhiều sản phẩm và một sản phẩm nằm ở nhiều hóa đơn, nên phải dùng nhóm trường (MaHD, MaSP) làm khóa chính."
+      },
+      {
+        "id": 80,
+        "type": "mcq",
+        "question": "[CSDL 1 – Quản lí Âm nhạc] Cho 4 bảng: NhacSi(Aid, TenNS), CaSi(Sid, TenCS), BanNhac(Mid, TenBN, Aid), BieuDien(Bid, Sid, Mid, NgayBD). Phát biểu nào sau đây xác định ĐÚNG khóa chính, khóa ngoài và liên kết của CSDL này?",
+        "options": [
+          "Bảng BieuDien có khóa chính là Sid và không có bất kì khóa ngoài nào.",
+          "Bảng BanNhac có khóa chính là Aid, khóa ngoài là Mid liên kết với bảng NhacSi.",
+          "Để biết tên ca sĩ biểu diễn bản nhạc nào, ta liên kết bảng NhacSi và bảng CaSi theo trường Bid.",
+          "Bảng BanNhac có khóa chính là Mid, khóa ngoài là Aid liên kết với khóa chính Aid của bảng NhacSi."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Các đáp án sai đảo ngược khóa chính (Mid) và khóa ngoài (Aid) của bảng BanNhac; Bid là khóa chính của BieuDien."
+      },
+      {
+        "id": 81,
+        "type": "mcq",
+        "question": "[CSDL 2 – Quản lí Thư viện] Cho 4 bảng: TacGia(MaTG, TenTG, QueQuan), TheLoai(MaTL, TenTL), Sach(MaSach, TenSach, MaTG, MaTL), MuonSach(MaPhieu, MaSach, TenDocGia, NgayMuon). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Các trường MaTG, MaTL, MaSach, MaPhieu lần lượt là khóa chính của 4 bảng tương ứng.",
+          "Để biết tên tác giả của một cuốn sách được mượn, có thể liên kết các bảng qua MaSach và MaTG.",
+          "Trong bảng Sach, trường MaTG là khóa chính của bảng Sach còn MaSach là khóa ngoài.",
+          "Trong bảng Sach, hai trường MaTG và MaTL là các khóa ngoài liên kết với bảng TacGia và TheLoai."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Trong bảng Sach, MaSach mới là khóa chính, còn MaTG là khóa ngoài tham chiếu tới bảng TacGia."
+      },
+      {
+        "id": 82,
+        "type": "mcq",
+        "question": "[CSDL 3 – Quản lí Điểm học sinh] Cho 4 bảng: Lop(MaLop, TenLop, GVCN), HocSinh(MaHS, HoTen, NgaySinh, MaLop), MonHoc(MaMH, TenMH, SoTiet), BangDiem(MaBD, MaHS, MaMH, DiemTB). Xác định nào sau đây là ĐÚNG?",
+        "options": [
+          "Trong bảng HocSinh, MaLop là khóa ngoài dùng để liên kết với bảng Lop theo trường MaLop.",
+          "Trong bảng Lop, GVCN bắt buộc là khóa ngoài tham chiếu tới bảng MonHoc.",
+          "Để biết tên môn học tương ứng với điểm số trong BangDiem, ta liên kết bảng BangDiem với bảng Lop theo MaLop.",
+          "Trong bảng BangDiem, MaBD là khóa ngoài còn MaHS và MaMH là hai khóa chính rời rạc của bảng Lop."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Các phương án sai nhầm bảng cần liên kết để lấy tên môn học (phải là BangDiem – MonHoc qua MaMH) và nhầm vai trò khóa."
+      },
+      {
+        "id": 83,
+        "type": "mcq",
+        "question": "[CSDL 4 – Quản lí Siêu thị] Cho 4 bảng: NhaCungCap(MaNCC, TenNCC, DiaChi), SanPham(MaSP, TenSP, DonGia, MaNCC), KhachHang(MaKH, HoTen, SDT), HoaDon(MaHD, MaKH, MaSP, SoLuong). Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Bảng SanPham liên kết với bảng NhaCungCap thông qua khóa ngoài MaNCC.",
+          "Bảng HoaDon có khóa chính là SoLuong và không có mối liên hệ nào với bảng KhachHang.",
+          "Để biết tên khách hàng mua sản phẩm gì, ta liên kết bảng HoaDon với KhachHang (qua MaKH) và SanPham (qua MaSP).",
+          "Bảng HoaDon có hai khóa ngoài là MaKH và MaSP liên kết tới bảng KhachHang và SanPham."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khóa chính của HoaDon là MaHD; MaKH trong HoaDon là khóa ngoài liên kết trực tiếp với KhachHang."
+      },
+      {
+        "id": 84,
+        "type": "mcq",
+        "question": "[CSDL 5 – Quản lí Khám chữa bệnh] Cho 4 bảng: Khoa(MaKhoa, TenKhoa), BacSi(MaBS, HoTenBS, MaKhoa), BenhNhan(MaBN, HoTenBN, CCCD), PhieuKham(MaPK, MaBN, MaBS, NgayKham). Phát biểu nào sau đây là ĐÚNG?",
+        "options": [
+          "Để biết bác sĩ khám thuộc khoa nào, ta chỉ cần liên kết bảng BenhNhan với bảng Khoa qua MaBN.",
+          "BacSi liên kết với Khoa qua khóa ngoài MaKhoa; PhieuKham liên kết với BenhNhan và BacSi qua MaBN, MaBS.",
+          "Trong bảng PhieuKham, NgayKham là khóa chính còn MaPK là khóa ngoài tham chiếu tới bảng Khoa.",
+          "Bảng BenhNhan có khóa ngoài là CCCD liên kết với khóa chính TenKhoa của bảng Khoa."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Ngày khám có thể trùng nhiều người nên không thể là khóa chính; BenhNhan không có trường MaKhoa để nối với Khoa."
+      },
+      {
+        "id": 85,
+        "type": "mcq",
+        "question": "[CSDL 6 – Quản lí Ngân hàng] Cho 4 bảng: KhachHang(MaKH, HoTen, CCCD), ChiNhanh(MaCN, TenCN, ThanhPho), TaiKhoan(SoTK, MaKH, MaCN, SoDu), GiaoDich(MaGD, SoTK, NgayGD, SoTien). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Các khóa chính của 4 bảng lần lượt là MaKH, MaCN, SoTK và MaGD.",
+          "Bảng TaiKhoan có hai khóa ngoài là MaKH và MaCN.",
+          "Bảng GiaoDich liên kết trực tiếp với bảng ChiNhanh thông qua trường SoTien.",
+          "Để tra cứu tên chủ tài khoản thực hiện một giao dịch, ta liên kết GiaoDich -> TaiKhoan (qua SoTK) -> KhachHang (qua MaKH)."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. SoTien là dữ liệu số tiền giao dịch, không phải khóa ngoài và GiaoDich không chứa MaCN."
+      },
+      {
+        "id": 86,
+        "type": "mcq",
+        "question": "[CSDL 7 – Quản lí Nhân sự] Cho 4 bảng: PhongBan(MaPB, TenPB), ChucVu(MaCV, TenCV, PhuCap), NhanVien(MaNV, HoTen, MaPB, MaCV), ChamCong(MaCC, MaNV, Thang, SoNgayCong). Kết luận nào sau đây là ĐÚNG?",
+        "options": [
+          "Bảng PhongBan chứa khóa ngoài MaNV để liên kết với bảng NhanVien.",
+          "Bảng NhanVien chứa hai khóa ngoài MaPB và MaCV để liên kết với bảng PhongBan và bảng ChucVu.",
+          "Để tính phụ cấp của nhân viên, ta liên kết bảng PhongBan với bảng ChamCong qua trường TenPB.",
+          "Bảng ChamCong có khóa chính là Thang và khóa ngoài là SoNgayCong."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các phương án sai đảo ngược chiều khóa ngoài từ bảng NhanVien sang PhongBan; nhầm Thang/SoNgayCong thành khóa."
+      },
+      {
+        "id": 87,
+        "type": "mcq",
+        "question": "[CSDL 8 – Quản lí Đặt vé xe] Cho 4 bảng: HanhKhach(MaHK, HoTen, SDT), TuyenXe(MaTuyen, DiemDi, DiemDen, GiaVe), ChuyenXe(MaChuyen, MaTuyen, BienSo, GioDi), DatVe(MaVe, MaHK, MaChuyen, SoGhe). Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Bảng DatVe có các khóa ngoài là MaHK và MaChuyen.",
+          "Trường MaTuyen trong bảng ChuyenXe là khóa ngoài tham chiếu tới khóa chính MaTuyen của bảng TuyenXe.",
+          "Có thể liên kết DatVe -> ChuyenXe -> TuyenXe để biết giá vé của một mã vé đã đặt.",
+          "Trường MaChuyen trong bảng DatVe là khóa chính duy nhất của bảng DatVe, còn MaVe là khóa ngoài."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. MaVe mới là khóa chính của bảng DatVe; MaChuyen trong DatVe là khóa ngoài (nhiều vé cùng thuộc một chuyến)."
+      },
+      {
+        "id": 88,
+        "type": "mcq",
+        "question": "[CSDL 9 – Quản lí Khách sạn] Cho 4 bảng: KhachHang(MaKH, HoTen, CCCD), LoaiPhong(MaLP, TenLP, DonGia), Phong(SoPhong, MaLP, Tang), DatPhong(MaDP, MaKH, SoPhong, NgayNhan). Xác định nào sau đây là ĐÚNG?",
+        "options": [
+          "Bảng LoaiPhong có khóa ngoài là SoPhong liên kết với bảng KhachHang.",
+          "Trường SoPhong là khóa chính của bảng Phong và là khóa ngoài trong bảng DatPhong.",
+          "Để biết đơn giá phòng mà khách đã đặt, ta chỉ cần liên kết DatPhong với KhachHang qua MaKH.",
+          "Trường Tang là khóa chính của bảng Phong và là khóa ngoài trong bảng LoaiPhong."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nhầm trường Tang thành khóa là sai; nối DatPhong với KhachHang chỉ ra tên khách chứ không ra đơn giá phòng."
+      },
+      {
+        "id": 89,
+        "type": "mcq",
+        "question": "[CSDL 10 – Quản lí Tín chỉ Đại học] Cho 4 bảng: NganhHoc(MaNganh, TenNganh), SinhVien(MaSV, HoTen, MaNganh), HocPhan(MaHP, TenHP, SoTC), DangKy(MaDK, MaSV, MaHP, HocKy). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Liên kết DangKy với HocPhan theo trường MaHP giúp biết số tín chỉ của học phần đã đăng kí.",
+          "Bảng DangKy có hai khóa ngoài là MaSV (tới SinhVien) và MaHP (tới HocPhan).",
+          "Trường HocKy trong bảng DangKy là khóa ngoài liên kết với bảng NganhHoc.",
+          "MaNganh trong bảng SinhVien là khóa ngoài liên kết với bảng NganhHoc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Bảng NganhHoc không có trường HocKy; HocKy chỉ là thuộc tính thường trong bảng DangKy."
+      },
+      {
+        "id": 90,
+        "type": "mcq",
+        "question": "[CSDL 11 – Quản lí Nhà hàng] Cho 4 bảng: BanAn(MaBan, TenBan, SoCho), DanhMuc(MaDM, TenDM), MonAn(MaMon, TenMon, DonGia, MaDM), GoiMon(MaGM, MaBan, MaMon, SoLuong). Khẳng định nào sau đây là ĐÚNG?",
+        "options": [
+          "Bảng BanAn có khóa chính là SoCho và khóa ngoài là MaGM.",
+          "Để biết tên bàn đã gọi món gì, ta liên kết bảng DanhMuc với bảng BanAn theo trường MaDM.",
+          "Bảng MonAn liên kết với DanhMuc qua khóa ngoài MaDM; bảng GoiMon liên kết với BanAn và MonAn qua MaBan, MaMon.",
+          "Bảng DanhMuc có khóa ngoài là MaMon liên kết với bảng GoiMon."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các phương án sai đảo ngược quan hệ giữa DanhMuc và MonAn; nối nhầm DanhMuc với BanAn dù không có trường chung."
+      },
+      {
+        "id": 91,
+        "type": "mcq",
+        "question": "[CSDL 12 – Quản lí Bảo hành điện thoại] Cho 4 bảng: HangSX(MaHang, TenHang), DienThoai(MaDT, TenDT, MaHang, GiaBan), KhachHang(MaKH, HoTen, SDT), BaoHanh(MaBH, MaDT, MaKH, NgayMua). Phát biểu nào sau đây là SAI?",
+        "options": [
+          "MaDT và MaKH trong bảng BaoHanh là các khóa ngoài.",
+          "MaHang trong bảng DienThoai là khóa ngoài tham chiếu đến bảng HangSX.",
+          "Khóa chính của 4 bảng lần lượt là MaHang, MaDT, MaKH và MaBH.",
+          "Bảng HangSX liên kết trực tiếp với bảng KhachHang qua khóa ngoài MaKH."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Bảng HangSX chỉ chứa MaHang và TenHang, không có trường MaKH để liên kết trực tiếp với KhachHang."
+      },
+      {
+        "id": 92,
+        "type": "mcq",
+        "question": "[CSDL 13 – Quản lí Rạp chiếu phim] Cho 4 bảng: Phim(MaPhim, TenPhim, ThoiLuong), PhongChieu(MaPC, TenPC, SoGhe), SuatChieu(MaSC, MaPhim, MaPC, GioChieu), VeXemPhim(MaVe, MaSC, ViTriGhe, GiaVe). Xác định nào sau đây là ĐÚNG?",
+        "options": [
+          "SuatChieu có khóa chính MaSC và hai khóa ngoài MaPhim, MaPC; VeXemPhim có khóa ngoài MaSC liên kết với SuatChieu.",
+          "Phim và PhongChieu liên kết trực tiếp với nhau thông qua trường ThoiLuong.",
+          "PhongChieu có khóa ngoài là MaSC liên kết với SuatChieu.",
+          "VeXemPhim có khóa chính là ViTriGhe và liên kết trực tiếp với bảng Phim qua trường MaPhim."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. ViTriGhe trùng ở các suất khác nhau nên không là khóa chính; VeXemPhim nối với Phim phải qua SuatChieu."
+      },
+      {
+        "id": 93,
+        "type": "mcq",
+        "question": "[CSDL 14 – Quản lí Cửa hàng thời trang] Cho 4 bảng: LoaiSP(MaLoai, TenLoai), SanPham(MaSP, TenSP, MaLoai, Gia), KhachHang(MaKH, HoTen, SDT), DonHang(MaDon, MaKH, MaSP, SoLuong). Nhận xét nào sau đây là SAI?",
+        "options": [
+          "Liên kết DonHang -> SanPham -> LoaiSP giúp thống kê số lượng bán theo từng loại sản phẩm.",
+          "Trường MaKH và MaSP trong bảng DonHang là khóa ngoài dùng để liên kết với KhachHang và SanPham.",
+          "Trường MaLoai là khóa chính của bảng LoaiSP và là khóa ngoài của bảng SanPham.",
+          "Trường Gia trong bảng SanPham là khóa chính của bảng SanPham, còn MaSP là khóa ngoài."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Nhiều sản phẩm có thể cùng mức giá nên Gia không thể làm khóa chính; MaSP mới là khóa chính."
+      },
+      {
+        "id": 94,
+        "type": "mcq",
+        "question": "[CSDL 15 – Quản lí Vận chuyển] Cho 4 bảng: BuuCuc(MaBC, TenBC, Tinh), TaiXe(MaTX, HoTenTX, MaBC), KhachHang(MaKH, HoTenKH, DiaChi), VanDon(MaVD, MaKH, MaTX, CuocPhi). Phát biểu nào sau đây là ĐÚNG?",
+        "options": [
+          "Để biết bưu cục quản lí tài xế đang giao một vận đơn, ta liên kết VanDon -> TaiXe (qua MaTX) -> BuuCuc (qua MaBC).",
+          "Bảng KhachHang có khóa ngoài là MaVD liên kết với bảng VanDon.",
+          "Bảng TaiXe có khóa chính là MaBC và khóa ngoài là MaTX.",
+          "Bảng VanDon liên kết trực tiếp với bảng BuuCuc qua trường CuocPhi."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Các phương án sai đảo khóa chính/khóa ngoài của TaiXe và đảo chiều khóa ngoài từ VanDon sang KhachHang."
+      },
+      {
+        "id": 95,
+        "type": "mcq",
+        "question": "[CSDL 16 – Quản lí Tour du lịch] Cho 4 bảng: DiaDiem(MaDD, TenDD, Tinh), HuongDanVien(MaHDV, HoTen, NgoaiNgu), Tour(MaTour, TenTour, MaDD, GiaTour), LichDi(MaLich, MaTour, MaHDV, NgayDi). Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Liên kết LichDi với HuongDanVien qua MaHDV giúp biết tên hướng dẫn viên phụ trách lịch đi.",
+          "Bảng Tour có khóa chính là MaTour và khóa ngoài là MaDD liên kết với bảng DiaDiem.",
+          "Bảng DiaDiem liên kết trực tiếp với bảng HuongDanVien thông qua khóa ngoài NgoaiNgu.",
+          "Bảng LichDi có hai khóa ngoài là MaTour và MaHDV."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. DiaDiem không chứa trường NgoaiNgu hay MaHDV nên không liên kết trực tiếp với HuongDanVien."
+      },
+      {
+        "id": 96,
+        "type": "mcq",
+        "question": "[CSDL 17 – Quản lí Điện lực] Cho 4 bảng: TramBienAp(MaTram, TenTram, KhuVuc), HoTieuThu(MaKH, ChuHo, MaTram), CongTo(MaCT, MaKH, LoaiCT), ChiSoDien(MaCS, MaCT, KyGhi, SoDien). Kết luận nào sau đây là ĐÚNG?",
+        "options": [
+          "Trong bảng TramBienAp, KhuVuc là khóa ngoài tham chiếu tới bảng HoTieuThu.",
+          "ChiSoDien nối trực tiếp với TramBienAp qua khóa ngoài MaTram.",
+          "Trong bảng CongTo, LoaiCT là khóa chính còn MaCT là khóa ngoài.",
+          "HoTieuThu nối với TramBienAp qua MaTram; CongTo nối với HoTieuThu qua MaKH; ChiSoDien nối với CongTo qua MaCT."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. ChiSoDien phải đi qua CongTo và HoTieuThu mới tới TramBienAp; LoaiCT chỉ là thuộc tính thường."
+      },
+      {
+        "id": 97,
+        "type": "mcq",
+        "question": "[CSDL 18 – Quản lí Câu lạc bộ] Cho 3 bảng: CauLacBo(MaCLB, TenCLB, NgayTL), HocSinh(MaHS, HoTen, Lop), ThamGia(MaTG, MaHS, MaCLB, VaiTro). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Khóa chính của ba bảng lần lượt là MaCLB, MaHS và MaTG.",
+          "Để biết tên các học sinh tham gia một câu lạc bộ cụ thể, ta liên kết ThamGia với HocSinh (qua MaHS) và CauLacBo (qua MaCLB).",
+          "Trường Lop trong bảng HocSinh là khóa ngoài bắt buộc liên kết với trường VaiTro của bảng ThamGia.",
+          "Bảng ThamGia có hai khóa ngoài là MaHS và MaCLB."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lop và VaiTro là hai thuộc tính hoàn toàn khác kiểu và khác ý nghĩa, không thể liên kết khóa ngoài."
+      },
+      {
+        "id": 98,
+        "type": "mcq",
+        "question": "[CSDL 19 – Quản lí Dự án phần mềm] Cho 4 bảng: KhachHang(MaKH, TenCongTy), DuAn(MaDA, TenDA, MaKH, KinhPhi), KySu(MaKS, HoTen, ChuyenMon), PhanCong(MaPC, MaDA, MaKS, SoGio). Phát biểu nào sau đây là ĐÚNG?",
+        "options": [
+          "MaKH là khóa ngoài của bảng DuAn; MaDA và MaKS là hai khóa ngoài của bảng PhanCong.",
+          "Để biết tên công ty đặt hàng một dự án, ta liên kết KySu với KhachHang qua MaKS.",
+          "MaDA là khóa ngoài của bảng KhachHang còn MaKH là khóa chính của bảng PhanCong.",
+          "Trong bảng PhanCong, SoGio là khóa chính vì nó lưu giá trị số nguyên."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Các phương án sai đảo chiều khóa ngoài giữa DuAn và KhachHang; SoGio có thể trùng nhau nên không làm khóa chính."
+      },
+      {
+        "id": 99,
+        "type": "mcq",
+        "question": "[CSDL 20 – Quản lí Tiêm chủng] Cho 4 bảng: VacXin(MaVX, TenVX, NuocSX), CoSoYTe(MaCS, TenCS, DiaChi), NguoiDan(MaND, HoTen, CCCD), PhieuTiem(MaPT, MaND, MaVX, MaCS, NgayTiem). Nhận xét nào sau đây là SAI?",
+        "options": [
+          "Bảng VacXin có khóa ngoài là MaND liên kết trực tiếp với bảng NguoiDan.",
+          "Bảng PhieuTiem có ba khóa ngoài là MaND, MaVX và MaCS.",
+          "Các khóa chính của 4 bảng lần lượt là MaVX, MaCS, MaND và MaPT.",
+          "Liên kết PhieuTiem với cả ba bảng NguoiDan, VacXin và CoSoYTe giúp xem đầy đủ thông tin người tiêm, loại vắc-xin và nơi tiêm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. VacXin chỉ lưu danh mục vắc-xin, không chứa MaND; mối liên hệ nằm ở bảng PhieuTiem."
+      },
+      {
+        "id": 100,
+        "type": "mcq",
+        "question": "Trong CSDL Quản lí Thí sinh gồm bảng ThiSinh(sbd, hoten, ngaysinh, gt, diem), khi thiết lập kiểu dữ liệu: sbd (số nguyên), hoten (xâu kí tự tối đa 64 kí tự), gt (logic 0/1), ngaysinh (ngày tháng), diem (số thập phân). Thao tác nhập liệu nào sau đây là SAI quy định kiểu dữ liệu (bị hệ QTCSDL báo lỗi)?",
+        "options": [
+          "sbd = 1026; hoten = 'Le Hoang Nam'; ngaysinh = 02/05/2009; gt = 1; diem = 7.5.",
+          "sbd = 1027; hoten = 'Pham Minh Duc'; ngaysinh = 10/01/2009; gt = 1; diem = 'Mười'.",
+          "sbd = 1024; hoten = 'Nguyen Van An'; ngaysinh = 15/08/2009; gt = 1; diem = 8.75.",
+          "sbd = 1025; hoten = 'Tran Thi Binh'; ngaysinh = 20/11/2009; gt = 0; diem = 9.0."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Trường diem được quy định kiểu số thập phân nên việc nhập xâu chữ 'Mười' sẽ bị hệ QTCSDL báo lỗi sai kiểu."
+      }
+    ]
+  },
+  {
+    "id": "th-11-ck1-bai10",
+    "title": "Tin Học 11 (CK1) — Bài 10: Lưu Trữ & Khai Thác Thông Tin Quản Lí (20 Câu)",
+    "subject": "Tin Học",
+    "grade": "11",
+    "duration": 15,
+    "description": "Câu 1–20: Cập nhật, truy xuất dữ liệu, mã vạch siêu thị, công tơ điện tử và thu thập dữ liệu tự động.",
+    "author": "Đề Cương CK1 — Tin Học 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Trong các bài toán quản lí trên máy tính, thao tác thêm, xóa và chỉnh sửa dữ liệu được thực hiện thường xuyên. Khái niệm nào sau đây mô tả ĐÚNG tên gọi chung của nhóm công việc này?",
+        "options": [
+          "Cập nhật dữ liệu.",
+          "Khai thác dữ liệu.",
+          "Truy xuất dữ liệu.",
+          "Thu thập dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Truy xuất dữ liệu là tìm kiếm, sắp xếp, lọc; còn thêm, xóa, chỉnh sửa là cập nhật dữ liệu."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Về mục đích của việc ghi chép và lưu trữ điểm học tập của học sinh trong nhà trường. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Có thể lọc danh sách học sinh đạt điểm trên một ngưỡng nào đó từ dữ liệu đã ghi chép.",
+          "Dữ liệu điểm có thể dùng để lập danh sách học sinh theo thứ tự điểm từ cao xuống thấp.",
+          "Việc ghi chép điểm chỉ để lưu trữ cố định hoặc in báo cáo, không dùng để lọc dữ liệu.",
+          "Việc ghi chép điểm nhằm mục đích lưu trữ và truy xuất dữ liệu khi cần."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Đề cương nêu rõ ghi chép điểm không chỉ để lưu trữ mà còn để truy xuất (sắp xếp, lọc theo ngưỡng)."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Khi làm việc với dữ liệu quản lí đã có sẵn, chúng ta thường thực hiện tìm kiếm, sắp xếp và lọc dữ liệu theo các tiêu chí đặt ra. Hoạt động này được gọi ĐÚNG là gì?",
+        "options": [
+          "Mã hóa dữ liệu.",
+          "Truy xuất dữ liệu.",
+          "Sao lưu dữ liệu.",
+          "Cập nhật dữ liệu."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cập nhật dữ liệu là thêm, xóa, sửa; còn tìm kiếm, sắp xếp, lọc theo tiêu chí là truy xuất dữ liệu."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Trong bối cảnh hiện nay, dữ liệu trở thành đối tượng nghiên cứu của một ngành khoa học riêng biệt. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Bệnh viện, ngân hàng và trung tâm dự báo thời tiết có khối lượng dữ liệu lưu trữ rất lớn.",
+          "Dữ liệu là đối tượng nghiên cứu của ngành Khoa học dữ liệu.",
+          "Quản lí kết quả học tập là một ví dụ về nhu cầu lưu trữ dữ liệu và khai thác thông tin.",
+          "Dữ liệu là đối tượng nghiên cứu riêng của ngành Công nghệ phần mềm, không liên quan đến Khoa học dữ liệu."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Dữ liệu là đối tượng nghiên cứu của Khoa học dữ liệu, dễ nhầm với Khoa học máy tính hoặc Công nghệ phần mềm."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "So với phương thức quản lí hiện đại có sự hỗ trợ của máy tính, hoạt động quản lí truyền thống thu thập dữ liệu chủ yếu theo cách nào?",
+        "options": [
+          "Nhập dữ liệu hoàn toàn tự động qua cảm biến.",
+          "Thu thập dữ liệu trực tiếp qua đầu đọc mã vạch.",
+          "Nhập dữ liệu thủ công bằng tay.",
+          "Truyền dữ liệu tức thời qua công tơ điện tử."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các phương án khác đều là hình thức thu thập dữ liệu tự động trên cơ sở máy tính."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Tại các siêu thị hiện đại, việc ứng dụng mã vạch và đầu đọc mã vạch giúp tự động hóa khâu quản lí hàng hóa. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Toàn bộ dữ liệu hàng hóa và doanh thu được lưu trữ tự động để lập báo cáo, thống kê.",
+          "Mã vạch được dùng để lưu và nhận dạng thông tin của sản phẩm.",
+          "Đầu đọc mã vạch giúp thu thập thông tin sản phẩm tại quầy thanh toán.",
+          "Mã vạch chỉ dùng để trang trí bao bì sản phẩm và kiểm tra hạn sử dụng thủ công."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Mã vạch dùng để lưu và nhận dạng thông tin sản phẩm tự động, không phải chỉ để trang trí."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Trong ngành điện lực, thiết bị nào sau đây được lắp đặt để thay thế dần các đồng hồ đo điện có hộp số cơ khí truyền thống?",
+        "options": [
+          "Máy phát điện.",
+          "Đồng hồ bấm giờ.",
+          "Công tơ điện tử.",
+          "Bộ lưu điện."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các thiết bị điện khác không có chức năng đo và gửi chỉ số tiêu thụ điện về công ty điện lực."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Về cơ chế hoạt động của công tơ điện tử trong hệ thống thu thập dữ liệu tự động của ngành điện. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Công tơ điện tử chỉ gửi dữ liệu về cửa hàng điện máy hoặc nhà sản xuất công tơ.",
+          "Nhân viên điện lực không cần đến từng nhà ghi số thủ công như trước.",
+          "Công tơ điện tử gửi các giá trị tức thời của điện áp, dòng, tần số và độ lệch pha.",
+          "Dữ liệu từ công tơ điện tử được gửi tự động về công ty điện lực."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Dữ liệu công tơ điện tử gửi về công ty điện lực để quản lí kĩ thuật và tính chỉ số tiêu thụ."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Việc chuyển từ nhập liệu thủ công sang thu thập dữ liệu tự động bằng các thiết bị điện tử mang lại kết quả trực tiếp nào sau đây?",
+        "options": [
+          "Giảm độ chính xác của dữ liệu vì thiếu kiểm tra bằng tay.",
+          "Làm tăng chi phí quản lí do phải nhập lại dữ liệu nhiều lần.",
+          "Tiết kiệm thời gian và công sức trong quá trình nhập liệu.",
+          "Tăng số lượng nhân viên phải đi ghi chép sổ sách."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các phương án còn lại đều đảo ngược lợi ích thực tế của thu thập dữ liệu tự động."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Xét các nhóm thông số kĩ thuật mà công tơ điện tử gửi về công ty điện lực. Danh sách nào sau đây nêu SAI các đại lượng được công tơ điện tử gửi đi?",
+        "options": [
+          "Giá trị tức thời của tần số và độ lệch pha.",
+          "Các thông số điện áp, dòng, tần số, độ lệch pha giúp quản lí kĩ thuật.",
+          "Giá trị tức thời của điện áp và dòng điện.",
+          "Chỉ gửi họ tên chủ hộ và số điện thoại khách hàng, không gửi thông số điện."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Đề cương nêu rõ công tơ điện tử gửi giá trị tức thời của điện áp, dòng, tần số và độ lệch pha."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Trong quản lí thông tin học sinh hoặc bán hàng, vì sao chúng ta cần thực hiện thao tác cập nhật dữ liệu (thêm, xóa, sửa) một cách thường xuyên?",
+        "options": [
+          "Để giảm tốc độ xử lí của phần mềm quản lí khi tìm kiếm.",
+          "Để tạo thêm nhiều bản sao dữ liệu rời rạc trên máy tính.",
+          "Để dữ liệu luôn chính xác và phản ánh đúng tình hình thực tế.",
+          "Để tăng dung lượng chiếm dụng của tệp dữ liệu trên ổ đĩa."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Cập nhật dữ liệu không nhằm tăng dung lượng hay tạo bản sao, mà giúp dữ liệu đúng với thực tế hiện tại."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Khi phân tích vai trò của việc truy xuất dữ liệu trong công tác quản lí kết quả học tập ở trường học. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Giúp lọc ra những học sinh có điểm đạt trên một ngưỡng quy định.",
+          "Giúp sắp xếp danh sách học sinh theo thứ tự điểm từ cao xuống thấp.",
+          "Giúp tự động thay đổi quy chế tính điểm của Bộ Giáo dục.",
+          "Giúp tìm kiếm nhanh thông tin điểm số của một học sinh theo tiêu chí."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Truy xuất chỉ tìm kiếm, sắp xếp, lọc từ dữ liệu đã có, không làm thay đổi hay tạo ra quy chế mới."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Lí do chính khiến các siêu thị lớn đồng loạt sử dụng mã vạch và đầu đọc mã vạch tại quầy thu ngân là gì?",
+        "options": [
+          "Để tăng giá bán sản phẩm và trang trí cho quầy hàng đẹp hơn.",
+          "Để nhập dữ liệu hàng hóa nhanh chóng, chính xác và tự động lưu doanh thu.",
+          "Để thay thế hoàn toàn việc kiểm kê hàng hóa trong kho bằng cách xóa dữ liệu.",
+          "Để khách hàng tự sửa giá bán của sản phẩm ngay tại quầy."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các phương án nhiễu nhầm mục đích sang tăng giá, trang trí hoặc xóa dữ liệu trong kho."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "So sánh giữa công tơ điện tử và đồng hồ đo điện hộp số cơ khí truyền thống trong quản lí điện năng. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Công tơ điện tử cần nhiều nhân viên đến từng hộ ghi số bằng sổ tay hơn đồng hồ cơ khí.",
+          "Đồng hồ cơ khí truyền thống đòi hỏi nhân viên phải trực tiếp đến đọc và ghi số thủ công.",
+          "Công tơ điện tử giúp giảm công việc ghi chỉ số thủ công cho nhân viên.",
+          "Công tơ điện tử liên tục gửi dữ liệu về giúp công ty điện lực ra quyết định kĩ thuật."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Công tơ điện tử giúp giảm chứ không phải tăng số nhân viên đi ghi chỉ số thủ công."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Tại sao các tổ chức như bệnh viện, ngân hàng hay trung tâm dự báo thời tiết phải lưu trữ một khối lượng dữ liệu rất lớn và thường xuyên?",
+        "options": [
+          "Để phục vụ công tác quản lí, phân tích thông tin và hỗ trợ ra quyết định chính xác.",
+          "Để hạn chế việc tìm kiếm và lọc thông tin khi có nhu cầu khẩn cấp.",
+          "Để chiếm hết dung lượng bộ nhớ của các máy chủ chuyên dụng.",
+          "Để tăng số lượng nhân viên thực hiện nhập liệu bằng tay hằng ngày."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Dữ liệu lớn không phải để chiếm bộ nhớ hay làm chậm tìm kiếm, mà để phân tích và ra quyết định."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Khi đánh giá hiệu quả của việc thu thập dữ liệu tự động so với thu thập dữ liệu thủ công. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Giảm bớt gánh nặng lao động thủ công lặp đi lặp lại cho nhân viên quản lí.",
+          "Thu thập dữ liệu tự động làm tăng tỉ lệ sai sót khi nhập liệu và tốn nhiều thời gian hơn.",
+          "Dữ liệu được cập nhật nhanh chóng, liên tục và giảm thiểu sai sót do con người.",
+          "Máy tính có thể dựa vào dữ liệu tự động để lập báo cáo, thống kê và phân tích."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Thu thập tự động làm giảm sai sót và tiết kiệm thời gian, không phải làm tăng sai sót."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Trong hệ thống quản lí bán hàng của siêu thị, mối liên hệ giữa đầu đọc mã vạch và phần mềm thống kê doanh thu được thể hiện ĐÚNG như thế nào?",
+        "options": [
+          "Phần mềm thống kê tự in ra mã vạch mới để thay đổi nguồn gốc xuất xứ sản phẩm.",
+          "Nhân viên phải đọc mã số từ đầu đọc rồi gõ tay lại vào phần mềm thống kê cuối ngày.",
+          "Đầu đọc mã vạch tự động thu thập thông tin hàng hóa để máy tính lưu trữ và tổng hợp báo cáo.",
+          "Đầu đọc mã vạch chỉ hiển thị tên hàng lên màn hình rồi tự động xóa ngay sau khi thanh toán."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Dữ liệu hàng hóa và doanh thu được lưu trữ tự động ngay khi quét mã để phục vụ thống kê."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Giáo viên chủ nhiệm cần lập danh sách các học sinh đạt điểm trung bình từ 8,0 trở lên để khen thưởng cuối học kì từ bảng điểm điện tử của lớp. Thao tác nào sau đây KHÔNG phù hợp (SAI) với yêu cầu trên?",
+        "options": [
+          "Thực hiện truy xuất dữ liệu bằng cách lọc theo tiêu chí điểm từ 8,0 trở lên.",
+          "Sử dụng công cụ truy xuất dữ liệu theo điều kiện để xuất danh sách cần thiết.",
+          "Xóa toàn bộ các dòng điểm dưới 8,0 khỏi cơ sở dữ liệu gốc của nhà trường.",
+          "Kết hợp sắp xếp bảng điểm theo thứ tự giảm dần rồi lọc ngưỡng từ 8,0."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Xóa dữ liệu gốc là thao tác cập nhật làm mất dữ liệu điểm của các học sinh khác, không phải truy xuất."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Một chuỗi siêu thị muốn rút ngắn thời gian thanh toán cho khách hàng vào giờ cao điểm và có số liệu doanh thu tức thời cuối ngày. Giải pháp công nghệ nào sau đây là ĐÚNG và hiệu quả nhất?",
+        "options": [
+          "Tăng gấp đôi số lượng nhân viên ghi chép sổ tay tại mỗi quầy thu ngân.",
+          "Ghi giá từng sản phẩm bằng tay lên hóa đơn giấy rồi cuối tuần nhập vào máy tính.",
+          "Chỉ ghi nhận tổng tiền thu được cuối ngày mà không lưu chi tiết từng mặt hàng.",
+          "Sử dụng mã vạch trên sản phẩm kết hợp đầu đọc mã vạch để thu thập dữ liệu tự động."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Ghi hóa đơn giấy hay tăng nhân viên vẫn là thủ công; chỉ ghi tổng tiền cuối ngày làm mất chi tiết mặt hàng."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Tại phòng tiếp nhận của một bệnh viện lớn, nhân viên y tế cần tìm ngay hồ sơ bệnh án của bệnh nhân thông qua số căn cước công dân. Cách xử lí nào sau đây là SAI mục đích nghiệp vụ?",
+        "options": [
+          "Thực hiện lọc dữ liệu hồ sơ bệnh án trùng khớp với mã căn cước công dân đã nhập.",
+          "Khai thác công cụ truy xuất dữ liệu trên hệ thống quản lí hồ sơ của bệnh viện.",
+          "Thực hiện xóa hồ sơ cũ và nhập mới lại toàn bộ thông tin bệnh nhân từ đầu.",
+          "Sử dụng chức năng tìm kiếm trong truy xuất dữ liệu theo số căn cước công dân."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Xóa và nhập lại là thao tác cập nhật dữ liệu sai chỗ, gây mất lịch sử khám bệnh."
+      }
+    ]
+  },
+  {
+    "id": "th-11-ck1-bai11",
+    "title": "Tin Học 11 (CK1) — Bài 11: Cơ Sở Dữ Liệu & 5 Thuộc Tính Cơ Bản (20 Câu)",
+    "subject": "Tin Học",
+    "grade": "11",
+    "duration": 15,
+    "description": "Câu 21–40: Khái niệm CSDL, tính không dư thừa, độc lập dữ liệu, toàn vẹn, nhất quán, bảo mật và an toàn.",
+    "author": "Đề Cương CK1 — Tin Học 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Khi tổ chức lưu trữ dữ liệu trên máy tính phục vụ quản lí, yêu cầu khoa học đầu tiên đặt ra nhằm tránh sai lệch thông tin là gì?",
+        "options": [
+          "Hạn chế dữ liệu trùng lặp và khắc phục lỗi không nhất quán.",
+          "Tăng dung lượng lưu trữ càng nhiều càng tốt.",
+          "Giữ nguyên thói quen lưu trữ tự do của từng cá nhân.",
+          "Tách mỗi loại thông tin thành thật nhiều tệp tin rời rạc."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Lưu trữ tự do theo thói quen cá nhân hoặc tạo nhiều tệp rời rạc chính là nguyên nhân gây dư thừa và không nhất quán."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Về ví dụ tổ chức dữ liệu bảng điểm học tập được trình bày trong Bài 11. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Ngôn ngữ lập trình Python được nêu làm ví dụ khi xây dựng các mô đun phần mềm xử lí tệp.",
+          "Để tránh dư thừa, mỗi giáo viên phải lưu một bảng điểm lớp học riêng biệt không liên quan đến điểm môn.",
+          "Giải pháp lưu trữ dữ liệu đơn giản nhất được nêu trong bài là dùng hệ thống tệp văn bản (text).",
+          "Bảng điểm lớp học có thể được tạo ra bằng cách ghép dữ liệu từ các bảng điểm môn học."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Đề cương chỉ ra không nên lưu trùng lặp mà ghép bảng điểm lớp từ dữ liệu các môn học."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Trong tin học, khái niệm Cơ sở dữ liệu (CSDL) được định nghĩa chính xác nhất theo phương án nào sau đây?",
+        "options": [
+          "Là tập hợp các dữ liệu liên quan, được lưu trữ có tổ chức trên hệ thống máy tính.",
+          "Là một phần mềm chuyên dụng dùng để soạn thảo văn bản hành chính.",
+          "Là một ngôn ngữ lập trình bậc cao dùng để thiết kế giao diện trang web.",
+          "Là một thiết bị phần cứng gắn ngoài dùng để sao lưu các tệp tin cá nhân."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Tránh nhầm lẫn CSDL (tập hợp dữ liệu) với phần mềm soạn thảo, thiết bị lưu trữ hay ngôn ngữ lập trình."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Khi nói về các ví dụ minh họa cho khái niệm Cơ sở dữ liệu trong đời sống thực tế. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Bảng điểm các môn học của học sinh là một ví dụ về cơ sở dữ liệu.",
+          "Thông tin tài khoản ngân hàng gồm tên chủ tài khoản, số căn cước công dân và số dư là một CSDL.",
+          "Cơ sở dữ liệu chỉ tồn tại dưới dạng giấy tờ viết tay trong tủ hồ sơ, không lưu trên máy tính.",
+          "Dữ liệu trong cơ sở dữ liệu được tổ chức sao cho có thể khai thác thuận tiện cho nhiều mục đích."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Theo định nghĩa, CSDL được lưu trữ có tổ chức trên hệ thống máy tính."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Thuộc tính cơ bản nào của CSDL giúp giới hạn việc lưu trữ dữ liệu trùng lặp và thu được thông tin dễ dàng khi khai thác?",
+        "options": [
+          "Tính toàn vẹn.",
+          "Tính nhất quán.",
+          "Tính bảo mật và an toàn.",
+          "Tính không dư thừa."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Học sinh dễ nhầm tính không dư thừa (hạn chế trùng lặp) với tính nhất quán (đúng đắn sau cập nhật)."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Về thuộc tính 'Tính độc lập dữ liệu' của một cơ sở dữ liệu. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Dữ liệu không phụ thuộc vào cách tổ chức hoặc cách lưu trữ dữ liệu cụ thể.",
+          "Tính độc lập dữ liệu quy định mỗi phần mềm chỉ được đọc một tệp văn bản cố định duy nhất.",
+          "Tổ chức dữ liệu độc lập với phần mềm là một ý tưởng quan trọng của CSDL.",
+          "CSDL được thiết kế để phục vụ nhiều mục đích quản lí khác nhau."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Phương án sai mô tả sự phụ thuộc giữa phần mềm và dữ liệu, trái ngược hoàn toàn với tính độc lập dữ liệu."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Thuộc tính nào của cơ sở dữ liệu yêu cầu các giá trị dữ liệu nhập vào phải tuân thủ các ràng buộc cụ thể của thực tế?",
+        "options": [
+          "Tính độc lập dữ liệu.",
+          "Tính không dư thừa.",
+          "Tính toàn vẹn.",
+          "Tính bảo mật và an toàn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Ràng buộc thực tế (như điểm từ 0 đến 10) thuộc tính toàn vẹn; dễ nhầm với tính nhất quán."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Về thuộc tính 'Tính nhất quán' của cơ sở dữ liệu trong quá trình vận hành. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Hạn chế lưu trữ trùng lặp cũng góp phần khắc phục lỗi không nhất quán của dữ liệu.",
+          "Tính nhất quán cho phép cùng một thông tin có nhiều giá trị mâu thuẫn nhau ở các nơi lưu trữ.",
+          "Cần tránh các sự cố làm ảnh hưởng đến sự thống nhất của dữ liệu.",
+          "Dữ liệu phải được đảm bảo đúng đắn sau khi thực hiện các thao tác cập nhật."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tính nhất quán nhằm loại bỏ chứ không cho phép các giá trị mâu thuẫn nhau."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Thuộc tính nào của CSDL đảm bảo ngăn chặn việc truy cập trái phép và giúp khôi phục dữ liệu khi có sự cố xảy ra?",
+        "options": [
+          "Tính không dư thừa.",
+          "Tính độc lập dữ liệu.",
+          "Tính toàn vẹn.",
+          "Tính bảo mật và an toàn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Ngăn truy cập trái phép là bảo mật; khôi phục khi sự cố là an toàn."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Điểm lại năm thuộc tính cơ bản của CSDL được học trong Bài 11. Nhóm thuộc tính nào sau đây nêu SAI hoặc thừa thuộc tính không có trong bài?",
+        "options": [
+          "Tính bảo mật và an toàn.",
+          "Tính không dư thừa và tính độc lập dữ liệu.",
+          "Tính phụ thuộc phần mềm và tính trùng lặp dữ liệu.",
+          "Tính toàn vẹn và tính nhất quán."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Phụ thuộc phần mềm và trùng lặp là nhược điểm cần khắc phục, không phải thuộc tính của CSDL."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Vì sao trong quản lí nhà trường, chúng ta không nên lưu trữ cố định bảng điểm tổng kết lớp học tách rời hoàn toàn với bảng điểm các môn học?",
+        "options": [
+          "Vì bảng điểm lớp học không thể hiển thị được trên màn hình máy tính.",
+          "Vì phần mềm chỉ đọc được bảng điểm môn học mà không in được bảng điểm lớp.",
+          "Vì bảng điểm các môn học có dung lượng nhỏ hơn nên không cần lưu trữ.",
+          "Vì dữ liệu điểm bị lưu trùng lặp ở hai nơi, dễ gây không nhất quán khi sửa điểm môn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Có thể tạo bảng điểm lớp từ dữ liệu các môn, vừa tránh dư thừa vừa tránh lệch số liệu khi cập nhật."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Khi lưu trữ dữ liệu bằng các tệp văn bản (text) thông thường cho một chương trình viết bằng Python, nhược điểm lớn nhất về sự phụ thuộc phần mềm và dữ liệu là gì? Chọn phát biểu SAI.",
+        "options": [
+          "Khi thay đổi cấu trúc dữ liệu trong tệp, chúng ta phải sửa lại các mô đun phần mềm liên quan.",
+          "Phần mềm phải biết chính xác cấu trúc của tệp văn bản mới đọc và xử lí được dữ liệu.",
+          "Việc sửa lại nhiều mô đun phần mềm gây tốn thời gian và công sức bảo trì.",
+          "Khi thay đổi cấu trúc tệp văn bản, tất cả các mô đun phần mềm cũ tự động thích ứng mà không cần sửa."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khi dùng tệp văn bản thuần, thay đổi cấu trúc tệp buộc phải sửa các mô đun phần mềm đọc tệp đó."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Mục đích cốt lõi của việc thiết kế dữ liệu độc lập với phần mềm ứng dụng trong hệ thống CSDL là gì?",
+        "options": [
+          "Làm tăng số lượng tệp tin và tăng mức độ phụ thuộc giữa chương trình với phần cứng.",
+          "Giúp phần mềm ít bị ảnh hưởng khi thay đổi cách tổ chức hoặc lưu trữ dữ liệu, tiết kiệm công sức chỉnh sửa.",
+          "Hạn chế khả năng khai thác cùng một nguồn dữ liệu cho nhiều mục đích quản lí khác nhau.",
+          "Bắt buộc mỗi phần mềm chỉ phục vụ duy nhất một người dùng tại một thời điểm."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tính độc lập giúp giảm phụ thuộc và phục vụ nhiều mục đích khai thác dữ liệu."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Giải thích về vai trò của 'Tính toàn vẹn' đối với chất lượng dữ liệu trong CSDL. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Giúp đảm bảo các giá trị dữ liệu phản ánh đúng các quy tắc và ràng buộc thực tế.",
+          "Là một trong năm thuộc tính cơ bản giúp CSDL đáng tin cậy khi khai thác.",
+          "Giúp giảm bớt số lượng bản ghi bằng cách tự động xóa bớt các đối tượng hợp lệ.",
+          "Ngăn ngừa việc nhập vào những giá trị vô lí trái với quy định nghiệp vụ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Tính toàn vẹn kiểm soát ràng buộc giá trị chứ không tự động xóa dữ liệu hợp lệ."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Trong thực tế vận hành, thuộc tính 'Bảo mật và an toàn' của CSDL mang lại hai lợi ích song hành nào sau đây?",
+        "options": [
+          "Bảo vệ dữ liệu khỏi truy cập trái phép và đảm bảo khôi phục được dữ liệu khi xảy ra sự cố.",
+          "Cho phép mọi người dùng trên mạng đều có quyền sửa dữ liệu và tăng tốc độ Internet.",
+          "Giảm bớt số lượng trường trong mỗi bảng và bỏ qua việc kiểm tra kiểu dữ liệu.",
+          "Làm giao diện bảng dữ liệu đẹp hơn và tự động sắp xếp dữ liệu theo bảng chữ cái."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Bảo mật = chống truy cập trái phép; An toàn = khôi phục khi có sự cố."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Phân biệt giữa 'Tính không dư thừa' và 'Tính nhất quán' trong một CSDL quản lí. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Tính không dư thừa và tính nhất quán hoàn toàn đồng nghĩa với tính bảo mật chống lộ mật khẩu.",
+          "Nếu dữ liệu bị lưu trùng lặp nhiều nơi, việc sửa thiếu một nơi sẽ làm mất tính nhất quán.",
+          "Tính nhất quán đảm bảo dữ liệu luôn đúng đắn và thống nhất sau khi cập nhật.",
+          "Tính không dư thừa tập trung vào việc hạn chế lưu trữ dữ liệu trùng lặp."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Bảo mật chống truy cập trái phép là thuộc tính riêng, khác với tính không dư thừa và nhất quán."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Vì sao trong định nghĩa CSDL thông tin tài khoản ngân hàng, dữ liệu cần bao gồm đồng thời tên chủ tài khoản, số căn cước công dân và số dư?",
+        "options": [
+          "Vì ngân hàng chỉ cần lưu tên chủ tài khoản là đủ, các thông tin khác chỉ để trang trí.",
+          "Vì số dư tài khoản không thuộc kiểu dữ liệu số nên phải ghép chung vào tên chủ tài khoản.",
+          "Vì đó là các dữ liệu có liên quan đến nhau về cùng một đối tượng khách hàng, được lưu trữ có tổ chức.",
+          "Vì quy định của ngôn ngữ Python bắt buộc mọi CSDL phải có đúng ba thông tin này."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. CSDL là tập hợp các dữ liệu có liên quan, được lưu trữ có tổ chức."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Một trường học đang lưu riêng tệp bảng điểm từng môn và tệp bảng điểm tổng kết. Khi giáo viên sửa điểm môn Toán nhưng quên sửa ở bảng điểm tổng kết, dẫn đến hai bảng có số liệu khác nhau. Cách xử lí nào sau đây là SAI?",
+        "options": [
+          "Chỉ lưu trữ dữ liệu gốc của từng môn học và tổng hợp bảng điểm lớp khi cần khai thác.",
+          "Tiếp tục giữ nguyên hai tệp độc lập và yêu cầu giáo viên tự nhớ sửa thủ công ở cả hai nơi.",
+          "Tổ chức lưu trữ dữ liệu có liên kết để đảm bảo dữ liệu thống nhất sau khi cập nhật.",
+          "Áp dụng giải pháp hạn chế dư thừa để khắc phục lỗi dữ liệu không nhất quán."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tiếp tục lưu trùng lặp và sửa thủ công ở hai nơi sẽ tái diễn lỗi không nhất quán."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Một công ty phần mềm khi nâng cấp cấu trúc tệp dữ liệu văn bản đã phải tốn nhiều tuần để sửa hàng loạt mô đun chương trình đang chạy. Nếu chuyển sang tổ chức theo mô hình CSDL, tình huống này được giải quyết nhờ thuộc tính nào?",
+        "options": [
+          "Tính độc lập dữ liệu.",
+          "Tính bảo mật và an toàn.",
+          "Tính toàn vẹn dữ liệu.",
+          "Tính phụ thuộc phần mềm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Sửa cấu trúc lưu trữ mà phần mềm ít bị ảnh hưởng là biểu hiện của tính độc lập dữ liệu."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Trong hệ thống giao dịch của một ngân hàng: (1) số dư tài khoản không bao giờ được nhỏ hơn mức quy định tối thiểu; (2) khi mất điện đột ngột giữa giao dịch, hệ thống vẫn khôi phục lại trạng thái dữ liệu an toàn và ngăn người lạ xem trộm. Nhận định nào sau đây là SAI về hai yêu cầu trên?",
+        "options": [
+          "Yêu cầu (1) thể hiện tính toàn vẹn vì dữ liệu phải tuân thủ ràng buộc thực tế.",
+          "Yêu cầu (2) thể hiện tính bảo mật và an toàn của cơ sở dữ liệu.",
+          "Yêu cầu (1) thể hiện tính không dư thừa và yêu cầu (2) thể hiện tính độc lập dữ liệu.",
+          "Cả hai yêu cầu (1) và (2) đều thuộc các thuộc tính cơ bản cần có của CSDL ngân hàng."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Phương án này đánh tráo tên hai cặp thuộc tính: (1) là toàn vẹn, (2) là bảo mật và an toàn."
+      }
+    ]
+  },
+  {
+    "id": "th-11-ck1-bai12",
+    "title": "Tin Học 11 (CK1) — Bài 12: Hệ Quản Trị CSDL & Hệ CSDL Tập Trung / Phân Tán (20 Câu)",
+    "subject": "Tin Học",
+    "grade": "11",
+    "duration": 15,
+    "description": "Câu 41–60: 4 nhóm chức năng hệ QTCSDL, mô hình chủ – khách, máy chủ tệp, CSDL tập trung và CSDL phân tán.",
+    "author": "Đề Cương CK1 — Tin Học 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Hệ quản trị cơ sở dữ liệu (Database Management System - hệ QTCSDL) được xây dựng nhằm mục đích cơ bản nào sau đây?",
+        "options": [
+          "Hỗ trợ tạo lập, cập nhật, khai thác và quản lí các cơ sở dữ liệu.",
+          "Quét và tiêu diệt các phần mềm độc hại lây lan qua mạng.",
+          "Thay thế hoàn toàn hệ điều hành để điều khiển phần cứng máy tính.",
+          "Soạn thảo văn bản hành chính và trình chiếu bài giảng đa phương tiện."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Không nhầm hệ QTCSDL với hệ điều hành, phần mềm văn phòng hoặc phần mềm diệt virus."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Về 4 nhóm chức năng của hệ QTCSDL được học trong Bài 12. Nhóm chức năng nào sau đây được mô tả SAI?",
+        "options": [
+          "Nhóm định nghĩa dữ liệu: khai báo, quản trị nhiều CSDL, tạo lập, sửa đổi kiến trúc và cài đặt ràng buộc toàn vẹn.",
+          "Nhóm cập nhật và truy xuất dữ liệu: thêm, xóa, sửa dữ liệu và truy xuất dữ liệu theo nhiều tiêu chí.",
+          "Nhóm bảo mật, an toàn CSDL: kiểm soát quyền truy cập, kiểm soát giao dịch, sao lưu dự phòng và khôi phục.",
+          "Nhóm giao diện lập trình ứng dụng: tự động thiết kế phần cứng máy chủ và lắp đặt đường truyền mạng."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Giao diện lập trình ứng dụng cung cấp phương thức và công cụ để gửi truy vấn từ ứng dụng đến CSDL."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Danh sách nào sau đây chỉ gồm các hệ quản trị cơ sở dữ liệu phổ biến được nêu trong tài liệu ôn tập Bài 12?",
+        "options": [
+          "DB2, PostGreSQL, Windows 11, Photoshop, Microsoft Access.",
+          "MySQL, Microsoft Word, Google Chrome, SQL Server, PowerPoint.",
+          "Oracle, Python, Scratch, SQLite, Microsoft Excel.",
+          "Oracle, MySQL, SQL Server, DB2, PostGreSQL, SQLite, Microsoft Access."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Các phương án nhiễu đều trộn lẫn phần mềm văn phòng, trình duyệt, ngôn ngữ lập trình hoặc hệ điều hành."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Khi đánh giá về phần mềm Microsoft Access trong vai trò là một hệ quản trị cơ sở dữ liệu. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Microsoft Access là hệ QTCSDL có hiệu suất cao nhất, chuyên dùng cho Facebook và Amazon.",
+          "Microsoft Access là một hệ QTCSDL có thể dùng cho CSDL một người dùng trên một máy tính.",
+          "Microsoft Access không thích hợp cho các ứng dụng trực tuyến phức tạp.",
+          "Microsoft Access có nhiều hạn chế về hiệu suất so với các hệ QTCSDL lớn."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Đề cương nêu rõ Access hạn chế hiệu suất, không hợp ứng dụng trực tuyến phức tạp; Facebook/Amazon dùng hệ CSDL phân tán."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Trong mô hình hai thành phần của các hệ QTCSDL nhiều người dùng, hai thành phần đó được gọi là gì và nhiệm vụ ra sao?",
+        "options": [
+          "Phần 'chủ' chỉ hiển thị giao diện người dùng; phần 'khách' lưu trữ và xử lí toàn bộ dữ liệu.",
+          "Phần 'chủ' dùng để soạn thảo văn bản; phần 'khách' dùng để kết nối Internet.",
+          "Cả phần 'chủ' và phần 'khách' đều chỉ hiển thị giao diện mà không xử lí dữ liệu.",
+          "Phần 'chủ' thực hiện tính toán và xử lí dữ liệu; phần 'khách' tổ chức giao diện tương tác và gửi yêu cầu."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Cần phân biệt rõ phần 'chủ' (server - xử lí) và phần 'khách' (client - giao diện, gửi yêu cầu)."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Về khái niệm và ví dụ của 'Phần mềm ứng dụng CSDL'. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Phần mềm ứng dụng CSDL hoạt động độc lập hoàn toàn, không cần tương tác với hệ QTCSDL.",
+          "Phần mềm ứng dụng CSDL là phần mềm tương tác với hệ QTCSDL để hỗ trợ người dùng khai thác thông tin.",
+          "Các ứng dụng mua bán trực tuyến, đặt xe công nghệ, thanh toán điện tử là phần mềm ứng dụng CSDL.",
+          "Ứng dụng tra cứu điểm thi kết nối với hệ QTCSDL quản lí điểm để hiển thị kết quả cho người dùng."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Phần mềm ứng dụng CSDL phải kết nối và tương tác với hệ QTCSDL."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Hệ cơ sở dữ liệu tập trung được định nghĩa đúng theo đặc điểm lưu trữ nào sau đây?",
+        "options": [
+          "Là hệ CSDL lưu trữ dữ liệu tập trung trên một máy tính.",
+          "Là hệ CSDL phân tán dữ liệu trên nhiều trạm khác nhau của mạng máy tính.",
+          "Là hệ CSDL bắt buộc phải đặt dữ liệu ở ít nhất hai quốc gia khác nhau.",
+          "Là hệ CSDL chỉ hoạt động trên điện thoại di động thông minh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Không nhầm lẫn giữa hệ CSDL tập trung (trên một máy tính) và hệ CSDL phân tán (trên nhiều máy trong mạng)."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Khi tìm hiểu về cấu trúc của một hệ cơ sở dữ liệu phân tán. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Dữ liệu được phân tán trên các trạm khác nhau của một mạng máy tính.",
+          "Toàn bộ dữ liệu chỉ được phép lưu duy nhất trên một máy tính cá nhân không kết nối mạng.",
+          "Mỗi trạm lưu trữ một CSDL cục bộ và thực hiện ứng dụng cục bộ.",
+          "Ứng dụng toàn cục sử dụng dữ liệu của ít nhất hai trạm để cho ra kết quả cuối cùng."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Phương án sai mô tả hệ CSDL tập trung đơn lẻ, trái với hệ CSDL phân tán."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Mô hình 'máy chủ tệp' (file server) được phân loại và mô tả ĐÚNG như thế nào trong tài liệu Bài 12?",
+        "options": [
+          "Là hệ CSDL tập trung nhưng xử lí dữ liệu phân tán: dữ liệu đặt trên máy chủ tệp, các máy trạm xử lí dữ liệu chuyển qua mạng.",
+          "Là hệ CSDL trong đó mỗi máy trạm tự lưu một bản CSDL riêng và không trao đổi dữ liệu với máy chủ.",
+          "Là tên gọi khác của phần mềm Microsoft Word khi chia sẻ tệp qua USB.",
+          "Là hệ CSDL phân tán hoàn toàn nhưng không cần bất kì kết nối mạng nào giữa các máy trạm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Học sinh hay nhầm mô hình máy chủ tệp là CSDL phân tán; thực chất CSDL vẫn tập trung trên máy chủ tệp, chỉ có xử lí là phân tán."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Trong hệ CSDL phân tán, mỗi trạm dữ liệu thường bao gồm các thành phần hợp thành nào? Phương án nào nêu SAI?",
+        "options": [
+          "Các chương trình ứng dụng.",
+          "CSDL cục bộ tại trạm đó.",
+          "Hệ quản trị CSDL.",
+          "Bộ công cụ soạn thảo văn bản ngoại tuyến không cần mạng."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Chương trình ứng dụng, hệ QTCSDL và CSDL của mỗi trạm hình thành nên hệ CSDL phân tán."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Vì sao trong nhóm chức năng bảo mật, an toàn CSDL, hệ QTCSDL phải thực hiện đồng thời việc kiểm soát giao dịch và sao lưu dự phòng?",
+        "options": [
+          "Để thay thế hoàn toàn chức năng định nghĩa cấu trúc bảng dữ liệu.",
+          "Để làm tăng dung lượng CSDL và cho phép mọi người dùng đều sửa được dữ liệu của nhau.",
+          "Để đảm bảo tính nhất quán của dữ liệu trong giao dịch và có thể khôi phục dữ liệu khi xảy ra sự cố.",
+          "Để giảm tốc độ truy vấn dữ liệu từ các phần mềm ứng dụng CSDL."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Kiểm soát giao dịch -> tính nhất quán; sao lưu dự phòng -> khôi phục khi sự cố."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Phân tích sự khác biệt về vai trò của người dùng trong hệ CSDL tập trung một người dùng (như Microsoft Access) so với hệ thống lớn. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Hệ CSDL tập trung một người dùng bắt buộc phải có hàng trăm trạm dữ liệu nối mạng toàn cầu.",
+          "Người dùng đó cũng có thể tự viết phần mềm ứng dụng CSDL để phục vụ công việc.",
+          "Một người dùng có thể kiêm nhiệm việc thiết kế, tạo lập và bảo trì CSDL.",
+          "Người dùng đồng thời đóng vai trò người dùng đầu cuối khai thác thông tin."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Hàng trăm trạm nối mạng toàn cầu là đặc điểm của hệ CSDL phân tán lớn."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Vì sao các chức năng của hệ QTCSDL lại được xây dựng một cách tổng quát, không phụ thuộc vào một CSDL hay ứng dụng cụ thể nào?",
+        "options": [
+          "Để mỗi lần tạo một bảng dữ liệu mới, chúng ta phải lập trình lại toàn bộ hệ QTCSDL từ đầu.",
+          "Để ngăn không cho các phần mềm ứng dụng bên ngoài gửi truy vấn vào CSDL.",
+          "Để chỉ chạy được duy nhất cho bài toán tra cứu điểm thi trung học phổ thông.",
+          "Để một hệ QTCSDL có thể tạo lập, quản trị và phục vụ nhiều CSDL cùng nhiều ứng dụng khác nhau."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Tính tổng quát của hệ QTCSDL giúp quản trị nhiều CSDL khác nhau, khác với phần mềm ứng dụng CSDL chuyên biệt."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Khi so sánh giữa hệ CSDL phân tán và hệ CSDL tập trung về chi phí, độ phức tạp và độ tin cậy. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Hệ CSDL phân tán có cấu trúc phức tạp và chi phí đầu tư đắt đỏ hơn hệ CSDL tập trung.",
+          "Hệ CSDL phân tán luôn đơn giản, chi phí rẻ hơn nhiều so với hệ CSDL tập trung trên một máy.",
+          "Hệ CSDL phân tán dễ dàng mở rộng và bổ sung thêm trạm dữ liệu mới vào hệ thống.",
+          "Hệ CSDL phân tán nâng cao tính sẵn sàng nhờ sao lưu dữ liệu ở nhiều trạm khác nhau."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Hệ CSDL phân tán phức tạp và đắt đỏ hơn chứ không hề rẻ và đơn giản hơn hệ tập trung."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Vì sao các tập đoàn công nghệ lớn như Facebook, Google, Amazon đều lựa chọn tổ chức dữ liệu theo mô hình hệ CSDL phân tán?",
+        "options": [
+          "Để gom toàn bộ dữ liệu người dùng toàn cầu vào duy nhất một máy tính cá nhân.",
+          "Để tối ưu hóa tốc độ truy cập, giảm tải đường truyền mạng và nâng cao tính sẵn sàng của hệ thống.",
+          "Để tiết kiệm chi phí bằng cách không cần sử dụng mạng máy tính.",
+          "Để giảm số lượng người dùng truy cập đồng thời vào hệ thống của họ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các tổ chức lớn cần tối ưu tốc độ, giảm tải đường truyền và đảm bảo hệ thống không gián đoạn."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Xét mối quan hệ giữa 'Phần mềm ứng dụng CSDL' và 'Hệ QTCSDL' trong mô hình hai thành phần. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Phần mềm ứng dụng CSDL thay thế hoàn toàn hệ QTCSDL để trực tiếp quản lí vật lí ổ đĩa.",
+          "Phần mềm ứng dụng CSDL gửi truy vấn thông qua nhóm chức năng giao diện lập trình ứng dụng.",
+          "Hệ QTCSDL cung cấp công cụ để phát triển phần mềm khách chuyên biệt gọi là phần mềm ứng dụng CSDL.",
+          "Phần 'chủ' trong gói cài đặt thường chính là hệ QTCSDL thực hiện xử lí dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Phần mềm ứng dụng CSDL chỉ tương tác với hệ QTCSDL, không thay thế hệ QTCSDL."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Trong hệ thống tra cứu điểm thi trực tuyến, vì sao cần xây dựng một phần mềm ứng dụng CSDL riêng có giao diện đơn giản thay vì đưa thẳng hệ QTCSDL cho thí sinh thao tác?",
+        "options": [
+          "Vì hệ QTCSDL không thể cài đặt trên các máy chủ có kết nối mạng.",
+          "Vì phần mềm ứng dụng CSDL giúp thí sinh có thể tự sửa lại điểm thi của mình nhanh hơn.",
+          "Để thí sinh dễ dàng tra cứu kết quả theo giao diện thân thiện mà vẫn đảm bảo kiểm soát quyền truy cập an toàn cho CSDL gốc.",
+          "Vì hệ QTCSDL không có khả năng tìm kiếm và lọc điểm thi của thí sinh."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hệ QTCSDL có đủ chức năng tìm kiếm, nhưng người dùng cuối dùng ứng dụng CSDL để đảm bảo tiện lợi và bảo mật."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Một trường học có nhu cầu cho nhiều giáo viên cùng lúc cập nhật điểm qua mạng và hàng nghìn học sinh tra cứu điểm trực tuyến cuối kì. Lựa chọn giải pháp nào sau đây là SAI hoặc không đáp ứng được thực tế?",
+        "options": [
+          "Lưu mỗi lớp thành một tệp Microsoft Access hoặc bảng tính riêng trên một máy cá nhân không nối mạng.",
+          "Phân quyền truy cập: giáo viên được cập nhật điểm môn mình dạy, học sinh chỉ được quyền xem.",
+          "Tổ chức mô hình 'chủ' - 'khách' để giáo viên nhập điểm và học sinh tra cứu trực tuyến.",
+          "Sử dụng hệ QTCSDL có hỗ trợ nhiều người dùng như MySQL hoặc SQL Server kết hợp phần mềm ứng dụng CSDL."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Lưu rời rạc trên máy không nối mạng hoặc dùng Access không phù hợp ứng dụng trực tuyến nhiều người dùng."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Trong một doanh nghiệp có nhiều chi nhánh ở các tỉnh khác nhau dùng hệ CSDL phân tán, khi một máy chủ ở chi nhánh miền Trung gặp sự cố mất kết nối thì toàn hệ thống vẫn hoạt động bình thường nhờ dữ liệu được sao lưu ở các trạm khác. Tình huống này minh họa trực tiếp ưu điểm nào?",
+        "options": [
+          "Không cần sử dụng bất kì hệ quản trị CSDL nào tại các chi nhánh.",
+          "Chi phí đầu tư ban đầu thấp hơn nhiều so với việc dùng một máy tính đơn lẻ.",
+          "Cấu trúc quản trị đơn giản vì không cần đồng bộ dữ liệu giữa các trạm.",
+          "Tính sẵn sàng cao và độ tin cậy của hệ thống, giảm thiểu mất mát dữ liệu khi một trạm gặp sự cố."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Các phương án nhiễu đều nêu sai bản chất phức tạp và tốn kém hơn của hệ CSDL phân tán."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Trong một công ty, nhân viên kế toán chỉ được phép xem dữ liệu hợp đồng nhưng tuyệt đối không được phép sửa hoặc xóa dữ liệu. Nếu thiết lập bằng hệ QTCSDL, nhận định nào sau đây là SAI?",
+        "options": [
+          "Cần sử dụng nhóm chức năng bảo mật, an toàn CSDL để kiểm soát quyền truy cập.",
+          "Tính năng kiểm soát quyền truy cập là một phần quan trọng của hệ QTCSDL.",
+          "Việc cấp quyền chỉ xem giúp ngăn chặn thay đổi dữ liệu trái phép hoặc ngoài ý muốn.",
+          "Để làm được điều này chỉ cần dùng nhóm chức năng định nghĩa dữ liệu tạo thêm thật nhiều bảng mới."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Tạo thêm bảng thuộc nhóm định nghĩa dữ liệu, không giải quyết được việc phân quyền xem/sửa."
+      }
+    ]
+  },
+  {
+    "id": "th-11-ck1-bai13",
+    "title": "Tin Học 11 (CK1) — Bài 13: CSDL Quan Hệ, Khóa Chính, Khóa Ngoài & Kiểu Dữ Liệu (19 Câu)",
+    "subject": "Tin Học",
+    "grade": "11",
+    "duration": 15,
+    "description": "Câu 61–79: Bảng, bản ghi, trường, khóa chính, khóa ngoài, liên kết (join) và chọn kiểu dữ liệu hợp lí.",
+    "author": "Đề Cương CK1 — Tin Học 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Trong mô hình dữ liệu quan hệ, dữ liệu của một CSDL quan hệ được tổ chức và lưu trữ dưới dạng cấu trúc nào sau đây?",
+        "options": [
+          "Các đoạn văn bản tự do nối tiếp nhau trong một tệp.",
+          "Các biểu đồ hình cột và hình tròn độc lập.",
+          "Cây thư mục phân cấp nhiều tầng không có liên kết ngang.",
+          "Các bảng dữ liệu gồm hàng và cột có mối quan hệ với nhau."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Mô hình CSDL quan hệ tổ chức dữ liệu thành các bảng có quan hệ với nhau, khác với cây thư mục hay văn bản."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Về các thuật ngữ cơ bản trong một bảng của CSDL quan hệ (hàng và cột). Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Mỗi cột trong bảng được gọi là một trường.",
+          "Mỗi bản ghi chứa thông tin về một đối tượng cụ thể.",
+          "Mỗi hàng trong bảng gọi là một trường, còn mỗi cột gọi là một bản ghi.",
+          "Mỗi hàng trong bảng được gọi là một bản ghi."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Đây là cặp thuật ngữ hay bị đảo ngược nhất: Hàng = Bản ghi; Cột = Trường."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Khái niệm 'Khóa chính' của một bảng trong cơ sở dữ liệu quan hệ được định nghĩa ĐÚNG là gì?",
+        "options": [
+          "Trường dùng để lưu giữ mật khẩu đăng nhập của người quản trị CSDL.",
+          "Trường hoặc nhóm trường được chọn từ các khóa dùng để phân biệt các bản ghi trong bảng, thường có số trường ít nhất.",
+          "Trường bắt buộc phải chứa dữ liệu kiểu văn bản không dấu để dễ sắp xếp.",
+          "Trường bất kì trong bảng cho phép nhận nhiều giá trị trùng lặp giống hệt nhau."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khóa chính dùng để phân biệt các bản ghi nên giá trị không được trùng lặp, thường chọn khóa ít trường nhất."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Về khái niệm 'Khóa ngoài' trong cơ sở dữ liệu quan hệ. Nhận định nào sau đây là SAI?",
+        "options": [
+          "Hai bảng A và B được gọi là có quan hệ với nhau qua khóa ngoài k của bảng A.",
+          "Khóa ngoài bắt buộc phải là trường nằm độc lập trong một bảng duy nhất và không liên quan đến bảng nào khác.",
+          "Trong ví dụ CSDL Âm nhạc, trường Aid trong bảng Bản nhạc là khóa ngoài vì nó là khóa chính ở bảng Nhạc sĩ.",
+          "Bảng A có thể có khóa ngoài là trường hay nhóm trường k lấy từ bảng khác (bảng B)."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Bản chất của khóa ngoài là tạo mối liên hệ giữa hai bảng dựa trên khóa chính của bảng kia."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Thao tác ghép nối dữ liệu giữa hai bảng trong CSDL quan hệ thông qua khóa ngoài được gọi ĐÚNG là gì?",
+        "options": [
+          "Liên kết (join) dữ liệu.",
+          "Sắp xếp dữ liệu.",
+          "Sao lưu dữ liệu.",
+          "Cập nhật dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Liên kết (join) dữ liệu theo khóa khác với sắp xếp, cập nhật hay sao lưu."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Xét ví dụ CSDL Âm nhạc được giới thiệu trong tài liệu Bài 13. Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Trường Sid trong bảng Ca sĩ đóng vai trò là khóa chính của bảng Ca sĩ.",
+          "Trường Aid trong bảng Bản nhạc là khóa chính duy nhất của bảng Bản nhạc, không phải khóa ngoài.",
+          "Trường Aid trong bảng Nhạc sĩ đóng vai trò là khóa chính của bảng Nhạc sĩ.",
+          "Có thể liên kết bảng Bản nhạc và bảng Nhạc sĩ theo trường Aid để biết tên nhạc sĩ sáng tác."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Trong bảng Bản nhạc, Aid là khóa ngoài (tham chiếu tới khóa chính Aid của bảng Nhạc sĩ)."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Trong ví dụ bảng bangdiem (gồm các trường sbd, hoten, ngaysinh, gt, diem) của Bài 13, kiểu dữ liệu tương ứng của các trường nào sau đây là ĐÚNG?",
+        "options": [
+          "sbd kiểu xâu cố định; hoten kiểu số thực; gt kiểu ngày tháng; ngaysinh kiểu logic; diem kiểu số nguyên.",
+          "sbd kiểu số nguyên; hoten kiểu xâu kí tự tối đa 64 kí tự; gt kiểu logic; ngaysinh kiểu ngày tháng; diem kiểu số thập phân.",
+          "sbd kiểu logic; hoten kiểu ngày tháng; gt kiểu số thập phân; ngaysinh kiểu số nguyên; diem kiểu xâu kí tự.",
+          "Tất cả các trường trong bảng bangdiem đều bắt buộc dùng chung một kiểu dữ liệu là xâu kí tự."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các phương án sai đã tráo đổi kiểu dữ liệu giữa các trường sbd, gt, ngaysinh và diem."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Về vai trò của việc xác định kiểu dữ liệu phù hợp cho từng trường trong bảng của CSDL quan hệ. Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Giúp kiểm soát tính đúng đắn về mặt logic của dữ liệu khi nhập vào bảng.",
+          "Giúp phân loại đúng bản chất giá trị (số, xâu, ngày tháng, logic) cho từng thuộc tính.",
+          "Giúp hạn chế lãng phí dung lượng lưu trữ dữ liệu trên thiết bị nhớ.",
+          "Giúp tự động biến mọi trường trong bảng thành khóa chính mà không cần kiểm tra trùng lặp."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Xác định kiểu dữ liệu tiết kiệm bộ nhớ và kiểm soát tính đúng đắn, không liên quan đến việc biến trường thành khóa chính."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Trong CSDL quan hệ, vì sao việc thực hiện các thao tác trên dữ liệu trở nên đơn giản và thuận tiện hơn?",
+        "options": [
+          "Vì CSDL quan hệ không cần phân biệt các bản ghi với nhau.",
+          "Vì toàn bộ dữ liệu chỉ được lưu trong một ô duy nhất mà không chia thành cột.",
+          "Vì CSDL quan hệ không cho phép thay đổi hoặc cập nhật dữ liệu sau khi đã nhập.",
+          "Nhờ vào sự nhất quán về cấu trúc của các bảng (hàng và cột) trong CSDL quan hệ."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Cấu trúc bảng nhất quán (hàng là bản ghi, cột là trường) giúp thao tác dữ liệu đơn giản và chuẩn hóa."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Khi lựa chọn khóa chính cho một bảng dữ liệu có nhiều trường hoặc nhóm trường có thể làm khóa. Tiêu chí lựa chọn nào sau đây là SAI?",
+        "options": [
+          "Khóa chính dùng để phân biệt các bản ghi khác nhau trong cùng một bảng.",
+          "Nên chọn khóa có nhiều trường nhất có thể, kể cả các trường dễ trùng nhau như giới tính.",
+          "Mỗi bảng thường chọn khóa có số trường ít nhất để làm khóa chính.",
+          "Một bảng có thể có khóa chính gồm một trường hoặc một nhóm trường."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Luôn ưu tiên khóa có số trường ít nhất và đảm bảo giá trị phân biệt duy nhất từng bản ghi."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Vì sao trong CSDL quan hệ, dữ liệu thường được tách thành nhiều bảng có liên kết với nhau thay vì dồn tất cả vào một bảng khổng lồ duy nhất?",
+        "options": [
+          "Để người dùng gặp nhiều khó khăn hơn khi muốn tìm kiếm thông tin tổng hợp.",
+          "Để giảm thiểu dữ liệu trùng lặp (không dư thừa) và đảm bảo tính nhất quán khi cập nhật.",
+          "Để làm tăng số lượng bản ghi trùng lặp và giúp tệp CSDL chiếm nhiều bộ nhớ hơn.",
+          "Để không cần sử dụng khóa chính hay khóa ngoài trong quá trình thiết kế."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nếu dồn vào một bảng lớn (ví dụ lặp lại tên, ngày sinh nhạc sĩ ở mỗi bản nhạc) sẽ gây dư thừa và mất nhất quán."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Phân tích lợi ích của việc liên kết dữ liệu giữa hai bảng qua khóa ngoài khi cần sửa đổi thông tin gốc (ví dụ đổi tên một tác giả hoặc nhạc sĩ). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Bắt buộc phải đi sửa thủ công tên tác giả ở từng dòng trong tất cả các bảng đang liên kết.",
+          "Giúp tránh tình trạng sửa sót ở một số bản ghi dẫn đến dữ liệu không nhất quán.",
+          "Chỉ cần chỉnh sửa tên ở bảng gốc (bảng Tác giả hoặc bảng Nhạc sĩ).",
+          "Các bảng liên kết qua khóa ngoài sẽ tự động sử dụng được dữ liệu mới qua thao tác join."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Nhờ liên kết khóa ngoài, chỉ lưu tên ở bảng gốc và chỉ sửa một lần ở bảng gốc."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Trong bảng bangdiem, vì sao trường giới tính (gt) thường được thiết kế lưu bằng giá trị logic 0 và 1 thay vì lưu nguyên chữ 'Nam' hoặc 'Nữ'?",
+        "options": [
+          "Vì hệ QTCSDL không có khả năng lưu trữ các từ tiếng Việt có dấu.",
+          "Để làm tăng kích thước tệp dữ liệu nhằm kiểm tra hiệu suất của phần cứng.",
+          "Để người xem bảng điểm khó hiểu hơn khi tra cứu thông tin học sinh.",
+          "Để tiết kiệm dung lượng lưu trữ và thuận tiện hơn cho máy tính khi xử lí dữ liệu."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Kiểu logic (0/1) tốn rất ít dung lượng so với xâu kí tự và xử lí logic nhanh hơn."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Khi xác định kiểu dữ liệu cho trường điểm (diem) là số thập phân, điều gì xảy ra nếu người dùng cố tình nhập chữ 'Mười' vào trường này? Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Hệ QTCSDL tự động chuyển chữ 'Mười' thành một bảng mới và biến nó thành khóa chính.",
+          "Hệ quản trị CSDL sẽ kiểm soát và báo lỗi vì dữ liệu không đúng kiểu quy định.",
+          "Đây là một tác dụng trực tiếp của việc xác định kiểu dữ liệu đúng đắn cho các trường.",
+          "Việc báo lỗi giúp ngăn chặn dữ liệu sai lệch lọt vào cơ sở dữ liệu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Hệ QTCSDL sẽ báo lỗi nhập sai kiểu, không thể tự biến chuỗi chữ thành bảng mới hay khóa chính."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Để liên kết (join) dữ liệu giữa hai bảng A và B trong CSDL quan hệ một cách chính xác, điều kiện cần thiết là gì?",
+        "options": [
+          "Tất cả các trường trong bảng A đều phải có tên khác hoàn toàn với các trường trong bảng B.",
+          "Hai bảng phải có số lượng bản ghi (hàng) và số lượng trường (cột) bằng hệt nhau.",
+          "Hai bảng phải có mối liên hệ thông qua trường chung đóng vai trò khóa ngoài ở bảng này và khóa chính ở bảng kia.",
+          "Hai bảng không được phép chứa dữ liệu số mà chỉ được chứa dữ liệu xâu kí tự."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Liên kết dựa trên cặp khóa chính – khóa ngoài, không phụ thuộc số lượng hàng hay cột bằng nhau."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Khi thiết kế bảng HocSinh gồm các trường (MaHS, HoTen, NgaySinh, GioiTinh, QueQuan) cho một trường học hàng nghìn học sinh. Nhận định nào sau đây là SAI khi chọn khóa chính?",
+        "options": [
+          "Không nên chọn trường HoTen làm khóa chính vì nhiều học sinh có thể trùng họ và tên.",
+          "Nên chọn trường MaHS làm khóa chính vì mỗi học sinh có một mã số duy nhất không trùng nhau.",
+          "Không nên chọn trường NgaySinh làm khóa chính vì nhiều học sinh có thể sinh cùng ngày.",
+          "Nên chọn trường GioiTinh làm khóa chính vì nó chỉ có hai giá trị rất ngắn gọn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khóa chính bắt buộc phải phân biệt được từng bản ghi; GioiTinh chỉ có 2 giá trị nên trùng lặp hàng loạt."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Trong một CSDL quan hệ, nếu bảng Con có trường MaCha là khóa ngoài tham chiếu tới khóa chính MaCha của bảng Cha, phát biểu nào sau đây ĐÚNG về mối quan hệ này?",
+        "options": [
+          "Giá trị MaCha ở bảng Cha được phép trùng nhau nhiều lần trong chính bảng Cha.",
+          "Hai bảng Cha và Con không có bất kì liên hệ dữ liệu nào với nhau.",
+          "Cột MaCha ở bảng Con không bao giờ được phép chứa giá trị nào trùng nhau.",
+          "Một giá trị MaCha ở bảng Cha có thể xuất hiện lặp lại nhiều lần ở cột MaCha của bảng Con để thể hiện mối liên kết."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khóa chính ở bảng Cha là duy nhất, nhưng khi sang làm khóa ngoài ở bảng Con thì có thể xuất hiện nhiều lần (quan hệ 1-nhiều)."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Tại sao khi thiết kế trường hoten với kiểu xâu kí tự, người ta thường giới hạn độ dài hợp lí (ví dụ tối đa 64 kí tự) thay vì cấp phát độ dài tùy tiện hàng nghìn kí tự? Chọn phát biểu SAI.",
+        "options": [
+          "Để góp phần tối ưu hóa kích thước lưu trữ của toàn bộ bảng dữ liệu.",
+          "Để hạn chế lãng phí dung lượng lưu trữ cho những vùng nhớ trống không dùng tới.",
+          "Để bắt buộc mọi học sinh đều phải có họ tên dài đúng bằng 64 kí tự.",
+          "Để kiểm soát tính hợp lí của dữ liệu họ tên nhập vào bảng."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. 'Không quá 64 kí tự' là giới hạn tối đa để tiết kiệm dung lượng, không phải bắt buộc dài đủ 64 kí tự."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Trong trường hợp không có một trường đơn lẻ nào đủ để phân biệt các bản ghi trong bảng (ví dụ bảng ChiTietHoaDon gồm MaHD, MaSP, SoLuong, DonGia), cách giải quyết ĐÚNG trong CSDL quan hệ là gì?",
+        "options": [
+          "Bỏ trống không cần khóa chính và xóa bớt cột MaSP khỏi bảng.",
+          "Gộp tất cả các hóa đơn của khách hàng thành một bản ghi duy nhất.",
+          "Lấy trường SoLuong làm khóa chính vì đó là trường kiểu số nguyên.",
+          "Chọn nhóm trường (MaHD, MaSP) làm khóa chính cho bảng để phân biệt từng dòng chi tiết sản phẩm trong mỗi hóa đơn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Một hóa đơn có nhiều sản phẩm và một sản phẩm nằm ở nhiều hóa đơn, nên phải dùng nhóm trường (MaHD, MaSP) làm khóa chính."
+      }
+    ]
+  },
+  {
+    "id": "th-11-ck1-csdl",
+    "title": "Tin Học 11 (CK1) — Thực Hành Phân Tích 20 CSDL Quan Hệ (21 Câu)",
+    "subject": "Tin Học",
+    "grade": "11",
+    "duration": 20,
+    "description": "Câu 80–100: Thực chiến xác định khóa chính, khóa ngoài, phép nối bảng và lỗi kiểu dữ liệu qua 20 hệ CSDL thực tế.",
+    "author": "Đề Cương CK1 — Tin Học 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "[CSDL 1 – Quản lí Âm nhạc] Cho 4 bảng: NhacSi(Aid, TenNS), CaSi(Sid, TenCS), BanNhac(Mid, TenBN, Aid), BieuDien(Bid, Sid, Mid, NgayBD). Phát biểu nào sau đây xác định ĐÚNG khóa chính, khóa ngoài và liên kết của CSDL này?",
+        "options": [
+          "Bảng BieuDien có khóa chính là Sid và không có bất kì khóa ngoài nào.",
+          "Bảng BanNhac có khóa chính là Aid, khóa ngoài là Mid liên kết với bảng NhacSi.",
+          "Để biết tên ca sĩ biểu diễn bản nhạc nào, ta liên kết bảng NhacSi và bảng CaSi theo trường Bid.",
+          "Bảng BanNhac có khóa chính là Mid, khóa ngoài là Aid liên kết với khóa chính Aid của bảng NhacSi."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Các đáp án sai đảo ngược khóa chính (Mid) và khóa ngoài (Aid) của bảng BanNhac; Bid là khóa chính của BieuDien."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "[CSDL 2 – Quản lí Thư viện] Cho 4 bảng: TacGia(MaTG, TenTG, QueQuan), TheLoai(MaTL, TenTL), Sach(MaSach, TenSach, MaTG, MaTL), MuonSach(MaPhieu, MaSach, TenDocGia, NgayMuon). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Các trường MaTG, MaTL, MaSach, MaPhieu lần lượt là khóa chính của 4 bảng tương ứng.",
+          "Để biết tên tác giả của một cuốn sách được mượn, có thể liên kết các bảng qua MaSach và MaTG.",
+          "Trong bảng Sach, trường MaTG là khóa chính của bảng Sach còn MaSach là khóa ngoài.",
+          "Trong bảng Sach, hai trường MaTG và MaTL là các khóa ngoài liên kết với bảng TacGia và TheLoai."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Trong bảng Sach, MaSach mới là khóa chính, còn MaTG là khóa ngoài tham chiếu tới bảng TacGia."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "[CSDL 3 – Quản lí Điểm học sinh] Cho 4 bảng: Lop(MaLop, TenLop, GVCN), HocSinh(MaHS, HoTen, NgaySinh, MaLop), MonHoc(MaMH, TenMH, SoTiet), BangDiem(MaBD, MaHS, MaMH, DiemTB). Xác định nào sau đây là ĐÚNG?",
+        "options": [
+          "Trong bảng HocSinh, MaLop là khóa ngoài dùng để liên kết với bảng Lop theo trường MaLop.",
+          "Trong bảng Lop, GVCN bắt buộc là khóa ngoài tham chiếu tới bảng MonHoc.",
+          "Để biết tên môn học tương ứng với điểm số trong BangDiem, ta liên kết bảng BangDiem với bảng Lop theo MaLop.",
+          "Trong bảng BangDiem, MaBD là khóa ngoài còn MaHS và MaMH là hai khóa chính rời rạc của bảng Lop."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Các phương án sai nhầm bảng cần liên kết để lấy tên môn học (phải là BangDiem – MonHoc qua MaMH) và nhầm vai trò khóa."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "[CSDL 4 – Quản lí Siêu thị] Cho 4 bảng: NhaCungCap(MaNCC, TenNCC, DiaChi), SanPham(MaSP, TenSP, DonGia, MaNCC), KhachHang(MaKH, HoTen, SDT), HoaDon(MaHD, MaKH, MaSP, SoLuong). Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Bảng SanPham liên kết với bảng NhaCungCap thông qua khóa ngoài MaNCC.",
+          "Bảng HoaDon có khóa chính là SoLuong và không có mối liên hệ nào với bảng KhachHang.",
+          "Để biết tên khách hàng mua sản phẩm gì, ta liên kết bảng HoaDon với KhachHang (qua MaKH) và SanPham (qua MaSP).",
+          "Bảng HoaDon có hai khóa ngoài là MaKH và MaSP liên kết tới bảng KhachHang và SanPham."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khóa chính của HoaDon là MaHD; MaKH trong HoaDon là khóa ngoài liên kết trực tiếp với KhachHang."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "[CSDL 5 – Quản lí Khám chữa bệnh] Cho 4 bảng: Khoa(MaKhoa, TenKhoa), BacSi(MaBS, HoTenBS, MaKhoa), BenhNhan(MaBN, HoTenBN, CCCD), PhieuKham(MaPK, MaBN, MaBS, NgayKham). Phát biểu nào sau đây là ĐÚNG?",
+        "options": [
+          "Để biết bác sĩ khám thuộc khoa nào, ta chỉ cần liên kết bảng BenhNhan với bảng Khoa qua MaBN.",
+          "BacSi liên kết với Khoa qua khóa ngoài MaKhoa; PhieuKham liên kết với BenhNhan và BacSi qua MaBN, MaBS.",
+          "Trong bảng PhieuKham, NgayKham là khóa chính còn MaPK là khóa ngoài tham chiếu tới bảng Khoa.",
+          "Bảng BenhNhan có khóa ngoài là CCCD liên kết với khóa chính TenKhoa của bảng Khoa."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Ngày khám có thể trùng nhiều người nên không thể là khóa chính; BenhNhan không có trường MaKhoa để nối với Khoa."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "[CSDL 6 – Quản lí Ngân hàng] Cho 4 bảng: KhachHang(MaKH, HoTen, CCCD), ChiNhanh(MaCN, TenCN, ThanhPho), TaiKhoan(SoTK, MaKH, MaCN, SoDu), GiaoDich(MaGD, SoTK, NgayGD, SoTien). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Các khóa chính của 4 bảng lần lượt là MaKH, MaCN, SoTK và MaGD.",
+          "Bảng TaiKhoan có hai khóa ngoài là MaKH và MaCN.",
+          "Bảng GiaoDich liên kết trực tiếp với bảng ChiNhanh thông qua trường SoTien.",
+          "Để tra cứu tên chủ tài khoản thực hiện một giao dịch, ta liên kết GiaoDich -> TaiKhoan (qua SoTK) -> KhachHang (qua MaKH)."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. SoTien là dữ liệu số tiền giao dịch, không phải khóa ngoài và GiaoDich không chứa MaCN."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "[CSDL 7 – Quản lí Nhân sự] Cho 4 bảng: PhongBan(MaPB, TenPB), ChucVu(MaCV, TenCV, PhuCap), NhanVien(MaNV, HoTen, MaPB, MaCV), ChamCong(MaCC, MaNV, Thang, SoNgayCong). Kết luận nào sau đây là ĐÚNG?",
+        "options": [
+          "Bảng PhongBan chứa khóa ngoài MaNV để liên kết với bảng NhanVien.",
+          "Bảng NhanVien chứa hai khóa ngoài MaPB và MaCV để liên kết với bảng PhongBan và bảng ChucVu.",
+          "Để tính phụ cấp của nhân viên, ta liên kết bảng PhongBan với bảng ChamCong qua trường TenPB.",
+          "Bảng ChamCong có khóa chính là Thang và khóa ngoài là SoNgayCong."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Các phương án sai đảo ngược chiều khóa ngoài từ bảng NhanVien sang PhongBan; nhầm Thang/SoNgayCong thành khóa."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "[CSDL 8 – Quản lí Đặt vé xe] Cho 4 bảng: HanhKhach(MaHK, HoTen, SDT), TuyenXe(MaTuyen, DiemDi, DiemDen, GiaVe), ChuyenXe(MaChuyen, MaTuyen, BienSo, GioDi), DatVe(MaVe, MaHK, MaChuyen, SoGhe). Phát biểu nào sau đây là SAI?",
+        "options": [
+          "Bảng DatVe có các khóa ngoài là MaHK và MaChuyen.",
+          "Trường MaTuyen trong bảng ChuyenXe là khóa ngoài tham chiếu tới khóa chính MaTuyen của bảng TuyenXe.",
+          "Có thể liên kết DatVe -> ChuyenXe -> TuyenXe để biết giá vé của một mã vé đã đặt.",
+          "Trường MaChuyen trong bảng DatVe là khóa chính duy nhất của bảng DatVe, còn MaVe là khóa ngoài."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. MaVe mới là khóa chính của bảng DatVe; MaChuyen trong DatVe là khóa ngoài (nhiều vé cùng thuộc một chuyến)."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "[CSDL 9 – Quản lí Khách sạn] Cho 4 bảng: KhachHang(MaKH, HoTen, CCCD), LoaiPhong(MaLP, TenLP, DonGia), Phong(SoPhong, MaLP, Tang), DatPhong(MaDP, MaKH, SoPhong, NgayNhan). Xác định nào sau đây là ĐÚNG?",
+        "options": [
+          "Bảng LoaiPhong có khóa ngoài là SoPhong liên kết với bảng KhachHang.",
+          "Trường SoPhong là khóa chính của bảng Phong và là khóa ngoài trong bảng DatPhong.",
+          "Để biết đơn giá phòng mà khách đã đặt, ta chỉ cần liên kết DatPhong với KhachHang qua MaKH.",
+          "Trường Tang là khóa chính của bảng Phong và là khóa ngoài trong bảng LoaiPhong."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nhầm trường Tang thành khóa là sai; nối DatPhong với KhachHang chỉ ra tên khách chứ không ra đơn giá phòng."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "[CSDL 10 – Quản lí Tín chỉ Đại học] Cho 4 bảng: NganhHoc(MaNganh, TenNganh), SinhVien(MaSV, HoTen, MaNganh), HocPhan(MaHP, TenHP, SoTC), DangKy(MaDK, MaSV, MaHP, HocKy). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Liên kết DangKy với HocPhan theo trường MaHP giúp biết số tín chỉ của học phần đã đăng kí.",
+          "Bảng DangKy có hai khóa ngoài là MaSV (tới SinhVien) và MaHP (tới HocPhan).",
+          "Trường HocKy trong bảng DangKy là khóa ngoài liên kết với bảng NganhHoc.",
+          "MaNganh trong bảng SinhVien là khóa ngoài liên kết với bảng NganhHoc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Bảng NganhHoc không có trường HocKy; HocKy chỉ là thuộc tính thường trong bảng DangKy."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "[CSDL 11 – Quản lí Nhà hàng] Cho 4 bảng: BanAn(MaBan, TenBan, SoCho), DanhMuc(MaDM, TenDM), MonAn(MaMon, TenMon, DonGia, MaDM), GoiMon(MaGM, MaBan, MaMon, SoLuong). Khẳng định nào sau đây là ĐÚNG?",
+        "options": [
+          "Bảng BanAn có khóa chính là SoCho và khóa ngoài là MaGM.",
+          "Để biết tên bàn đã gọi món gì, ta liên kết bảng DanhMuc với bảng BanAn theo trường MaDM.",
+          "Bảng MonAn liên kết với DanhMuc qua khóa ngoài MaDM; bảng GoiMon liên kết với BanAn và MonAn qua MaBan, MaMon.",
+          "Bảng DanhMuc có khóa ngoài là MaMon liên kết với bảng GoiMon."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Các phương án sai đảo ngược quan hệ giữa DanhMuc và MonAn; nối nhầm DanhMuc với BanAn dù không có trường chung."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "[CSDL 12 – Quản lí Bảo hành điện thoại] Cho 4 bảng: HangSX(MaHang, TenHang), DienThoai(MaDT, TenDT, MaHang, GiaBan), KhachHang(MaKH, HoTen, SDT), BaoHanh(MaBH, MaDT, MaKH, NgayMua). Phát biểu nào sau đây là SAI?",
+        "options": [
+          "MaDT và MaKH trong bảng BaoHanh là các khóa ngoài.",
+          "MaHang trong bảng DienThoai là khóa ngoài tham chiếu đến bảng HangSX.",
+          "Khóa chính của 4 bảng lần lượt là MaHang, MaDT, MaKH và MaBH.",
+          "Bảng HangSX liên kết trực tiếp với bảng KhachHang qua khóa ngoài MaKH."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Bảng HangSX chỉ chứa MaHang và TenHang, không có trường MaKH để liên kết trực tiếp với KhachHang."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "[CSDL 13 – Quản lí Rạp chiếu phim] Cho 4 bảng: Phim(MaPhim, TenPhim, ThoiLuong), PhongChieu(MaPC, TenPC, SoGhe), SuatChieu(MaSC, MaPhim, MaPC, GioChieu), VeXemPhim(MaVe, MaSC, ViTriGhe, GiaVe). Xác định nào sau đây là ĐÚNG?",
+        "options": [
+          "SuatChieu có khóa chính MaSC và hai khóa ngoài MaPhim, MaPC; VeXemPhim có khóa ngoài MaSC liên kết với SuatChieu.",
+          "Phim và PhongChieu liên kết trực tiếp với nhau thông qua trường ThoiLuong.",
+          "PhongChieu có khóa ngoài là MaSC liên kết với SuatChieu.",
+          "VeXemPhim có khóa chính là ViTriGhe và liên kết trực tiếp với bảng Phim qua trường MaPhim."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. ViTriGhe trùng ở các suất khác nhau nên không là khóa chính; VeXemPhim nối với Phim phải qua SuatChieu."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "[CSDL 14 – Quản lí Cửa hàng thời trang] Cho 4 bảng: LoaiSP(MaLoai, TenLoai), SanPham(MaSP, TenSP, MaLoai, Gia), KhachHang(MaKH, HoTen, SDT), DonHang(MaDon, MaKH, MaSP, SoLuong). Nhận xét nào sau đây là SAI?",
+        "options": [
+          "Liên kết DonHang -> SanPham -> LoaiSP giúp thống kê số lượng bán theo từng loại sản phẩm.",
+          "Trường MaKH và MaSP trong bảng DonHang là khóa ngoài dùng để liên kết với KhachHang và SanPham.",
+          "Trường MaLoai là khóa chính của bảng LoaiSP và là khóa ngoài của bảng SanPham.",
+          "Trường Gia trong bảng SanPham là khóa chính của bảng SanPham, còn MaSP là khóa ngoài."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Nhiều sản phẩm có thể cùng mức giá nên Gia không thể làm khóa chính; MaSP mới là khóa chính."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "[CSDL 15 – Quản lí Vận chuyển] Cho 4 bảng: BuuCuc(MaBC, TenBC, Tinh), TaiXe(MaTX, HoTenTX, MaBC), KhachHang(MaKH, HoTenKH, DiaChi), VanDon(MaVD, MaKH, MaTX, CuocPhi). Phát biểu nào sau đây là ĐÚNG?",
+        "options": [
+          "Để biết bưu cục quản lí tài xế đang giao một vận đơn, ta liên kết VanDon -> TaiXe (qua MaTX) -> BuuCuc (qua MaBC).",
+          "Bảng KhachHang có khóa ngoài là MaVD liên kết với bảng VanDon.",
+          "Bảng TaiXe có khóa chính là MaBC và khóa ngoài là MaTX.",
+          "Bảng VanDon liên kết trực tiếp với bảng BuuCuc qua trường CuocPhi."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Các phương án sai đảo khóa chính/khóa ngoài của TaiXe và đảo chiều khóa ngoài từ VanDon sang KhachHang."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "[CSDL 16 – Quản lí Tour du lịch] Cho 4 bảng: DiaDiem(MaDD, TenDD, Tinh), HuongDanVien(MaHDV, HoTen, NgoaiNgu), Tour(MaTour, TenTour, MaDD, GiaTour), LichDi(MaLich, MaTour, MaHDV, NgayDi). Khẳng định nào sau đây là SAI?",
+        "options": [
+          "Liên kết LichDi với HuongDanVien qua MaHDV giúp biết tên hướng dẫn viên phụ trách lịch đi.",
+          "Bảng Tour có khóa chính là MaTour và khóa ngoài là MaDD liên kết với bảng DiaDiem.",
+          "Bảng DiaDiem liên kết trực tiếp với bảng HuongDanVien thông qua khóa ngoài NgoaiNgu.",
+          "Bảng LichDi có hai khóa ngoài là MaTour và MaHDV."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. DiaDiem không chứa trường NgoaiNgu hay MaHDV nên không liên kết trực tiếp với HuongDanVien."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "[CSDL 17 – Quản lí Điện lực] Cho 4 bảng: TramBienAp(MaTram, TenTram, KhuVuc), HoTieuThu(MaKH, ChuHo, MaTram), CongTo(MaCT, MaKH, LoaiCT), ChiSoDien(MaCS, MaCT, KyGhi, SoDien). Kết luận nào sau đây là ĐÚNG?",
+        "options": [
+          "Trong bảng TramBienAp, KhuVuc là khóa ngoài tham chiếu tới bảng HoTieuThu.",
+          "ChiSoDien nối trực tiếp với TramBienAp qua khóa ngoài MaTram.",
+          "Trong bảng CongTo, LoaiCT là khóa chính còn MaCT là khóa ngoài.",
+          "HoTieuThu nối với TramBienAp qua MaTram; CongTo nối với HoTieuThu qua MaKH; ChiSoDien nối với CongTo qua MaCT."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. ChiSoDien phải đi qua CongTo và HoTieuThu mới tới TramBienAp; LoaiCT chỉ là thuộc tính thường."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "[CSDL 18 – Quản lí Câu lạc bộ] Cho 3 bảng: CauLacBo(MaCLB, TenCLB, NgayTL), HocSinh(MaHS, HoTen, Lop), ThamGia(MaTG, MaHS, MaCLB, VaiTro). Nhận định nào sau đây là SAI?",
+        "options": [
+          "Khóa chính của ba bảng lần lượt là MaCLB, MaHS và MaTG.",
+          "Để biết tên các học sinh tham gia một câu lạc bộ cụ thể, ta liên kết ThamGia với HocSinh (qua MaHS) và CauLacBo (qua MaCLB).",
+          "Trường Lop trong bảng HocSinh là khóa ngoài bắt buộc liên kết với trường VaiTro của bảng ThamGia.",
+          "Bảng ThamGia có hai khóa ngoài là MaHS và MaCLB."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lop và VaiTro là hai thuộc tính hoàn toàn khác kiểu và khác ý nghĩa, không thể liên kết khóa ngoài."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "[CSDL 19 – Quản lí Dự án phần mềm] Cho 4 bảng: KhachHang(MaKH, TenCongTy), DuAn(MaDA, TenDA, MaKH, KinhPhi), KySu(MaKS, HoTen, ChuyenMon), PhanCong(MaPC, MaDA, MaKS, SoGio). Phát biểu nào sau đây là ĐÚNG?",
+        "options": [
+          "MaKH là khóa ngoài của bảng DuAn; MaDA và MaKS là hai khóa ngoài của bảng PhanCong.",
+          "Để biết tên công ty đặt hàng một dự án, ta liên kết KySu với KhachHang qua MaKS.",
+          "MaDA là khóa ngoài của bảng KhachHang còn MaKH là khóa chính của bảng PhanCong.",
+          "Trong bảng PhanCong, SoGio là khóa chính vì nó lưu giá trị số nguyên."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Các phương án sai đảo chiều khóa ngoài giữa DuAn và KhachHang; SoGio có thể trùng nhau nên không làm khóa chính."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "[CSDL 20 – Quản lí Tiêm chủng] Cho 4 bảng: VacXin(MaVX, TenVX, NuocSX), CoSoYTe(MaCS, TenCS, DiaChi), NguoiDan(MaND, HoTen, CCCD), PhieuTiem(MaPT, MaND, MaVX, MaCS, NgayTiem). Nhận xét nào sau đây là SAI?",
+        "options": [
+          "Bảng VacXin có khóa ngoài là MaND liên kết trực tiếp với bảng NguoiDan.",
+          "Bảng PhieuTiem có ba khóa ngoài là MaND, MaVX và MaCS.",
+          "Các khóa chính của 4 bảng lần lượt là MaVX, MaCS, MaND và MaPT.",
+          "Liên kết PhieuTiem với cả ba bảng NguoiDan, VacXin và CoSoYTe giúp xem đầy đủ thông tin người tiêm, loại vắc-xin và nơi tiêm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. VacXin chỉ lưu danh mục vắc-xin, không chứa MaND; mối liên hệ nằm ở bảng PhieuTiem."
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "question": "Trong CSDL Quản lí Thí sinh gồm bảng ThiSinh(sbd, hoten, ngaysinh, gt, diem), khi thiết lập kiểu dữ liệu: sbd (số nguyên), hoten (xâu kí tự tối đa 64 kí tự), gt (logic 0/1), ngaysinh (ngày tháng), diem (số thập phân). Thao tác nhập liệu nào sau đây là SAI quy định kiểu dữ liệu (bị hệ QTCSDL báo lỗi)?",
+        "options": [
+          "sbd = 1026; hoten = 'Le Hoang Nam'; ngaysinh = 02/05/2009; gt = 1; diem = 7.5.",
+          "sbd = 1027; hoten = 'Pham Minh Duc'; ngaysinh = 10/01/2009; gt = 1; diem = 'Mười'.",
+          "sbd = 1024; hoten = 'Nguyen Van An'; ngaysinh = 15/08/2009; gt = 1; diem = 8.75.",
+          "sbd = 1025; hoten = 'Tran Thi Binh'; ngaysinh = 20/11/2009; gt = 0; diem = 9.0."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Trường diem được quy định kiểu số thập phân nên việc nhập xâu chữ 'Mười' sẽ bị hệ QTCSDL báo lỗi sai kiểu."
       }
     ]
   },

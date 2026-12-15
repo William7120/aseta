@@ -2327,13 +2327,13 @@ window.AzotaApp = (function() {
             id: "th-11",
             subjectName: "Tin Học",
             title: "Tin Học 11",
-            meta: "3 đề • Bài 12, 13 (Cơ sở dữ liệu)",
+            meta: "9 đề • 100 câu Ôn Thi CK1 (Bài 10–13 + 20 CSDL)",
             category: "tracnghiem",
             art: "ember",
             sheets: [
-                { id: "th-11-chude-4", name: "Chủ Đề 4: Hệ QTCSDL & CSDL Quan Hệ", meta: "56 câu • 45p", art: "ember" },
-                { id: "th-11-bai_12", name: "Bài 12: Hệ Quản Trị CSDL & Hệ CSDL", meta: "28 câu • 25p", art: "glacier" },
-                { id: "th-11-bai_13", name: "Bài 13: Cơ Sở Dữ Liệu Quan Hệ", meta: "28 câu • 25p", art: "aurora" }
+                { id: "th-11-ck1-full", name: "Trọn Bộ 100 Câu CK1", meta: "100 câu • 60p", art: "ember" },
+                { id: "th-11-ck1-csdl", name: "Thực Hành 20 CSDL (80–100)", meta: "21 câu • 20p", art: "aurora" },
+                { id: "th-11-ck1-bai10", name: "Bài 10: Lưu Trữ Dữ Liệu", meta: "20 câu • 15p", art: "glacier" }
             ]
         },
         {
