@@ -356,6 +356,19 @@ window.AzotaApp = (function() {
                     isAdmin: false,
                     isDefault: true,
                     createdAt: "2026-12-10T00:00:00.000Z"
+                },
+                {
+                    id: "acc_huykhanh",
+                    name: "Huy Khánh",
+                    nickname: "HuyKhanh",
+                    grade: "Lớp 11",
+                    role: "🎓 Học Sinh",
+                    pin: "HK5826",
+                    avatar: "🎯",
+                    goal: "Bứt phá điểm cao Học Kỳ 1",
+                    isAdmin: false,
+                    isDefault: true,
+                    createdAt: "2026-12-16T00:00:00.000Z"
                 }
             ];
         },

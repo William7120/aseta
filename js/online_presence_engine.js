@@ -24,7 +24,8 @@ window.AsetaOnlinePresence = (function () {
         { id: "acc_tuanminh", name: "Tuấn Minh", shortName: "Tuấn Minh", nickname: "TuanMinh", avatar: "🧑‍🎓", isAdmin: false, grad: "from-violet-400 to-fuchsia-500" },
         { id: "acc_thanhtruc", name: "Thanh Trúc", shortName: "Thanh Trúc", nickname: "ThanhTruc", avatar: "🌸", isAdmin: false, grad: "from-pink-400 to-rose-500" },
         { id: "acc_minhtrieu", name: "Minh Triều", shortName: "Minh Triều", nickname: "MinhTrieu", avatar: "🚀", isAdmin: false, grad: "from-cyan-400 to-blue-500" },
-        { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", avatar: "⚡", isAdmin: false, grad: "from-amber-400 to-rose-500" }
+        { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", avatar: "⚡", isAdmin: false, grad: "from-amber-400 to-rose-500" },
+        { id: "acc_huykhanh", name: "Huy Khánh", shortName: "Huy Khánh", nickname: "HuyKhanh", avatar: "🎯", isAdmin: false, grad: "from-indigo-400 to-violet-500" }
     ];
 
     const OFFICIAL_IDS = new Set(OFFICIAL_DIRECTORY.map(u => u.id));
