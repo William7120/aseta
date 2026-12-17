@@ -1,13 +1,13 @@
 {
   "source": "https://thpttranvangiau.hcm.edu.vn",
   "schoolName": "Trường THPT Trần Văn Giàu",
-  "lastUpdated": "2026-12-16T22:43:57.220Z",
-  "lastUpdatedText": "lúc 05:43:57 Thứ Năm, 17 tháng 12, 2026",
+  "lastUpdated": "2026-12-17T03:05:03.981Z",
+  "lastUpdatedText": "lúc 10:05:03 Thứ Năm, 17 tháng 12, 2026",
   "scheduleWeeks": [
     {
       "weekNum": 15,
-      "title": "Lịch công tác tuần 15 từ ngày 14/12/2026 đến ngày 20/12/2026.",
-      "link": "https://thpttranvangiau.hcm.edu.vn/lich-cong-tac-tuan/lich-cong-tac-tuan-15-tu-ngay-14122026-den-ngay-20122026/ct/42158/589585",
+      "title": "Lịch công tác tuần 15 từ ngày 14/12/2026 đến ngày 20/12/2026. (cập nhật)",
+      "link": "https://thpttranvangiau.hcm.edu.vn/lich-cong-tac-tuan/lich-cong-tac-tuan-15-tu-ngay-14122026-den-ngay-20122026-cap-nhat/ct/42158/589585",
       "isLatest": true,
       "tableRows": [
         {
@@ -54,7 +54,7 @@
         },
         {
           "day": "Thứ Tư 16/12/2026",
-          "content": "- 07g00: Lớp 10 kiểm tra cuối kỳ I môn Anh (50’) - 08g05: Lớp 10 kiểm tra cuối kỳ I môn Sinh (45’) (Sinh 10: các lớp 10A1→10A3; 10A9→10A12; 10A20) - 09g20: Lớp 11 kiểm tra cuối kỳ I môn Tin (45’) (Tin 11: các lớp 11A2→11A12; 11A14) - 10g20: Lớp 11 kiểm tra cuối kỳ I môn Địa (45’) (Địa 11: các lớp 11A2→11A4; 11A7→11A10; 11A13, 11A14) - 14g00 : Lớp 12 kiểm tra cuối kỳ I môn Sử (45’) - 15g00 : Lớp 12 kiểm tra cuối kỳ I môn Lý (45’) (Lý 12: các lớp 12A1→12A5; 12A7→12A11; 12A13; 12A14)",
+          "content": "- 07g00: Lớp 10 kiểm tra cuối kỳ I môn Anh (50’) - 08g05: Lớp 10 kiểm tra cuối kỳ I môn Sinh (45’) (Sinh 10: các lớp 10A1→10A3; 10A9→10A12; 10A20) - 09g20: Lớp 11 kiểm tra cuối kỳ I môn Tin (45’) (Tin 11: các lớp 11A2���11A12; 11A14) - 10g20: Lớp 11 kiểm tra cuối kỳ I môn Địa (45’) (Địa 11: các lớp 11A2→11A4; 11A7→11A10; 11A13, 11A14) - 14g00 : Lớp 12 kiểm tra cuối kỳ I môn Sử (45’) - 15g00 : Lớp 12 kiểm tra cuối kỳ I môn Lý (45’) (Lý 12: các lớp 12A1→12A5; 12A7→12A11; 12A13; 12A14)",
           "assignee": "Lãnh đạo trường + Học vụ, GV được phân công coi thi",
           "location": "Phòng Giáo viên",
           "onDuty": "Cô Hồng"
@@ -72,6 +72,48 @@
           "assignee": "Lãnh đạo trường + Học vụ, GV được phân công coi thi",
           "location": "Phòng Giáo viên",
           "onDuty": "Thầy Đạt"
+        },
+        {
+          "day": "Thứ Sáu 18/12/2026",
+          "content": "- 08g00: Tham gia Hội nghị gặp gỡ đảng viên là học sinh kết nạp vào Đảng năm 2026.",
+          "assignee": "Thầy Thịnh (PHT)",
+          "location": "Hội trường TP (Thành Uỷ TP. HCM)",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Sáu 18/12/2026",
+          "content": "- GVBM nộp đề, đáp án theo từng khối lớp qua đường link đã thông báo trên group IG (đối với các môn kiểm tra tại lớp)",
+          "assignee": "Thầy Đạt, TTCM, GVBM",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Sáu 18/12/2026",
+          "content": "- 10g00: Tiếp đoàn sinh viên khoa Ngôn ngữ Anh của trường Đại học Quốc tế Hồng Bàng đến trường thực tập sư phạm.",
+          "assignee": "BLĐ, GVBM & GVCN được phân công",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Sáu 18/12/2026",
+          "content": "- Chi bộ, nhà trường, công đoàn, đoàn thanh niên thăm công an phường Bình Lợi Trung, Ban chỉ huy quân sự Phường Bình Lợi Trung nhân ngày 22/12.",
+          "assignee": "Cá nhân đại diện các đoàn thể tham gia",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Sáu 18/12/2026",
+          "content": "- Báo cáo công tác An toàn trường học về Sở giáo dục",
+          "assignee": "Thầy Thịnh ( PHT)",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Sáu 18/12/2026",
+          "content": "- Nộp báo cáo thống kê công tác văn thư, lưu trữ và tài liệu lưu trữ năm 2026 về Sở",
+          "assignee": "Cô Linh (VP)",
+          "location": "",
+          "onDuty": ""
         },
         {
           "day": "Thứ Bảy 19/12/2026",
@@ -335,7 +377,7 @@
         },
         {
           "day": "Thứ Ba 15/12/2026",
-          "content": "- 7g00: Lớp 10 kiểm tra cuối kỳ I môn Văn (90’) - 9g00: Lớp 11 kiểm tra cuối kỳ I môn Văn (90’) - 14g00: Lớp 12 kiểm tra cuối kỳ I môn Anh (45’) - 15g00: Lớp 12 kiểm tra cuối kỳ I môn Sinh (45’) (Sinh 12: các lớp 12A1; 12A2; 12A6; 12A12) Lưu ý: Học sinh có mặt trước giờ phát đề 15 phút, Giáo viên có mặt trước giờ thi 25 phút. Trong các ngày kiểm tra từ 15/12 đến 22/12/2026, các buổi không kiểm tra học sinh được nghỉ học để ôn bài. - Từ này 15-26/122026: Chấm bài, rọc phách, ráp phách; chấm bài trắc nghiệm bằng máy: chấm tại phòng giáo viên từ ngày 15/12 đến 16g00 ngày 26/12/2026 (giáo viên không có lịch coi kiểm tra hoặc không có tiết tự sắp xếp thời gian chấm bài; không mang bài ra khỏi khu vực chấm).",
+          "content": "- 7g00: Lớp 10 kiểm tra cuối kỳ I môn V��n (90’) - 9g00: Lớp 11 kiểm tra cuối kỳ I môn Văn (90’) - 14g00: Lớp 12 kiểm tra cuối kỳ I môn Anh (45’) - 15g00: Lớp 12 kiểm tra cuối kỳ I môn Sinh (45’) (Sinh 12: các lớp 12A1; 12A2; 12A6; 12A12) Lưu ý: Học sinh có mặt trước giờ phát đề 15 phút, Giáo viên có mặt trước giờ thi 25 phút. Trong các ngày kiểm tra từ 15/12 đến 22/12/2026, các buổi không kiểm tra học sinh được nghỉ học để ôn bài. - Từ này 15-26/122026: Chấm bài, rọc phách, ráp phách; chấm bài trắc nghiệm bằng máy: chấm tại phòng giáo viên từ ngày 15/12 đến 16g00 ngày 26/12/2026 (giáo viên không có lịch coi kiểm tra hoặc không có tiết tự sắp xếp thời gian chấm bài; không mang bài ra khỏi khu vực chấm).",
           "assignee": "",
           "location": "",
           "onDuty": ""
@@ -534,8 +576,8 @@
       "isLatest": true,
       "localPdfUrl": "data/pdf/thuc_don_tuan_14.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_14.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/sU_u9wQRziUsQNoA2D_zwrReQNgq9_Glj-3Fia1kvP8PDCEiYdmOUeNFIAxgChSBuWGyOv7C4Z8ziSLLK7IJyq5veJGHaG5Y8MwnwvhFoPvye4dAsD-fyabVSfg65NlwPWg8kqfwiPIzoI7J5bfDuUrG8ExgaSXgq2fW_Pd2_5h_9po3MFjK9nIIkMSBlYBd0il53_s3/YO8sWhLlrgjxCZX0UiBKjO_4isUg_bvR3JS4ayJbdFcyMqbK8S5o8O6_C0Fx2T297Ak7kg/thuc-don-ban-tru-07-11-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2Fz8m0Q7mU5H4EGWF5yT2DFvLi97cV9qPZ9ekmeahmxN-ykImgB_Neofe1G6U7LRjvfmep0duSeV29LNkYOBxqy5fM3vNrUgFU3m1lKCYfqorYqtpR8Ooyxak3ehjS78jmy2hsUdCqxZ9erOPTlndycc2JPq3dsAIVTv1b7qMJy3SGGW36cnTW1VUYnkd0pg-hR0405bdi%2FihOK7tMZz4Bnu--oFaeZAVJRQuc1q35ziOCDwLorSw8hdy_h_dx-BLRz4vg5zcbx5cULQZWdHCflZF4z95Q%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/KI506JafCq2Dg5ZYvnK2ntWtb-ohxy8X4njuCpmNSFr-6VbNvuKnS-lwDG2Vg5o0yZKhvzIexjcjr2gybhpJGx96fGD8jGLhYBw3smy8_2kvOGmgER3aCrnIbp12guVr1bDP53ydB8bYk6QX7ocK3jJn2FXh_LR-GJJ58w37839OZYvADIq8ueej7ICZ5ZzLe2BB7Q09/FQ8kJErnKZZ5CQ0uk106qXJYCgjqktaIDQn7tjrLMi5_Tqp3qoJ6Yv2ahkqtwim3f1_uUA/thuc-don-ban-tru-07-11-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2F9j5uAZQ8B2H1LgXTuLJiAGCveF3fZq_j6spOuBH0JyeMZkpVUttWOoO0a6mn4eikrk3LIku-FaPyIJUS-Ql8mkKUf15WWwvu8B83-NquetBAP7auCOo1R1EQtFEJhk5DTATs7svCq4vX5TrPs7ZPYKsmGwkxEevZjBvNFFiqJXLU-PlGyxjy-Lr3_tsSawuW2BQcf2vr%2FvsYjx498dC5ChI-bX9XaF3S_tGodCseB7jw4Jc-bfKRzws0HEII7P35PE7qbjmXDeOTcamOFYHJXAzldQ90%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
       "summary": "Thực đơn bán trú tuần 14 (từ ngày 07/12/2026 đến ngày 11/12/2026)"
     },
     {
@@ -545,8 +587,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_13.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_13.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/_jEmVAM9u0kE7oNSaasg2-1l3UuMFpDgV--BxQ1B960hPdNuvDVscUaCLUkBkrCctFa_AOKCGZistm_zcAjLsekcV1H8l_kxZqqQ43mkqTGKEvGipWppVaOfxq9Xmv6L3oen744rPBGZlVACPIDYfgc9RSxog2MjE0s1qEINTRbRFmFFgkU0ZEIE6AoRyz8asrDCTk3e/N61Yp8-kD5Bd-7_4gHu_9vo1MG5-91DF0XzZTjRU3b7uvLn1HXRSxPObS5-2luAsXut1Z5s82qv8pcS0MYza85s/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2F_Fq1V8jPlmmdelLPZ4hVuJiSeF2TA1GgAcgy8OrfCGsTR_Ts5SVoeNexvLdUA8ZEaCEnzXAMfXZKVFu0nI3aNX8eoBa79GAgbc9AqfI5x8EY-NMKAZOGDUUg_5n3pYYALwoeasYCV_3zMkRLw3P_Dr4yf0SOhFTqRfP4xLwgc9lADfBvWg7aFhbNGdbqNmv07Z3FcJGE%2FJOGVjAt60w2YOn8s-YOxGcG4o-IwsegMsNOYLZ4zqEEyp-0XbZLkN6o2yjy5Fgolh_6oT2Pmu7HZSZmzednGrebsQQY-m2pxuNYh%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/_OF4_arMbXaT72qOa-FGaCpOjNu4k1nm-aaFly-4C7IXSI2L4qd7lsfTZ-hrLwnwOvcmt74le-5oMS8GmzkrTiwecTtz-DH8hNbXB9EA9deI7FHX349ndHuRz-7uQvvb1Tl-PFONxFyiV9LMeZwoPpsKXmQ3ySMOgUZrrPMaadVxWEVAQ-1NnF9e5SXRFL8N9yvq15k6/fo9yrx3sGpPRC2OgxzK6ErlZatDiDeVJWaLW7CiMvSWv2OwOurv-zPPVHpxHH33l3sEyTGkdo5iK_vnjLLh3ijY/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2FBmTudOlpEdmz4q3ddazTjZyMGedGRIQJNuG0e6b7Hh5zx-9UVxwewu2YoQGeLa6Li2y26IbamMb37pOyi2j9eWvX6KM5E_i69WoaKETRkAwCG-UXOvTJn9xP0JNoslIV490eGlBCVs8uWz7HNtCD1DFMfyTnEtLTJo8I2NODp99MvMPNstCIK_B7OhdnUNCDqwtfEWRQ%2FTkRQfymycfpBRjmZsHYHI8M3e80Dxd1SDI3K7tsDsDmGOI3UxOsJn4zOSlLb5IZ-cxLBlXQXZerrjTeXToTEPkWmLImxujM-Tlye%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
       "summary": "Thực đơn bán trú tuần 13 (từ ngày 30/11/2026 đến ngày 04/12/2026)"
     },
     {
@@ -556,8 +598,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_12.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_12.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/ARpahdpVdOwm-I6HgY0_gwsETAzG0cPI2INQptoPXj9so6xtR3h35_jh3MpOsil1lkbHB69Oxh_oAb88jf6ADRGPtj4k7y91EFbVuGsYkQuhTzbHEYIbvCQevNdGZbBnxKCeo9rd4FzmsYghI59p0MdGZTZzpIyG8Kr8LMT4O6oJVr4ycbbO5LvGJnJgn4c-jGVBaTRm/-twFJf7VOmS4pkaeZ2NwHgJWATBBWlu1p1cTEy9tFDku8exjQrJArotoMrZeEcuGLc9eKg/thuc-don-ban-tru-23-27-11-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2FTzcF9SWNZDgIa5B65xjZfb247_lxGWVSbKn-Y6sqwC4ZhWC-TW2gjm72iJ5rYIkslPUOMclwL8tvZfPEkqbzQtXzujvWsQdYiIf5pNn2h8cZ3OuzFPaHzEclhgt02v07Wx5lqSJir__1VOqLX10zv7JMggOk5PFqN9Wjb8uZOCNftq_sy-JUUDMwlg2jyWhIw1AJl9gt%2FQhMEB-mqVYLjVFgYETipDOXg5z91HFsNhVNtQqv4Tk6qfY8LbSQKM_D9Ba2uBFPo9Fbizh7xISwuFlrWiFM%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/xioqVibNBji7BlO24UdQzvsG-5po5n4TSOeVKd2lnNmSi6kBF5av6gFp0GpaHk9ZfbTu-ho3oae0ofMIpVjCaJp24q_v3bzRemax411XWi4MBOanZ6gB0p64ORIYLhqz78e0jBOUzGaRDL4CjHuxtH5gDjMn9ozjIRhI2jebMJCD8LQ0bAELfhH9BiC6_JRB8Te6mcwx/1PnzV2GrIvYEZ20AQTBY9VUPlcuaWIF8eIF_MlQSy_7bRsZnJ4tIUqYKJphsZzhCeQEgYw/thuc-don-ban-tru-23-27-11-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2Fb_QppRZ8QaOXsKN20YYoG8S4KMePM9QF_UIPPznTU2OWTklFPjcw2GQMAu3gAyUR9liutT8XZIUVFf-N782qV3OG3So7d6ojiaR8jytfStuu4jpXgSFzAZa4XD0BhW7OdlTdoPdPER6igxtDZy4susu35eyaDxPMP2LZ0HsIbjkfjVgZVc9KCBt6GL0TpOtvBxomWjg5%2FRcwT_YgPKMreC1IZaRg1RcAOlcyfvTPd3QSvDDAxDg4i6hieqmdY1MSMgxzzZn43XSKE8cdDvsa7k8Sus9o%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
       "summary": "Thực đơn bán trú tuần 12 (từ ngày 23/11/2026 đến ngày 27/11/2026)"
     }
   ],
