@@ -1358,3 +1358,24 @@ html.dark #hk1SubjectsGrid .hk1-subject-chip.dark\:bg-white {
   color: var(--cb-text) !important;
 }
 
+/* Corbel Online Members Popover */
+#asetaOnlinePopover {
+  background: var(--cb-float) !important;
+  color: var(--cb-text) !important;
+  border: 1px solid var(--cb-line-2) !important;
+  box-shadow: var(--cb-shadow-pop) !important;
+}
+#asetaOnlinePopover .cb-online-row:hover {
+  background: var(--cb-well);
+}
+#asetaOnlinePopover .cb-online-row.is-online {
+  background: var(--cb-well);
+  border: 1px solid var(--cb-line);
+}
+#asetaOnlinePopover .cb-online-row.is-online:hover {
+  background: var(--cb-glass-3);
+}
+html.dark #asetaOnlinePopover .cb-online-row.is-online:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+

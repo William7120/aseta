@@ -1014,16 +1014,21 @@ window.AzotaApp = (function() {
                 return false;
             }
 
+            const stripDiacritics = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").replace(/\s+/g, "").toLowerCase();
+            const usernameFold = stripDiacritics(username);
+
             const accounts = AccountManager.getAllAccounts();
             const matchedAcc = accounts.find(a =>
                 (a.nickname && a.nickname.toLowerCase() === username.toLowerCase()) ||
                 (a.nickname && a.nickname.toLowerCase() === usernameCompact) ||
+                (a.nickname && stripDiacritics(a.nickname) === usernameFold) ||
                 (a.name && a.name.toLowerCase() === username.toLowerCase()) ||
+                (a.name && stripDiacritics(a.name) === usernameFold) ||
                 (a.id && a.id.toLowerCase() === username.toLowerCase())
             );
 
             if (!matchedAcc) {
-                this.handleFailedAttempt(`Không tìm thấy tài khoản "@${username}". Vui lòng kiểm tra lại tên đăng nhập!`);
+                this.handleFailedAttempt(`Không tìm thấy tài khoản "@${username}". Nếu vừa được tạo tài khoản mới, hãy bấm tải lại trang (F5) rồi đăng nhập lại nhé!`);
                 return false;
             }
 

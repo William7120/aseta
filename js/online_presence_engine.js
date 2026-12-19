@@ -454,49 +454,45 @@ window.AsetaOnlinePresence = (function () {
 
     function buildOnlineRowHTML(u) {
         const noAnim = document.documentElement.getAttribute("data-perf-no-anim") === "true";
-        const actIcon = getActivityIcon(u.activity);
         return `
-            <button type="button" onclick="AsetaOnlinePresence.openMemberProfile('${u.id}')" class="aseta-online-card-active w-full text-left flex items-center gap-2.5 p-2 rounded-2xl transition-all cursor-pointer group">
-                <div class="relative shrink-0">
-                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr ${u.grad || "from-emerald-400 to-teal-500"} p-[2px] shadow-xs">
-                        <div class="w-full h-full rounded-full overflow-hidden bg-white dark:bg-[#0d1322] flex items-center justify-center">
-                            ${renderAvatarBadge(u, "text-sm")}
-                        </div>
+            <button type="button" onclick="AsetaOnlinePresence.openMemberProfile('${u.id}')" class="cb-online-row is-online w-full text-left flex items-center gap-2.5 p-2 rounded-[14px] transition-all cursor-pointer group">
+                <div class="relative shrink-0" style="width:36px;height:36px;">
+                    <div class="rounded-full overflow-hidden flex items-center justify-center cb-well" style="width:36px;height:36px;box-shadow:inset 0 0 0 1.5px var(--cb-up);">
+                        ${renderAvatarBadge(u, "text-sm")}
                     </div>
                     <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                        ${!noAnim ? '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-65"></span>' : ''}
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border-2 border-white dark:border-[#0d1220]"></span>
+                        ${!noAnim ? '<span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-65" style="background:var(--cb-up)"></span>' : ''}
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background:var(--cb-up);box-shadow:0 0 0 2px var(--cb-float);"></span>
                     </span>
                 </div>
 
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">${escapeHTML(u.shortName)}</span>
-                        ${u.isMe ? '<span class="text-[10px] font-bold text-sky-600 dark:text-sky-400 shrink-0">(Bạn)</span>' : ''}
+                        <span class="text-[12.5px] font-bold text-[var(--cb-text)] truncate">${escapeHTML(u.shortName)}</span>
+                        ${u.isMe ? '<span class="text-[10px] font-semibold px-1.5 py-px rounded-full cb-well cb-muted shrink-0">Bạn</span>' : ''}
                     </div>
-                    <div class="mt-0.5 inline-flex items-center gap-1 max-w-full text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-300 truncate">
-                        <span>${actIcon}</span>
-                        <span class="truncate">${escapeHTML(u.activity)}</span>
+                    <div class="mt-0.5 text-[11px] font-medium truncate" style="color:var(--cb-up)">
+                        ${escapeHTML(u.activity)}
                     </div>
                 </div>
-                <span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">Hồ sơ ›</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cb-faint opacity-0 group-hover:opacity-100 transition-opacity shrink-0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
         `;
     }
 
     function buildOfflineRowHTML(u) {
         return `
-            <button type="button" onclick="AsetaOnlinePresence.openMemberProfile('${u.id}')" class="aseta-online-row-offline w-full text-left flex items-center gap-2.5 px-2 py-1.5 rounded-xl transition-colors cursor-pointer group">
-                <div class="relative shrink-0">
-                    <div class="w-7.5 h-7.5 rounded-full overflow-hidden bg-slate-200/80 dark:bg-white/[0.06] flex items-center justify-center opacity-80 grayscale-[25%]">
+            <button type="button" onclick="AsetaOnlinePresence.openMemberProfile('${u.id}')" class="cb-online-row w-full text-left flex items-center gap-2.5 px-2 py-1.5 rounded-[12px] transition-colors cursor-pointer group">
+                <div class="relative shrink-0" style="width:30px;height:30px;">
+                    <div class="rounded-full overflow-hidden flex items-center justify-center cb-well" style="width:30px;height:30px;">
                         ${renderAvatarBadge(u, "text-xs")}
                     </div>
-                    <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 border-[1.5px] border-white dark:border-[#0d1220]"></span>
+                    <span class="absolute -bottom-0.5 -right-0.5 rounded-full" style="width:8px;height:8px;background:var(--cb-faint);opacity:0.55;box-shadow:0 0 0 1.5px var(--cb-float);"></span>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 group-hover:text-sky-600 dark:group-hover:text-sky-300 truncate transition-colors">${escapeHTML(u.shortName)}</div>
+                    <div class="text-[12.5px] font-medium cb-muted group-hover:text-[var(--cb-text)] truncate transition-colors">${escapeHTML(u.shortName)}</div>
                 </div>
-                <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0">${u.shortTime ? escapeHTML(u.shortTime) : "—"}</span>
+                <span class="text-[11px] font-mono cb-faint shrink-0">${u.shortTime ? escapeHTML(u.shortTime) : "—"}</span>
             </button>
         `;
     }
@@ -506,7 +502,7 @@ window.AsetaOnlinePresence = (function () {
         if (!pop) {
             pop = document.createElement("div");
             pop.id = "asetaOnlinePopover";
-            pop.className = "hidden fixed top-[68px] right-3 sm:right-5 w-[280px] max-w-[92vw] max-h-[75vh] z-40 rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-200/90 dark:border-white/10";
+            pop.className = "hidden fixed top-[70px] right-3 sm:right-5 w-[288px] max-w-[92vw] max-h-[75vh] z-[65] rounded-[22px] overflow-hidden flex flex-col";
             document.body.appendChild(pop);
         }
         return pop;
@@ -519,13 +515,13 @@ window.AsetaOnlinePresence = (function () {
         const authed = isUserAuthenticated();
         const noAnim = document.documentElement.getAttribute("data-perf-no-anim") === "true";
 
-        // 1. Update Compact Top Navbar Pill (Always visible on Desktop + Mobile, zero wasted sidebar space!)
+        // 1. Update Compact Top Navbar Pill
         const navPill = document.getElementById("navbarOnlinePill");
         if (navPill) {
             navPill.classList.toggle("hidden", !authed);
             if (authed) {
                 const stackedAvatars = onlineUsers.slice(0, 3).map(u => `
-                    <span class="w-5 h-5 rounded-full overflow-hidden bg-white dark:bg-slate-800 border border-emerald-400/70 flex items-center justify-center shrink-0 shadow-xs">
+                    <span class="rounded-full overflow-hidden bg-white dark:bg-slate-800 border border-emerald-400/70 flex items-center justify-center shrink-0" style="width:20px;height:20px;">
                         ${renderAvatarBadge(u, "text-[10px]")}
                     </span>
                 `).join("");
@@ -541,7 +537,7 @@ window.AsetaOnlinePresence = (function () {
             }
         }
 
-        // 2. Render Compact Floating Popover (#asetaOnlinePopover)
+        // 2. Render Minimalist Corbel Floating Popover (#asetaOnlinePopover)
         const pop = ensurePopover();
         if (!authed || !isPopoverOpen) {
             pop.classList.add("hidden");
@@ -553,32 +549,36 @@ window.AsetaOnlinePresence = (function () {
             const syncCaption = syncError ? "Đang kết nối lại..." : (timeStr ? `Trực tiếp • ${timeStr}` : "Lớp 11A7 • Live");
 
             pop.innerHTML = `
-                <div class="aseta-online-header px-3.5 py-3 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
-                    <div>
+                <div class="px-4 py-3.5 border-b border-[var(--cb-line)] flex items-center justify-between gap-2 shrink-0">
+                    <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-black text-slate-900 dark:text-white">Thành Viên 11A7</span>
-                            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">${onlineUsers.length}/${users.length}</span>
+                            <span class="text-[13px] font-bold text-[var(--cb-text)] tracking-tight">Thành viên 11A7</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold font-mono" style="background:var(--cb-up-soft);color:var(--cb-up);">${onlineUsers.length}/${users.length}</span>
                         </div>
-                        <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(syncCaption)} • Bấm tên xem hồ sơ</div>
+                        <div class="text-[11px] cb-faint mt-0.5 truncate">${escapeHTML(syncCaption)} • Xem hồ sơ</div>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="AsetaOnlinePresence.refreshNow()" title="Cập nhật" class="aseta-tap-btn w-7 h-7 rounded-full hover:bg-slate-200/70 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 text-xs flex items-center justify-center cursor-pointer">↻</button>
-                        <button type="button" onclick="AsetaOnlinePresence.togglePopover(false)" title="Đóng" class="aseta-tap-btn w-7 h-7 rounded-full hover:bg-rose-500/15 text-slate-500 dark:text-slate-400 hover:text-rose-500 text-xs flex items-center justify-center cursor-pointer">✕</button>
+                        <button type="button" onclick="AsetaOnlinePresence.refreshNow()" title="Cập nhật" aria-label="Cập nhật" class="w-7 h-7 rounded-full cb-well cb-muted hover:text-[var(--cb-text)] flex items-center justify-center transition-colors cursor-pointer">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                        </button>
+                        <button type="button" onclick="AsetaOnlinePresence.togglePopover(false)" title="Đóng" aria-label="Đóng" class="w-7 h-7 rounded-full cb-well cb-muted hover:text-[var(--cb-text)] flex items-center justify-center transition-colors cursor-pointer">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                        </button>
                     </div>
                 </div>
                 <div class="flex-1 overflow-y-auto p-2.5 space-y-3 school-scrollbar">
-                    <div class="space-y-1.5">
-                        <div class="px-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
-                            <span>Trực tuyến</span>
-                            <span>${onlineUsers.length}</span>
+                    <div class="space-y-1">
+                        <div class="px-2 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between" style="color:var(--cb-up)">
+                            <span>Đang trực tuyến</span>
+                            <span class="font-mono">${onlineUsers.length}</span>
                         </div>
-                        ${onlineUsers.length > 0 ? onlineUsers.map(buildOnlineRowHTML).join("") : '<div class="text-[11px] text-slate-400 text-center py-2">Chưa có ai online</div>'}
+                        ${onlineUsers.length > 0 ? onlineUsers.map(buildOnlineRowHTML).join("") : '<div class="text-xs cb-faint text-center py-2">Chưa có ai online</div>'}
                     </div>
                     ${offlineUsers.length > 0 ? `
-                        <div class="space-y-0.5 pt-2 border-t border-slate-200/70 dark:border-white/[0.06]">
-                            <div class="px-1.5 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center justify-between">
+                        <div class="space-y-0.5 pt-2.5 border-t border-[var(--cb-line)]">
+                            <div class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider cb-faint flex items-center justify-between">
                                 <span>Ngoại tuyến</span>
-                                <span>${offlineUsers.length}</span>
+                                <span class="font-mono">${offlineUsers.length}</span>
                             </div>
                             ${offlineUsers.map(buildOfflineRowHTML).join("")}
                         </div>

@@ -180,7 +180,7 @@ window.AsetaSocialProfile = (function () {
     function renderAvatarInner(accId, emojiSizeClass = "text-sm") {
         const p = getProfile(accId);
         if (p.avatarImg) {
-            return `<img src="${p.avatarImg}" alt="${esc(p.displayName)}" class="w-full h-full object-cover rounded-full">`;
+            return `<img src="${p.avatarImg}" alt="${esc(p.displayName)}" class="w-full h-full object-cover rounded-full block" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:9999px;">`;
         }
         return `<span class="${emojiSizeClass} leading-none select-none">${esc(p.avatar || "🎓")}</span>`;
     }
