@@ -335,11 +335,15 @@
                 const emptyMsg = this.lbFilter === 'active'
                     ? 'Chưa có tài khoản nào hoàn thành đề thi. Vào Kho Đề để ghi điểm đầu tiên!'
                     : `Không tìm thấy "${this.lbSearch}" trên bảng xếp hạng.`;
-                listEl.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs">${emptyMsg}</div>`;
+                const emptyHtml = `<div class="py-8 text-center text-slate-400 text-xs">${emptyMsg}</div>`;
+                if (listEl._lastHtml !== emptyHtml) {
+                    listEl._lastHtml = emptyHtml;
+                    listEl.innerHTML = emptyHtml;
+                }
                 return;
             }
 
-            listEl.innerHTML = rows.map((st, idx) => {
+            const nextHtml = rows.map((st, idx) => {
                 const rank = st.rank || (idx + 1);
                 const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
                 const relPct = (st.points || 0) > 0
@@ -409,6 +413,10 @@
                     </div>
                 `;
             }).join('');
+            if (listEl._lastHtml !== nextHtml) {
+                listEl._lastHtml = nextHtml;
+                listEl.innerHTML = nextHtml;
+            }
         },
 
         refreshLiveMetrics: function() {

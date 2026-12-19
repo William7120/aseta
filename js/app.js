@@ -2036,7 +2036,15 @@ window.AzotaApp = (function() {
     }
 
     function showView(viewId, isBackNav = false) {
-        if (!SecurityGuard.checkRateLimit("chuyển trang")) return;
+        // Auto-close any open full-screen modals or popovers so Click #1 on navigation ALWAYS shows the target view cleanly
+        try { if (window.VocabHub && typeof window.VocabHub.close === "function") window.VocabHub.close(); } catch (_) {}
+        try { if (window.TimetableEngine && typeof window.TimetableEngine.closeImageModal === "function") window.TimetableEngine.closeImageModal(); } catch (_) {}
+        try { if (window.SchoolNewsEngine && typeof window.SchoolNewsEngine.closeModal === "function") window.SchoolNewsEngine.closeModal(); } catch (_) {}
+        try { if (window.Class11A7JournalEngine && typeof window.Class11A7JournalEngine.closeModal === "function") window.Class11A7JournalEngine.closeModal(); } catch (_) {}
+        try { if (window.AsetaPerfEngine && typeof window.AsetaPerfEngine.closeSettingsModal === "function") window.AsetaPerfEngine.closeSettingsModal(); } catch (_) {}
+        try { if (window.AsetaSocialProfile && typeof window.AsetaSocialProfile.close === "function") window.AsetaSocialProfile.close(); } catch (_) {}
+        try { if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.togglePopover === "function") window.AsetaOnlinePresence.togglePopover(false); } catch (_) {}
+        try { if (window.CorbelUI && typeof window.CorbelUI.togglePalettePopover === "function") window.CorbelUI.togglePalettePopover(false); } catch (_) {}
 
         if (!isBackNav && currentActiveViewId && currentActiveViewId !== viewId && viewId !== "home") {
             viewHistoryStack.push(currentActiveViewId);

@@ -378,11 +378,13 @@ html.reduce-motion .cb-mesh i {
   .cb-mesh i, .cb-ping::after { animation: none !important; }
 }
 
-/* Circular View Transition for Theme Toggle */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* Instant Non-Blocking Theme Crossfade (Zero Pointer Blocking!) */
+html.cb-theme-xfade body,
+html.cb-theme-xfade .cb-pane,
+html.cb-theme-xfade .cb-tile,
+html.cb-theme-xfade .cb-subj-card,
+html.cb-theme-xfade header {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
 }
 
 /* ── CORBEL CORE PRIMITIVES ─────────────────────────────────────────────── */
@@ -1371,7 +1373,10 @@ html.dark #hk1SubjectsGrid .hk1-subject-chip.dark\:bg-white {
 
 /* Minimalist Corbel Floating Toast (Replaces loud amber/slate security box) */
 #securityToast {
+  top: 76px !important;
+  right: 20px !important;
   z-index: 1000020 !important;
+  pointer-events: none !important;
   border-radius: 18px !important;
   background: var(--cb-float) !important;
   color: var(--cb-text) !important;
@@ -1379,6 +1384,9 @@ html.dark #hk1SubjectsGrid .hk1-subject-chip.dark\:bg-white {
   box-shadow: var(--cb-shadow-pop) !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+}
+#securityToast.show {
+  pointer-events: none !important;
 }
 #securityToast .text-amber-400,
 #securityToast .text-amber-300 {

@@ -432,6 +432,9 @@ window.AsetaOnlinePresence = (function () {
     function togglePopover(forceState) {
         isPopoverOpen = typeof forceState === "boolean" ? forceState : !isPopoverOpen;
         if (isPopoverOpen) {
+            if (window.CorbelUI && typeof window.CorbelUI.togglePalettePopover === "function") {
+                window.CorbelUI.togglePalettePopover(false);
+            }
             fetchRemote(false);
         }
         render();
@@ -515,7 +518,7 @@ window.AsetaOnlinePresence = (function () {
         const authed = isUserAuthenticated();
         const noAnim = document.documentElement.getAttribute("data-perf-no-anim") === "true";
 
-        // 1. Update Compact Top Navbar Pill
+        // 1. Update Compact Top Navbar Pill (diffed so DOM is never destroyed mid-click!)
         const navPill = document.getElementById("navbarOnlinePill");
         if (navPill) {
             navPill.classList.toggle("hidden", !authed);
@@ -525,7 +528,7 @@ window.AsetaOnlinePresence = (function () {
                         ${renderAvatarBadge(u, "text-[10px]")}
                     </span>
                 `).join("");
-                navPill.innerHTML = `
+                const nextPillHtml = `
                     <span class="relative flex h-2 w-2 shrink-0">
                         ${!noAnim ? '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>' : ''}
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -534,6 +537,10 @@ window.AsetaOnlinePresence = (function () {
                     <span class="hidden sm:inline text-[11.5px] font-semibold">online</span>
                     <span class="hidden md:flex items-center -space-x-1.5 ml-0.5">${stackedAvatars}</span>
                 `;
+                if (navPill._lastRenderedHtml !== nextPillHtml) {
+                    navPill._lastRenderedHtml = nextPillHtml;
+                    navPill.innerHTML = nextPillHtml;
+                }
             }
         }
 
@@ -548,7 +555,7 @@ window.AsetaOnlinePresence = (function () {
                 : "";
             const syncCaption = syncError ? "Đang kết nối lại..." : (timeStr ? `Trực tiếp • ${timeStr}` : "Lớp 11A7 • Live");
 
-            pop.innerHTML = `
+            const nextPopHtml = `
                 <div class="px-4 py-3.5 border-b border-[var(--cb-line)] flex items-center justify-between gap-2 shrink-0">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
@@ -585,6 +592,10 @@ window.AsetaOnlinePresence = (function () {
                     ` : ""}
                 </div>
             `;
+            if (pop._lastRenderedHtml !== nextPopHtml) {
+                pop._lastRenderedHtml = nextPopHtml;
+                pop.innerHTML = nextPopHtml;
+            }
         }
     }
 
@@ -628,11 +639,14 @@ window.AsetaOnlinePresence = (function () {
             startLoops();
         }
 
-        document.addEventListener("click", (e) => {
+        document.addEventListener("pointerdown", (e) => {
             if (!isPopoverOpen) return;
             const pop = document.getElementById("asetaOnlinePopover");
             const pill = document.getElementById("navbarOnlinePill");
-            if (pop && !pop.contains(e.target) && (!pill || !pill.contains(e.target))) {
+            const path = typeof e.composedPath === "function" ? e.composedPath() : [];
+            const inPop = pop && (pop.contains(e.target) || path.includes(pop));
+            const inPill = pill && (pill.contains(e.target) || path.includes(pill));
+            if (pop && !inPop && !inPill) {
                 isPopoverOpen = false;
                 render();
             }
