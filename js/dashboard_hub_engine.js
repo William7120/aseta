@@ -435,12 +435,12 @@
         getSubjectBreakdown: function() {
             const exams = Array.isArray(window.INITIAL_EXAMS) ? window.INITIAL_EXAMS : [];
             const defs = [
-                { key: 'Địa Lí', short: 'Địa Lí', icon: '🌍', targetAction: "AzotaApp.openFileExplorer('Địa Lí')" },
-                { key: 'Tiếng Anh', short: 'Tiếng Anh', icon: '🇬🇧', targetAction: "AzotaApp.openVocabHub('topics')" },
-                { key: 'Lịch Sử', short: 'Lịch Sử', icon: '🏛️', targetAction: "AzotaApp.openFileExplorer('Lịch Sử')" },
-                { key: 'GDKT&PL', short: 'GDKT&PL', icon: '⚖️', targetAction: "AzotaApp.openFileExplorer('GDKT&PL')" },
-                { key: 'Tin Học', short: 'Tin Học', icon: '💻', targetAction: "AzotaApp.openFileExplorer('Tin Học')" },
-                { key: 'Học Tự Luận', short: 'Tự Luận', icon: '✍️', targetAction: "AzotaApp.openEssayStudy()" }
+                { key: 'Địa Lí', short: 'Địa Lí', icon: '🌍', actionType: 'folder', folder: 'Địa Lí' },
+                { key: 'Tiếng Anh', short: 'Tiếng Anh', icon: '🇬🇧', actionType: 'folder', folder: 'Tiếng Anh' },
+                { key: 'Lịch Sử', short: 'Lịch Sử', icon: '🏛️', actionType: 'folder', folder: 'Lịch Sử' },
+                { key: 'GDKT&PL', short: 'GDKT&PL', icon: '⚖️', actionType: 'folder', folder: 'GDKT&PL' },
+                { key: 'Tin Học', short: 'Tin Học', icon: '💻', actionType: 'folder', folder: 'Tin Học' },
+                { key: 'Học Tự Luận', short: 'Tự Luận', icon: '✍️', actionType: 'essay' }
             ];
             const history = (window.AsetaStorage && window.AsetaStorage.getExamHistory)
                 ? window.AsetaStorage.getExamHistory(false)
@@ -474,7 +474,7 @@
             const series = this._subjectSeriesCache || this.getSubjectBreakdown();
             if (!series[idx]) return;
             if (openOnClick && this.activeSubjectIdx === idx) {
-                try { new Function(series[idx].targetAction)(); } catch (_) {}
+                this.openSubjectAction(idx);
                 return;
             }
             this.activeSubjectIdx = idx;
@@ -525,8 +525,19 @@
 
         openSubjectAction: function(idx) {
             const series = this._subjectSeriesCache || this.getSubjectBreakdown();
-            if (!series[idx]) return;
-            try { new Function(series[idx].targetAction)(); } catch (_) {}
+            const item = series[idx];
+            if (!item || !window.AzotaApp) return;
+            if (item.actionType === 'essay') {
+                if (typeof window.AzotaApp.openEssayStudy === 'function') {
+                    window.AzotaApp.openEssayStudy();
+                } else {
+                    window.AzotaApp.openFileExplorer('Hoc_Tu_Luan');
+                }
+                return;
+            }
+            if (typeof window.AzotaApp.openFileExplorer === 'function') {
+                window.AzotaApp.openFileExplorer(item.folder || item.key || 'root');
+            }
         },
 
         // =========================================================================
