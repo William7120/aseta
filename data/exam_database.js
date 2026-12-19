@@ -1,6 +1,6 @@
 // =========================================================================
 // ASETA EXAM DATABASE — AUTO-VALIDATED
-// Includes Tin Học 11 CK1 (100q), Địa Lí 11 CK1 (54q+5 essay), GDKT&PL 11 CK1 (55q + 3 TF)
+// Includes Tin Học 11 CK1 (100q), Địa Lí 11 CK1 (54q+5 essay), GDKT&PL 11 CK1 (92q + 4 TF)
 // =========================================================================
 window.INITIAL_EXAMS = [
   {
@@ -6943,11 +6943,11 @@ window.INITIAL_EXAMS = [
   },
   {
     "id": "gdktpl-11-ck1-full",
-    "title": "GDKT&PL 11 — TRỌN BỘ ÔN KIỂM TRA CUỐI KÌ I (55 Câu TN + 3 Câu Đúng/Sai)",
+    "title": "GDKT&PL 11 — TRỌN BỘ ÔN KIỂM TRA CUỐI KÌ I (92 Câu TN + 4 Câu Đúng/Sai)",
     "subject": "GDKT&PL",
     "grade": "11",
-    "duration": 50,
-    "description": "Bộ đề cương ôn kiểm tra cuối học kì I (2026–2027) gồm 55 câu trắc nghiệm (Bài 1–4) + 3 câu chùm Đúng/Sai 12 ý (Ý tưởng & Đạo đức kinh doanh) kèm đoạn thông tin và lời giải chi tiết.",
+    "duration": 60,
+    "description": "Trọn bộ đề cương ôn kiểm tra cuối kì I (2026–2027, Bài 1–Bài 7): đầy đủ 92 câu trắc nghiệm + 4 câu chùm Đúng/Sai (16 ý) kèm đoạn đọc thông tin và lời giải chi tiết.",
     "author": "Đề Cương CK1 — GDKT&PL 11",
     "questions": [
       {
@@ -7777,6 +7777,593 @@ window.INITIAL_EXAMS = [
       },
       {
         "id": 56,
+        "type": "mcq",
+        "question": "Thất nghiệp tạm thời là loại hình thất nghiệp xảy ra khi người lao động có hành vi nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Từ chối làm việc do doanh nghiệp đóng cửa hoặc bị tuyên bố phá sản.",
+          "Bị sa thải hoàn toàn khỏi nhà máy do dây chuyền tự động hóa thay thế.",
+          "Chuyển từ công việc này sang công việc khác hoặc di chuyển địa điểm sống.",
+          "Trì hoãn việc tìm kiếm cơ hội nghề nghiệp để hưởng trợ cấp an sinh xã hội."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thất nghiệp tạm thời phát sinh trong thời gian người lao động chuyển đổi công việc, thay đổi chỗ ở hoặc mới gia nhập thị trường lao động tìm việc phù hợp."
+      },
+      {
+        "id": 57,
+        "type": "mcq",
+        "question": "Loại hình thất nghiệp xuất hiện do có sự mất cân đối giữa cung và cầu lao động, sự dịch chuyển cơ cấu giữa các ngành trong nền kinh tế hoặc thay đổi phương thức sản xuất được gọi là",
+        "stimulus": null,
+        "options": [
+          "thất nghiệp cơ cấu.",
+          "thất nghiệp tự nguyện.",
+          "thất nghiệp chu kỳ.",
+          "thất nghiệp tự nhiên."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp cơ cấu gắn liền với sự mất cân đối cung – cầu lao động do dịch chuyển cơ cấu kinh tế giữa các ngành hoặc thay đổi công nghệ, phương thức sản xuất."
+      },
+      {
+        "id": 58,
+        "type": "mcq",
+        "question": "Thất nghiệp chu kỳ là loại hình thất nghiệp tương ứng với từng giai đoạn trong chu kỳ kinh tế, xảy ra do biến cố nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Người lao động chủ động nghỉ việc để di chuyển địa điểm cư trú.",
+          "Suy thoái hoặc khủng hoảng kinh tế, dẫn đến cầu về lao động giảm.",
+          "Sinh viên mới tốt nghiệp ra trường đang trong giai đoạn tìm việc ban đầu.",
+          "Doanh nghiệp ứng dụng công nghệ hiện đại làm công nhân bị dư thừa."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Thất nghiệp chu kỳ xuất hiện khi nền kinh tế rơi vào giai đoạn suy thoái hoặc khủng hoảng làm tổng cầu sụt giảm, doanh nghiệp thu hẹp sản xuất và cắt giảm lao động."
+      },
+      {
+        "id": 59,
+        "type": "mcq",
+        "question": "Thất nghiệp tự nguyện xảy ra khi người lao động có thái độ hoặc hành vi nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Chủ động từ chối làm việc vì điều kiện và mức lương chưa phù hợp với kỳ vọng.",
+          "Tích cực tìm kiếm việc làm ở các trung tâm dịch vụ nhưng chưa thành công.",
+          "Bị sa thải ngoài ý muốn do doanh nghiệp thu hẹp quy mô sản xuất kinh doanh.",
+          "Bị đào thải khỏi dây chuyền sản xuất do không đáp ứng được công nghệ mới."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp tự nguyện xảy ra do ý muốn chủ quan của người lao động không muốn làm việc ở mức lương và điều kiện làm việc hiện hành."
+      },
+      {
+        "id": 60,
+        "type": "mcq",
+        "question": "Thất nghiệp không tự nguyện xảy ra khi người lao động có đặc điểm nào dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Chủ động xin nghỉ việc để tìm kiếm cơ hội tốt hơn với mức lương cao hơn.",
+          "Từ chối nhận việc tại các công ty do môi trường làm việc tại xã chưa tốt.",
+          "Mong muốn đi làm, tích cực tìm kiếm nhưng không thể tìm được việc làm.",
+          "Trì hoãn việc cung ứng sức lao động để tham gia các khóa học ngắn hạn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thất nghiệp không tự nguyện xảy ra khi người lao động có mong muốn đi làm, chấp nhận mức lương hiện hành và tích cực tìm việc nhưng vẫn không tìm được việc làm."
+      },
+      {
+        "id": 61,
+        "type": "mcq",
+        "question": "Yếu tố nào sau đây thuộc về nguyên nhân chủ quan dẫn đến tình trạng thất nghiệp của người lao động?",
+        "stimulus": null,
+        "options": [
+          "Người lao động thiếu kỹ năng làm việc, yếu ngoại ngữ hoặc vi phạm kỷ luật.",
+          "Nền kinh tế thị trường rơi vào trạng thái suy thoái, sức mua xã hội giảm.",
+          "Doanh nghiệp kinh doanh thua lỗ dẫn đến đóng cửa hoặc phá sản vĩ mô.",
+          "Sự mất cân đối tổng thể giữa cung lao động và cầu lao động trên thị trường."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Nguyên nhân chủ quan xuất phát từ bản thân người lao động như thiếu kỹ năng nghề nghiệp, yếu ngoại ngữ, không hài lòng với công việc hoặc vi phạm kỷ luật bị sa thải."
+      },
+      {
+        "id": 62,
+        "type": "mcq",
+        "question": "Yếu tố nào sau đây là nguyên nhân khách quan dẫn đến tình trạng thất nghiệp của người lao động?",
+        "stimulus": null,
+        "options": [
+          "Người lao động đòi hỏi mức lương cao hơn mức lương hiện hành của thị trường.",
+          "Nền kinh tế suy thoái, doanh nghiệp đóng cửa hoặc cơ cấu kinh tế đổi hướng.",
+          "Người lao động chủ động tự thôi việc do không hài lòng với môi trường làm việc.",
+          "Lực lượng lao động thiếu ý thức kỷ luật dẫn đến bị sa thải ngoài ý muốn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Suy thoái kinh tế, doanh nghiệp đóng cửa hay dịch chuyển cơ cấu kinh tế là các yếu tố khách quan từ bên ngoài tác động gây ra thất nghiệp."
+      },
+      {
+        "id": 63,
+        "type": "mcq",
+        "question": "Nhà nước giữ vai trò kiểm soát và kiềm chế thất nghiệp bằng các chính sách",
+        "stimulus": null,
+        "options": [
+          "phát triển kinh tế, chính sách tài khóa.",
+          "hỗ trợ, phát triển kinh tế, tạo việc làm; chính sách an sinh xã hội.",
+          "hỗ trợ kinh tế, chính sách tiền tệ.",
+          "hỗ trợ lãi suất, chính sách giải quyết việc làm."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nhà nước kiểm soát và kiềm chế thất nghiệp thông qua các chính sách hỗ trợ phát triển kinh tế, tạo việc làm và hệ thống chính sách an sinh xã hội."
+      },
+      {
+        "id": 64,
+        "type": "mcq",
+        "question": "Chính sách giải quyết việc làm giúp thực hiện điều gì để hạn chế tình hình thất nghiệp trong nền kinh tế thị trường?",
+        "stimulus": null,
+        "options": [
+          "Hỗ trợ lao động nghèo, tái đào tạo người lao động.",
+          "Cải thiện dịch vụ thị trường lao động, tái đào tạo người lao động.",
+          "Tạo ra nhiều việc làm công cộng, mở rộng thị trường lao động.",
+          "Hỗ trợ khởi nghiệp, tự tạo việc làm, hỗ trợ giảm thuế đất."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Chính sách giải quyết việc làm góp phần tạo thêm nhiều việc làm công cộng và mở rộng thị trường lao động để thu hút lực lượng lao động chưa có việc."
+      },
+      {
+        "id": 65,
+        "type": "mcq",
+        "question": "Các doanh nghiệp cần đến chính sách kinh tế nào của Nhà nước để tạo ra nhiều việc làm cho người lao động?",
+        "stimulus": null,
+        "options": [
+          "Chính sách tiền tệ, chính sách hỗ trợ lao động khó khăn.",
+          "Chính sách tiền tệ, chính sách tài khóa, chính sách an sinh xã hội.",
+          "Chính sách hỗ trợ, phát triển kinh tế, tạo việc làm; chính sách an sinh xã hội.",
+          "Chính sách phát triển kinh tế, chính sách an sinh xã hội."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Doanh nghiệp cần các chính sách hỗ trợ phát triển kinh tế, tạo việc làm cùng chính sách an sinh xã hội của Nhà nước để mở rộng sản xuất và giải quyết việc làm."
+      },
+      {
+        "id": 66,
+        "type": "mcq",
+        "question": "Hành vi của chủ thể kinh tế nào dưới đây không đúng trong việc giải quyết tình trạng thất nghiệp trong nền kinh tế?",
+        "stimulus": null,
+        "options": [
+          "Doanh nghiệp không khai báo đầy đủ danh sách công nhân tạm nghỉ việc cần tái đào tạo cho chính quyền địa phương.",
+          "Nhà nước ban hành kịp thời chính sách giải quyết việc làm và chính sách an sinh xã hội.",
+          "Người lao động mong muốn tham gia quá trình tái đào tạo để có việc làm mới.",
+          "Doanh nghiệp theo sát các gói hỗ trợ phát triển kinh tế của Nhà nước và đầu tư mở rộng sản xuất."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Việc doanh nghiệp không khai báo đầy đủ danh sách công nhân tạm nghỉ việc cần tái đào tạo làm mất cơ hội tiếp cận chính sách hỗ trợ của người lao động."
+      },
+      {
+        "id": 67,
+        "type": "mcq",
+        "question": "Nội dung nào dưới đây là khái niệm lao động?",
+        "stimulus": null,
+        "options": [
+          "Lao động là hoạt động nhằm tiêu hao sức lực của con người trong xã hội.",
+          "Lao động là hoạt động bản năng của con người.",
+          "Lao động là việc sử dụng những sản phẩm có sẵn trong tự nhiên để thỏa mãn nhu cầu của con người.",
+          "Lao động là hoạt động có mục đích, có ý thức của con người nhằm tạo ra hàng hóa và dịch vụ phục vụ cho nhu cầu đời sống."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Theo kinh tế học, lao động là hoạt động có mục đích, có ý thức của con người nhằm tạo ra sản phẩm, hàng hóa và dịch vụ phục vụ nhu cầu đời sống xã hội."
+      },
+      {
+        "id": 68,
+        "type": "mcq",
+        "question": "Hoạt động lao động chỉ được gọi là việc làm khi nào?",
+        "stimulus": null,
+        "options": [
+          "Mang lại thu nhập hợp pháp.",
+          "Phục vụ cho nhu cầu của người sản xuất.",
+          "Phục vụ cho nhu cầu của người tiêu dùng.",
+          "Phục vụ cho nhu cầu của xã hội."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Việc làm là hoạt động lao động tạo ra thu nhập hợp pháp và không bị pháp luật cấm."
+      },
+      {
+        "id": 69,
+        "type": "mcq",
+        "question": "Khi tham gia vào thị trường lao động, người bán sức lao động còn có thể gọi là gì?",
+        "stimulus": null,
+        "options": [
+          "Cung về sức lao động.",
+          "Cầu về sức lao động.",
+          "Giá cả sức lao động.",
+          "Tiền tệ sức lao động."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Trên thị trường lao động, người lao động (người bán sức lao động) đại diện cho bên cung về sức lao động; người sử dụng lao động đại diện cho bên cầu."
+      },
+      {
+        "id": 70,
+        "type": "mcq",
+        "question": "Khi thị trường việc làm ngày càng tăng làm cho thị trường lao động có xu hướng như thế nào?",
+        "stimulus": null,
+        "options": [
+          "Tăng.",
+          "Giảm.",
+          "Giữ nguyên.",
+          "Cân bằng."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thị trường việc làm và thị trường lao động có mối quan hệ gắn bó mật thiết; khi thị trường việc làm mở rộng tăng lên sẽ thúc đẩy thị trường lao động tăng theo."
+      },
+      {
+        "id": 71,
+        "type": "mcq",
+        "question": "Trong thị trường lao động, người lao động và người sử dụng lao động sẽ thỏa thuận và xác lập điều gì?",
+        "stimulus": null,
+        "options": [
+          "Chính sách xã hội.",
+          "Điều kiện phát triển kinh tế.",
+          "Quan hệ lao động.",
+          "Hợp đồng lao động."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thị trường lao động là nơi diễn ra sự thỏa thuận và xác lập quan hệ lao động giữa người lao động và người sử dụng lao động."
+      },
+      {
+        "id": 72,
+        "type": "mcq",
+        "question": "Trong thị trường việc làm, người lao động và người sử dụng lao động sẽ thỏa thuận và xác lập điều gì?",
+        "stimulus": null,
+        "options": [
+          "Chính sách xã hội.",
+          "Điều kiện phát triển kinh tế.",
+          "Quan hệ lao động.",
+          "Hợp đồng lao động."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Trên thị trường việc làm, hai bên thỏa thuận cụ thể về việc làm, tiền lương và điều kiện làm việc để đi đến xác lập hợp đồng lao động."
+      },
+      {
+        "id": 73,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây đúng về xu hướng tuyển dụng lao động của thị trường?",
+        "stimulus": null,
+        "options": [
+          "Xu hướng tuyển dụng lao động của thị trường không theo sự chuyển dịch cơ cấu lao động, cơ cấu kinh tế.",
+          "Tăng, giảm tuyển dụng lao động không theo sự phát triển của các ngành nghề trong nền kinh tế.",
+          "Tăng tuyển dụng lao động trong ngành xuất khẩu, giảm dần tuyển dụng lao động trong ngành nhập khẩu.",
+          "Tăng tuyển dụng lao động trong ngành công nghiệp, dịch vụ, giảm dần tuyển dụng lao động trong ngành nông nghiệp."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Gắn với quá trình công nghiệp hóa – hiện đại hóa, thị trường lao động có xu hướng tăng tuyển dụng ở khu vực công nghiệp, dịch vụ và giảm dần ở nông nghiệp."
+      },
+      {
+        "id": 74,
+        "type": "mcq",
+        "question": "Đâu là biểu hiện của xu hướng tuyển dụng lao động chú trọng lao động chất lượng cao?",
+        "stimulus": null,
+        "options": [
+          "Công ty K yêu cầu ngày càng cao về kiến thức.",
+          "Nhà máy P tuyển dụng chú trọng ngoại hình, khả năng giao tiếp.",
+          "Doanh nghiệp H yêu cầu ngày càng cao về chuyên môn nghiệp vụ, kĩ năng, thái độ của người lao động.",
+          "Nhà hàng C yêu cầu ngày càng cao về kinh nghiệm, kiến thức chuyên môn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lao động chất lượng cao đòi hỏi đồng bộ cả 3 mặt: chuyên môn nghiệp vụ vững, kỹ năng thành thạo và thái độ làm việc chuyên nghiệp."
+      },
+      {
+        "id": 75,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây không đúng về xu hướng tuyển dụng lao động?",
+        "stimulus": null,
+        "options": [
+          "Tuyển dụng lao động trên thị trường gắn liền với sự chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa, hiện đại hóa.",
+          "Hội nhập quốc tế và cuộc Cách mạng công nghiệp 4.0 làm thay đổi xu hướng tuyển dụng lao động.",
+          "Sử dụng công nghệ số, máy móc tự động trong sản xuất không làm thay đổi xu hướng tuyển dụng lao động.",
+          "Thị trường lao động có xu hướng tuyển dụng lao động linh hoạt về thời gian, địa điểm làm việc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Công nghệ số và tự động hóa làm thay đổi mạnh mẽ xu hướng tuyển dụng (giảm lao động giản đơn, tăng mạnh nhu cầu nhân lực công nghệ và kỹ năng số)."
+      },
+      {
+        "id": 76,
+        "type": "mcq",
+        "question": "Được Đoàn thanh niên hỗ trợ cho vay 50 triệu đồng từ nguồn vay vốn ưu đãi. Anh A đã đầu tư vào sản xuất kinh doanh. Sau 5 năm vay vốn để sản xuất, Anh A đã vươn lên làm giàu. Anh A đã thực hiện tốt vấn đề dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Giải quyết việc làm.",
+          "Định canh, định cư.",
+          "Chăm sóc sức khỏe.",
+          "Công tác dân số."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Việc tận dụng nguồn vốn ưu đãi để đầu tư sản xuất kinh doanh, tự tạo việc làm và vươn lên làm giàu là biểu hiện thực hiện tốt vấn đề giải quyết việc làm."
+      },
+      {
+        "id": 77,
+        "type": "mcq",
+        "question": "Trên thị trường việc làm, trước khi xác lập hợp đồng làm việc, giữa người lao động và người sử dụng lao động sẽ thỏa thuận về",
+        "stimulus": null,
+        "options": [
+          "chính sách kinh tế.",
+          "máy móc, thiết bị.",
+          "việc làm, tiền lương và điều kiện làm việc.",
+          "giá trị tài sản."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Trước khi ký hợp đồng làm việc, người lao động và người sử dụng lao động thỏa thuận trực tiếp về nội dung công việc, tiền lương và các điều kiện làm việc."
+      },
+      {
+        "id": 78,
+        "type": "mcq",
+        "question": "Thị trường lao động tăng tác động như thế nào đến thị trường việc làm?",
+        "stimulus": null,
+        "options": [
+          "Các doanh nghiệp thu hẹp quy mô sản xuất, giảm sử dụng lao động, giảm cơ hội việc làm.",
+          "Chính phủ thay đổi chính sách, thúc đẩy doanh nghiệp mở rộng quy mô sản xuất, tăng sử dụng lao động, tăng cơ hội việc làm.",
+          "Chính phủ thay đổi chính sách, thúc đẩy tăng trưởng kinh tế, giảm cơ hội việc làm của lao động giản đơn.",
+          "Chính phủ thay đổi chính sách, tạo động lực cho sản xuất, mở rộng quan hệ đối ngoại, giảm việc làm trong nước."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi thị trường lao động tăng trưởng, chính sách phù hợp của Chính phủ sẽ thúc đẩy doanh nghiệp mở rộng sản xuất, tăng tuyển dụng và mở rộng cơ hội việc làm."
+      },
+      {
+        "id": 79,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây đúng về xu hướng tuyển dụng lao động của thị trường?",
+        "stimulus": null,
+        "options": [
+          "Xu hướng tuyển dụng lao động của thị trường không theo sự chuyển dịch cơ cấu lao động, cơ cấu kinh tế.",
+          "Tăng, giảm tuyển dụng lao động không theo sự phát triển của các ngành nghề trong nền kinh tế.",
+          "Tăng tuyển dụng lao động trong ngành xuất khẩu, giảm dần tuyển dụng lao động trong ngành nhập khẩu.",
+          "Tăng tuyển dụng lao động trong ngành công nghiệp, dịch vụ, giảm dần tuyển dụng lao động trong ngành nông nghiệp."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Xu hướng chung của thị trường lao động là tăng tuyển dụng lao động trong ngành công nghiệp, dịch vụ và giảm dần trong ngành nông nghiệp."
+      },
+      {
+        "id": 80,
+        "type": "mcq",
+        "question": "Đâu là biểu hiện của xu hướng tuyển dụng lao động chú trọng lao động chất lượng cao?",
+        "stimulus": null,
+        "options": [
+          "Yêu cầu ngày càng cao về kiến thức.",
+          "Tuyển dụng chú trọng ngoại hình, khả năng giao tiếp.",
+          "Yêu cầu ngày càng cao về chuyên môn nghiệp vụ, kĩ năng, thái độ của người lao động.",
+          "Yêu cầu ngày càng cao về kinh nghiệm, kiến thức chuyên môn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Xu hướng tuyển dụng lao động chất lượng cao thể hiện ở yêu cầu toàn diện ngày càng cao về chuyên môn nghiệp vụ, kỹ năng và thái độ làm việc."
+      },
+      {
+        "id": 81,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây không đúng về xu hướng tuyển dụng lao động?",
+        "stimulus": null,
+        "options": [
+          "Tuyển dụng lao động trên thị trường gắn liền với sự chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa, hiện đại hóa.",
+          "Hội nhập quốc tế và cuộc Cách mạng công nghiệp 4.0 làm thay đổi xu hướng tuyển dụng lao động.",
+          "Sử dụng công nghệ số, máy móc tự động trong sản xuất không làm thay đổi xu hướng tuyển dụng lao động.",
+          "Thị trường lao động có xu hướng tuyển dụng lao động linh hoạt về thời gian, địa điểm làm việc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Nhận định C sai vì ứng dụng công nghệ số và máy móc tự động tác động trực tiếp, làm thay đổi sâu sắc cơ cấu và xu hướng tuyển dụng lao động."
+      },
+      {
+        "id": 82,
+        "type": "mcq",
+        "question": "Doanh nghiệp H không ngừng mở rộng qui mô sản xuất, kinh doanh, góp phần giải quyết việc làm cho hàng nghìn lao động, giảm tỉ lệ người thất nghiệp. Xét trong mối quan hệ giữa các bộ phận của thị trường việc làm thì doanh nghiệp H là chủ thể nào dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Người lao động.",
+          "Người sử dụng lao động.",
+          "Nhà quản lý lao động.",
+          "Cơ quan quản lý lao động."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Doanh nghiệp H tuyển dụng và trả công cho hàng nghìn lao động nên đóng vai trò là người sử dụng lao động (bên cầu lao động) trên thị trường việc làm."
+      },
+      {
+        "id": 83,
+        "type": "mcq",
+        "question": "Doanh nghiệp B muốn mở rộng thị trường sang một lĩnh vực mới, để xác định xem lĩnh vực đó có xây dựng được ý tưởng kinh doanh hay không, doanh nghiệp B cần làm gì đầu tiên?",
+        "stimulus": null,
+        "options": [
+          "Kiểm tra ở lĩnh vực đó, sản phẩm của công ty có thể triển khai được hay không.",
+          "Lên kế hoạch cụ thể cho từng bước hành động của doanh nghiệp trong lĩnh vực đó.",
+          "Đẩy nhanh việc quảng cáo, truyền thông để chiếm lĩnh thị trường.",
+          "Liên kết với nhiều đơn vị địa phương để có thể dễ dàng thâm nhập được thị trường."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Theo đáp án đề cương, doanh nghiệp cần lên kế hoạch cụ thể cho từng bước hành động trong lĩnh vực mới để đánh giá khả năng hình thành và triển khai ý tưởng kinh doanh."
+      },
+      {
+        "id": 84,
+        "type": "mcq",
+        "question": "Ý tưởng kinh doanh không quyết định yếu tố",
+        "stimulus": null,
+        "options": [
+          "đội ngũ nhân sự của doanh nghiệp.",
+          "cách thức tổ chức bán hàng.",
+          "nâng cao năng suất lao động.",
+          "hiệu quả của kinh doanh."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Ý tưởng kinh doanh định hướng sản phẩm, thị trường, tổ chức bán hàng và hiệu quả kinh doanh nhưng không trực tiếp quyết định việc nâng cao năng suất lao động."
+      },
+      {
+        "id": 85,
+        "type": "mcq",
+        "question": "Đồng nghiệp nhận xét chị H là người thiếu tự tin khi trình bày ý tưởng với khách hàng và thường xuyên không hoàn thành kế hoạch kinh doanh theo tiến độ, nhận định trên đề cập đến yếu tố nào dưới đây của chị H?",
+        "stimulus": null,
+        "options": [
+          "Điểm yếu.",
+          "Điểm mạnh.",
+          "Cơ hội.",
+          "Thách thức."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thiếu tự tin và thường xuyên trễ tiến độ là những hạn chế nội tại thuộc về điểm yếu (Weaknesses) trong mô hình phân tích SWOT."
+      },
+      {
+        "id": 86,
+        "type": "mcq",
+        "question": "Năng lực lãnh đạo của mỗi chủ thể kinh doanh được thể hiện thông qua hoạt động nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Tích cực nâng cao trình độ.",
+          "Xây dựng chiến lược sản xuất.",
+          "Nâng cao chuyên môn nghiệp vụ.",
+          "Tổ chức các phòng ban công ty."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Năng lực lãnh đạo thể hiện ở tầm nhìn, khả năng định hướng mục tiêu và xây dựng chiến lược sản xuất – kinh doanh cho doanh nghiệp."
+      },
+      {
+        "id": 87,
+        "type": "mcq",
+        "question": "Để đánh giá năng lực kinh doanh của một người, người ta không dựa vào yếu tố nào dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Điểm mạnh.",
+          "Điểm yếu.",
+          "Cơ hội.",
+          "Nhân thân."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Đánh giá năng lực kinh doanh dựa trên phân tích SWOT (điểm mạnh, điểm yếu, cơ hội, thách thức) và các năng lực thực tế, không dựa vào nhân thân."
+      },
+      {
+        "id": 88,
+        "type": "mcq",
+        "question": "Hoạt động mở cửa hàng bán nông sản sạch đáp ứng sự thiếu hụt của người tiêu dùng tại thành phố B phản ánh đặc điểm nào của ý tưởng kinh doanh?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy thị trường thực phẩm hữu cơ tại thành phố B đang có nhu cầu rất lớn, chị H và nhóm cộng sự đã quyết định xây dựng kế hoạch mở cửa hàng kinh doanh nông sản sạch. Thông qua công cụ phân tích SWOT, chị H nhận thấy dự án có tính khả thi cao nhờ lợi thế nội tại về nguồn vốn tự có và mối quan hệ tốt với các nhà vườn đạt chuẩn. Cửa hàng đặt mục tiêu cụ thể là đạt mức doanh thu ổn định hằng tháng để chi trả thù lao xứng đáng cho 5 công nhân tại xã Y và đóng đầy đủ bảo hiểm xã hội theo luật định. Tuy nhiên, do thời tiết bão lũ đột xuất làm gián đoạn nguồn cung ứng, cửa hàng đối mặt rủi ro thiếu hụt hàng hóa nghiêm trọng. Nhờ năng lực phân tích và tầm nhìn chiến lược, chị H đã chủ động kích hoạt phương án dự phòng, tìm kiếm nguồn cung thay thế hợp pháp tại địa phương để duy trì hoạt động kinh doanh mà không gây thiệt hại cho người tiêu dùng.</div>",
+        "options": [
+          "Tính mới mẻ, độc đáo.",
+          "Tính hữu dụng.",
+          "Tính rủi ro, thâm hụt.",
+          "Tính độc quyền phân phối."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Sản phẩm nông sản sạch đáp ứng đúng nhu cầu thiếu hụt thực tế và mang lại giá trị sử dụng cho người tiêu dùng thể hiện tính hữu dụng của ý tưởng kinh doanh."
+      },
+      {
+        "id": 89,
+        "type": "mcq",
+        "question": "Năng lực nhạy bén nhận diện nhu cầu lớn của thị trường để thiết lập cửa hàng nhằm đạt mục tiêu lợi nhuận thể hiện năng lực nào của chị H?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy thị trường thực phẩm hữu cơ tại thành phố B đang có nhu cầu rất lớn, chị H và nhóm cộng sự đã quyết định xây dựng kế hoạch mở cửa hàng kinh doanh nông sản sạch. Thông qua công cụ phân tích SWOT, chị H nhận thấy dự án có tính khả thi cao nhờ lợi thế nội tại về nguồn vốn tự có và mối quan hệ tốt với các nhà vườn đạt chuẩn. Cửa hàng đặt mục tiêu cụ thể là đạt mức doanh thu ổn định hằng tháng để chi trả thù lao xứng đáng cho 5 công nhân tại xã Y và đóng đầy đủ bảo hiểm xã hội theo luật định. Tuy nhiên, do thời tiết bão lũ đột xuất làm gián đoạn nguồn cung ứng, cửa hàng đối mặt rủi ro thiếu hụt hàng hóa nghiêm trọng. Nhờ năng lực phân tích và tầm nhìn chiến lược, chị H đã chủ động kích hoạt phương án dự phòng, tìm kiếm nguồn cung thay thế hợp pháp tại địa phương để duy trì hoạt động kinh doanh mà không gây thiệt hại cho người tiêu dùng.</div>",
+        "options": [
+          "Năng lực thiết lập quan hệ đối tác.",
+          "Năng lực học tập tích lũy kiến thức.",
+          "Năng lực nắm bắt cơ hội kinh doanh.",
+          "Năng lực tổ chức, lãnh đạo nhân sự."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Nhạy bén phát hiện nhu cầu thị trường lớn và nhanh chóng lập kế hoạch mở cửa hàng để tạo lợi nhuận là biểu hiện rõ của năng lực nắm bắt cơ hội kinh doanh."
+      },
+      {
+        "id": 90,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây đúng về khái niệm đạo đức kinh doanh?",
+        "stimulus": null,
+        "options": [
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, hướng dẫn và kiểm soát hành vi của các chủ thể kinh doanh.",
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể kinh tế.",
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể sản xuất.",
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể kinh doanh."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Theo đáp án đề cương, đạo đức kinh doanh là tập hợp các nguyên tắc, chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể kinh tế."
+      },
+      {
+        "id": 91,
+        "type": "mcq",
+        "question": "Yêu cầu nhân viên thực hiện đúng quy trình sản xuất và không tiết lộ công thức chế biến ra bên ngoài phản ánh biểu hiện nào?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy nhu cầu tiêu dùng thực phẩm bảo vệ sức khỏe tại thành phố A đang tăng cao, chị H đã xây dựng kế hoạch mở một cơ sở chế biến trà thảo mộc hữu cơ. Để xây dựng văn hóa làm việc chuyên nghiệp, chị H ban hành nội quy nghiêm ngặt, yêu cầu nhân viên phải thực hiện đúng quy trình sản xuất để đảm bảo chất lượng sản phẩm và giữ bí mật tuyệt đối công thức chế biến của đơn vị. Cơ sở cam kết đối xử công bằng, liêm chính trong giao thương, không nâng giá bất hợp lý khi thị trường khan hiếm nguồn cung. Ngoài việc nỗ lực hoàn thành tốt nhiệm vụ kinh tế, chị H còn hướng tới lợi ích lâu dài bằng cách tích cực tham gia các hoạt động thiện nguyện, hỗ trợ cộng đồng nghèo tại địa phương. Sự nghiêm túc và giữ chữ tín đã giúp cơ sở của chị H nhanh chóng nâng cao uy tín, tạo dựng được tài sản niềm tin lớn trong lòng người tiêu dùng tại thành phố A.</div>",
+        "options": [
+          "Thực hiện đúng quy định của đơn vị, đảm bảo bí mật.",
+          "Tôn trọng đối thủ cạnh tranh trên thị trường.",
+          "Gắn kết lợi ích vĩ mô của Nhà nước.",
+          "Trách nhiệm từ thiện nhân văn tự nguyện."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Ban hành nội quy yêu cầu nhân viên tuân thủ quy trình sản xuất và giữ bí mật công thức chế biến phản ánh biểu hiện thực hiện đúng quy định của đơn vị và bảo đảm bí mật."
+      },
+      {
+        "id": 92,
+        "type": "mcq",
+        "question": "Cam kết hành xử công bằng, liêm chính và không nâng giá bất hợp lý khi thị trường khan hiếm hàng hóa thể hiện phẩm chất nào của cơ sở chị H?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy nhu cầu tiêu dùng thực phẩm bảo vệ sức khỏe tại thành phố A đang tăng cao, chị H đã xây dựng kế hoạch mở một cơ sở chế biến trà thảo mộc hữu cơ. Để xây dựng văn hóa làm việc chuyên nghiệp, chị H ban hành nội quy nghiêm ngặt, yêu cầu nhân viên phải thực hiện đúng quy trình sản xuất để đảm bảo chất lượng sản phẩm và giữ bí mật tuyệt đối công thức chế biến của đơn vị. Cơ sở cam kết đối xử công bằng, liêm chính trong giao thương, không nâng giá bất hợp lý khi thị trường khan hiếm nguồn cung. Ngoài việc nỗ lực hoàn thành tốt nhiệm vụ kinh tế, chị H còn hướng tới lợi ích lâu dài bằng cách tích cực tham gia các hoạt động thiện nguyện, hỗ trợ cộng đồng nghèo tại địa phương. Sự nghiêm túc và giữ chữ tín đã giúp cơ sở của chị H nhanh chóng nâng cao uy tín, tạo dựng được tài sản niềm tin lớn trong lòng người tiêu dùng tại thành phố A.</div>",
+        "options": [
+          "Tôn trọng khách hàng mục tiêu.",
+          "Trách nhiệm xã hội bắt buộc.",
+          "Trung thực.",
+          "Đam mê và năng lực nội tại."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hành xử công bằng, liêm chính, giữ chữ tín và không lợi dụng khan hiếm để trục lợi là biểu hiện của phẩm chất trung thực trong đạo đức kinh doanh."
+      },
+      {
+        "id": 93,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 1: Ý tưởng kinh doanh, SWOT & Trách nhiệm doanh nghiệp (Anh H)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nTại tỉnh M, anh H có sự đam mê lớn và hiểu biết chuyên sâu về lĩnh vực sản xuất đồ chơi giáo trí bằng gỗ. Nhận thấy xu hướng thị trường đang thiếu hụt các sản phẩm an toàn cho trẻ em, anh H đã sử dụng nguồn vốn tài chính tự có của gia đình để thành lập cơ sở sản xuất tại xã X. Thông qua công cụ phân tích SWOT, anh nhận thấy dự án có lợi thế cạnh tranh lớn và tính khả thi cao nhờ vị trí triển khai gần vùng nguyên liệu. Cửa hàng đặt mục tiêu cụ thể đạt doanh thu ổn định để tạo công ăn việc làm với thù lao xứng đáng cho 10 công nhân tại địa phương. Quá trình vận hành, anh H luôn tuân thủ quy định pháp luật về nộp thuế và đóng bảo hiểm xã hội đầy đủ theo đúng luật lao động. Khi xảy ra biến động giá vật liệu tăng cao, nhờ năng lực phân tích và có tầm nhìn chiến lược, anh H đã linh hoạt điều chỉnh quy trình để tiết kiệm chi phí mà không làm giảm chất lượng sản phẩm.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Sự đam mê và hiểu biết chuyên sâu của anh H về đồ chơi gỗ là yếu tố thuộc nhóm nguồn lợi thế nội tại để tạo ý tưởng kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Đam mê, kiến thức và hiểu biết chuyên sâu của bản thân chủ thể kinh doanh thuộc nhóm nguồn lợi thế nội tại giúp hình thành ý tưởng kinh doanh."
+          },
+          {
+            "sub": "B",
+            "text": "Việc anh H đặt chỉ tiêu doanh thu để tạo việc làm ổn định và trả thù lao xứng đáng cho công nhân là thực hiện trách nhiệm kinh tế.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tạo doanh thu ổn định, duy trì hoạt động sản xuất hiệu quả, tạo việc làm và trả thù lao xứng đáng cho người lao động thuộc trách nhiệm kinh tế của doanh nghiệp."
+          },
+          {
+            "sub": "C",
+            "text": "Công cụ phân tích SWOT được anh H sử dụng là phương pháp nhằm loại bỏ hoàn toàn các rủi ro biến động giá trên thị trường.",
+            "ans": "S",
+            "explain": "SAI: SWOT giúp phân tích điểm mạnh, điểm yếu, cơ hội, thách thức để đánh giá tính khả thi và chủ động ứng phó chứ không thể loại bỏ hoàn toàn rủi ro biến động giá thị trường."
+          },
+          {
+            "sub": "D",
+            "text": "Việc đóng bảo hiểm xã hội đầy đủ cho công nhân tại xã X theo quy định pháp luật phản ánh hình thức trách nhiệm nhân văn tự nguyện.",
+            "ans": "S",
+            "explain": "SAI: Đóng bảo hiểm xã hội đầy đủ theo quy định của luật lao động là nghĩa vụ bắt buộc thuộc trách nhiệm pháp lý, không phải trách nhiệm nhân văn tự nguyện."
+          }
+        ]
+      },
+      {
+        "id": 94,
         "type": "true_false",
         "topic": "Phần Đúng / Sai — Câu 2: Ý tưởng kinh doanh & Năng lực người kinh doanh (Chị K)",
         "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là cử nhân chuyên ngành công nghệ thực phẩm, có năng lực chuyên môn nghiệp vụ tốt và luôn rèn luyện kỹ năng quản lý hằng ngày. Nhận thấy nhu cầu sử dụng trà thảo mộc tự nhiên tại thành phố A tăng cao, chị K đã hình thành ý tưởng kinh doanh dòng trà túi lọc từ thảo dược địa phương. Chị chủ động xây dựng kế hoạch, thiết lập quan hệ hợp tác chặt chẽ với các nhà vườn đạt chuẩn tại xã Y để đảm bảo nguồn cung ứng ổn định. Cửa hàng đặt mục tiêu cụ thể tuân thủ nguyên tắc SMART về doanh thu và cam kết bảo vệ quyền lợi người tiêu dùng thông qua sản phẩm chất lượng an toàn. Dù gặp rủi ro thời tiết làm ảnh hưởng sản lượng, chị K vẫn kiên trì với mục tiêu, nỗ lực tìm giải pháp xử lý và chủ động trích một phần thặng dư tài chính để tài trợ quỹ khuyến học tại xã Y, thể hiện vai trò là một công dân tốt đối với cộng đồng.",
@@ -7808,7 +8395,7 @@ window.INITIAL_EXAMS = [
         ]
       },
       {
-        "id": 57,
+        "id": 95,
         "type": "true_false",
         "topic": "Phần Đúng / Sai — Câu 3: Đạo đức kinh doanh (Cơ sở thực phẩm hữu cơ chị K)",
         "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là chủ một cơ sở chế biến thực phẩm hữu cơ tại xã X thuộc tỉnh N. Trong quản lý, chị luôn chú trọng xây dựng môi trường làm việc công bằng, liêm chính và văn minh. Cơ sở của chị luôn cung cấp thông tin chính xác về thành phần sản phẩm trên nhãn mác, không quảng cáo sai sự thật để lừa dối người tiêu dùng. Để gắn kết các lợi ích, chị K tự nguyện trích một phần lợi nhuận hằng năm để tham gia các hoạt động thiện nguyện, hỗ trợ những gia đình có hoàn cảnh khó khăn tại địa phương, thể hiện vai trò là một công dân tốt. Đối với công nhân, chị luôn lắng nghe ý kiến, bảo đảm thù lao xứng đáng và không phân biệt đối xử. Đối với các cơ sở cạnh tranh cùng lĩnh vực tại địa bàn, chị luôn thực hiện cạnh tranh công bằng, không tung tin sai sự thật nhằm hạ thấp uy tín của đối thủ để giành lợi thế kinh doanh.",
@@ -7840,7 +8427,7 @@ window.INITIAL_EXAMS = [
         ]
       },
       {
-        "id": 58,
+        "id": 96,
         "type": "true_false",
         "topic": "Phần Đúng / Sai — Câu 4: Đạo đức kinh doanh & Quản lý thu chi (Chị An & anh Bình)",
         "question": "Đọc thông tin sau và trả lời các nhận định:\nTại một xã vùng cao thuộc tỉnh L, gia đình chị An và anh Bình cùng vận hành một cơ sở sản xuất đồ thủ công mỹ nghệ từ tre nứa truyền thống. Để đạt được hiệu quả kinh tế dài hạn, anh chị đã lên kế hoạch và phân bổ nguồn lực tài chính, nhân sự rất hệ thống từ khâu thu mua nguyên liệu đến chế biến. Cơ sở luôn bán đúng giá niêm yết, hướng tới lợi ích lâu dài của người tiêu dùng và cam kết sử dụng nguyên liệu khai thác hợp lý để tôn trọng thiên nhiên. Trong thời kỳ thị trường biến động, thu nhập sụt giảm do chi phí vận chuyển tăng cao, chị An đã linh hoạt điều chỉnh kế hoạch thu chi, cắt giảm hoàn toàn các khoản chi tiêu không thiết yếu của gia đình để bảo toàn dòng vốn sản xuất, quyết không nâng giá bán sản phẩm. Sự kiên trì và trách nhiệm của cơ sở đã giúp gia đình luôn làm chủ dòng tiền, nâng cao uy tín thương hiệu và tránh được các rủi ro nợ nần.",
@@ -8497,11 +9084,11 @@ window.INITIAL_EXAMS = [
   },
   {
     "id": "gdktpl-11-ck1-bai3-4",
-    "title": "GDKT&PL 11 (CK1) — Bài 3 & 4: Lạm Phát & Thất Nghiệp (15 Câu)",
+    "title": "GDKT&PL 11 (CK1) — Bài 3 & 4: Lạm Phát & Thất Nghiệp (26 Câu)",
     "subject": "GDKT&PL",
     "grade": "11",
-    "duration": 15,
-    "description": "Câu 41–55: Khái niệm, chỉ số CPI, các mức độ lạm phát (vừa phải, phi mã, siêu lạm phát), chính sách kiểm soát lạm phát và phân loại thất nghiệp.",
+    "duration": 20,
+    "description": "Câu 41–66: Chỉ số CPI, các mức độ lạm phát, phân loại thất nghiệp, nguyên nhân chủ quan/khách quan và chính sách giải quyết việc làm.",
     "author": "Đề Cương CK1 — GDKT&PL 11",
     "questions": [
       {
@@ -8728,20 +9315,618 @@ window.INITIAL_EXAMS = [
         "correct": "A",
         "correct_index": 0,
         "explain": "Đáp án đúng là A. Thất nghiệp tự nhiên là mức thất nghiệp bình thường mà nền kinh tế luôn phải chịu đựng, không thể loại bỏ hoàn toàn kể cả khi kinh tế ổn định."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Thất nghiệp tạm thời là loại hình thất nghiệp xảy ra khi người lao động có hành vi nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Từ chối làm việc do doanh nghiệp đóng cửa hoặc bị tuyên bố phá sản.",
+          "Bị sa thải hoàn toàn khỏi nhà máy do dây chuyền tự động hóa thay thế.",
+          "Chuyển từ công việc này sang công việc khác hoặc di chuyển địa điểm sống.",
+          "Trì hoãn việc tìm kiếm cơ hội nghề nghiệp để hưởng trợ cấp an sinh xã hội."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thất nghiệp tạm thời phát sinh trong thời gian người lao động chuyển đổi công việc, thay đổi chỗ ở hoặc mới gia nhập thị trường lao động tìm việc phù hợp."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Loại hình thất nghiệp xuất hiện do có sự mất cân đối giữa cung và cầu lao động, sự dịch chuyển cơ cấu giữa các ngành trong nền kinh tế hoặc thay đổi phương thức sản xuất được gọi là",
+        "stimulus": null,
+        "options": [
+          "thất nghiệp cơ cấu.",
+          "thất nghiệp tự nguyện.",
+          "thất nghiệp chu kỳ.",
+          "thất nghiệp tự nhiên."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp cơ cấu gắn liền với sự mất cân đối cung – cầu lao động do dịch chuyển cơ cấu kinh tế giữa các ngành hoặc thay đổi công nghệ, phương thức sản xuất."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Thất nghiệp chu kỳ là loại hình thất nghiệp tương ứng với từng giai đoạn trong chu kỳ kinh tế, xảy ra do biến cố nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Người lao động chủ động nghỉ việc để di chuyển địa điểm cư trú.",
+          "Suy thoái hoặc khủng hoảng kinh tế, dẫn đến cầu về lao động giảm.",
+          "Sinh viên mới tốt nghiệp ra trường đang trong giai đoạn tìm việc ban đầu.",
+          "Doanh nghiệp ứng dụng công nghệ hiện đại làm công nhân bị dư thừa."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Thất nghiệp chu kỳ xuất hiện khi nền kinh tế rơi vào giai đoạn suy thoái hoặc khủng hoảng làm tổng cầu sụt giảm, doanh nghiệp thu hẹp sản xuất và cắt giảm lao động."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Thất nghiệp tự nguyện xảy ra khi người lao động có thái độ hoặc hành vi nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Chủ động từ chối làm việc vì điều kiện và mức lương chưa phù hợp với kỳ vọng.",
+          "Tích cực tìm kiếm việc làm ở các trung tâm dịch vụ nhưng chưa thành công.",
+          "Bị sa thải ngoài ý muốn do doanh nghiệp thu hẹp quy mô sản xuất kinh doanh.",
+          "Bị đào thải khỏi dây chuyền sản xuất do không đáp ứng được công nghệ mới."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp tự nguyện xảy ra do ý muốn chủ quan của người lao động không muốn làm việc ở mức lương và điều kiện làm việc hiện hành."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Thất nghiệp không tự nguyện xảy ra khi người lao động có đặc điểm nào dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Chủ động xin nghỉ việc để tìm kiếm cơ hội tốt hơn với mức lương cao hơn.",
+          "Từ chối nhận việc tại các công ty do môi trường làm việc tại xã chưa tốt.",
+          "Mong muốn đi làm, tích cực tìm kiếm nhưng không thể tìm được việc làm.",
+          "Trì hoãn việc cung ứng sức lao động để tham gia các khóa học ngắn hạn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thất nghiệp không tự nguyện xảy ra khi người lao động có mong muốn đi làm, chấp nhận mức lương hiện hành và tích cực tìm việc nhưng vẫn không tìm được việc làm."
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "question": "Yếu tố nào sau đây thuộc về nguyên nhân chủ quan dẫn đến tình trạng thất nghiệp của người lao động?",
+        "stimulus": null,
+        "options": [
+          "Người lao động thiếu kỹ năng làm việc, yếu ngoại ngữ hoặc vi phạm kỷ luật.",
+          "Nền kinh tế thị trường rơi vào trạng thái suy thoái, sức mua xã hội giảm.",
+          "Doanh nghiệp kinh doanh thua lỗ dẫn đến đóng cửa hoặc phá sản vĩ mô.",
+          "Sự mất cân đối tổng thể giữa cung lao động và cầu lao động trên thị trường."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Nguyên nhân chủ quan xuất phát từ bản thân người lao động như thiếu kỹ năng nghề nghiệp, yếu ngoại ngữ, không hài lòng với công việc hoặc vi phạm kỷ luật bị sa thải."
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "question": "Yếu tố nào sau đây là nguyên nhân khách quan dẫn đến tình trạng thất nghiệp của người lao động?",
+        "stimulus": null,
+        "options": [
+          "Người lao động đòi hỏi mức lương cao hơn mức lương hiện hành của thị trường.",
+          "Nền kinh tế suy thoái, doanh nghiệp đóng cửa hoặc cơ cấu kinh tế đổi hướng.",
+          "Người lao động chủ động tự thôi việc do không hài lòng với môi trường làm việc.",
+          "Lực lượng lao động thiếu ý thức kỷ luật dẫn đến bị sa thải ngoài ý muốn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Suy thoái kinh tế, doanh nghiệp đóng cửa hay dịch chuyển cơ cấu kinh tế là các yếu tố khách quan từ bên ngoài tác động gây ra thất nghiệp."
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "question": "Nhà nước giữ vai trò kiểm soát và kiềm chế thất nghiệp bằng các chính sách",
+        "stimulus": null,
+        "options": [
+          "phát triển kinh tế, chính sách tài khóa.",
+          "hỗ trợ, phát triển kinh tế, tạo việc làm; chính sách an sinh xã hội.",
+          "hỗ trợ kinh tế, chính sách tiền tệ.",
+          "hỗ trợ lãi suất, chính sách giải quyết việc làm."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nhà nước kiểm soát và kiềm chế thất nghiệp thông qua các chính sách hỗ trợ phát triển kinh tế, tạo việc làm và hệ thống chính sách an sinh xã hội."
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "question": "Chính sách giải quyết việc làm giúp thực hiện điều gì để hạn chế tình hình thất nghiệp trong nền kinh tế thị trường?",
+        "stimulus": null,
+        "options": [
+          "Hỗ trợ lao động nghèo, tái đào tạo người lao động.",
+          "Cải thiện dịch vụ thị trường lao động, tái đào tạo người lao động.",
+          "Tạo ra nhiều việc làm công cộng, mở rộng thị trường lao động.",
+          "Hỗ trợ khởi nghiệp, tự tạo việc làm, hỗ trợ giảm thuế đất."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Chính sách giải quyết việc làm góp phần tạo thêm nhiều việc làm công cộng và mở rộng thị trường lao động để thu hút lực lượng lao động chưa có việc."
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "question": "Các doanh nghiệp cần đến chính sách kinh tế nào của Nhà nước để tạo ra nhiều việc làm cho người lao động?",
+        "stimulus": null,
+        "options": [
+          "Chính sách tiền tệ, chính sách hỗ trợ lao động khó khăn.",
+          "Chính sách tiền tệ, chính sách tài khóa, chính sách an sinh xã hội.",
+          "Chính sách hỗ trợ, phát triển kinh tế, tạo việc làm; chính sách an sinh xã hội.",
+          "Chính sách phát triển kinh tế, chính sách an sinh xã hội."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Doanh nghiệp cần các chính sách hỗ trợ phát triển kinh tế, tạo việc làm cùng chính sách an sinh xã hội của Nhà nước để mở rộng sản xuất và giải quyết việc làm."
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "question": "Hành vi của chủ thể kinh tế nào dưới đây không đúng trong việc giải quyết tình trạng thất nghiệp trong nền kinh tế?",
+        "stimulus": null,
+        "options": [
+          "Doanh nghiệp không khai báo đầy đủ danh sách công nhân tạm nghỉ việc cần tái đào tạo cho chính quyền địa phương.",
+          "Nhà nước ban hành kịp thời chính sách giải quyết việc làm và chính sách an sinh xã hội.",
+          "Người lao động mong muốn tham gia quá trình tái đào tạo để có việc làm mới.",
+          "Doanh nghiệp theo sát các gói hỗ trợ phát triển kinh tế của Nhà nước và đầu tư mở rộng sản xuất."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Việc doanh nghiệp không khai báo đầy đủ danh sách công nhân tạm nghỉ việc cần tái đào tạo làm mất cơ hội tiếp cận chính sách hỗ trợ của người lao động."
+      }
+    ]
+  },
+  {
+    "id": "gdktpl-11-ck1-bai5-7",
+    "title": "GDKT&PL 11 (CK1) — Bài 5–7: Thị Trường Lao Động, Ý Tưởng & Đạo Đức Kinh Doanh (26 Câu)",
+    "subject": "GDKT&PL",
+    "grade": "11",
+    "duration": 20,
+    "description": "Câu 67–92: Lao động & việc làm, xu hướng tuyển dụng, ý tưởng & năng lực kinh doanh (SWOT), và đạo đức kinh doanh kèm tình huống.",
+    "author": "Đề Cương CK1 — GDKT&PL 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Nội dung nào dưới đây là khái niệm lao động?",
+        "stimulus": null,
+        "options": [
+          "Lao động là hoạt động nhằm tiêu hao sức lực của con người trong xã hội.",
+          "Lao động là hoạt động bản năng của con người.",
+          "Lao động là việc sử dụng những sản phẩm có sẵn trong tự nhiên để thỏa mãn nhu cầu của con người.",
+          "Lao động là hoạt động có mục đích, có ý thức của con người nhằm tạo ra hàng hóa và dịch vụ phục vụ cho nhu cầu đời sống."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Theo kinh tế học, lao động là hoạt động có mục đích, có ý thức của con người nhằm tạo ra sản phẩm, hàng hóa và dịch vụ phục vụ nhu cầu đời sống xã hội."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Hoạt động lao động chỉ được gọi là việc làm khi nào?",
+        "stimulus": null,
+        "options": [
+          "Mang lại thu nhập hợp pháp.",
+          "Phục vụ cho nhu cầu của người sản xuất.",
+          "Phục vụ cho nhu cầu của người tiêu dùng.",
+          "Phục vụ cho nhu cầu của xã hội."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Việc làm là hoạt động lao động tạo ra thu nhập hợp pháp và không bị pháp luật cấm."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Khi tham gia vào thị trường lao động, người bán sức lao động còn có thể gọi là gì?",
+        "stimulus": null,
+        "options": [
+          "Cung về sức lao động.",
+          "Cầu về sức lao động.",
+          "Giá cả sức lao động.",
+          "Tiền tệ sức lao động."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Trên thị trường lao động, người lao động (người bán sức lao động) đại diện cho bên cung về sức lao động; người sử dụng lao động đại diện cho bên cầu."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Khi thị trường việc làm ngày càng tăng làm cho thị trường lao động có xu hướng như thế nào?",
+        "stimulus": null,
+        "options": [
+          "Tăng.",
+          "Giảm.",
+          "Giữ nguyên.",
+          "Cân bằng."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thị trường việc làm và thị trường lao động có mối quan hệ gắn bó mật thiết; khi thị trường việc làm mở rộng tăng lên sẽ thúc đẩy thị trường lao động tăng theo."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Trong thị trường lao động, người lao động và người sử dụng lao động sẽ thỏa thuận và xác lập điều gì?",
+        "stimulus": null,
+        "options": [
+          "Chính sách xã hội.",
+          "Điều kiện phát triển kinh tế.",
+          "Quan hệ lao động.",
+          "Hợp đồng lao động."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thị trường lao động là nơi diễn ra sự thỏa thuận và xác lập quan hệ lao động giữa người lao động và người sử dụng lao động."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Trong thị trường việc làm, người lao động và người sử dụng lao động sẽ thỏa thuận và xác lập điều gì?",
+        "stimulus": null,
+        "options": [
+          "Chính sách xã hội.",
+          "Điều kiện phát triển kinh tế.",
+          "Quan hệ lao động.",
+          "Hợp đồng lao động."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Trên thị trường việc làm, hai bên thỏa thuận cụ thể về việc làm, tiền lương và điều kiện làm việc để đi đến xác lập hợp đồng lao động."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây đúng về xu hướng tuyển dụng lao động của thị trường?",
+        "stimulus": null,
+        "options": [
+          "Xu hướng tuyển dụng lao động của thị trường không theo sự chuyển dịch cơ cấu lao động, cơ cấu kinh tế.",
+          "Tăng, giảm tuyển dụng lao động không theo sự phát triển của các ngành nghề trong nền kinh tế.",
+          "Tăng tuyển dụng lao động trong ngành xuất khẩu, giảm dần tuyển dụng lao động trong ngành nhập khẩu.",
+          "Tăng tuyển dụng lao động trong ngành công nghiệp, dịch vụ, giảm dần tuyển dụng lao động trong ngành nông nghiệp."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Gắn với quá trình công nghiệp hóa – hiện đại hóa, thị trường lao động có xu hướng tăng tuyển dụng ở khu vực công nghiệp, dịch vụ và giảm dần ở nông nghiệp."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Đâu là biểu hiện của xu hướng tuyển dụng lao động chú trọng lao động chất lượng cao?",
+        "stimulus": null,
+        "options": [
+          "Công ty K yêu cầu ngày càng cao về kiến thức.",
+          "Nhà máy P tuyển dụng chú trọng ngoại hình, khả năng giao tiếp.",
+          "Doanh nghiệp H yêu cầu ngày càng cao về chuyên môn nghiệp vụ, kĩ năng, thái độ của người lao động.",
+          "Nhà hàng C yêu cầu ngày càng cao về kinh nghiệm, kiến thức chuyên môn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lao động chất lượng cao đòi hỏi đồng bộ cả 3 mặt: chuyên môn nghiệp vụ vững, kỹ năng thành thạo và thái độ làm việc chuyên nghiệp."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây không đúng về xu hướng tuyển dụng lao động?",
+        "stimulus": null,
+        "options": [
+          "Tuyển dụng lao động trên thị trường gắn liền với sự chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa, hiện đại hóa.",
+          "Hội nhập quốc tế và cuộc Cách mạng công nghiệp 4.0 làm thay đổi xu hướng tuyển dụng lao động.",
+          "Sử dụng công nghệ số, máy móc tự động trong sản xuất không làm thay đổi xu hướng tuyển dụng lao động.",
+          "Thị trường lao động có xu hướng tuyển dụng lao động linh hoạt về thời gian, địa điểm làm việc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Công nghệ số và tự động hóa làm thay đổi mạnh mẽ xu hướng tuyển dụng (giảm lao động giản đơn, tăng mạnh nhu cầu nhân lực công nghệ và kỹ năng số)."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Được Đoàn thanh niên hỗ trợ cho vay 50 triệu đồng từ nguồn vay vốn ưu đãi. Anh A đã đầu tư vào sản xuất kinh doanh. Sau 5 năm vay vốn để sản xuất, Anh A đã vươn lên làm giàu. Anh A đã thực hiện tốt vấn đề dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Giải quyết việc làm.",
+          "Định canh, định cư.",
+          "Chăm sóc sức khỏe.",
+          "Công tác dân số."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Việc tận dụng nguồn vốn ưu đãi để đầu tư sản xuất kinh doanh, tự tạo việc làm và vươn lên làm giàu là biểu hiện thực hiện tốt vấn đề giải quyết việc làm."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Trên thị trường việc làm, trước khi xác lập hợp đồng làm việc, giữa người lao động và người sử dụng lao động sẽ thỏa thuận về",
+        "stimulus": null,
+        "options": [
+          "chính sách kinh tế.",
+          "máy móc, thiết bị.",
+          "việc làm, tiền lương và điều kiện làm việc.",
+          "giá trị tài sản."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Trước khi ký hợp đồng làm việc, người lao động và người sử dụng lao động thỏa thuận trực tiếp về nội dung công việc, tiền lương và các điều kiện làm việc."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Thị trường lao động tăng tác động như thế nào đến thị trường việc làm?",
+        "stimulus": null,
+        "options": [
+          "Các doanh nghiệp thu hẹp quy mô sản xuất, giảm sử dụng lao động, giảm cơ hội việc làm.",
+          "Chính phủ thay đổi chính sách, thúc đẩy doanh nghiệp mở rộng quy mô sản xuất, tăng sử dụng lao động, tăng cơ hội việc làm.",
+          "Chính phủ thay đổi chính sách, thúc đẩy tăng trưởng kinh tế, giảm cơ hội việc làm của lao động giản đơn.",
+          "Chính phủ thay đổi chính sách, tạo động lực cho sản xuất, mở rộng quan hệ đối ngoại, giảm việc làm trong nước."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi thị trường lao động tăng trưởng, chính sách phù hợp của Chính phủ sẽ thúc đẩy doanh nghiệp mở rộng sản xuất, tăng tuyển dụng và mở rộng cơ hội việc làm."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây đúng về xu hướng tuyển dụng lao động của thị trường?",
+        "stimulus": null,
+        "options": [
+          "Xu hướng tuyển dụng lao động của thị trường không theo sự chuyển dịch cơ cấu lao động, cơ cấu kinh tế.",
+          "Tăng, giảm tuyển dụng lao động không theo sự phát triển của các ngành nghề trong nền kinh tế.",
+          "Tăng tuyển dụng lao động trong ngành xuất khẩu, giảm dần tuyển dụng lao động trong ngành nhập khẩu.",
+          "Tăng tuyển dụng lao động trong ngành công nghiệp, dịch vụ, giảm dần tuyển dụng lao động trong ngành nông nghiệp."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Xu hướng chung của thị trường lao động là tăng tuyển dụng lao động trong ngành công nghiệp, dịch vụ và giảm dần trong ngành nông nghiệp."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Đâu là biểu hiện của xu hướng tuyển dụng lao động chú trọng lao động chất lượng cao?",
+        "stimulus": null,
+        "options": [
+          "Yêu cầu ngày càng cao về kiến thức.",
+          "Tuyển dụng chú trọng ngoại hình, khả năng giao tiếp.",
+          "Yêu cầu ngày càng cao về chuyên môn nghiệp vụ, kĩ năng, thái độ của người lao động.",
+          "Yêu cầu ngày càng cao về kinh nghiệm, kiến thức chuyên môn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Xu hướng tuyển dụng lao động chất lượng cao thể hiện ở yêu cầu toàn diện ngày càng cao về chuyên môn nghiệp vụ, kỹ năng và thái độ làm việc."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây không đúng về xu hướng tuyển dụng lao động?",
+        "stimulus": null,
+        "options": [
+          "Tuyển dụng lao động trên thị trường gắn liền với sự chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa, hiện đại hóa.",
+          "Hội nhập quốc tế và cuộc Cách mạng công nghiệp 4.0 làm thay đổi xu hướng tuyển dụng lao động.",
+          "Sử dụng công nghệ số, máy móc tự động trong sản xuất không làm thay đổi xu hướng tuyển dụng lao động.",
+          "Thị trường lao động có xu hướng tuyển dụng lao động linh hoạt về thời gian, địa điểm làm việc."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Nhận định C sai vì ứng dụng công nghệ số và máy móc tự động tác động trực tiếp, làm thay đổi sâu sắc cơ cấu và xu hướng tuyển dụng lao động."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Doanh nghiệp H không ngừng mở rộng qui mô sản xuất, kinh doanh, góp phần giải quyết việc làm cho hàng nghìn lao động, giảm tỉ lệ người thất nghiệp. Xét trong mối quan hệ giữa các bộ phận của thị trường việc làm thì doanh nghiệp H là chủ thể nào dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Người lao động.",
+          "Người sử dụng lao động.",
+          "Nhà quản lý lao động.",
+          "Cơ quan quản lý lao động."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Doanh nghiệp H tuyển dụng và trả công cho hàng nghìn lao động nên đóng vai trò là người sử dụng lao động (bên cầu lao động) trên thị trường việc làm."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Doanh nghiệp B muốn mở rộng thị trường sang một lĩnh vực mới, để xác định xem lĩnh vực đó có xây dựng được ý tưởng kinh doanh hay không, doanh nghiệp B cần làm gì đầu tiên?",
+        "stimulus": null,
+        "options": [
+          "Kiểm tra ở lĩnh vực đó, sản phẩm của công ty có thể triển khai được hay không.",
+          "Lên kế hoạch cụ thể cho từng bước hành động của doanh nghiệp trong lĩnh vực đó.",
+          "Đẩy nhanh việc quảng cáo, truyền thông để chiếm lĩnh thị trường.",
+          "Liên kết với nhiều đơn vị địa phương để có thể dễ dàng thâm nhập được thị trường."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Theo đáp án đề cương, doanh nghiệp cần lên kế hoạch cụ thể cho từng bước hành động trong lĩnh vực mới để đánh giá khả năng hình thành và triển khai ý tưởng kinh doanh."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Ý tưởng kinh doanh không quyết định yếu tố",
+        "stimulus": null,
+        "options": [
+          "đội ngũ nhân sự của doanh nghiệp.",
+          "cách thức tổ chức bán hàng.",
+          "nâng cao năng suất lao động.",
+          "hiệu quả của kinh doanh."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Ý tưởng kinh doanh định hướng sản phẩm, thị trường, tổ chức bán hàng và hiệu quả kinh doanh nhưng không trực tiếp quyết định việc nâng cao năng suất lao động."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Đồng nghiệp nhận xét chị H là người thiếu tự tin khi trình bày ý tưởng với khách hàng và thường xuyên không hoàn thành kế hoạch kinh doanh theo tiến độ, nhận định trên đề cập đến yếu tố nào dưới đây của chị H?",
+        "stimulus": null,
+        "options": [
+          "Điểm yếu.",
+          "Điểm mạnh.",
+          "Cơ hội.",
+          "Thách thức."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thiếu tự tin và thường xuyên trễ tiến độ là những hạn chế nội tại thuộc về điểm yếu (Weaknesses) trong mô hình phân tích SWOT."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Năng lực lãnh đạo của mỗi chủ thể kinh doanh được thể hiện thông qua hoạt động nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Tích cực nâng cao trình độ.",
+          "Xây dựng chiến lược sản xuất.",
+          "Nâng cao chuyên môn nghiệp vụ.",
+          "Tổ chức các phòng ban công ty."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Năng lực lãnh đạo thể hiện ở tầm nhìn, khả năng định hướng mục tiêu và xây dựng chiến lược sản xuất – kinh doanh cho doanh nghiệp."
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "question": "Để đánh giá năng lực kinh doanh của một người, người ta không dựa vào yếu tố nào dưới đây?",
+        "stimulus": null,
+        "options": [
+          "Điểm mạnh.",
+          "Điểm yếu.",
+          "Cơ hội.",
+          "Nhân thân."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Đánh giá năng lực kinh doanh dựa trên phân tích SWOT (điểm mạnh, điểm yếu, cơ hội, thách thức) và các năng lực thực tế, không dựa vào nhân thân."
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "question": "Hoạt động mở cửa hàng bán nông sản sạch đáp ứng sự thiếu hụt của người tiêu dùng tại thành phố B phản ánh đặc điểm nào của ý tưởng kinh doanh?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy thị trường thực phẩm hữu cơ tại thành phố B đang có nhu cầu rất lớn, chị H và nhóm cộng sự đã quyết định xây dựng kế hoạch mở cửa hàng kinh doanh nông sản sạch. Thông qua công cụ phân tích SWOT, chị H nhận thấy dự án có tính khả thi cao nhờ lợi thế nội tại về nguồn vốn tự có và mối quan hệ tốt với các nhà vườn đạt chuẩn. Cửa hàng đặt mục tiêu cụ thể là đạt mức doanh thu ổn định hằng tháng để chi trả thù lao xứng đáng cho 5 công nhân tại xã Y và đóng đầy đủ bảo hiểm xã hội theo luật định. Tuy nhiên, do thời tiết bão lũ đột xuất làm gián đoạn nguồn cung ứng, cửa hàng đối mặt rủi ro thiếu hụt hàng hóa nghiêm trọng. Nhờ năng lực phân tích và tầm nhìn chiến lược, chị H đã chủ động kích hoạt phương án dự phòng, tìm kiếm nguồn cung thay thế hợp pháp tại địa phương để duy trì hoạt động kinh doanh mà không gây thiệt hại cho người tiêu dùng.</div>",
+        "options": [
+          "Tính mới mẻ, độc đáo.",
+          "Tính hữu dụng.",
+          "Tính rủi ro, thâm hụt.",
+          "Tính độc quyền phân phối."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Sản phẩm nông sản sạch đáp ứng đúng nhu cầu thiếu hụt thực tế và mang lại giá trị sử dụng cho người tiêu dùng thể hiện tính hữu dụng của ý tưởng kinh doanh."
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "question": "Năng lực nhạy bén nhận diện nhu cầu lớn của thị trường để thiết lập cửa hàng nhằm đạt mục tiêu lợi nhuận thể hiện năng lực nào của chị H?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy thị trường thực phẩm hữu cơ tại thành phố B đang có nhu cầu rất lớn, chị H và nhóm cộng sự đã quyết định xây dựng kế hoạch mở cửa hàng kinh doanh nông sản sạch. Thông qua công cụ phân tích SWOT, chị H nhận thấy dự án có tính khả thi cao nhờ lợi thế nội tại về nguồn vốn tự có và mối quan hệ tốt với các nhà vườn đạt chuẩn. Cửa hàng đặt mục tiêu cụ thể là đạt mức doanh thu ổn định hằng tháng để chi trả thù lao xứng đáng cho 5 công nhân tại xã Y và đóng đầy đủ bảo hiểm xã hội theo luật định. Tuy nhiên, do thời tiết bão lũ đột xuất làm gián đoạn nguồn cung ứng, cửa hàng đối mặt rủi ro thiếu hụt hàng hóa nghiêm trọng. Nhờ năng lực phân tích và tầm nhìn chiến lược, chị H đã chủ động kích hoạt phương án dự phòng, tìm kiếm nguồn cung thay thế hợp pháp tại địa phương để duy trì hoạt động kinh doanh mà không gây thiệt hại cho người tiêu dùng.</div>",
+        "options": [
+          "Năng lực thiết lập quan hệ đối tác.",
+          "Năng lực học tập tích lũy kiến thức.",
+          "Năng lực nắm bắt cơ hội kinh doanh.",
+          "Năng lực tổ chức, lãnh đạo nhân sự."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Nhạy bén phát hiện nhu cầu thị trường lớn và nhanh chóng lập kế hoạch mở cửa hàng để tạo lợi nhuận là biểu hiện rõ của năng lực nắm bắt cơ hội kinh doanh."
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "question": "Nhận định nào dưới đây đúng về khái niệm đạo đức kinh doanh?",
+        "stimulus": null,
+        "options": [
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, hướng dẫn và kiểm soát hành vi của các chủ thể kinh doanh.",
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể kinh tế.",
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể sản xuất.",
+          "Đạo đức kinh doanh là một tập hợp các nguyên tắc chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể kinh doanh."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Theo đáp án đề cương, đạo đức kinh doanh là tập hợp các nguyên tắc, chuẩn mực có tác dụng điều chỉnh, đánh giá, hướng dẫn và kiểm soát hành vi của các chủ thể kinh tế."
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "question": "Yêu cầu nhân viên thực hiện đúng quy trình sản xuất và không tiết lộ công thức chế biến ra bên ngoài phản ánh biểu hiện nào?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy nhu cầu tiêu dùng thực phẩm bảo vệ sức khỏe tại thành phố A đang tăng cao, chị H đã xây dựng kế hoạch mở một cơ sở chế biến trà thảo mộc hữu cơ. Để xây dựng văn hóa làm việc chuyên nghiệp, chị H ban hành nội quy nghiêm ngặt, yêu cầu nhân viên phải thực hiện đúng quy trình sản xuất để đảm bảo chất lượng sản phẩm và giữ bí mật tuyệt đối công thức chế biến của đơn vị. Cơ sở cam kết đối xử công bằng, liêm chính trong giao thương, không nâng giá bất hợp lý khi thị trường khan hiếm nguồn cung. Ngoài việc nỗ lực hoàn thành tốt nhiệm vụ kinh tế, chị H còn hướng tới lợi ích lâu dài bằng cách tích cực tham gia các hoạt động thiện nguyện, hỗ trợ cộng đồng nghèo tại địa phương. Sự nghiêm túc và giữ chữ tín đã giúp cơ sở của chị H nhanh chóng nâng cao uy tín, tạo dựng được tài sản niềm tin lớn trong lòng người tiêu dùng tại thành phố A.</div>",
+        "options": [
+          "Thực hiện đúng quy định của đơn vị, đảm bảo bí mật.",
+          "Tôn trọng đối thủ cạnh tranh trên thị trường.",
+          "Gắn kết lợi ích vĩ mô của Nhà nước.",
+          "Trách nhiệm từ thiện nhân văn tự nguyện."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Ban hành nội quy yêu cầu nhân viên tuân thủ quy trình sản xuất và giữ bí mật công thức chế biến phản ánh biểu hiện thực hiện đúng quy định của đơn vị và bảo đảm bí mật."
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "question": "Cam kết hành xử công bằng, liêm chính và không nâng giá bất hợp lý khi thị trường khan hiếm hàng hóa thể hiện phẩm chất nào của cơ sở chị H?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhận thấy nhu cầu tiêu dùng thực phẩm bảo vệ sức khỏe tại thành phố A đang tăng cao, chị H đã xây dựng kế hoạch mở một cơ sở chế biến trà thảo mộc hữu cơ. Để xây dựng văn hóa làm việc chuyên nghiệp, chị H ban hành nội quy nghiêm ngặt, yêu cầu nhân viên phải thực hiện đúng quy trình sản xuất để đảm bảo chất lượng sản phẩm và giữ bí mật tuyệt đối công thức chế biến của đơn vị. Cơ sở cam kết đối xử công bằng, liêm chính trong giao thương, không nâng giá bất hợp lý khi thị trường khan hiếm nguồn cung. Ngoài việc nỗ lực hoàn thành tốt nhiệm vụ kinh tế, chị H còn hướng tới lợi ích lâu dài bằng cách tích cực tham gia các hoạt động thiện nguyện, hỗ trợ cộng đồng nghèo tại địa phương. Sự nghiêm túc và giữ chữ tín đã giúp cơ sở của chị H nhanh chóng nâng cao uy tín, tạo dựng được tài sản niềm tin lớn trong lòng người tiêu dùng tại thành phố A.</div>",
+        "options": [
+          "Tôn trọng khách hàng mục tiêu.",
+          "Trách nhiệm xã hội bắt buộc.",
+          "Trung thực.",
+          "Đam mê và năng lực nội tại."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hành xử công bằng, liêm chính, giữ chữ tín và không lợi dụng khan hiếm để trục lợi là biểu hiện của phẩm chất trung thực trong đạo đức kinh doanh."
       }
     ]
   },
   {
     "id": "gdktpl-11-ck1-tf",
-    "title": "GDKT&PL 11 (CK1) — Phần Đúng / Sai: Ý Tưởng & Đạo Đức Kinh Doanh (3 Câu Chùm • 12 Ý)",
+    "title": "GDKT&PL 11 (CK1) — Phần II: Đúng / Sai Trọn Bộ (4 Câu Chùm • 16 Ý)",
     "subject": "GDKT&PL",
     "grade": "11",
-    "duration": 15,
-    "description": "Trọn bộ 3 câu chùm Đúng / Sai (Câu 2, Câu 3, Câu 4 — 12 ý nhận định kèm giải thích chi tiết) về ý tưởng kinh doanh, năng lực người kinh doanh và đạo đức kinh doanh.",
+    "duration": 20,
+    "description": "Trọn bộ 4 câu chùm Đúng / Sai (Câu 1 anh H, Câu 2 chị K trà thảo mộc, Câu 3 chị K thực phẩm hữu cơ, Câu 4 chị An & anh Bình — 16 ý kèm lời giải chi tiết).",
     "author": "Đề Cương CK1 — GDKT&PL 11",
     "questions": [
       {
         "id": 1,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 1: Ý tưởng kinh doanh, SWOT & Trách nhiệm doanh nghiệp (Anh H)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nTại tỉnh M, anh H có sự đam mê lớn và hiểu biết chuyên sâu về lĩnh vực sản xuất đồ chơi giáo trí bằng gỗ. Nhận thấy xu hướng thị trường đang thiếu hụt các sản phẩm an toàn cho trẻ em, anh H đã sử dụng nguồn vốn tài chính tự có của gia đình để thành lập cơ sở sản xuất tại xã X. Thông qua công cụ phân tích SWOT, anh nhận thấy dự án có lợi thế cạnh tranh lớn và tính khả thi cao nhờ vị trí triển khai gần vùng nguyên liệu. Cửa hàng đặt mục tiêu cụ thể đạt doanh thu ổn định để tạo công ăn việc làm với thù lao xứng đáng cho 10 công nhân tại địa phương. Quá trình vận hành, anh H luôn tuân thủ quy định pháp luật về nộp thuế và đóng bảo hiểm xã hội đầy đủ theo đúng luật lao động. Khi xảy ra biến động giá vật liệu tăng cao, nhờ năng lực phân tích và có tầm nhìn chiến lược, anh H đã linh hoạt điều chỉnh quy trình để tiết kiệm chi phí mà không làm giảm chất lượng sản phẩm.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Sự đam mê và hiểu biết chuyên sâu của anh H về đồ chơi gỗ là yếu tố thuộc nhóm nguồn lợi thế nội tại để tạo ý tưởng kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Đam mê, kiến thức và hiểu biết chuyên sâu của bản thân chủ thể kinh doanh thuộc nhóm nguồn lợi thế nội tại giúp hình thành ý tưởng kinh doanh."
+          },
+          {
+            "sub": "B",
+            "text": "Việc anh H đặt chỉ tiêu doanh thu để tạo việc làm ổn định và trả thù lao xứng đáng cho công nhân là thực hiện trách nhiệm kinh tế.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tạo doanh thu ổn định, duy trì hoạt động sản xuất hiệu quả, tạo việc làm và trả thù lao xứng đáng cho người lao động thuộc trách nhiệm kinh tế của doanh nghiệp."
+          },
+          {
+            "sub": "C",
+            "text": "Công cụ phân tích SWOT được anh H sử dụng là phương pháp nhằm loại bỏ hoàn toàn các rủi ro biến động giá trên thị trường.",
+            "ans": "S",
+            "explain": "SAI: SWOT giúp phân tích điểm mạnh, điểm yếu, cơ hội, thách thức để đánh giá tính khả thi và chủ động ứng phó chứ không thể loại bỏ hoàn toàn rủi ro biến động giá thị trường."
+          },
+          {
+            "sub": "D",
+            "text": "Việc đóng bảo hiểm xã hội đầy đủ cho công nhân tại xã X theo quy định pháp luật phản ánh hình thức trách nhiệm nhân văn tự nguyện.",
+            "ans": "S",
+            "explain": "SAI: Đóng bảo hiểm xã hội đầy đủ theo quy định của luật lao động là nghĩa vụ bắt buộc thuộc trách nhiệm pháp lý, không phải trách nhiệm nhân văn tự nguyện."
+          }
+        ]
+      },
+      {
+        "id": 2,
         "type": "true_false",
         "topic": "Phần Đúng / Sai — Câu 2: Ý tưởng kinh doanh & Năng lực người kinh doanh (Chị K)",
         "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là cử nhân chuyên ngành công nghệ thực phẩm, có năng lực chuyên môn nghiệp vụ tốt và luôn rèn luyện kỹ năng quản lý hằng ngày. Nhận thấy nhu cầu sử dụng trà thảo mộc tự nhiên tại thành phố A tăng cao, chị K đã hình thành ý tưởng kinh doanh dòng trà túi lọc từ thảo dược địa phương. Chị chủ động xây dựng kế hoạch, thiết lập quan hệ hợp tác chặt chẽ với các nhà vườn đạt chuẩn tại xã Y để đảm bảo nguồn cung ứng ổn định. Cửa hàng đặt mục tiêu cụ thể tuân thủ nguyên tắc SMART về doanh thu và cam kết bảo vệ quyền lợi người tiêu dùng thông qua sản phẩm chất lượng an toàn. Dù gặp rủi ro thời tiết làm ảnh hưởng sản lượng, chị K vẫn kiên trì với mục tiêu, nỗ lực tìm giải pháp xử lý và chủ động trích một phần thặng dư tài chính để tài trợ quỹ khuyến học tại xã Y, thể hiện vai trò là một công dân tốt đối với cộng đồng.",
@@ -8773,7 +9958,7 @@ window.INITIAL_EXAMS = [
         ]
       },
       {
-        "id": 2,
+        "id": 3,
         "type": "true_false",
         "topic": "Phần Đúng / Sai — Câu 3: Đạo đức kinh doanh (Cơ sở thực phẩm hữu cơ chị K)",
         "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là chủ một cơ sở chế biến thực phẩm hữu cơ tại xã X thuộc tỉnh N. Trong quản lý, chị luôn chú trọng xây dựng môi trường làm việc công bằng, liêm chính và văn minh. Cơ sở của chị luôn cung cấp thông tin chính xác về thành phần sản phẩm trên nhãn mác, không quảng cáo sai sự thật để lừa dối người tiêu dùng. Để gắn kết các lợi ích, chị K tự nguyện trích một phần lợi nhuận hằng năm để tham gia các hoạt động thiện nguyện, hỗ trợ những gia đình có hoàn cảnh khó khăn tại địa phương, thể hiện vai trò là một công dân tốt. Đối với công nhân, chị luôn lắng nghe ý kiến, bảo đảm thù lao xứng đáng và không phân biệt đối xử. Đối với các cơ sở cạnh tranh cùng lĩnh vực tại địa bàn, chị luôn thực hiện cạnh tranh công bằng, không tung tin sai sự thật nhằm hạ thấp uy tín của đối thủ để giành lợi thế kinh doanh.",
@@ -8805,7 +9990,7 @@ window.INITIAL_EXAMS = [
         ]
       },
       {
-        "id": 3,
+        "id": 4,
         "type": "true_false",
         "topic": "Phần Đúng / Sai — Câu 4: Đạo đức kinh doanh & Quản lý thu chi (Chị An & anh Bình)",
         "question": "Đọc thông tin sau và trả lời các nhận định:\nTại một xã vùng cao thuộc tỉnh L, gia đình chị An và anh Bình cùng vận hành một cơ sở sản xuất đồ thủ công mỹ nghệ từ tre nứa truyền thống. Để đạt được hiệu quả kinh tế dài hạn, anh chị đã lên kế hoạch và phân bổ nguồn lực tài chính, nhân sự rất hệ thống từ khâu thu mua nguyên liệu đến chế biến. Cơ sở luôn bán đúng giá niêm yết, hướng tới lợi ích lâu dài của người tiêu dùng và cam kết sử dụng nguyên liệu khai thác hợp lý để tôn trọng thiên nhiên. Trong thời kỳ thị trường biến động, thu nhập sụt giảm do chi phí vận chuyển tăng cao, chị An đã linh hoạt điều chỉnh kế hoạch thu chi, cắt giảm hoàn toàn các khoản chi tiêu không thiết yếu của gia đình để bảo toàn dòng vốn sản xuất, quyết không nâng giá bán sản phẩm. Sự kiên trì và trách nhiệm của cơ sở đã giúp gia đình luôn làm chủ dòng tiền, nâng cao uy tín thương hiệu và tránh được các rủi ro nợ nần.",
