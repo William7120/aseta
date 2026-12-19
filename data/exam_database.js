@@ -1,6 +1,6 @@
 // =========================================================================
 // ASETA EXAM DATABASE — AUTO-VALIDATED
-// Includes Tin Học 11 CK1 (100 questions + 5 topic sets)
+// Includes Tin Học 11 CK1 (100q), Địa Lí 11 CK1 (54q+5 essay), GDKT&PL 11 CK1 (55q)
 // =========================================================================
 window.INITIAL_EXAMS = [
   {
@@ -6938,6 +6938,1700 @@ window.INITIAL_EXAMS = [
           }
         ],
         "explain": "Đáp án chuẩn:\n(1) CSDL quan hệ\n(2) bản ghi\n(3) khóa chính\n(4) khóa ngoài\n(5) liên kết\n(6) kiểu dữ liệu"
+      }
+    ]
+  },
+  {
+    "id": "gdktpl-11-ck1-full",
+    "title": "GDKT&PL 11 — TRỌN BỘ ÔN KIỂM TRA CUỐI KÌ I (55 Câu TN: Bài 1–4)",
+    "subject": "GDKT&PL",
+    "grade": "11",
+    "duration": 45,
+    "description": "Bộ đề cương ôn kiểm tra cuối học kì I (2026–2027) gồm trọn bộ 55 câu trắc nghiệm kèm đoạn thông tin tình huống và lời giải chi tiết: Cạnh tranh, Cung – Cầu, Lạm phát & Thất nghiệp.",
+    "author": "Đề Cương CK1 — GDKT&PL 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Bản chất của cạnh tranh kinh tế là sự tranh đua giữa các chủ thể kinh tế nhằm mục đích nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Thu được lợi ích tối đa và có được ưu thế trong sản xuất, tiêu thụ.",
+          "Loại bỏ hoàn toàn các đối thủ cạnh tranh ra khỏi thị trường.",
+          "Chỉ tập trung vào việc giảm giá thành sản phẩm xuống mức thấp nhất.",
+          "Thiết lập một hệ thống phân phối độc quyền trên toàn quốc."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Cạnh tranh kinh tế là sự tranh đua giữa các chủ thể kinh tế nhằm có được những ưu thế trong sản xuất, tiêu thụ và qua đó thu được lợi ích tối đa."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Nguyên nhân nào sau đây dẫn đến cạnh tranh trong nền kinh tế thị trường?",
+        "stimulus": null,
+        "options": [
+          "Người tiêu dùng không có quyền lựa chọn sản phẩm",
+          "Nhà nước quy định giá bán cho mọi loại hàng hóa.",
+          "Chỉ có duy nhất một đơn vị sản xuất trên thị trường.",
+          "Sự tồn tại nhiều chủ sở hữu độc lập về lợi ích."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Nguyên nhân cơ bản dẫn đến cạnh tranh là sự tồn tại nhiều chủ sở hữu với tư cách là những đơn vị kinh tế độc lập, tự do sản xuất kinh doanh và có lợi ích riêng khác nhau."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Cạnh tranh kinh tế thúc đẩy các doanh nghiệp thực hiện hành động nào để tối ưu hóa nguồn lực?",
+        "stimulus": null,
+        "options": [
+          "Phân bổ linh hoạt các nguồn lực vốn, lao động, vật tư.",
+          "Giữ nguyên công nghệ sản xuất cũ để tiết kiệm chi phí.",
+          "Ngừng đào tạo nhân viên để giảm bớt quỹ lương.",
+          "Cắt giảm tối đa ngân sách dành cho nghiên cứu thị trường."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Để giành ưu thế trong cạnh tranh, doanh nghiệp phải phân bổ và sử dụng linh hoạt, hiệu quả các nguồn lực (vốn, lao động, vật tư)."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Vai trò nào sau đây của cạnh tranh giúp nâng cao chất lượng nguồn nhân lực quốc gia?",
+        "stimulus": null,
+        "options": [
+          "Buộc doanh nghiệp phải đào tạo, nâng cao tay nghề cho lao động.",
+          "Giúp người lao động không cần làm việc vẫn có thu nhập cao.",
+          "Làm giảm nhu cầu sử dụng lao động trong các ngành công nghiệp.",
+          "Khiến cho tiền lương của người lao động bị giảm xuống mức thấp."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Cạnh tranh buộc các doanh nghiệp phải thường xuyên đào tạo, bồi dưỡng nâng cao trình độ, tay nghề cho người lao động, qua đó nâng cao chất lượng nguồn nhân lực quốc gia."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Hành vi nào sau đây được coi là cạnh tranh không lành mạnh?",
+        "stimulus": null,
+        "options": [
+          "Cải tiến công nghệ để giảm giá thành sản phẩm hợp pháp.",
+          "Cố ý lan truyền thông tin tiêu cực sai lệch về đối thủ.",
+          "Đầu tư mạnh vào quảng cáo để khách hàng biết đến thương hiệu.",
+          "Điều chỉnh chính sách hậu mãi để tri ân khách hàng."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cố ý lan truyền thông tin tiêu cực, sai lệch về đối thủ (gièm pha đối thủ) là hành vi cạnh tranh không lành mạnh bị pháp luật nghiêm cấm."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Hành vi \"Chỉ dẫn gây nhầm lẫn\" trong cạnh tranh không lành mạnh có biểu hiện là",
+        "stimulus": null,
+        "options": [
+          "sử dụng thông tin quảng cáo sai lệch để đánh lừa khách hàng.",
+          "công khai so sánh giá với đối thủ một cách minh bạch.",
+          "cải tiến bao bì để sản phẩm trở nên bắt mắt hơn.",
+          "niêm yết giá bán tại cửa hàng theo quy định nhà nước."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Hành vi \"chỉ dẫn gây nhầm lẫn\" thể hiện ở việc đưa thông tin quảng cáo sai lệch, mập mờ về hàng hóa/dịch vụ để đánh lừa khách hàng."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Một trong những hậu quả tiêu cực của cạnh tranh không lành mạnh đối với thị trường là",
+        "stimulus": null,
+        "options": [
+          "thúc đẩy sự đổi mới công nghệ và kỹ thuật hiện đại.",
+          "tạo môi trường kinh doanh bất ổn, thiếu công bằng.",
+          "làm gia tăng chỉ số hạnh phúc của người tiêu dùng.",
+          "giúp các doanh nghiệp nhỏ phát triển mạnh mẽ hơn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cạnh tranh không lành mạnh làm méo mó quan hệ thị trường, tạo ra môi trường kinh doanh bất ổn, thiếu công bằng và lành mạnh."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Khi doanh nghiệp tấn công mạng làm gián đoạn hệ thống phân phối của đối thủ, đó là hành vi",
+        "stimulus": null,
+        "options": [
+          "xâm phạm bí mật kinh doanh.",
+          "gây rối loạn hoạt động kinh doanh của đối thủ.",
+          "chỉ dẫn gây nhầm lẫn.",
+          "hạ giá bán phá hoại thị trường."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tấn công mạng gây gián đoạn hệ thống phân phối của đối thủ là hành vi trực tiếp cản trở, gây rối loạn hoạt động kinh doanh của doanh nghiệp khác."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Hình thức cạnh tranh không lành mạnh nào có nguy cơ tiêu diệt đối thủ bằng cách hạ giá sản phẩm quá mức để độc quyền?",
+        "stimulus": null,
+        "options": [
+          "Sản xuất hàng giả, hàng nhái.",
+          "Xâm phạm bí mật kinh doanh.",
+          "Hạ giá bán phá hoại thị trường.",
+          "Gièm pha, nói xấu đối thủ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hạ giá bán quá mức (bán dưới giá thành toàn bộ) nhằm loại bỏ đối thủ để chiếm vị trí độc quyền là hành vi hạ giá bán phá hoại thị trường."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Tại sao nói việc tuân thủ các chuẩn mực cạnh tranh lành mạnh là yếu tố cốt lõi của đạo đức kinh doanh?",
+        "stimulus": null,
+        "options": [
+          "Vì nó giúp doanh nghiệp đạt được mục tiêu lợi nhuận bằng mọi giá.",
+          "Vì nó thể hiện sự trung thực, thiện chí và tôn trọng lợi ích chung.",
+          "Vì nó là yêu cầu duy nhất để tồn tại mà không cần quan tâm đến chất lượng.",
+          "Vì nó giúp các doanh nghiệp dễ dàng trốn tránh các nghĩa vụ thuế."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tuân thủ chuẩn mực cạnh tranh lành mạnh phản ánh sự trung thực, thiện chí, tôn trọng pháp luật và lợi ích chung của xã hội — yếu tố cốt lõi của đạo đức kinh doanh."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Cạnh tranh thúc đẩy năng lực thỏa mãn nhu cầu xã hội thông qua việc doanh nghiệp phải",
+        "stimulus": null,
+        "options": [
+          "giảm sự đa dạng của hàng hóa.",
+          "giữ giá bán cao nhất có thể để đảm bảo lợi nhuận.",
+          "cải thiện chất lượng sản phẩm và tối ưu giá cả.",
+          "tập trung vào sản xuất hàng hóa kém chất lượng."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Cạnh tranh thúc đẩy các doanh nghiệp phải không ngừng cải tiến chất lượng sản phẩm, đa dạng mẫu mã và tối ưu giá cả để thỏa mãn tốt hơn nhu cầu xã hội."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Việc doanh nghiệp đầu tư vào kỹ thuật công nghệ mới giúp họ đạt được lợi thế cạnh tranh bằng cách",
+        "stimulus": null,
+        "options": [
+          "tăng giá bán để bù đắp chi phí đầu tư.",
+          "gây áp lực buộc đối thủ phải ngừng kinh doanh.",
+          "nâng cao chất lượng và giảm chi phí sản xuất.",
+          "giảm bớt quy mô sản xuất trong dài hạn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Đầu tư kỹ thuật, công nghệ mới giúp nâng cao năng suất, cải thiện chất lượng sản phẩm đồng thời hạ chi phí sản xuất, tạo lợi thế cạnh tranh bền vững."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Hành vi nào sau đây là vi phạm nghĩa vụ bảo vệ môi trường trong cạnh tranh?",
+        "stimulus": null,
+        "options": [
+          "Xả chất thải độc hại ra môi trường để giảm chi phí sản xuất.",
+          "Đầu tư vào quy trình sản xuất sạch, thân thiện môi trường.",
+          "Tiết kiệm tài nguyên thông qua việc ứng dụng công nghệ.",
+          "Tuân thủ đầy đủ các quy định về xử lý chất thải theo luật định."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Xả chất thải độc hại chưa qua xử lý ra môi trường để giảm chi phí là hành vi vi phạm nghiêm trọng nghĩa vụ bảo vệ môi trường trong cạnh tranh."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Đối với người tiêu dùng, cạnh tranh không lành mạnh dẫn đến hậu quả gì?",
+        "stimulus": null,
+        "options": [
+          "Có nhiều lựa chọn hàng hóa chất lượng cao hơn.",
+          "Bị lừa dối bởi thông tin sai lệch và sản phẩm kém chất lượng.",
+          "Được hưởng các dịch vụ hậu mãi tốt nhất.",
+          "Mua được hàng hóa với mức giá ổn định và bền vững."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi doanh nghiệp cạnh tranh không lành mạnh, người tiêu dùng chịu thiệt hại trực tiếp vì dễ bị lừa dối bởi thông tin sai lệch và mua phải hàng kém chất lượng."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Một trong những nguyên nhân dẫn đến hiện tượng cạnh tranh giữa các doanh nghiệp sữa là do có sự khác nhau về",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Thị trường sữa Việt Nam ngày càng đa dạng về loại hình sản phẩm, từ sữa bột, sữa tươi, sữa đặc, sữa chua, đến các sản phẩm sữa chức năng, sữa hữu cơ, sữa không lactose, sữa thực vật và các sản phẩm sữa kết hợp với các nguyên liệu khác như trái cây, ngũ cốc, rau củ, thảo mộc... Thực tế hiện nay, sự đa dạng của doanh nghiệp cùng nhu cầu tiêu dùng tăng cao đã dẫn đến sự cạnh tranh khốc liệt trên thị trường sữa, thậm chí là cạnh tranh không lành mạnh. Một số doanh nghiệp có dấu hiệu lợi dụng \"truyền thông bẩn\" để tấn công đối thủ nhằm chiếm thị phần với nhiều cách thức khác nhau như đưa thông tin sai, phiến diện chưa được kiểm chứng, nhắc đi nhắc lại những lỗi sai dù đã bị xử lý...</div>",
+        "options": [
+          "hệ thống khách hàng sữa.",
+          "chính sách tiếp thị.",
+          "sự tồn tại nhiều hãng sữa.",
+          "chính sách đầu tư."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Trên thị trường sữa, sự tồn tại của nhiều hãng sữa độc lập cùng tham gia kinh doanh là nguyên nhân trực tiếp tạo ra sự cạnh tranh."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Trong sản xuất và kinh doanh cửa hàng sữa, nội dung nào dưới đây không phản ánh mặt tích cực của cạnh tranh?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Thị trường sữa Việt Nam ngày càng đa dạng về loại hình sản phẩm, từ sữa bột, sữa tươi, sữa đặc, sữa chua, đến các sản phẩm sữa chức năng, sữa hữu cơ, sữa không lactose, sữa thực vật và các sản phẩm sữa kết hợp với các nguyên liệu khác như trái cây, ngũ cốc, rau củ, thảo mộc... Thực tế hiện nay, sự đa dạng của doanh nghiệp cùng nhu cầu tiêu dùng tăng cao đã dẫn đến sự cạnh tranh khốc liệt trên thị trường sữa, thậm chí là cạnh tranh không lành mạnh. Một số doanh nghiệp có dấu hiệu lợi dụng \"truyền thông bẩn\" để tấn công đối thủ nhằm chiếm thị phần với nhiều cách thức khác nhau như đưa thông tin sai, phiến diện chưa được kiểm chứng, nhắc đi nhắc lại những lỗi sai dù đã bị xử lý...</div>",
+        "options": [
+          "Thông tin sai lệch về sản phẩm sữa.",
+          "Bảo vệ môi trường sống.",
+          "Giành nguồn nguyên nhiên vật liệu.",
+          "Hạ giá thành sản phẩm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Đưa thông tin sai lệch về sản phẩm sữa là biểu hiện tiêu cực (cạnh tranh không lành mạnh), không phản ánh mặt tích cực của cạnh tranh."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Hành vi tung tin đồn thất thiệt về nguyên liệu của đối thủ của doanh nghiệp A là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Doanh nghiệp A chuyên sản xuất bánh kẹo. Để chiếm lĩnh thị trường, doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ cạnh tranh (Doanh nghiệp B) nhiễm hóa chất, khiến người tiêu dùng quay lưng với Doanh nghiệp B. Đồng thời, Doanh nghiệp A còn lén lút lấy cắp quy trình sản xuất độc quyền của Doanh nghiệp B để áp dụng cho sản phẩm của mình. Không dừng lại ở đó, Doanh nghiệp A hạ giá bán xuống dưới giá thành sản xuất để loại bỏ đối thủ, dù việc này khiến môi trường xung quanh nhà máy bị ô nhiễm nghiêm trọng do cắt giảm chi phí xử lý thải.</div>",
+        "options": [
+          "chỉ dẫn gây nhầm lẫn.",
+          "gièm pha, nói xấu đối thủ.",
+          "xâm phạm bí mật kinh doanh.",
+          "sản xuất hàng giả, hàng nhái."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ nhiễm hóa chất để hạ uy tín đối thủ là hành vi gièm pha, nói xấu đối thủ."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Hành vi lấy cắp quy trình sản xuất độc quyền của doanh nghiệp B là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Doanh nghiệp A chuyên sản xuất bánh kẹo. Để chiếm lĩnh thị trường, doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ cạnh tranh (Doanh nghiệp B) nhiễm hóa chất, khiến người tiêu dùng quay lưng với Doanh nghiệp B. Đồng thời, Doanh nghiệp A còn lén lút lấy cắp quy trình sản xuất độc quyền của Doanh nghiệp B để áp dụng cho sản phẩm của mình. Không dừng lại ở đó, Doanh nghiệp A hạ giá bán xuống dưới giá thành sản xuất để loại bỏ đối thủ, dù việc này khiến môi trường xung quanh nhà máy bị ô nhiễm nghiêm trọng do cắt giảm chi phí xử lý thải.</div>",
+        "options": [
+          "hạ giá bán phá hoại thị trường.",
+          "gây rối loạn hoạt động kinh doanh.",
+          "xâm phạm bí mật kinh doanh.",
+          "chỉ dẫn gây nhầm lẫn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lén lút lấy cắp quy trình sản xuất độc quyền của đối thủ để áp dụng cho mình là hành vi xâm phạm bí mật kinh doanh."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Việc doanh nghiệp A hạ giá bán dưới giá thành sản xuất nhằm tiêu diệt đối thủ là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Doanh nghiệp A chuyên sản xuất bánh kẹo. Để chiếm lĩnh thị trường, doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ cạnh tranh (Doanh nghiệp B) nhiễm hóa chất, khiến người tiêu dùng quay lưng với Doanh nghiệp B. Đồng thời, Doanh nghiệp A còn lén lút lấy cắp quy trình sản xuất độc quyền của Doanh nghiệp B để áp dụng cho sản phẩm của mình. Không dừng lại ở đó, Doanh nghiệp A hạ giá bán xuống dưới giá thành sản xuất để loại bỏ đối thủ, dù việc này khiến môi trường xung quanh nhà máy bị ô nhiễm nghiêm trọng do cắt giảm chi phí xử lý thải.</div>",
+        "options": [
+          "sản xuất hàng giả.",
+          "gây rối loạn hoạt động kinh doanh.",
+          "hạ giá bán phá hoại thị trường.",
+          "chỉ dẫn gây nhầm lẫn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hạ giá bán xuống dưới giá thành sản xuất nhằm loại bỏ đối thủ cạnh tranh khỏi thị trường là hành vi hạ giá bán phá hoại thị trường."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Hành vi quảng cáo \"số 1 về chất lượng\" dù sản phẩm chỉ ở mức trung bình của cửa hàng X là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Trong một thành phố, các cửa hàng bán lẻ đang cạnh tranh gay gắt. Cửa hàng X thường xuyên quảng cáo sản phẩm của mình là \"số 1 về chất lượng\" dù thực tế sản phẩm chỉ ở mức trung bình. Cửa hàng Y, vì muốn cạnh tranh, đã thuê người đến quấy rối khách hàng của cửa hàng X khiến nhiều khách bỏ đi. Cửa hàng Z thì mua hàng giả mạo nhãn hiệu của một hãng thời trang danh tiếng để bán với giá hàng thật cho người tiêu dùng. Cả ba cửa hàng này đều bị các doanh nghiệp chân chính phê phán vì làm ảnh hưởng xấu đến môi trường kinh doanh và lòng tin của người dân.</div>",
+        "options": [
+          "gièm pha đối thủ.",
+          "xâm phạm bí mật kinh doanh.",
+          "hạ giá bán phá hoại.",
+          "chỉ dẫn gây nhầm lẫn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Quảng cáo sai sự thật là \"số 1 về chất lượng\" trong khi sản phẩm chỉ ở mức trung bình nhằm đánh lừa người mua là hành vi chỉ dẫn gây nhầm lẫn."
+      },
+      {
+        "id": 21,
+        "type": "mcq",
+        "question": "Theo quy định của kinh tế học, số lượng hàng hóa, dịch vụ mà nhà cung cấp sẵn sàng đáp ứng cho nhu cầu của thị trường với mức giá được xác định trong khoảng thời gian nhất định được gọi là",
+        "stimulus": null,
+        "options": [
+          "cạnh tranh",
+          "cầu.",
+          "lạm phát.",
+          "cung."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Cung là số lượng hàng hóa, dịch vụ mà nhà cung cấp sẵn sàng đáp ứng cho nhu cầu của thị trường với mức giá được xác định trong khoảng thời gian nhất định."
+      },
+      {
+        "id": 22,
+        "type": "mcq",
+        "question": "Nhân tố nào sau đây ảnh hưởng trực tiếp đến lượng cung khi giá của nguyên liệu, nhân công tăng lên làm cho chi phí sản xuất tăng theo?",
+        "stimulus": null,
+        "options": [
+          "Giá cả các yếu tố đầu vào để sản xuất.",
+          "Thị hiếu và sở thích của người mua.",
+          "Số lượng người tiêu dùng trên thị trường.",
+          "Thu nhập định kỳ của các hộ gia đình."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Giá nguyên liệu, nhân công tăng làm tăng chi phí sản xuất — đây là nhân tố giá cả các yếu tố đầu vào ảnh hưởng trực tiếp đến lượng cung."
+      },
+      {
+        "id": 23,
+        "type": "mcq",
+        "question": "Khi doanh nghiệp dự đoán giá cả hàng hóa sẽ tăng mạnh trong tương lai và có xu hướng giữ lại hàng hóa hiện tại chưa bán ngay, hành vi này chịu ảnh hưởng của nhân tố nào?",
+        "stimulus": null,
+        "options": [
+          "Số lượng người tham gia tiêu dùng tại xã",
+          "Thu nhập của người tiêu dùng vĩ mô.",
+          "Kỳ vọng của chủ thể sản xuất kinh doanh.",
+          "Giá cả các mặt hàng có thể thay thế."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Doanh nghiệp dự đoán giá tương lai tăng nên tạm giữ hàng lại chưa bán chịu tác động của nhân tố kỳ vọng của chủ thể sản xuất kinh doanh."
+      },
+      {
+        "id": 24,
+        "type": "mcq",
+        "question": "Khi giá bán của một loại hàng hóa hoặc dịch vụ trên thị trường tăng lên, nhà cung cấp thường có xu hướng thực hiện hành vi nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Gia tăng sản lượng sản xuất để thu lợi nhuận.",
+          "Cắt giảm hoàn toàn quy mô cung ứng sản phẩm.",
+          "Trì hoãn việc bán hàng để chờ giá giảm sâu.",
+          "Chuyển toàn bộ hoạt động sang phân khu khác."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Theo quy luật cung, khi giá bán hàng hóa/dịch vụ tăng lên, nhà cung cấp có xu hướng mở rộng quy mô, gia tăng sản lượng để thu thêm lợi nhuận."
+      },
+      {
+        "id": 25,
+        "type": "mcq",
+        "question": "Việc có nhiều doanh nghiệp hoặc cá nhân cùng tham gia vào thị trường cung ứng một loại sản phẩm sẽ trực tiếp làm cho",
+        "stimulus": null,
+        "options": [
+          "chi phí nguyên liệu đầu vào tăng phi mã.",
+          "lượng cầu tiêu dùng giảm mạnh về mức không.",
+          "tổng lượng cung trên thị trường tăng lên.",
+          "chính sách trợ cấp của chính phủ bị hủy bỏ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Số lượng người bán (doanh nghiệp, cá nhân) tham gia cung ứng tăng lên sẽ làm tổng lượng cung của mặt hàng đó trên thị trường tăng lên."
+      },
+      {
+        "id": 26,
+        "type": "mcq",
+        "question": "Sự phát triển của máy móc, tự động hóa giúp tối ưu hóa quy trình, giảm chi phí và nâng cao năng suất là biểu hiện của nhân tố nào ảnh hưởng đến cung?",
+        "stimulus": null,
+        "options": [
+          "Công nghệ sản xuất.",
+          "Thu nhập người mua.",
+          "Giá sản phẩm thay thế.",
+          "Thị hiếu của xã hội."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Ứng dụng máy móc, tự động hóa để tối ưu quy trình, giảm chi phí và tăng năng suất thể hiện tác động của nhân tố công nghệ sản xuất đến cung."
+      },
+      {
+        "id": 27,
+        "type": "mcq",
+        "question": "Các công cụ như thuế, trợ cấp và các quy định xuất nhập khẩu của nhà nước là biểu hiện của nhân tố nào sau đây ảnh hưởng đến lượng cung?",
+        "stimulus": null,
+        "options": [
+          "Giá cả hàng hóa thay thế.",
+          "Sở thích của người tiêu dùng.",
+          "Chính sách của chính phủ",
+          "Số lượng người mua trên thị trường."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thuế, trợ cấp và các quy định xuất nhập khẩu do Nhà nước ban hành là biểu hiện của nhân tố chính sách của chính phủ ảnh hưởng đến lượng cung."
+      },
+      {
+        "id": 28,
+        "type": "mcq",
+        "question": "Khái niệm nào sau đây chỉ số lượng hàng hóa, dịch vụ mà người tiêu dùng sẵn sàng mua với một mức giá nhất định trong khoảng thời gian xác định?",
+        "stimulus": null,
+        "options": [
+          "Cung.",
+          "Cầu.",
+          "Chi phí.",
+          "Doanh thu."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cầu là số lượng hàng hóa, dịch vụ mà người tiêu dùng sẵn sàng mua với một mức giá nhất định trong khoảng thời gian xác định."
+      },
+      {
+        "id": 29,
+        "type": "mcq",
+        "question": "Nhân tố nào sau đây là quan trọng nhất và ảnh hưởng trực tiếp, ngược chiều đến lượng cầu của một loại hàng hóa, dịch vụ thông thường?",
+        "stimulus": null,
+        "options": [
+          "Giá cả hàng hóa, dịch vụ đó.",
+          "Số lượng người tham gia cung ứng.",
+          "Công nghệ tự động hóa sản xuất.",
+          "Kỳ vọng của các chủ thể sản xuất."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Giá cả của chính hàng hóa, dịch vụ đó là nhân tố quan trọng nhất và tác động ngược chiều đến lượng cầu (giá tăng thì lượng cầu giảm và ngược lại)."
+      },
+      {
+        "id": 30,
+        "type": "mcq",
+        "question": "Khi thu nhập của người tiêu dùng tăng lên, lượng cầu đối với các mặt hàng hóa, dịch vụ cao cấp thường có xu hướng nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Biến động bằng không",
+          "Giảm mạnh về không.",
+          "Giữ nguyên cố định.",
+          "Tăng lên rõ rệt."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Với hàng hóa, dịch vụ thông thường và cao cấp, khi thu nhập của người tiêu dùng tăng lên thì lượng cầu sẽ tăng lên rõ rệt."
+      },
+      {
+        "id": 31,
+        "type": "mcq",
+        "question": "Sự thay đổi trong phong cách, trào lưu hoặc sở thích cá nhân của người mua theo thời gian là biểu hiện của nhân tố nào ảnh hưởng đến cầu?",
+        "stimulus": null,
+        "options": [
+          "Thị hiếu, sở thích của người tiêu dùng.",
+          "Giá cả các yếu tố đầu vào sản xuất.",
+          "Số lượng các doanh nghiệp cung ứng.",
+          "Công nghệ tự động hóa tại phân khu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Sự thay đổi trong phong cách, trào lưu hay sở thích cá nhân theo thời gian phản ánh nhân tố thị hiếu, sở thích của người tiêu dùng."
+      },
+      {
+        "id": 32,
+        "type": "mcq",
+        "question": "Khi xăng tăng giá, người dân có xu hướng mua và sử dụng xe điện nhiều hơn. Yếu tố xăng đối với xe điện phản ánh nhân tố ảnh hưởng đến cầu nào?",
+        "stimulus": null,
+        "options": [
+          "Kỳ vọng dự đoán của nhà sản xuất",
+          "Giá cả những hàng hóa, dịch vụ thay thế.",
+          "Số lượng người tham gia bán hàng tại xã.",
+          "Chính sách thuế thu nhập của chính phủ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Xe chạy xăng và xe điện là hai mặt hàng thay thế cho nhau; khi giá xăng tăng, người dân chuyển sang mua xe điện nhiều hơn — đây là ảnh hưởng của giá hàng hóa, dịch vụ thay thế."
+      },
+      {
+        "id": 33,
+        "type": "mcq",
+        "question": "Nếu người tiêu dùng dự đoán giá của một mặt hàng sẽ tăng cao trong tương lai, hành vi hiện tại của họ thường là",
+        "stimulus": null,
+        "options": [
+          "yêu cầu nhà nước giảm thuế sản xuất ngay.",
+          "trì hoãn hoàn toàn việc mua sắm mặt hàng đó.",
+          "chuyển sang tiêu dùng sản phẩm xa xỉ khác.",
+          "mua nhiều hơn trong hiện tại để tích trữ."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khi dự đoán giá mặt hàng sẽ tăng cao trong tương lai, người tiêu dùng thường có xu hướng mua nhiều hơn ngay ở hiện tại để tích trữ, tiết kiệm chi phí."
+      },
+      {
+        "id": 34,
+        "type": "mcq",
+        "question": "Quy mô dân số tăng trưởng hoặc thị trường được mở rộng sẽ trực tiếp dẫn đến hiện tượng nào sau đây trên thị trường vĩ mô?",
+        "stimulus": null,
+        "options": [
+          "Tổng lượng cầu đối với hàng hóa tăng theo.",
+          "Lượng cung sản phẩm giảm mạnh về mức không.",
+          "Giá cả các yếu tố đầu vào giảm liên tục.",
+          "Các doanh nghiệp cung ứng đồng loạt đóng cửa."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Dân số tăng hoặc thị trường mở rộng làm tăng số lượng người tiêu dùng, dẫn tới tổng lượng cầu đối với hàng hóa tăng theo."
+      },
+      {
+        "id": 35,
+        "type": "mcq",
+        "question": "Trong mối quan hệ cung - cầu, khi lượng cầu tăng đột biến vượt quá khả năng đáp ứng của lượng cung (cầu lớn hơn cung) thì giá cả thị trường sẽ",
+        "stimulus": null,
+        "options": [
+          "giữ mức ổn định tuyệt đối tại phân khu xã.",
+          "giảm sâu do các doanh nghiệp hạ giá bán.",
+          "tăng lên do người tiêu dùng tranh mua.",
+          "rơi về mức bằng không theo quy định công."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Khi cầu lớn hơn cung (hàng hóa khan hiếm), người tiêu dùng tranh mua sẽ đẩy giá cả thị trường tăng lên."
+      },
+      {
+        "id": 36,
+        "type": "mcq",
+        "question": "Trong trường hợp trên, cung về hàng hóa và dịch vụ sẽ có xu hướng",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhu cầu mua sắm trực tuyến tiếp tục tăng cao trong những ngày cận tết Nguyên Đán. Các sản phẩm trang trí nhà cửa được chọn mua nhiều với số lượng tăng đến 45% so với tháng trước. Nhằm đáp ứng nhu cầu của khách hàng, Tiki lên kế hoạch chuẩn bị hàng hoá đảm bảo về số lượng và chất lượng: tăng 30% lượng hàng hoá tập trung vào các sản phẩm thiết yếu như thực phẩm khô, thức uống, sữa, gia vị. Bên cạnh đó còn triển khai linh hoạt nhiều chính sách giao hàng nhằm thu hút đáp ứng được nhu cầu mua sắm của người dân.</div>",
+        "options": [
+          "giảm.",
+          "tăng.",
+          "cân bằng.",
+          "không đổi."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Theo thông tin, Tiki lên kế hoạch tăng 30% lượng hàng hóa thiết yếu để đáp ứng nhu cầu dịp Tết nên cung về hàng hóa, dịch vụ có xu hướng tăng."
+      },
+      {
+        "id": 37,
+        "type": "mcq",
+        "question": "Yếu tố nào dưới đây là một trong những nguyên nhân khiến cầu tăng trong thông tin trên?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhu cầu mua sắm trực tuyến tiếp tục tăng cao trong những ngày cận tết Nguyên Đán. Các sản phẩm trang trí nhà cửa được chọn mua nhiều với số lượng tăng đến 45% so với tháng trước. Nhằm đáp ứng nhu cầu của khách hàng, Tiki lên kế hoạch chuẩn bị hàng hoá đảm bảo về số lượng và chất lượng: tăng 30% lượng hàng hoá tập trung vào các sản phẩm thiết yếu như thực phẩm khô, thức uống, sữa, gia vị. Bên cạnh đó còn triển khai linh hoạt nhiều chính sách giao hàng nhằm thu hút đáp ứng được nhu cầu mua sắm của người dân.</div>",
+        "options": [
+          "Nhà sản xuất giảm giá.",
+          "Chuẩn bị Tết nguyên Đán.",
+          "Các hãng giao hàng giảm giá.",
+          "Do ảnh hưởng của dịch bệnh."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nhu cầu mua sắm trực tuyến và trang trí nhà cửa tăng mạnh đến 45% chủ yếu xuất phát từ dịp chuẩn bị Tết Nguyên Đán."
+      },
+      {
+        "id": 38,
+        "type": "mcq",
+        "question": "Việc chuyển đổi cây trồng thanh long là biểu hiện nào trong nội dung quan hệ cung – cầu?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Trong những tháng đầu năm 2024, giá thanh long có nhiều biến động, nhiều hộ gia đình ở huyện T phá bỏ thanh long ruột trắng để trồng thanh long ruột đỏ do có giá cao hơn dao động từ 2000đ-3000đ/1kg.</div>",
+        "options": [
+          "Cung – cầu tác động lẫn nhau.",
+          "Cung – cầu ảnh hưởng đến giá cả thị trường.",
+          "Giá cả ảnh hưởng đến cung – cầu.",
+          "Cung lớn hơn cầu làm cho giá giảm."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Vì giá thanh long ruột đỏ cao hơn ruột trắng nên nông dân chuyển đổi sang trồng thanh long ruột đỏ — thể hiện tác động của giá cả đến cung – cầu."
+      },
+      {
+        "id": 39,
+        "type": "mcq",
+        "question": "Việc giá hạt nhựa nguyên liệu đầu vào giảm làm hạ chi phí sản xuất phản ánh nhân tố nào ảnh hưởng đến cung nước uống đóng chai?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Tại một đặc khu kinh tế, thị trường sản xuất và tiêu thụ nước uống đóng chai đang diễn ra sôi động. Do giá hạt nhựa nguyên liệu đầu vào giảm mạnh, chi phí sản xuất thấp hơn đã khuyến khích các nhà máy tại xã đặc khu đồng loạt gia tăng lượng sản phẩm bán ra thị trường. Đồng thời, công ty X đã quyết định đầu tư áp dụng công nghệ lọc khép kín tự động hóa hiện đại, giúp làm ra nhiều sản phẩm hơn trong cùng một khoảng thời gian với chi phí tối ưu. Sự kết hợp của giá nguyên liệu giảm và kỹ thuật mới phát triển đã tạo ra một lượng cung dồi dào, mang lại nhiều thặng dư kinh tế cho các chủ thể sản xuất kinh doanh tại địa phương.</div>",
+        "options": [
+          "Số lượng người dùng trên thị trường",
+          "Kỳ vọng của chủ thể kinh doanh tương lai.",
+          "Giá cả các yếu tố đầu vào để sản xuất.",
+          "Chính sách trợ cấp tài chính của chính phủ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Giá hạt nhựa nguyên liệu đầu vào giảm mạnh làm hạ chi phí sản xuất, khuyến khích nhà máy tăng cung — phản ánh nhân tố giá cả các yếu tố đầu vào."
+      },
+      {
+        "id": 40,
+        "type": "mcq",
+        "question": "Việc công ty X áp dụng dây chuyền tự động hóa khép kín hiện đại để tăng năng suất phản ánh nhân tố nào ảnh hưởng đến cung?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Tại một đặc khu kinh tế, thị trường sản xuất và tiêu thụ nước uống đóng chai đang diễn ra sôi động. Do giá hạt nhựa nguyên liệu đầu vào giảm mạnh, chi phí sản xuất thấp hơn đã khuyến khích các nhà máy tại xã đặc khu đồng loạt gia tăng lượng sản phẩm bán ra thị trường. Đồng thời, công ty X đã quyết định đầu tư áp dụng công nghệ lọc khép kín tự động hóa hiện đại, giúp làm ra nhiều sản phẩm hơn trong cùng một khoảng thời gian với chi phí tối ưu. Sự kết hợp của giá nguyên liệu giảm và kỹ thuật mới phát triển đã tạo ra một lượng cung dồi dào, mang lại nhiều thặng dư kinh tế cho các chủ thể sản xuất kinh doanh tại địa phương.</div>",
+        "options": [
+          "Công nghệ sản xuất.",
+          "Thu nhập người mua.",
+          "Số người cung ứng.",
+          "Thị hiếu khách hàng."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Công ty X đầu tư công nghệ lọc khép kín tự động hóa hiện đại để nâng cao năng suất là biểu hiện của nhân tố công nghệ sản xuất ảnh hưởng đến cung."
+      },
+      {
+        "id": 41,
+        "type": "mcq",
+        "question": "Theo quy định của khoa học kinh tế, hiện tượng mức giá chung của các hàng hóa và dịch vụ trong nền kinh tế liên tục tăng lên trong một khoảng thời gian nhất định được gọi là",
+        "stimulus": null,
+        "options": [
+          "cạnh tranh.",
+          "giảm phát.",
+          "lạm phát",
+          "độc quyền."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lạm phát là sự tăng mức giá chung của các hàng hóa, dịch vụ trong nền kinh tế một cách liên tục trong một thời gian nhất định."
+      },
+      {
+        "id": 42,
+        "type": "mcq",
+        "question": "Chỉ số nào sau đây là công cụ chủ yếu được sử dụng để đo lường mức độ lạm phát của một nền kinh tế trong một khoảng thời gian nhất định?",
+        "stimulus": null,
+        "options": [
+          "Chỉ số giá tiêu dùng (CPI).",
+          "Tỷ lệ tăng trưởng tổng sản phẩm quốc nội.",
+          "Hệ số phân phối thu nhập Gini.",
+          "Chỉ số đo lường phát triển con người."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Chỉ số giá tiêu dùng (CPI) là thước đo phổ biến và chủ yếu dùng để đo lường mức độ lạm phát của nền kinh tế."
+      },
+      {
+        "id": 43,
+        "type": "mcq",
+        "question": "Khi hiện tượng lạm phát cao xuất hiện trên thị trường, giá trị của tiền tệ sẽ biến động theo xu hướng nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Giá trị của tiền tệ tăng lên tuyệt đối.",
+          "Giá trị của tiền tệ bị sụt giảm.",
+          "Sức mua của đồng tiền tăng mạnh.",
+          "Đồng tiền giữ mức ổn định vĩnh viễn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi lạm phát cao, mức giá chung tăng mạnh khiến sức mua và giá trị thực tế của đồng tiền bị sụt giảm."
+      },
+      {
+        "id": 44,
+        "type": "mcq",
+        "question": "Khi chi phí mua một giỏ hàng hóa tiêu biểu tại thời điểm hiện tại được so sánh với chi phí mua cùng một giỏ hàng đó ở thời điểm gốc trong quá khứ, chỉ số này gọi là",
+        "stimulus": null,
+        "options": [
+          "Chỉ số giá tiêu dùng (CPI).",
+          "Tỷ lệ thặng dư sản xuất xã.",
+          "Tổng sản phẩm quốc nội thực tế.",
+          "Tỷ lệ tăng trưởng kinh tế tỉnh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Chỉ số giá tiêu dùng (CPI) phản ánh sự thay đổi chi phí mua một giỏ hàng hóa, dịch vụ tiêu biểu ở kỳ hiện tại so với kỳ gốc."
+      },
+      {
+        "id": 45,
+        "type": "mcq",
+        "question": "Trong nền kinh tế thị trường, khi mức giá chung tăng nhẹ và duy trì ổn định ở mức từ 0% đến dưới 10%, nền kinh tế đang ở trạng thái nào?",
+        "stimulus": null,
+        "options": [
+          "Khủng hoảng tiền tệ.",
+          "Lạm phát phi mã.",
+          "Siêu lạm phát.",
+          "Lạm phát vừa phải."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Lạm phát vừa phải (lạm phát một con số) xảy ra khi mức giá chung tăng nhẹ ở mức từ 0% đến dưới 10%/năm."
+      },
+      {
+        "id": 46,
+        "type": "mcq",
+        "question": "Một trong những đặc điểm nổi bật để nhận diện loại hình lạm phát vừa phải trong nền kinh tế là",
+        "stimulus": null,
+        "options": [
+          "đồng tiền hoàn toàn sụp đổ và mất giá trị tuyệt đối.",
+          "mức giá tăng nhẹ, ổn định và không gây biến động lớn.",
+          "giá cả leo thang nhanh chóng vượt ngoài tầm kiểm soát.",
+          "người dân hoàn toàn mất niềm tin vào hệ thống chính quyền."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Đặc trưng của lạm phát vừa phải là giá cả tăng chậm, ổn định, không gây biến động lớn và thậm chí có thể kích thích sản xuất."
+      },
+      {
+        "id": 47,
+        "type": "mcq",
+        "question": "Trạng thái lạm phát phi mã xảy ra khi tỷ lệ tăng giá của nền kinh tế nằm trong giới hạn nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Từ 10% đến dưới 1000%.",
+          "Từ 0% đến dưới 10%.",
+          "Bằng 0% hoặc nhỏ hơn 0%.",
+          "Từ 1000% trở lên vĩnh viễn."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Lạm phát phi mã xảy ra khi tỷ lệ tăng giá ở mức hai đến ba con số, cụ thể là từ 10% đến dưới 1000%/năm."
+      },
+      {
+        "id": 48,
+        "type": "mcq",
+        "question": "Hiện tượng giá cả tăng rất nhanh, gây biến động tiêu cực nghiêm trọng và làm người dân giảm niềm tin vào nền kinh tế phản ánh loại hình lạm phát nào?",
+        "stimulus": null,
+        "options": [
+          "Lạm phát vừa phải.",
+          "Lạm phát phi mã.",
+          "Giảm phát tự nhiên.",
+          "Siêu lạm phát vĩ mô."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Lạm phát phi mã làm giá cả tăng rất nhanh, gây biến động tiêu cực nghiêm trọng và làm giảm niềm tin của người dân vào nền kinh tế."
+      },
+      {
+        "id": 49,
+        "type": "mcq",
+        "question": "Trạng thái kinh tế có giá cả leo thang không kiểm soát, hệ thống tiền tệ sụp đổ hoàn toàn và gây khủng hoảng nghiêm trọng được gọi là",
+        "stimulus": null,
+        "options": [
+          "siêu lạm phát.",
+          "lạm phát phi mã.",
+          "lạm phát vừa phải.",
+          "lạm phát do tiền tệ."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Siêu lạm phát là trạng thái giá cả tăng không kiểm soát, đồng tiền mất giá trầm trọng, hệ thống tiền tệ sụp đổ và gây khủng hoảng sâu sắc."
+      },
+      {
+        "id": 50,
+        "type": "mcq",
+        "question": "Tình trạng tỷ lệ lạm phát đạt mức từ 1000% trở lên phản ánh loại hình lạm phát nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Lạm phát phi mã.",
+          "Siêu lạm phát.",
+          "Lạm phát vừa phải.",
+          "Lạm phát do cầu kéo."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi tỷ lệ lạm phát đạt từ 1000%/năm trở lên, nền kinh tế rơi vào trạng thái siêu lạm phát."
+      },
+      {
+        "id": 51,
+        "type": "mcq",
+        "question": "Yếu tố nào trong chính sách tiền tệ giúp Nhà nước kiểm soát và kiềm chế lạm phát?",
+        "stimulus": null,
+        "options": [
+          "Lãi suất, mức cung tiền tệ.",
+          "Mức cung tiền tệ, đầu tư công.",
+          "Đầu tư công, kiềm chế nhập siêu.",
+          "Thuế suất, lãi suất."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Trong chính sách tiền tệ, Nhà nước điều chỉnh lãi suất và mức cung tiền tệ để kiểm soát và kiềm chế lạm phát."
+      },
+      {
+        "id": 52,
+        "type": "mcq",
+        "question": "Hành vi của chủ thể kinh tế nào không đúng khi lạm phát xảy ra trong kinh tế thị trường?",
+        "stimulus": null,
+        "options": [
+          "Chủ trạm xăng A nhận thấy giá xăng đang tăng dần đã từng bước cắt giảm lượng xăng bán ra.",
+          "Bà B, chủ một cửa hàng bán gạo, tăng giá bán gạo do giá vận chuyển tăng.",
+          "Ông D, chủ dãy nhà trọ nhanh chóng chứng nhận cho công nhân, giúp họ nhận hỗ trợ tiền thuê trọ từ gói an sinh của Nhà nước.",
+          "Thấy giá điện tăng cao, Giám đốc K đã cho thực hiện chính sách tiết kiệm điện toàn công ty kèm theo hệ thống thưởng phạt minh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Chủ trạm xăng cắt giảm lượng bán ra khi giá đang tăng là hành vi găm hàng trục lợi trái quy định, gây bất ổn thêm thị trường khi có lạm phát."
+      },
+      {
+        "id": 53,
+        "type": "mcq",
+        "question": "Theo quy định của pháp luật, tình trạng người lao động trong độ tuổi lao động, có khả năng làm việc, muốn làm việc và tích cực tìm kiếm việc làm nhưng chưa thành công được gọi là",
+        "stimulus": null,
+        "options": [
+          "thất nghiệp.",
+          "thiếu việc làm.",
+          "bảo hiểm nhân thọ.",
+          "tự chủ kinh doanh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp là tình trạng người trong độ tuổi lao động, có khả năng làm việc, mong muốn làm việc và tích cực tìm việc nhưng chưa tìm được việc làm."
+      },
+      {
+        "id": 54,
+        "type": "mcq",
+        "question": "Tình trạng người lao động không thể tìm được công việc phù hợp với trình độ, kinh nghiệm và kỳ vọng của mình, có thể do có những hạn chế nhất định về kỹ năng hoặc địa điểm được định nghĩa là gì?",
+        "stimulus": null,
+        "options": [
+          "Thiếu việc làm.",
+          "Thất nghiệp tự nhiên.",
+          "Thất nghiệp cơ cấu.",
+          "Thất nghiệp chu kỳ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thất nghiệp cơ cấu phát sinh khi người lao động không tìm được việc làm phù hợp với trình độ, kỹ năng hoặc địa điểm do sự thay đổi cơ cấu kinh tế, công nghệ."
+      },
+      {
+        "id": 55,
+        "type": "mcq",
+        "question": "Loại hình thất nghiệp phản ánh mức bình thường mà nền kinh tế phải chịu đựng, không thể loại bỏ hoàn toàn ngay cả trong điều kiện kinh tế ổn định được gọi là",
+        "stimulus": null,
+        "options": [
+          "thất nghiệp tự nhiên.",
+          "thất nghiệp không tự nguyện.",
+          "thất nghiệp chu kỳ vĩ mô.",
+          "thất nghiệp bắt buộc đặc khu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp tự nhiên là mức thất nghiệp bình thường mà nền kinh tế luôn phải chịu đựng, không thể loại bỏ hoàn toàn kể cả khi kinh tế ổn định."
+      }
+    ]
+  },
+  {
+    "id": "gdktpl-11-ck1-bai1",
+    "title": "GDKT&PL 11 (CK1) — Bài 1: Cạnh Tranh Trong Kinh Tế Thị Trường (20 Câu)",
+    "subject": "GDKT&PL",
+    "grade": "11",
+    "duration": 15,
+    "description": "Câu 1–20: Bản chất, nguyên nhân, vai trò của cạnh tranh, các hành vi cạnh tranh không lành mạnh và bài tập tình huống thực tế.",
+    "author": "Đề Cương CK1 — GDKT&PL 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Bản chất của cạnh tranh kinh tế là sự tranh đua giữa các chủ thể kinh tế nhằm mục đích nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Thu được lợi ích tối đa và có được ưu thế trong sản xuất, tiêu thụ.",
+          "Loại bỏ hoàn toàn các đối thủ cạnh tranh ra khỏi thị trường.",
+          "Chỉ tập trung vào việc giảm giá thành sản phẩm xuống mức thấp nhất.",
+          "Thiết lập một hệ thống phân phối độc quyền trên toàn quốc."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Cạnh tranh kinh tế là sự tranh đua giữa các chủ thể kinh tế nhằm có được những ưu thế trong sản xuất, tiêu thụ và qua đó thu được lợi ích tối đa."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Nguyên nhân nào sau đây dẫn đến cạnh tranh trong nền kinh tế thị trường?",
+        "stimulus": null,
+        "options": [
+          "Người tiêu dùng không có quyền lựa chọn sản phẩm",
+          "Nhà nước quy định giá bán cho mọi loại hàng hóa.",
+          "Chỉ có duy nhất một đơn vị sản xuất trên thị trường.",
+          "Sự tồn tại nhiều chủ sở hữu độc lập về lợi ích."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Nguyên nhân cơ bản dẫn đến cạnh tranh là sự tồn tại nhiều chủ sở hữu với tư cách là những đơn vị kinh tế độc lập, tự do sản xuất kinh doanh và có lợi ích riêng khác nhau."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Cạnh tranh kinh tế thúc đẩy các doanh nghiệp thực hiện hành động nào để tối ưu hóa nguồn lực?",
+        "stimulus": null,
+        "options": [
+          "Phân bổ linh hoạt các nguồn lực vốn, lao động, vật tư.",
+          "Giữ nguyên công nghệ sản xuất cũ để tiết kiệm chi phí.",
+          "Ngừng đào tạo nhân viên để giảm bớt quỹ lương.",
+          "Cắt giảm tối đa ngân sách dành cho nghiên cứu thị trường."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Để giành ưu thế trong cạnh tranh, doanh nghiệp phải phân bổ và sử dụng linh hoạt, hiệu quả các nguồn lực (vốn, lao động, vật tư)."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Vai trò nào sau đây của cạnh tranh giúp nâng cao chất lượng nguồn nhân lực quốc gia?",
+        "stimulus": null,
+        "options": [
+          "Buộc doanh nghiệp phải đào tạo, nâng cao tay nghề cho lao động.",
+          "Giúp người lao động không cần làm việc vẫn có thu nhập cao.",
+          "Làm giảm nhu cầu sử dụng lao động trong các ngành công nghiệp.",
+          "Khiến cho tiền lương của người lao động bị giảm xuống mức thấp."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Cạnh tranh buộc các doanh nghiệp phải thường xuyên đào tạo, bồi dưỡng nâng cao trình độ, tay nghề cho người lao động, qua đó nâng cao chất lượng nguồn nhân lực quốc gia."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Hành vi nào sau đây được coi là cạnh tranh không lành mạnh?",
+        "stimulus": null,
+        "options": [
+          "Cải tiến công nghệ để giảm giá thành sản phẩm hợp pháp.",
+          "Cố ý lan truyền thông tin tiêu cực sai lệch về đối thủ.",
+          "Đầu tư mạnh vào quảng cáo để khách hàng biết đến thương hiệu.",
+          "Điều chỉnh chính sách hậu mãi để tri ân khách hàng."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cố ý lan truyền thông tin tiêu cực, sai lệch về đối thủ (gièm pha đối thủ) là hành vi cạnh tranh không lành mạnh bị pháp luật nghiêm cấm."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Hành vi \"Chỉ dẫn gây nhầm lẫn\" trong cạnh tranh không lành mạnh có biểu hiện là",
+        "stimulus": null,
+        "options": [
+          "sử dụng thông tin quảng cáo sai lệch để đánh lừa khách hàng.",
+          "công khai so sánh giá với đối thủ một cách minh bạch.",
+          "cải tiến bao bì để sản phẩm trở nên bắt mắt hơn.",
+          "niêm yết giá bán tại cửa hàng theo quy định nhà nước."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Hành vi \"chỉ dẫn gây nhầm lẫn\" thể hiện ở việc đưa thông tin quảng cáo sai lệch, mập mờ về hàng hóa/dịch vụ để đánh lừa khách hàng."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Một trong những hậu quả tiêu cực của cạnh tranh không lành mạnh đối với thị trường là",
+        "stimulus": null,
+        "options": [
+          "thúc đẩy sự đổi mới công nghệ và kỹ thuật hiện đại.",
+          "tạo môi trường kinh doanh bất ổn, thiếu công bằng.",
+          "làm gia tăng chỉ số hạnh phúc của người tiêu dùng.",
+          "giúp các doanh nghiệp nhỏ phát triển mạnh mẽ hơn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cạnh tranh không lành mạnh làm méo mó quan hệ thị trường, tạo ra môi trường kinh doanh bất ổn, thiếu công bằng và lành mạnh."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Khi doanh nghiệp tấn công mạng làm gián đoạn hệ thống phân phối của đối thủ, đó là hành vi",
+        "stimulus": null,
+        "options": [
+          "xâm phạm bí mật kinh doanh.",
+          "gây rối loạn hoạt động kinh doanh của đối thủ.",
+          "chỉ dẫn gây nhầm lẫn.",
+          "hạ giá bán phá hoại thị trường."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tấn công mạng gây gián đoạn hệ thống phân phối của đối thủ là hành vi trực tiếp cản trở, gây rối loạn hoạt động kinh doanh của doanh nghiệp khác."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Hình thức cạnh tranh không lành mạnh nào có nguy cơ tiêu diệt đối thủ bằng cách hạ giá sản phẩm quá mức để độc quyền?",
+        "stimulus": null,
+        "options": [
+          "Sản xuất hàng giả, hàng nhái.",
+          "Xâm phạm bí mật kinh doanh.",
+          "Hạ giá bán phá hoại thị trường.",
+          "Gièm pha, nói xấu đối thủ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hạ giá bán quá mức (bán dưới giá thành toàn bộ) nhằm loại bỏ đối thủ để chiếm vị trí độc quyền là hành vi hạ giá bán phá hoại thị trường."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Tại sao nói việc tuân thủ các chuẩn mực cạnh tranh lành mạnh là yếu tố cốt lõi của đạo đức kinh doanh?",
+        "stimulus": null,
+        "options": [
+          "Vì nó giúp doanh nghiệp đạt được mục tiêu lợi nhuận bằng mọi giá.",
+          "Vì nó thể hiện sự trung thực, thiện chí và tôn trọng lợi ích chung.",
+          "Vì nó là yêu cầu duy nhất để tồn tại mà không cần quan tâm đến chất lượng.",
+          "Vì nó giúp các doanh nghiệp dễ dàng trốn tránh các nghĩa vụ thuế."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Tuân thủ chuẩn mực cạnh tranh lành mạnh phản ánh sự trung thực, thiện chí, tôn trọng pháp luật và lợi ích chung của xã hội — yếu tố cốt lõi của đạo đức kinh doanh."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Cạnh tranh thúc đẩy năng lực thỏa mãn nhu cầu xã hội thông qua việc doanh nghiệp phải",
+        "stimulus": null,
+        "options": [
+          "giảm sự đa dạng của hàng hóa.",
+          "giữ giá bán cao nhất có thể để đảm bảo lợi nhuận.",
+          "cải thiện chất lượng sản phẩm và tối ưu giá cả.",
+          "tập trung vào sản xuất hàng hóa kém chất lượng."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Cạnh tranh thúc đẩy các doanh nghiệp phải không ngừng cải tiến chất lượng sản phẩm, đa dạng mẫu mã và tối ưu giá cả để thỏa mãn tốt hơn nhu cầu xã hội."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Việc doanh nghiệp đầu tư vào kỹ thuật công nghệ mới giúp họ đạt được lợi thế cạnh tranh bằng cách",
+        "stimulus": null,
+        "options": [
+          "tăng giá bán để bù đắp chi phí đầu tư.",
+          "gây áp lực buộc đối thủ phải ngừng kinh doanh.",
+          "nâng cao chất lượng và giảm chi phí sản xuất.",
+          "giảm bớt quy mô sản xuất trong dài hạn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Đầu tư kỹ thuật, công nghệ mới giúp nâng cao năng suất, cải thiện chất lượng sản phẩm đồng thời hạ chi phí sản xuất, tạo lợi thế cạnh tranh bền vững."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Hành vi nào sau đây là vi phạm nghĩa vụ bảo vệ môi trường trong cạnh tranh?",
+        "stimulus": null,
+        "options": [
+          "Xả chất thải độc hại ra môi trường để giảm chi phí sản xuất.",
+          "Đầu tư vào quy trình sản xuất sạch, thân thiện môi trường.",
+          "Tiết kiệm tài nguyên thông qua việc ứng dụng công nghệ.",
+          "Tuân thủ đầy đủ các quy định về xử lý chất thải theo luật định."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Xả chất thải độc hại chưa qua xử lý ra môi trường để giảm chi phí là hành vi vi phạm nghiêm trọng nghĩa vụ bảo vệ môi trường trong cạnh tranh."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Đối với người tiêu dùng, cạnh tranh không lành mạnh dẫn đến hậu quả gì?",
+        "stimulus": null,
+        "options": [
+          "Có nhiều lựa chọn hàng hóa chất lượng cao hơn.",
+          "Bị lừa dối bởi thông tin sai lệch và sản phẩm kém chất lượng.",
+          "Được hưởng các dịch vụ hậu mãi tốt nhất.",
+          "Mua được hàng hóa với mức giá ổn định và bền vững."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi doanh nghiệp cạnh tranh không lành mạnh, người tiêu dùng chịu thiệt hại trực tiếp vì dễ bị lừa dối bởi thông tin sai lệch và mua phải hàng kém chất lượng."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Một trong những nguyên nhân dẫn đến hiện tượng cạnh tranh giữa các doanh nghiệp sữa là do có sự khác nhau về",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Thị trường sữa Việt Nam ngày càng đa dạng về loại hình sản phẩm, từ sữa bột, sữa tươi, sữa đặc, sữa chua, đến các sản phẩm sữa chức năng, sữa hữu cơ, sữa không lactose, sữa thực vật và các sản phẩm sữa kết hợp với các nguyên liệu khác như trái cây, ngũ cốc, rau củ, thảo mộc... Thực tế hiện nay, sự đa dạng của doanh nghiệp cùng nhu cầu tiêu dùng tăng cao đã dẫn đến sự cạnh tranh khốc liệt trên thị trường sữa, thậm chí là cạnh tranh không lành mạnh. Một số doanh nghiệp có dấu hiệu lợi dụng \"truyền thông bẩn\" để tấn công đối thủ nhằm chiếm thị phần với nhiều cách thức khác nhau như đưa thông tin sai, phiến diện chưa được kiểm chứng, nhắc đi nhắc lại những lỗi sai dù đã bị xử lý...</div>",
+        "options": [
+          "hệ thống khách hàng sữa.",
+          "chính sách tiếp thị.",
+          "sự tồn tại nhiều hãng sữa.",
+          "chính sách đầu tư."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Trên thị trường sữa, sự tồn tại của nhiều hãng sữa độc lập cùng tham gia kinh doanh là nguyên nhân trực tiếp tạo ra sự cạnh tranh."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Trong sản xuất và kinh doanh cửa hàng sữa, nội dung nào dưới đây không phản ánh mặt tích cực của cạnh tranh?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Thị trường sữa Việt Nam ngày càng đa dạng về loại hình sản phẩm, từ sữa bột, sữa tươi, sữa đặc, sữa chua, đến các sản phẩm sữa chức năng, sữa hữu cơ, sữa không lactose, sữa thực vật và các sản phẩm sữa kết hợp với các nguyên liệu khác như trái cây, ngũ cốc, rau củ, thảo mộc... Thực tế hiện nay, sự đa dạng của doanh nghiệp cùng nhu cầu tiêu dùng tăng cao đã dẫn đến sự cạnh tranh khốc liệt trên thị trường sữa, thậm chí là cạnh tranh không lành mạnh. Một số doanh nghiệp có dấu hiệu lợi dụng \"truyền thông bẩn\" để tấn công đối thủ nhằm chiếm thị phần với nhiều cách thức khác nhau như đưa thông tin sai, phiến diện chưa được kiểm chứng, nhắc đi nhắc lại những lỗi sai dù đã bị xử lý...</div>",
+        "options": [
+          "Thông tin sai lệch về sản phẩm sữa.",
+          "Bảo vệ môi trường sống.",
+          "Giành nguồn nguyên nhiên vật liệu.",
+          "Hạ giá thành sản phẩm."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Đưa thông tin sai lệch về sản phẩm sữa là biểu hiện tiêu cực (cạnh tranh không lành mạnh), không phản ánh mặt tích cực của cạnh tranh."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Hành vi tung tin đồn thất thiệt về nguyên liệu của đối thủ của doanh nghiệp A là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Doanh nghiệp A chuyên sản xuất bánh kẹo. Để chiếm lĩnh thị trường, doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ cạnh tranh (Doanh nghiệp B) nhiễm hóa chất, khiến người tiêu dùng quay lưng với Doanh nghiệp B. Đồng thời, Doanh nghiệp A còn lén lút lấy cắp quy trình sản xuất độc quyền của Doanh nghiệp B để áp dụng cho sản phẩm của mình. Không dừng lại ở đó, Doanh nghiệp A hạ giá bán xuống dưới giá thành sản xuất để loại bỏ đối thủ, dù việc này khiến môi trường xung quanh nhà máy bị ô nhiễm nghiêm trọng do cắt giảm chi phí xử lý thải.</div>",
+        "options": [
+          "chỉ dẫn gây nhầm lẫn.",
+          "gièm pha, nói xấu đối thủ.",
+          "xâm phạm bí mật kinh doanh.",
+          "sản xuất hàng giả, hàng nhái."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ nhiễm hóa chất để hạ uy tín đối thủ là hành vi gièm pha, nói xấu đối thủ."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Hành vi lấy cắp quy trình sản xuất độc quyền của doanh nghiệp B là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Doanh nghiệp A chuyên sản xuất bánh kẹo. Để chiếm lĩnh thị trường, doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ cạnh tranh (Doanh nghiệp B) nhiễm hóa chất, khiến người tiêu dùng quay lưng với Doanh nghiệp B. Đồng thời, Doanh nghiệp A còn lén lút lấy cắp quy trình sản xuất độc quyền của Doanh nghiệp B để áp dụng cho sản phẩm của mình. Không dừng lại ở đó, Doanh nghiệp A hạ giá bán xuống dưới giá thành sản xuất để loại bỏ đối thủ, dù việc này khiến môi trường xung quanh nhà máy bị ô nhiễm nghiêm trọng do cắt giảm chi phí xử lý thải.</div>",
+        "options": [
+          "hạ giá bán phá hoại thị trường.",
+          "gây rối loạn hoạt động kinh doanh.",
+          "xâm phạm bí mật kinh doanh.",
+          "chỉ dẫn gây nhầm lẫn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lén lút lấy cắp quy trình sản xuất độc quyền của đối thủ để áp dụng cho mình là hành vi xâm phạm bí mật kinh doanh."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Việc doanh nghiệp A hạ giá bán dưới giá thành sản xuất nhằm tiêu diệt đối thủ là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Doanh nghiệp A chuyên sản xuất bánh kẹo. Để chiếm lĩnh thị trường, doanh nghiệp A tung tin đồn thất thiệt rằng nguyên liệu của đối thủ cạnh tranh (Doanh nghiệp B) nhiễm hóa chất, khiến người tiêu dùng quay lưng với Doanh nghiệp B. Đồng thời, Doanh nghiệp A còn lén lút lấy cắp quy trình sản xuất độc quyền của Doanh nghiệp B để áp dụng cho sản phẩm của mình. Không dừng lại ở đó, Doanh nghiệp A hạ giá bán xuống dưới giá thành sản xuất để loại bỏ đối thủ, dù việc này khiến môi trường xung quanh nhà máy bị ô nhiễm nghiêm trọng do cắt giảm chi phí xử lý thải.</div>",
+        "options": [
+          "sản xuất hàng giả.",
+          "gây rối loạn hoạt động kinh doanh.",
+          "hạ giá bán phá hoại thị trường.",
+          "chỉ dẫn gây nhầm lẫn."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Hạ giá bán xuống dưới giá thành sản xuất nhằm loại bỏ đối thủ cạnh tranh khỏi thị trường là hành vi hạ giá bán phá hoại thị trường."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Hành vi quảng cáo \"số 1 về chất lượng\" dù sản phẩm chỉ ở mức trung bình của cửa hàng X là hành vi",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Trong một thành phố, các cửa hàng bán lẻ đang cạnh tranh gay gắt. Cửa hàng X thường xuyên quảng cáo sản phẩm của mình là \"số 1 về chất lượng\" dù thực tế sản phẩm chỉ ở mức trung bình. Cửa hàng Y, vì muốn cạnh tranh, đã thuê người đến quấy rối khách hàng của cửa hàng X khiến nhiều khách bỏ đi. Cửa hàng Z thì mua hàng giả mạo nhãn hiệu của một hãng thời trang danh tiếng để bán với giá hàng thật cho người tiêu dùng. Cả ba cửa hàng này đều bị các doanh nghiệp chân chính phê phán vì làm ảnh hưởng xấu đến môi trường kinh doanh và lòng tin của người dân.</div>",
+        "options": [
+          "gièm pha đối thủ.",
+          "xâm phạm bí mật kinh doanh.",
+          "hạ giá bán phá hoại.",
+          "chỉ dẫn gây nhầm lẫn."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Quảng cáo sai sự thật là \"số 1 về chất lượng\" trong khi sản phẩm chỉ ở mức trung bình nhằm đánh lừa người mua là hành vi chỉ dẫn gây nhầm lẫn."
+      }
+    ]
+  },
+  {
+    "id": "gdktpl-11-ck1-bai2",
+    "title": "GDKT&PL 11 (CK1) — Bài 2: Cung – Cầu Trong Kinh Tế Thị Trường (20 Câu)",
+    "subject": "GDKT&PL",
+    "grade": "11",
+    "duration": 15,
+    "description": "Câu 21–40: Khái niệm cung – cầu, các nhân tố ảnh hưởng đến cung – cầu, mối quan hệ cung – cầu và tình huống thị trường.",
+    "author": "Đề Cương CK1 — GDKT&PL 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Theo quy định của kinh tế học, số lượng hàng hóa, dịch vụ mà nhà cung cấp sẵn sàng đáp ứng cho nhu cầu của thị trường với mức giá được xác định trong khoảng thời gian nhất định được gọi là",
+        "stimulus": null,
+        "options": [
+          "cạnh tranh",
+          "cầu.",
+          "lạm phát.",
+          "cung."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Cung là số lượng hàng hóa, dịch vụ mà nhà cung cấp sẵn sàng đáp ứng cho nhu cầu của thị trường với mức giá được xác định trong khoảng thời gian nhất định."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Nhân tố nào sau đây ảnh hưởng trực tiếp đến lượng cung khi giá của nguyên liệu, nhân công tăng lên làm cho chi phí sản xuất tăng theo?",
+        "stimulus": null,
+        "options": [
+          "Giá cả các yếu tố đầu vào để sản xuất.",
+          "Thị hiếu và sở thích của người mua.",
+          "Số lượng người tiêu dùng trên thị trường.",
+          "Thu nhập định kỳ của các hộ gia đình."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Giá nguyên liệu, nhân công tăng làm tăng chi phí sản xuất — đây là nhân tố giá cả các yếu tố đầu vào ảnh hưởng trực tiếp đến lượng cung."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Khi doanh nghiệp dự đoán giá cả hàng hóa sẽ tăng mạnh trong tương lai và có xu hướng giữ lại hàng hóa hiện tại chưa bán ngay, hành vi này chịu ảnh hưởng của nhân tố nào?",
+        "stimulus": null,
+        "options": [
+          "Số lượng người tham gia tiêu dùng tại xã",
+          "Thu nhập của người tiêu dùng vĩ mô.",
+          "Kỳ vọng của chủ thể sản xuất kinh doanh.",
+          "Giá cả các mặt hàng có thể thay thế."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Doanh nghiệp dự đoán giá tương lai tăng nên tạm giữ hàng lại chưa bán chịu tác động của nhân tố kỳ vọng của chủ thể sản xuất kinh doanh."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Khi giá bán của một loại hàng hóa hoặc dịch vụ trên thị trường tăng lên, nhà cung cấp thường có xu hướng thực hiện hành vi nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Gia tăng sản lượng sản xuất để thu lợi nhuận.",
+          "Cắt giảm hoàn toàn quy mô cung ứng sản phẩm.",
+          "Trì hoãn việc bán hàng để chờ giá giảm sâu.",
+          "Chuyển toàn bộ hoạt động sang phân khu khác."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Theo quy luật cung, khi giá bán hàng hóa/dịch vụ tăng lên, nhà cung cấp có xu hướng mở rộng quy mô, gia tăng sản lượng để thu thêm lợi nhuận."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Việc có nhiều doanh nghiệp hoặc cá nhân cùng tham gia vào thị trường cung ứng một loại sản phẩm sẽ trực tiếp làm cho",
+        "stimulus": null,
+        "options": [
+          "chi phí nguyên liệu đầu vào tăng phi mã.",
+          "lượng cầu tiêu dùng giảm mạnh về mức không.",
+          "tổng lượng cung trên thị trường tăng lên.",
+          "chính sách trợ cấp của chính phủ bị hủy bỏ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Số lượng người bán (doanh nghiệp, cá nhân) tham gia cung ứng tăng lên sẽ làm tổng lượng cung của mặt hàng đó trên thị trường tăng lên."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Sự phát triển của máy móc, tự động hóa giúp tối ưu hóa quy trình, giảm chi phí và nâng cao năng suất là biểu hiện của nhân tố nào ảnh hưởng đến cung?",
+        "stimulus": null,
+        "options": [
+          "Công nghệ sản xuất.",
+          "Thu nhập người mua.",
+          "Giá sản phẩm thay thế.",
+          "Thị hiếu của xã hội."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Ứng dụng máy móc, tự động hóa để tối ưu quy trình, giảm chi phí và tăng năng suất thể hiện tác động của nhân tố công nghệ sản xuất đến cung."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Các công cụ như thuế, trợ cấp và các quy định xuất nhập khẩu của nhà nước là biểu hiện của nhân tố nào sau đây ảnh hưởng đến lượng cung?",
+        "stimulus": null,
+        "options": [
+          "Giá cả hàng hóa thay thế.",
+          "Sở thích của người tiêu dùng.",
+          "Chính sách của chính phủ",
+          "Số lượng người mua trên thị trường."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thuế, trợ cấp và các quy định xuất nhập khẩu do Nhà nước ban hành là biểu hiện của nhân tố chính sách của chính phủ ảnh hưởng đến lượng cung."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Khái niệm nào sau đây chỉ số lượng hàng hóa, dịch vụ mà người tiêu dùng sẵn sàng mua với một mức giá nhất định trong khoảng thời gian xác định?",
+        "stimulus": null,
+        "options": [
+          "Cung.",
+          "Cầu.",
+          "Chi phí.",
+          "Doanh thu."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Cầu là số lượng hàng hóa, dịch vụ mà người tiêu dùng sẵn sàng mua với một mức giá nhất định trong khoảng thời gian xác định."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Nhân tố nào sau đây là quan trọng nhất và ảnh hưởng trực tiếp, ngược chiều đến lượng cầu của một loại hàng hóa, dịch vụ thông thường?",
+        "stimulus": null,
+        "options": [
+          "Giá cả hàng hóa, dịch vụ đó.",
+          "Số lượng người tham gia cung ứng.",
+          "Công nghệ tự động hóa sản xuất.",
+          "Kỳ vọng của các chủ thể sản xuất."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Giá cả của chính hàng hóa, dịch vụ đó là nhân tố quan trọng nhất và tác động ngược chiều đến lượng cầu (giá tăng thì lượng cầu giảm và ngược lại)."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Khi thu nhập của người tiêu dùng tăng lên, lượng cầu đối với các mặt hàng hóa, dịch vụ cao cấp thường có xu hướng nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Biến động bằng không",
+          "Giảm mạnh về không.",
+          "Giữ nguyên cố định.",
+          "Tăng lên rõ rệt."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Với hàng hóa, dịch vụ thông thường và cao cấp, khi thu nhập của người tiêu dùng tăng lên thì lượng cầu sẽ tăng lên rõ rệt."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Sự thay đổi trong phong cách, trào lưu hoặc sở thích cá nhân của người mua theo thời gian là biểu hiện của nhân tố nào ảnh hưởng đến cầu?",
+        "stimulus": null,
+        "options": [
+          "Thị hiếu, sở thích của người tiêu dùng.",
+          "Giá cả các yếu tố đầu vào sản xuất.",
+          "Số lượng các doanh nghiệp cung ứng.",
+          "Công nghệ tự động hóa tại phân khu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Sự thay đổi trong phong cách, trào lưu hay sở thích cá nhân theo thời gian phản ánh nhân tố thị hiếu, sở thích của người tiêu dùng."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Khi xăng tăng giá, người dân có xu hướng mua và sử dụng xe điện nhiều hơn. Yếu tố xăng đối với xe điện phản ánh nhân tố ảnh hưởng đến cầu nào?",
+        "stimulus": null,
+        "options": [
+          "Kỳ vọng dự đoán của nhà sản xuất",
+          "Giá cả những hàng hóa, dịch vụ thay thế.",
+          "Số lượng người tham gia bán hàng tại xã.",
+          "Chính sách thuế thu nhập của chính phủ."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Xe chạy xăng và xe điện là hai mặt hàng thay thế cho nhau; khi giá xăng tăng, người dân chuyển sang mua xe điện nhiều hơn — đây là ảnh hưởng của giá hàng hóa, dịch vụ thay thế."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Nếu người tiêu dùng dự đoán giá của một mặt hàng sẽ tăng cao trong tương lai, hành vi hiện tại của họ thường là",
+        "stimulus": null,
+        "options": [
+          "yêu cầu nhà nước giảm thuế sản xuất ngay.",
+          "trì hoãn hoàn toàn việc mua sắm mặt hàng đó.",
+          "chuyển sang tiêu dùng sản phẩm xa xỉ khác.",
+          "mua nhiều hơn trong hiện tại để tích trữ."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Khi dự đoán giá mặt hàng sẽ tăng cao trong tương lai, người tiêu dùng thường có xu hướng mua nhiều hơn ngay ở hiện tại để tích trữ, tiết kiệm chi phí."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Quy mô dân số tăng trưởng hoặc thị trường được mở rộng sẽ trực tiếp dẫn đến hiện tượng nào sau đây trên thị trường vĩ mô?",
+        "stimulus": null,
+        "options": [
+          "Tổng lượng cầu đối với hàng hóa tăng theo.",
+          "Lượng cung sản phẩm giảm mạnh về mức không.",
+          "Giá cả các yếu tố đầu vào giảm liên tục.",
+          "Các doanh nghiệp cung ứng đồng loạt đóng cửa."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Dân số tăng hoặc thị trường mở rộng làm tăng số lượng người tiêu dùng, dẫn tới tổng lượng cầu đối với hàng hóa tăng theo."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Trong mối quan hệ cung - cầu, khi lượng cầu tăng đột biến vượt quá khả năng đáp ứng của lượng cung (cầu lớn hơn cung) thì giá cả thị trường sẽ",
+        "stimulus": null,
+        "options": [
+          "giữ mức ổn định tuyệt đối tại phân khu xã.",
+          "giảm sâu do các doanh nghiệp hạ giá bán.",
+          "tăng lên do người tiêu dùng tranh mua.",
+          "rơi về mức bằng không theo quy định công."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Khi cầu lớn hơn cung (hàng hóa khan hiếm), người tiêu dùng tranh mua sẽ đẩy giá cả thị trường tăng lên."
+      },
+      {
+        "id": 16,
+        "type": "mcq",
+        "question": "Trong trường hợp trên, cung về hàng hóa và dịch vụ sẽ có xu hướng",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhu cầu mua sắm trực tuyến tiếp tục tăng cao trong những ngày cận tết Nguyên Đán. Các sản phẩm trang trí nhà cửa được chọn mua nhiều với số lượng tăng đến 45% so với tháng trước. Nhằm đáp ứng nhu cầu của khách hàng, Tiki lên kế hoạch chuẩn bị hàng hoá đảm bảo về số lượng và chất lượng: tăng 30% lượng hàng hoá tập trung vào các sản phẩm thiết yếu như thực phẩm khô, thức uống, sữa, gia vị. Bên cạnh đó còn triển khai linh hoạt nhiều chính sách giao hàng nhằm thu hút đáp ứng được nhu cầu mua sắm của người dân.</div>",
+        "options": [
+          "giảm.",
+          "tăng.",
+          "cân bằng.",
+          "không đổi."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Theo thông tin, Tiki lên kế hoạch tăng 30% lượng hàng hóa thiết yếu để đáp ứng nhu cầu dịp Tết nên cung về hàng hóa, dịch vụ có xu hướng tăng."
+      },
+      {
+        "id": 17,
+        "type": "mcq",
+        "question": "Yếu tố nào dưới đây là một trong những nguyên nhân khiến cầu tăng trong thông tin trên?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Nhu cầu mua sắm trực tuyến tiếp tục tăng cao trong những ngày cận tết Nguyên Đán. Các sản phẩm trang trí nhà cửa được chọn mua nhiều với số lượng tăng đến 45% so với tháng trước. Nhằm đáp ứng nhu cầu của khách hàng, Tiki lên kế hoạch chuẩn bị hàng hoá đảm bảo về số lượng và chất lượng: tăng 30% lượng hàng hoá tập trung vào các sản phẩm thiết yếu như thực phẩm khô, thức uống, sữa, gia vị. Bên cạnh đó còn triển khai linh hoạt nhiều chính sách giao hàng nhằm thu hút đáp ứng được nhu cầu mua sắm của người dân.</div>",
+        "options": [
+          "Nhà sản xuất giảm giá.",
+          "Chuẩn bị Tết nguyên Đán.",
+          "Các hãng giao hàng giảm giá.",
+          "Do ảnh hưởng của dịch bệnh."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Nhu cầu mua sắm trực tuyến và trang trí nhà cửa tăng mạnh đến 45% chủ yếu xuất phát từ dịp chuẩn bị Tết Nguyên Đán."
+      },
+      {
+        "id": 18,
+        "type": "mcq",
+        "question": "Việc chuyển đổi cây trồng thanh long là biểu hiện nào trong nội dung quan hệ cung – cầu?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Trong những tháng đầu năm 2024, giá thanh long có nhiều biến động, nhiều hộ gia đình ở huyện T phá bỏ thanh long ruột trắng để trồng thanh long ruột đỏ do có giá cao hơn dao động từ 2000đ-3000đ/1kg.</div>",
+        "options": [
+          "Cung – cầu tác động lẫn nhau.",
+          "Cung – cầu ảnh hưởng đến giá cả thị trường.",
+          "Giá cả ảnh hưởng đến cung – cầu.",
+          "Cung lớn hơn cầu làm cho giá giảm."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Vì giá thanh long ruột đỏ cao hơn ruột trắng nên nông dân chuyển đổi sang trồng thanh long ruột đỏ — thể hiện tác động của giá cả đến cung – cầu."
+      },
+      {
+        "id": 19,
+        "type": "mcq",
+        "question": "Việc giá hạt nhựa nguyên liệu đầu vào giảm làm hạ chi phí sản xuất phản ánh nhân tố nào ảnh hưởng đến cung nước uống đóng chai?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Tại một đặc khu kinh tế, thị trường sản xuất và tiêu thụ nước uống đóng chai đang diễn ra sôi động. Do giá hạt nhựa nguyên liệu đầu vào giảm mạnh, chi phí sản xuất thấp hơn đã khuyến khích các nhà máy tại xã đặc khu đồng loạt gia tăng lượng sản phẩm bán ra thị trường. Đồng thời, công ty X đã quyết định đầu tư áp dụng công nghệ lọc khép kín tự động hóa hiện đại, giúp làm ra nhiều sản phẩm hơn trong cùng một khoảng thời gian với chi phí tối ưu. Sự kết hợp của giá nguyên liệu giảm và kỹ thuật mới phát triển đã tạo ra một lượng cung dồi dào, mang lại nhiều thặng dư kinh tế cho các chủ thể sản xuất kinh doanh tại địa phương.</div>",
+        "options": [
+          "Số lượng người dùng trên thị trường",
+          "Kỳ vọng của chủ thể kinh doanh tương lai.",
+          "Giá cả các yếu tố đầu vào để sản xuất.",
+          "Chính sách trợ cấp tài chính của chính phủ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Giá hạt nhựa nguyên liệu đầu vào giảm mạnh làm hạ chi phí sản xuất, khuyến khích nhà máy tăng cung — phản ánh nhân tố giá cả các yếu tố đầu vào."
+      },
+      {
+        "id": 20,
+        "type": "mcq",
+        "question": "Việc công ty X áp dụng dây chuyền tự động hóa khép kín hiện đại để tăng năng suất phản ánh nhân tố nào ảnh hưởng đến cung?",
+        "stimulus": "<div class=\"text-[11px] font-bold uppercase tracking-wider opacity-70 mb-1.5\">Đọc thông tin sau và trả lời câu hỏi:</div><div>Tại một đặc khu kinh tế, thị trường sản xuất và tiêu thụ nước uống đóng chai đang diễn ra sôi động. Do giá hạt nhựa nguyên liệu đầu vào giảm mạnh, chi phí sản xuất thấp hơn đã khuyến khích các nhà máy tại xã đặc khu đồng loạt gia tăng lượng sản phẩm bán ra thị trường. Đồng thời, công ty X đã quyết định đầu tư áp dụng công nghệ lọc khép kín tự động hóa hiện đại, giúp làm ra nhiều sản phẩm hơn trong cùng một khoảng thời gian với chi phí tối ưu. Sự kết hợp của giá nguyên liệu giảm và kỹ thuật mới phát triển đã tạo ra một lượng cung dồi dào, mang lại nhiều thặng dư kinh tế cho các chủ thể sản xuất kinh doanh tại địa phương.</div>",
+        "options": [
+          "Công nghệ sản xuất.",
+          "Thu nhập người mua.",
+          "Số người cung ứng.",
+          "Thị hiếu khách hàng."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Công ty X đầu tư công nghệ lọc khép kín tự động hóa hiện đại để nâng cao năng suất là biểu hiện của nhân tố công nghệ sản xuất ảnh hưởng đến cung."
+      }
+    ]
+  },
+  {
+    "id": "gdktpl-11-ck1-bai3-4",
+    "title": "GDKT&PL 11 (CK1) — Bài 3 & 4: Lạm Phát & Thất Nghiệp (15 Câu)",
+    "subject": "GDKT&PL",
+    "grade": "11",
+    "duration": 15,
+    "description": "Câu 41–55: Khái niệm, chỉ số CPI, các mức độ lạm phát (vừa phải, phi mã, siêu lạm phát), chính sách kiểm soát lạm phát và phân loại thất nghiệp.",
+    "author": "Đề Cương CK1 — GDKT&PL 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "mcq",
+        "question": "Theo quy định của khoa học kinh tế, hiện tượng mức giá chung của các hàng hóa và dịch vụ trong nền kinh tế liên tục tăng lên trong một khoảng thời gian nhất định được gọi là",
+        "stimulus": null,
+        "options": [
+          "cạnh tranh.",
+          "giảm phát.",
+          "lạm phát",
+          "độc quyền."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Lạm phát là sự tăng mức giá chung của các hàng hóa, dịch vụ trong nền kinh tế một cách liên tục trong một thời gian nhất định."
+      },
+      {
+        "id": 2,
+        "type": "mcq",
+        "question": "Chỉ số nào sau đây là công cụ chủ yếu được sử dụng để đo lường mức độ lạm phát của một nền kinh tế trong một khoảng thời gian nhất định?",
+        "stimulus": null,
+        "options": [
+          "Chỉ số giá tiêu dùng (CPI).",
+          "Tỷ lệ tăng trưởng tổng sản phẩm quốc nội.",
+          "Hệ số phân phối thu nhập Gini.",
+          "Chỉ số đo lường phát triển con người."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Chỉ số giá tiêu dùng (CPI) là thước đo phổ biến và chủ yếu dùng để đo lường mức độ lạm phát của nền kinh tế."
+      },
+      {
+        "id": 3,
+        "type": "mcq",
+        "question": "Khi hiện tượng lạm phát cao xuất hiện trên thị trường, giá trị của tiền tệ sẽ biến động theo xu hướng nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Giá trị của tiền tệ tăng lên tuyệt đối.",
+          "Giá trị của tiền tệ bị sụt giảm.",
+          "Sức mua của đồng tiền tăng mạnh.",
+          "Đồng tiền giữ mức ổn định vĩnh viễn."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi lạm phát cao, mức giá chung tăng mạnh khiến sức mua và giá trị thực tế của đồng tiền bị sụt giảm."
+      },
+      {
+        "id": 4,
+        "type": "mcq",
+        "question": "Khi chi phí mua một giỏ hàng hóa tiêu biểu tại thời điểm hiện tại được so sánh với chi phí mua cùng một giỏ hàng đó ở thời điểm gốc trong quá khứ, chỉ số này gọi là",
+        "stimulus": null,
+        "options": [
+          "Chỉ số giá tiêu dùng (CPI).",
+          "Tỷ lệ thặng dư sản xuất xã.",
+          "Tổng sản phẩm quốc nội thực tế.",
+          "Tỷ lệ tăng trưởng kinh tế tỉnh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Chỉ số giá tiêu dùng (CPI) phản ánh sự thay đổi chi phí mua một giỏ hàng hóa, dịch vụ tiêu biểu ở kỳ hiện tại so với kỳ gốc."
+      },
+      {
+        "id": 5,
+        "type": "mcq",
+        "question": "Trong nền kinh tế thị trường, khi mức giá chung tăng nhẹ và duy trì ổn định ở mức từ 0% đến dưới 10%, nền kinh tế đang ở trạng thái nào?",
+        "stimulus": null,
+        "options": [
+          "Khủng hoảng tiền tệ.",
+          "Lạm phát phi mã.",
+          "Siêu lạm phát.",
+          "Lạm phát vừa phải."
+        ],
+        "correct": "D",
+        "correct_index": 3,
+        "explain": "Đáp án đúng là D. Lạm phát vừa phải (lạm phát một con số) xảy ra khi mức giá chung tăng nhẹ ở mức từ 0% đến dưới 10%/năm."
+      },
+      {
+        "id": 6,
+        "type": "mcq",
+        "question": "Một trong những đặc điểm nổi bật để nhận diện loại hình lạm phát vừa phải trong nền kinh tế là",
+        "stimulus": null,
+        "options": [
+          "đồng tiền hoàn toàn sụp đổ và mất giá trị tuyệt đối.",
+          "mức giá tăng nhẹ, ổn định và không gây biến động lớn.",
+          "giá cả leo thang nhanh chóng vượt ngoài tầm kiểm soát.",
+          "người dân hoàn toàn mất niềm tin vào hệ thống chính quyền."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Đặc trưng của lạm phát vừa phải là giá cả tăng chậm, ổn định, không gây biến động lớn và thậm chí có thể kích thích sản xuất."
+      },
+      {
+        "id": 7,
+        "type": "mcq",
+        "question": "Trạng thái lạm phát phi mã xảy ra khi tỷ lệ tăng giá của nền kinh tế nằm trong giới hạn nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Từ 10% đến dưới 1000%.",
+          "Từ 0% đến dưới 10%.",
+          "Bằng 0% hoặc nhỏ hơn 0%.",
+          "Từ 1000% trở lên vĩnh viễn."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Lạm phát phi mã xảy ra khi tỷ lệ tăng giá ở mức hai đến ba con số, cụ thể là từ 10% đến dưới 1000%/năm."
+      },
+      {
+        "id": 8,
+        "type": "mcq",
+        "question": "Hiện tượng giá cả tăng rất nhanh, gây biến động tiêu cực nghiêm trọng và làm người dân giảm niềm tin vào nền kinh tế phản ánh loại hình lạm phát nào?",
+        "stimulus": null,
+        "options": [
+          "Lạm phát vừa phải.",
+          "Lạm phát phi mã.",
+          "Giảm phát tự nhiên.",
+          "Siêu lạm phát vĩ mô."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Lạm phát phi mã làm giá cả tăng rất nhanh, gây biến động tiêu cực nghiêm trọng và làm giảm niềm tin của người dân vào nền kinh tế."
+      },
+      {
+        "id": 9,
+        "type": "mcq",
+        "question": "Trạng thái kinh tế có giá cả leo thang không kiểm soát, hệ thống tiền tệ sụp đổ hoàn toàn và gây khủng hoảng nghiêm trọng được gọi là",
+        "stimulus": null,
+        "options": [
+          "siêu lạm phát.",
+          "lạm phát phi mã.",
+          "lạm phát vừa phải.",
+          "lạm phát do tiền tệ."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Siêu lạm phát là trạng thái giá cả tăng không kiểm soát, đồng tiền mất giá trầm trọng, hệ thống tiền tệ sụp đổ và gây khủng hoảng sâu sắc."
+      },
+      {
+        "id": 10,
+        "type": "mcq",
+        "question": "Tình trạng tỷ lệ lạm phát đạt mức từ 1000% trở lên phản ánh loại hình lạm phát nào sau đây?",
+        "stimulus": null,
+        "options": [
+          "Lạm phát phi mã.",
+          "Siêu lạm phát.",
+          "Lạm phát vừa phải.",
+          "Lạm phát do cầu kéo."
+        ],
+        "correct": "B",
+        "correct_index": 1,
+        "explain": "Đáp án đúng là B. Khi tỷ lệ lạm phát đạt từ 1000%/năm trở lên, nền kinh tế rơi vào trạng thái siêu lạm phát."
+      },
+      {
+        "id": 11,
+        "type": "mcq",
+        "question": "Yếu tố nào trong chính sách tiền tệ giúp Nhà nước kiểm soát và kiềm chế lạm phát?",
+        "stimulus": null,
+        "options": [
+          "Lãi suất, mức cung tiền tệ.",
+          "Mức cung tiền tệ, đầu tư công.",
+          "Đầu tư công, kiềm chế nhập siêu.",
+          "Thuế suất, lãi suất."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Trong chính sách tiền tệ, Nhà nước điều chỉnh lãi suất và mức cung tiền tệ để kiểm soát và kiềm chế lạm phát."
+      },
+      {
+        "id": 12,
+        "type": "mcq",
+        "question": "Hành vi của chủ thể kinh tế nào không đúng khi lạm phát xảy ra trong kinh tế thị trường?",
+        "stimulus": null,
+        "options": [
+          "Chủ trạm xăng A nhận thấy giá xăng đang tăng dần đã từng bước cắt giảm lượng xăng bán ra.",
+          "Bà B, chủ một cửa hàng bán gạo, tăng giá bán gạo do giá vận chuyển tăng.",
+          "Ông D, chủ dãy nhà trọ nhanh chóng chứng nhận cho công nhân, giúp họ nhận hỗ trợ tiền thuê trọ từ gói an sinh của Nhà nước.",
+          "Thấy giá điện tăng cao, Giám đốc K đã cho thực hiện chính sách tiết kiệm điện toàn công ty kèm theo hệ thống thưởng phạt minh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Chủ trạm xăng cắt giảm lượng bán ra khi giá đang tăng là hành vi găm hàng trục lợi trái quy định, gây bất ổn thêm thị trường khi có lạm phát."
+      },
+      {
+        "id": 13,
+        "type": "mcq",
+        "question": "Theo quy định của pháp luật, tình trạng người lao động trong độ tuổi lao động, có khả năng làm việc, muốn làm việc và tích cực tìm kiếm việc làm nhưng chưa thành công được gọi là",
+        "stimulus": null,
+        "options": [
+          "thất nghiệp.",
+          "thiếu việc làm.",
+          "bảo hiểm nhân thọ.",
+          "tự chủ kinh doanh."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp là tình trạng người trong độ tuổi lao động, có khả năng làm việc, mong muốn làm việc và tích cực tìm việc nhưng chưa tìm được việc làm."
+      },
+      {
+        "id": 14,
+        "type": "mcq",
+        "question": "Tình trạng người lao động không thể tìm được công việc phù hợp với trình độ, kinh nghiệm và kỳ vọng của mình, có thể do có những hạn chế nhất định về kỹ năng hoặc địa điểm được định nghĩa là gì?",
+        "stimulus": null,
+        "options": [
+          "Thiếu việc làm.",
+          "Thất nghiệp tự nhiên.",
+          "Thất nghiệp cơ cấu.",
+          "Thất nghiệp chu kỳ."
+        ],
+        "correct": "C",
+        "correct_index": 2,
+        "explain": "Đáp án đúng là C. Thất nghiệp cơ cấu phát sinh khi người lao động không tìm được việc làm phù hợp với trình độ, kỹ năng hoặc địa điểm do sự thay đổi cơ cấu kinh tế, công nghệ."
+      },
+      {
+        "id": 15,
+        "type": "mcq",
+        "question": "Loại hình thất nghiệp phản ánh mức bình thường mà nền kinh tế phải chịu đựng, không thể loại bỏ hoàn toàn ngay cả trong điều kiện kinh tế ổn định được gọi là",
+        "stimulus": null,
+        "options": [
+          "thất nghiệp tự nhiên.",
+          "thất nghiệp không tự nguyện.",
+          "thất nghiệp chu kỳ vĩ mô.",
+          "thất nghiệp bắt buộc đặc khu."
+        ],
+        "correct": "A",
+        "correct_index": 0,
+        "explain": "Đáp án đúng là A. Thất nghiệp tự nhiên là mức thất nghiệp bình thường mà nền kinh tế luôn phải chịu đựng, không thể loại bỏ hoàn toàn kể cả khi kinh tế ổn định."
       }
     ]
   },
