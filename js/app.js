@@ -862,28 +862,11 @@ window.AzotaApp = (function() {
         },
 
         init3DCard: function() {
-            const wrapper = document.getElementById("loginCardWrapper");
+            // Architectural Zinc flat login card: keep card crisp and rock-steady (no 3D hover tilt)
             const card = document.getElementById("loginCard3D");
-            if (!wrapper || !card || wrapper._has3DInit) return;
-            wrapper._has3DInit = true;
-
-            wrapper.addEventListener("mousemove", (e) => {
-                const rect = card.getBoundingClientRect();
-                const mouseX = e.clientX - rect.left - rect.width / 2;
-                const mouseY = e.clientY - rect.top - rect.height / 2;
-                const rotateX = -(mouseY / (rect.height / 2)) * 10;
-                const rotateY = (mouseX / (rect.width / 2)) * 10;
-                card.style.transform = `perspective(1500px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`;
-            });
-
-            wrapper.addEventListener("mouseleave", () => {
-                card.style.transition = "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
-                card.style.transform = "perspective(1500px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
-            });
-
-            wrapper.addEventListener("mouseenter", () => {
-                card.style.transition = "transform 0.1s ease-out";
-            });
+            if (card) {
+                card.style.transform = "";
+            }
         },
 
         init: function() {
@@ -908,12 +891,12 @@ window.AzotaApp = (function() {
             const gate = document.getElementById("authGateView");
             if (gate) {
                 gate.classList.remove("hidden", "opacity-0", "pointer-events-none");
-                gate.style.cssText = "position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100vh !important; min-width: 100vw !important; min-height: 100vh !important; max-width: 100vw !important; max-height: 100vh !important; z-index: 999999 !important; background-color: #000000 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;";
+                gate.style.cssText = "position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100% !important; height: 100dvh !important; min-height: 100vh !important; z-index: 999999 !important; background-color: #09090b !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: safe center !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;";
             }
             const wrapper = document.getElementById("loginCardWrapper");
             if (wrapper) {
                 wrapper.style.width = "100%";
-                wrapper.style.maxWidth = "400px";
+                wrapper.style.maxWidth = "390px";
             }
             this.renderQuickAccounts();
             this.checkLockout();
@@ -1229,10 +1212,10 @@ window.AzotaApp = (function() {
             text.textContent = msg;
             box.classList.remove("hidden");
             if (type === "warning") {
-                box.className = "p-3 rounded-xl text-xs font-medium border flex items-center gap-2 bg-amber-500/15 border-amber-500/30 text-amber-300 relative z-10";
+                box.className = "mb-4 p-3 rounded-xl text-xs font-medium border flex items-center gap-2 bg-amber-500/15 border-amber-500/30 text-amber-300 relative z-10";
                 if (icon) icon.textContent = "⚠️";
             } else {
-                box.className = "p-3 rounded-xl text-xs font-medium border flex items-center gap-2 bg-rose-500/15 border-rose-500/30 text-rose-300 animate-shake relative z-10";
+                box.className = "mb-4 p-3 rounded-xl text-xs font-medium border flex items-center gap-2 bg-rose-500/15 border-rose-500/30 text-rose-300 animate-shake relative z-10";
                 if (icon) icon.textContent = "✕";
             }
         },

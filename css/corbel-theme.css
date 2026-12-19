@@ -1139,14 +1139,46 @@ html:not(.dark) #asetaSocialProfileModal > div {
   100% { opacity: 0; }
 }
 .aseta-login-card-anim {
-  opacity: 0;
-  transform: translateY(18px);
-  animation: asetaLoginFadeUp 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s forwards;
+  opacity: 1;
+  transform: none;
+  animation: asetaLoginFadeUp 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s both;
 }
 @keyframes asetaLoginFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+html[data-perf-no-anim="true"] .aseta-login-card-anim,
+html[data-perf-no-anim="true"] .cb-land,
+html.reduce-motion .aseta-login-card-anim,
+html.reduce-motion .cb-land {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-perf-no-anim="true"] .aseta-hline,
+html[data-perf-no-anim="true"] .aseta-vline {
+  animation: none !important;
+  transform: none !important;
+  opacity: 0.45 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aseta-login-card-anim,
+  .cb-land {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .aseta-hline,
+  .aseta-vline {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0.45 !important;
   }
 }
 .aseta-login-input {
@@ -1339,6 +1371,7 @@ html.dark #hk1SubjectsGrid .hk1-subject-chip.dark\:bg-white {
 
 /* Minimalist Corbel Floating Toast (Replaces loud amber/slate security box) */
 #securityToast {
+  z-index: 1000020 !important;
   border-radius: 18px !important;
   background: var(--cb-float) !important;
   color: var(--cb-text) !important;
