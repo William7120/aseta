@@ -1,14 +1,197 @@
 {
   "source": "https://thpttranvangiau.hcm.edu.vn",
   "schoolName": "Trường THPT Trần Văn Giàu",
-  "lastUpdated": "2026-12-19T01:56:03.410Z",
-  "lastUpdatedText": "lúc 08:56:03 Thứ Bảy, 19 tháng 12, 2026",
+  "lastUpdated": "2026-12-19T07:37:04.630Z",
+  "lastUpdatedText": "lúc 14:37:04 Thứ Bảy, 19 tháng 12, 2026",
   "scheduleWeeks": [
+    {
+      "weekNum": 16,
+      "title": "Lịch công tác tuần 16 từ ngày 21/12/2026 đến ngày 27/12/2026.",
+      "link": "https://thpttranvangiau.hcm.edu.vn/lich-cong-tac-tuan/lich-cong-tac-tuan-16-tu-ngay-21122026-den-ngay-27122026/ct/42158/593289",
+      "isLatest": true,
+      "tableRows": [
+        {
+          "day": "Thứ Hai 21/12/2026",
+          "content": "- 07g25: Lớp 12 kiểm tra cuối kỳ I môn Văn (90’) – đề kiểm tra chung của Sở GDĐT - 09g25: Lớp 11 kiểm tra cuối kỳ I môn Lý (45’) (Lý 11: các lớp 11A1→11A4; 11A7→11A12; 11A14; 11A15) - 10g25: Lớp 11 kiểm tra cuối kỳ I môn GDKT-PL (45’) (GDKT-PL 11: các lớp 11A1; 11A5→11A15) - 14g00: Lớp 10 kiểm tra cuối kỳ I môn Toán (90’) Chú ý: GV coi thi buổi sáng có mặt lúc 06g50 HS khối 12 có mặt lúc 07g00",
+          "assignee": "Lãnh đạo trường + Học vụ, GV được phân công coi thi",
+          "location": "Phòng Giáo viên",
+          "onDuty": "Cô Hồng, Thầy Đức Thịnh"
+        },
+        {
+          "day": "- 08g00: tham dự Kỳ họp thứ Tư Hội đồng nhân dân phường Bình Lợi Trung Khóa I, nhiệm kỳ 2026 - 2031",
+          "content": "Cô Hồng",
+          "assignee": "Hội trường UBND phường Bình Lợi Trung",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Ba 22/12/2026",
+          "content": "- 07g25: Lớp 12 kiểm tra cuối kỳ I môn Toán (90’) – đề kiểm tra chung của Sở GDĐT - 09g25: Lớp 11 kiểm tra cuối kỳ I môn Toán (90’) - 14g00: Lớp 10 kiểm tra cuối kỳ I môn Lý (45’) (Lý 10: các lớp 10A1→10A8; 10A11→10A19) - 15g00: Lớp 10 kiểm tra cuối kỳ I môn GDKT-PL (45’) (GDKT-PL 10: các lớp 10A1→10A3; 10A9→10A20) Chú ý: GV coi thi buổi sáng có mặt lúc 06g50 HS khối 12 có mặt lúc 07g00",
+          "assignee": "Lãnh đạo trường + Học vụ, GV được phân công coi thi",
+          "location": "Phòng Giáo viên",
+          "onDuty": "Ban Lãnh Đạo"
+        },
+        {
+          "day": "Thứ Ba 22/12/2026",
+          "content": "- Hạn cuối GVBM nhập điểm kiểm tra cuối học kỳ I các môn kiểm tra tại lớp.",
+          "assignee": "GVBM kiểm tra tại lớp",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Ba 22/12/2026",
+          "content": "- Công bố danh sách học sinh vắng được kiểm tra bù và lịch kiểm tra bù trên cổng thông tin điện tử của trường; thông báo đến học sinh qua GVCN.",
+          "assignee": "Học vụ, GVCN",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Ba 22/12/2026",
+          "content": "- 17g00: Hạn cuối cha mẹ học sinh nộp đơn xin kiểm tra bù kèm minh chứng (học sinh vắng có lý do chính đáng) cho GVCN.",
+          "assignee": "GVCN, cha mẹ học sinh",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Tư 23/12/2026",
+          "content": "- Học sinh 3 khối đi học bình thường theo thời khóa biểu.",
+          "assignee": "GVBM, học sinh 3 khối",
+          "location": "",
+          "onDuty": "Cô Hồng"
+        },
+        {
+          "day": "Thứ Tư 23/12/2026",
+          "content": "- Tổ chức kiểm tra bù (kiểm tra bổ sung) cho học sinh vắng có lý do chính đáng theo lịch đã công bố (bài thi Tiếng Anh khối 10, 11 bù không có phần thi nghe).",
+          "assignee": "Ban chỉ đạo, giám thị, GVCN và học sinh được kiểm tra bù",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Năm 24/12/2026",
+          "content": "- Tổ chức kiểm tra bù (kiểm tra bổ sung) cho học sinh vắng có lý do chính đáng theo lịch đã công bố (bài thi Tiếng Anh khối 10, 11 bù không có phần thi nghe).",
+          "assignee": "Ban chỉ đạo, giám thị, GVCN và học sinh được kiểm tra bù",
+          "location": "",
+          "onDuty": "Cô Hồng"
+        },
+        {
+          "day": "Thứ Năm 24/12/2026",
+          "content": "- Sau khi kết thúc kiểm tra bù (24/12): đăng tải đề, đáp án, hướng dẫn chấm các môn do trường ra đề lên cổng thông tin điện tử của trường.",
+          "assignee": "Bộ phận khảo thí – CNTT (Thầy Đạt, Thầy Gô Ky)",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Sáu 25/12/2026",
+          "content": "- 17g00: Hạn cuối nộp báo cáo tháng qua mail thầy Tuấn Anh",
+          "assignee": "Các đoàn thể, bộ phận, GVCN",
+          "location": "",
+          "onDuty": "Thầy Đạt"
+        },
+        {
+          "day": "Thứ Sáu 25/12/2026",
+          "content": "- 17g00: Hạn cuối GVBM nộp hồ sơ chuyên môn về TTCM để chuẩn bị kiểm tra công tác hồ sơ chuyên môn Học kỳ 1 năm học 2026-2027.",
+          "assignee": "GVBM và TTCM",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Sáu 25/12/2026",
+          "content": "- Nộp hồ sơ kê khai tài sản về thầy Tuấn Anh.",
+          "assignee": "Ban lãnh đạo và các thành viên kê khai.",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "- GVCN dự kiến xếp loại hạnh kiểm học sinh HKI và lấy ý kiến GVBM, thầy cô quản lý học sinh phụ trách lớp, trợ lý thanh niên.",
+          "content": "GVCN",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Bảy 26/12/2026",
+          "content": "- 7g30 sáng thứ Bảy: Tham gia cuộc thi Hùng biện Tiếng Trung tại trường THCS Hậu Giang.",
+          "assignee": "Thầy Nghĩa và các học sinh đăng ký tham gia",
+          "location": "",
+          "onDuty": "Ban Lãnh Đạo"
+        },
+        {
+          "day": "Thứ Bảy 26/12/2026",
+          "content": "- 16g00 : Hoàn tất chấm bài kiểm tra cuối kỳ I (kể cả bài kiểm tra bù); tổng hợp điểm theo biên bản, bàn giao bài kiểm tra, bảng điểm cho Tổ trưởng chuyên môn và Học vụ.",
+          "assignee": "GV chấm bài, Tổ trưởng chuyên môn, Học vụ",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Chủ Nhật 27/12/2026",
+          "content": "",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Trong tuần",
+          "content": "- Tiếp tục bồi dưỡng học sinh Giỏi lớp 11, 12.",
+          "assignee": "GV được phân công",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "DỰ KIẾN LỊCH CÔNG TÁC TUẦN 17",
+          "content": "",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Hai 28/12/2026",
+          "content": "- Tổ Địa - Sinh tổ chức ngoại khóa với chủ đề “Biến đổi khí hậu” - GVBM trả bài, sửa bài cho học sinh; nhận xét, chỉ ra lỗi sai phổ biến và hướng dẫn khắc phục; ghi nhận học sinh cần hỗ trợ. - Học sinh có thắc mắc về điểm làm đơn phúc khảo (mỗi môn một đơn, nêu rõ nội dung đề nghị) nộp về GVBM; GVBM tổng hợp và bàn giao cho Tổ trưởng chuyên môn. Học sinh có bài trắc nghiệm máy không chấm được xuống phòng học vụ làm đơn xin chấm lại (chậm nhất trong ngày 28/12). - Hạn cuối nhập điểm các môn kiểm tra tập trung và điểm bài kiểm tra bù.",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Ba 29/12/2026",
+          "content": "- Học sinh khối 12 tham gia hoạt động trải nghiệm tại thành phố Đà Lạt. - Học sinh khối 10, 11 nghỉ học và chủ động nghiên cứu bài học trên hệ thống LMS. - Hội đồng chấm phúc khảo tổ chức chấm phúc khảo, hoàn tất điểm sau phúc khảo và bàn giao về phòng học vụ (thầy Ngọc). Lưu ý: không chấm phúc khảo lại đúng bài của mình đã chấm trước đó.",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Tư 30/12/2026",
+          "content": "- Học sinh khối 12 tham gia hoạt động trải nghiệm tại thành phố Đà Lạt. - Học sinh khối 10, 11 nghỉ học và chủ động nghiên cứu bài học trên hệ thống LMS. - Hội đồng chấm phúc khảo tổ chức chấm phúc khảo, hoàn tất điểm sau phúc khảo và bàn giao về phòng học vụ (thầy Ngọc). Lưu ý: không chấm phúc khảo lại đúng bài của mình đã chấm trước đó. - Kiểm kê tài sản các phòng ban và các trang thiết bị dạy học. - Đóng đảng phí quý IV về Đảng bộ phường Bình Lợi Trung",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Năm 31/12/226",
+          "content": "- Học sinh khối 12 tham gia hoạt động trải nghiệm tại thành phố Đà Lạt. - Học sinh khối 10, 11 nghỉ học và chủ động nghiên cứu bài học trên hệ thống LMS. - Công bố kết quả phúc khảo đến học sinh; hoàn tất đầy đủ kết quả kiểm tra cuối học kỳ I; rà soát, ký số dữ liệu theo quy định. - 11g00: Hạn cuối TTCM nộp bảng tổng hợp kiểm tra hồ sơ chuyên môn của Tổ về thầy Đạt",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ 6 01/01/2027",
+          "content": "- Toàn trường nghỉ Tết dương lịch theo quy định.",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Trong tuần",
+          "content": "- Tổng hợp kết quả tham gia các hoạt động + chuẩn bị hồ sơ thi đua HKI - Tiếp tục bồi dưỡng học sinh Giỏi lớp 11, 12. - Tiếp tục tăng cường kiểm tra nề nếp, tác phong, kỉ luật và theo dõi chặt chẽ vệ sinh. - Làm việc với những học sinh thường xuyên vi phạm trong học tập và kỷ luật nhất là khối 12 - Kiểm tra nội bộ theo kế hoạch, TTCM và phòng học vụ phối hợp rà soát kiểm tra hồ sơ sau khi kiểm tra.",
+          "assignee": "",
+          "location": "",
+          "onDuty": ""
+        }
+      ]
+    },
     {
       "weekNum": 15,
       "title": "Lịch công tác tuần 15 từ ngày 14/12/2026 đến ngày 20/12/2026. (cập nhật)",
       "link": "https://thpttranvangiau.hcm.edu.vn/lich-cong-tac-tuan/lich-cong-tac-tuan-15-tu-ngay-14122026-den-ngay-20122026-cap-nhat/ct/42158/589585",
-      "isLatest": true,
+      "isLatest": false,
       "tableRows": [
         {
           "day": "Thứ Hai 14/12/2026",
@@ -187,7 +370,7 @@
         },
         {
           "day": "Thứ Ba 22/12/2026",
-          "content": "- 07g25: Lớp 12 kiểm tra cuối kỳ I môn Toán (90’) – đề kiểm tra chung của Sở GDĐT - 09g25: Lớp 11 kiểm tra cuối kỳ I môn Toán (90’) - 14g00: Lớp 10 kiểm tra cuối kỳ I môn Lý (45’) (Lý 10: các lớp 10A1→10A8; 10A11→10A19) - 15g00: Lớp 10 kiểm tra cuối kỳ I môn GDKT-PL (45’) (GDKT-PL 10: các lớp 10A1→10A3; 10A9→10A20) - Hạn cuối GVBM nhập điểm kiểm tra cuối học kỳ I các môn kiểm tra tại lớp. - Công bố danh sách học sinh vắng được kiểm tra bù và lịch kiểm tra bù trên c���ng thông tin điện tử của trường; thông báo đến học sinh qua GVCN. - 17g00: Hạn cuối cha mẹ học sinh nộp đơn xin kiểm tra bù kèm minh chứng (học sinh vắng có lý do chính đáng) cho GVCN.",
+          "content": "- 07g25: Lớp 12 kiểm tra cuối kỳ I môn Toán (90’) – đề kiểm tra chung của Sở GDĐT - 09g25: Lớp 11 kiểm tra cuối kỳ I môn Toán (90’) - 14g00: Lớp 10 kiểm tra cuối kỳ I môn Lý (45’) (Lý 10: các lớp 10A1→10A8; 10A11→10A19) - 15g00: Lớp 10 kiểm tra cuối kỳ I môn GDKT-PL (45’) (GDKT-PL 10: các lớp 10A1→10A3; 10A9→10A20) - Hạn cuối GVBM nhập điểm kiểm tra cuối học kỳ I các môn kiểm tra tại lớp. - Công bố danh sách học sinh vắng được kiểm tra bù và lịch kiểm tra bù trên cổng thông tin điện tử của trường; thông báo đến học sinh qua GVCN. - 17g00: Hạn cuối cha mẹ học sinh nộp đơn xin kiểm tra bù kèm minh chứng (học sinh vắng có lý do chính đáng) cho GVCN.",
           "assignee": "",
           "location": "",
           "onDuty": ""
@@ -411,161 +594,6 @@
           "onDuty": ""
         }
       ]
-    },
-    {
-      "weekNum": 13,
-      "title": "Lịch công tác tuần 13 từ ngày 30/11/2026 đến ngày 06/12/2026 (cập nhật).",
-      "link": "https://thpttranvangiau.hcm.edu.vn/lich-cong-tac-tuan/lich-cong-tac-tuan-13-tu-ngay-30112026-den-ngay-06122026-cap-nhat/ct/42158/587765",
-      "isLatest": false,
-      "tableRows": [
-        {
-          "day": "Thứ Hai 30/11/2026",
-          "content": "- 07g:00-08g:00: Tổ chức Vòng chung kết Cuộc Cuộc thi nhảy flashmob “TVG’s Step Up” - Lần thứ XII - Năm học 2026-2027 Phiên bản “VŨ ĐIỆU THANH XUÂN”",
-          "assignee": "12A3, 12A4, 12A5, 12A7, 12A10, 12A13, 12A14",
-          "location": "",
-          "onDuty": "Cô Hồng, Thầy Đức Thịnh"
-        },
-        {
-          "day": "Thứ Hai 30/11/2026",
-          "content": "- Triển khai kế hoạch Hội trại Xuân năm học 2026 – 2027.",
-          "assignee": "Thầy Thịnh Thầy Thuận",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "- Triển khai kế hoạch Cuộc thi Cuộc thi nhảy flashmob “TVG’s Step Up” - Lần thứ XIII - Năm học 2026-2027 Phiên bản “VŨ ĐIỆU MÙA XUÂN” cho Khối 11.",
-          "content": "Thầy Thuận",
-          "assignee": "",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "- Triển khai kế hoạch Cuộc thi Cuộc thi nhảy flashmob “TVG’s Step Up” - Lần thứ XIII - Năm học 2026-2027 Phiên bản “VŨ ĐIỆU MÙA XUÂN” cho Khối 11.",
-          "content": "- 09g00: Họp triển khai công tác Trại 9.1.2027.",
-          "assignee": "Cô Hồng Thầy Thịnh Thầy Thuận",
-          "location": "Trường THPT Phú Nhuận",
-          "onDuty": ""
-        },
-        {
-          "day": "- Triển khai kế hoạch Cuộc thi Cuộc thi nhảy flashmob “TVG’s Step Up” - Lần thứ XIII - Năm học 2026-2027 Phiên bản “VŨ ĐIỆU MÙA XUÂN” cho Khối 11.",
-          "content": "- Triển khai Cuộc thi trực tuyến tìm hiểu 80 năm Ngày Toàn quốc kháng chiến (19/12/1946 – 19/12/2026) tuần 2.",
-          "assignee": "Đoàn TN",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "- Triển khai kế hoạch Cuộc thi Cuộc thi nhảy flashmob “TVG’s Step Up” - Lần thứ XIII - Năm học 2026-2027 Phiên bản “VŨ ĐIỆU MÙA XUÂN” cho Khối 11.",
-          "content": "- Triển khai Vòng sơ loại hội thi tiếng anh dành cho thanh niên thành phố lần II năm 2026 chủ đề Tự hào tuổi trẻ Thành phố mang tên Bác",
-          "assignee": "Đoàn TN",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "- Triển khai kế hoạch Cuộc thi Cuộc thi nhảy flashmob “TVG’s Step Up” - Lần thứ XIII - Năm học 2026-2027 Phiên bản “VŨ ĐIỆU MÙA XUÂN” cho Khối 11.",
-          "content": "- 17g00: Hạn cuối nhập điểm tháng 11/2026 trên hệ thống theo kế hoạch.",
-          "assignee": "GVBM",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "Thứ Ba 01/12/2026",
-          "content": "",
-          "assignee": "",
-          "location": "",
-          "onDuty": "Ban Lãnh Đạo"
-        },
-        {
-          "day": "Thứ Tư 02/12/2026",
-          "content": "- 08g30: Tham dự Hội nghị tập huấn công tác kê khai tài sản, thu nhập năm 2026.",
-          "assignee": "Cô Hồng Thầy Thịnh Thầy Đạt",
-          "location": "Trường THPT chuyên Lê Hồng Phong",
-          "onDuty": "Cô Hồng"
-        },
-        {
-          "day": "Thứ Năm 03/12/2026",
-          "content": "- 08g00: Tham gia tập huấn cán bộ quản lý và giáo viên cốt cán về nội dung giáo dục an toàn giao thông đối với giáo dục phổ thông.",
-          "assignee": "Thầy Đức Thịnh Thầy Tèo",
-          "location": "Trực tuyến",
-          "onDuty": "Cô Hồng"
-        },
-        {
-          "day": "Thứ Năm 03/12/2026",
-          "content": "- 08g00: Hội nghị Tập huấn công tác tự đánh giá bảo đảm chất lượng giáo dục và công nhận trường đạt chuẩn quốc gia năm học 2026 – 2027.",
-          "assignee": "Thầy Đức Thịnh",
-          "location": "Trường THPT chuyên Lê Hồng Phong",
-          "onDuty": ""
-        },
-        {
-          "day": "- 09g00: Dự họp chuẩn bị công tác tổ chức Hội trại truyền thống học sinh, sinh viên 9/1 lần thứ XIX – Năm 2027",
-          "content": "Thầy Thịnh Thầy Thuận",
-          "assignee": "Sở Giáo dục và Đào tạo Tp. HCM",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "- 09g00: Dự họp chuẩn bị công tác tổ chức Hội trại truyền thống học sinh, sinh viên 9/1 lần thứ XIX – Năm 2027",
-          "content": "- 17g00: Hạn cuối GVBM nộp đề kiểm tra cuối kỳ 1 trên link theo hướng dẫn.",
-          "assignee": "GVBM",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "Thứ Sáu 04/12/2026",
-          "content": "- 08g00: Vòng tuyển chọn dự án tham dự Cuộc thi nghiên cứu khoa học, kỹ thuật cấp quốc gia dành cho học sinh THCS và THPT năm học 2026 – 2027.",
-          "assignee": "GV được chọn tham gia và Thầy Đạt",
-          "location": "Trường THPT chuyên Lê Hồng Phong",
-          "onDuty": "Thầy Đạt"
-        },
-        {
-          "day": "Thứ Bảy 05/12/2026",
-          "content": "- 07g00: Vòng tuyển chọn dự án tham dự Cuộc thi nghiên cứu khoa học, kỹ thuật cấp quốc gia dành cho học sinh THCS và THPT năm học 2026 – 2027.",
-          "assignee": "GV được chọn tham gia và Thầy Đạt",
-          "location": "Trường THPT chuyên Lê Hồng Phong",
-          "onDuty": "Ban Lãnh Đạo"
-        },
-        {
-          "day": "Thứ Bảy 05/12/2026",
-          "content": "- 07g00: Chương trình Hướng nghiệp năm 2026",
-          "assignee": "QLHS GVCN K12 HS K12",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "Chủ Nhật 06/12/2026",
-          "content": "",
-          "assignee": "",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "Trong tuần",
-          "content": "- Hoàn tất hồ sơ kiểm tra nội bộ tháng 11.",
-          "assignee": "Tổ trưởng",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "Trong tuần",
-          "content": "- Tiếp tục bồi dưỡng học sinh Giỏi lớp 11, 12.",
-          "assignee": "GV được phân công",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "DỰ KIẾN LỊCH CÔNG TÁC TUẦN 14",
-          "content": "",
-          "assignee": "",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "Trong tuần",
-          "content": "- Tiếp tục bồi dưỡng học sinh Giỏi lớp 11, 12.",
-          "assignee": "",
-          "location": "",
-          "onDuty": ""
-        }
-      ]
     }
   ],
   "mealsWeeks": [
@@ -576,8 +604,8 @@
       "isLatest": true,
       "localPdfUrl": "data/pdf/thuc_don_tuan_14.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_14.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/r1dl2vna1GFcKp689Vjtg-r9b5xvmveMXlraqUpZxx8mw7cZqAsz3NfvYuAvy782ykV303O7Oj7eR-nPmcbxFpIAAMenQ9PhQgCjT-hn_sNPglJEvtHb8d6Eug1zHAc3aSJxW-dq4SlB2v36c0sowKjmnZsOoGJ5fKtg5QejlD2ZREPWY1F6SEMaJAAhVmLnaIvlw2aI/uxFggBLoSSPfAl26UluAjISN_cZZ6ldj_g86NdbHR6tLa1BDJzyydMO1FxVBzBdK5i4KwQ/thuc-don-ban-tru-07-11-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2FNqIyATLlV_TSyz91nSRD9BhAMy4PNIPB4phCP73GVN7KwBZQ6ICNbYa_F1ThLmXhz_dpU5OQOtdEMODV7cfnZqampkwsme5WlcowAykaOKlZ58KojuuHCgjNLbcrbY0gSrDfT5Q_6x5CGJsPIqgi-QGwGCkcMHWim65GAgTraYctxH4mU-B9bctSB8vTm0kgGJJF_sG6%2FwVvxzwiGhSNB1mRBaVbjhpNVPMD7RJP8TC43Z9Jn-PpexVwlMrJGP1BvnX_bs01szxWho0f3x7_O_nKi9mw%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/Vy0nv0iNRu2UxAx34080yi4yc-_KKaggHVhr8zBGETUNliHoa7WxXRwg7vXNmQuc2de4DwyHSMUbozwrRUFyX2XNCqIjpPkRlIbOv9DDZt0k1LPZ25dAFbiyFeNeUhpj_SCTEkLx3X7N53yqD62r4W_-TuNOAnhJjUQ5E5KU8CFi_MnYcgcisvlNS8i4_OF0i9CBCgTk/q59bu_9S_LZ8t_57nDTZT5fLLTNLuuaFl2Z3O59MOjyMaXMHsIaUZL45gXFj9njV9vmgQg/thuc-don-ban-tru-07-11-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2FlBC3eOdINypVKzUfd6srqG6T3INFTyvpxN5hhEJq-OvirSzx4cJp9LLf8yD5QWsqMRshIi0znKdbynlrQZ05qFznii2jSR-_tGOUBNni14dxvEuFcXuWPxVHVtBdL-9O94vxkoN5_Ms4NTe1hzptXtRV7FbJ9qD1r_SwaohPIIYNrUy1fdkJIYtsQboPqdc_1Mahnv2d%2F6vWz8glN-n97Pi4oy0A7vvQjeq2GgUmqJQLHk0RXB6t2vJ_gCo56Ye48FfFKitahslmbzCUQTI8UPoOjh4I%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
       "summary": "Thực đơn bán trú tuần 14 (từ ngày 07/12/2026 đến ngày 11/12/2026)"
     },
     {
@@ -587,8 +615,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_13.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_13.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/dwZ_J6p5uNd1MA2R3_njbwy1LmJrGHuh1fDwwmt6bdyXcFvZ4bi7-XQqsajfoDOmWrFottKuxeEzpun9GgpJSwP8X04Rm_QHQSMmieGPQYt9-dJzoyzidiT3dRHji-g3dgSXu54Acwo0E7IvS25EJYPPrPe2lbDRoWZoGVPbc7WU9prwPrztcLPCfhyn0ca9SxQWOceV/FyNV61Lm7FbfQY1nmtDdI4inLJmcTgjsAQPI_fOoRhYsEPYBE8Su8A7AIEw28WifZ7IglitJHDPblL2PTCAAdGw/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2FVQmWvGCbBrNfIJgE0GP8WAibi1wqBn52XSwLNeLUl_UJbLVCFzd1HYBC9lzLiPhHS5_Z-s9hMGvoc13zw8jU2z0vdG6oqUrKxKjUU8WL3DuiCG6Cy1lA3junUEElvkJLVgh9CE3Tnb6VtCjlOQYdgtKNpM2n2cz2ZNoue7oT65ciN0gHN9a4wDFiTipwoQG314WKAjMe%2F45o24SocsF99vGArIyw8VF-aFtkvleY5dslbQyTPIj634KN6NWW8IhIi3mNmUvwixRzjGimQWiUmirY1gbQ_mfI94FHz8uQN-5KJ%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/H_sCvIx1t-pwdUpApErBMM_kvnjQ2wt5UOKgk0ivbRvpycHvDvKw3CXmHmaIihPAah0FEQsrOd8G1mdyLwh27FDUp1o0DepHD12mPSa-hpoeRLTb0RReVxFTEEXmefnmE6XqaiEPFDQpPS1qAF51ALZHghRVUDA07O6-Bp-fMzhz2tKJ5iruBwZU4bEtABosjecARU2U/DnXSxwmHpmQtyyb2y9qgxC6ao3w0Dmc1eSgD3YnowZ0HxsNh09cvbac1VcvoByrQDbyZusVy4NT9JxFwESoJ2ow/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2F6VwTY2KiOhOQDm6ZaI7vnBAEwGYXQXXMEyR9th1SQHzj-onioC16TR06SDm7VgdgGCkR_JlaNXqZINevqHv_pykHKQIJBQ0vX-kV3cOB4hz1DFs83eg9K_efVuoGOlC23ksieClHd_8ItbdUOuHQPx5tKvymNRYyPX8Prv-1dYhU0kxuyJGMNJUId8f8rSYWyg4HFCFq%2FpI8GL3bY78uyE8knGOIEAj0u4vmZxSZIGqA4fZrBRV8sQ7L5nMKsXy0CAoMm0f1-dMAjO0LXsmr8BSnReXl7hZPxM6o9C4DTGgqH%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
       "summary": "Thực đơn bán trú tuần 13 (từ ngày 30/11/2026 đến ngày 04/12/2026)"
     },
     {
@@ -598,8 +626,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_12.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_12.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/5y2-88cAgiUKBb8Zm_PXqWW2JxqyEP8aqcEwrydbvizCUk7pWyResmVDYvsTxXQYsPGlqmkHFwIfHBkaUOVga5KYYIZr3lnuTpSc9CeqH-Var97w712ZG7lOIN5d9a3miBmf49Ck71Q0dMz3VH2jxqZU6YitOxpobWFntAGpr6WHIBVS-YgL-dIjSW2BXrlI_0zX9Ph2/aylSKkmnFuJOiNM4hCvH3XeLnHvAUwnTNrXgAoSEPMbsSycuN8BQSuBDXlu8JR6by4EQMg/thuc-don-ban-tru-23-27-11-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2Ft2A4J5_OHzH-LQw4pdfQfAotLdWucrXhDoy-iZeEzXueSvOUMqwWjKGCrgtN-NDaPYpHfFz7v_pSaj85faZnNwyrp8mH1NqnpmAseYCCH47bORxpT6lozdaGuT0P-5HfNM4KkaiHXyQM27GxkmoBGWfCfDEkFGYHd5k5MhgLGLMuZyrCbnW7A3tLUVrMF1H2Ud5bixbk%2F2DBABcTaryiYSSdkI9KkVTfId0Q3VRp5RsX5-4kyntAD8iT5Ynt8RhJhx2oa_1M5X6s9hL1B4rj781OSvvg%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/XIlaCkJV3kifqnMq_Wu8azDKvgeOdT11eqYkuKOg-owTE79Wsrkf80AQkn7zOyYFiJfiZpQaqf9Aa9sFvfVT7YX7_7-emfRA5p_ZnABlFHnEvgsdF_DTCREHSyhLGdh2k61kob_IpOaJ125xxfCjWFU9Mrq72BLt_afCwgsZn3oGv1gOOmWLjatzU4z--68w9-zZWwSd/Gqx11BY1eRhybGv0-fqzX7Arj2-iBQTO9GN4YEPmuTQoBN8IYKLfZk3fRMW7oIfnob1xCg/thuc-don-ban-tru-23-27-11-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2FPf2H0dVqrGsvAa9kcRxkf9eFK6ASHn-t5o9RJF-o0hPUcfpAFP1yLDt9QEPSRw1M6ouRUT8_vWWLx3Nn4LUuiY_JIz_qkwAD8IcPdZ_A7vMy0d3-DBHortYAJKuCfK4FHSta2CNAwS_JRlyowmy2qrnCwdzEWNVsWXfDXgV1hxZTXvkKKjbFpUYnBOjKJJvhHxOr_4YR%2F801Hzvxu3XpB0BB8jLnuLhERTGkZZ_9Pdonl0Xr0NRUDHcSiR3gPcTyoDC3y2rHSmVH-v8wlNXyIEZ53Gd0%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
       "summary": "Thực đơn bán trú tuần 12 (từ ngày 23/11/2026 đến ngày 27/11/2026)"
     }
   ],
