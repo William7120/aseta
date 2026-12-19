@@ -1,6 +1,6 @@
 // =========================================================================
 // ASETA EXAM DATABASE — AUTO-VALIDATED
-// Includes Tin Học 11 CK1 (100q), Địa Lí 11 CK1 (54q+5 essay), GDKT&PL 11 CK1 (55q)
+// Includes Tin Học 11 CK1 (100q), Địa Lí 11 CK1 (54q+5 essay), GDKT&PL 11 CK1 (55q + 3 TF)
 // =========================================================================
 window.INITIAL_EXAMS = [
   {
@@ -6943,11 +6943,11 @@ window.INITIAL_EXAMS = [
   },
   {
     "id": "gdktpl-11-ck1-full",
-    "title": "GDKT&PL 11 — TRỌN BỘ ÔN KIỂM TRA CUỐI KÌ I (55 Câu TN: Bài 1–4)",
+    "title": "GDKT&PL 11 — TRỌN BỘ ÔN KIỂM TRA CUỐI KÌ I (55 Câu TN + 3 Câu Đúng/Sai)",
     "subject": "GDKT&PL",
     "grade": "11",
-    "duration": 45,
-    "description": "Bộ đề cương ôn kiểm tra cuối học kì I (2026–2027) gồm trọn bộ 55 câu trắc nghiệm kèm đoạn thông tin tình huống và lời giải chi tiết: Cạnh tranh, Cung – Cầu, Lạm phát & Thất nghiệp.",
+    "duration": 50,
+    "description": "Bộ đề cương ôn kiểm tra cuối học kì I (2026–2027) gồm 55 câu trắc nghiệm (Bài 1–4) + 3 câu chùm Đúng/Sai 12 ý (Ý tưởng & Đạo đức kinh doanh) kèm đoạn thông tin và lời giải chi tiết.",
     "author": "Đề Cương CK1 — GDKT&PL 11",
     "questions": [
       {
@@ -7774,6 +7774,102 @@ window.INITIAL_EXAMS = [
         "correct": "A",
         "correct_index": 0,
         "explain": "Đáp án đúng là A. Thất nghiệp tự nhiên là mức thất nghiệp bình thường mà nền kinh tế luôn phải chịu đựng, không thể loại bỏ hoàn toàn kể cả khi kinh tế ổn định."
+      },
+      {
+        "id": 56,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 2: Ý tưởng kinh doanh & Năng lực người kinh doanh (Chị K)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là cử nhân chuyên ngành công nghệ thực phẩm, có năng lực chuyên môn nghiệp vụ tốt và luôn rèn luyện kỹ năng quản lý hằng ngày. Nhận thấy nhu cầu sử dụng trà thảo mộc tự nhiên tại thành phố A tăng cao, chị K đã hình thành ý tưởng kinh doanh dòng trà túi lọc từ thảo dược địa phương. Chị chủ động xây dựng kế hoạch, thiết lập quan hệ hợp tác chặt chẽ với các nhà vườn đạt chuẩn tại xã Y để đảm bảo nguồn cung ứng ổn định. Cửa hàng đặt mục tiêu cụ thể tuân thủ nguyên tắc SMART về doanh thu và cam kết bảo vệ quyền lợi người tiêu dùng thông qua sản phẩm chất lượng an toàn. Dù gặp rủi ro thời tiết làm ảnh hưởng sản lượng, chị K vẫn kiên trì với mục tiêu, nỗ lực tìm giải pháp xử lý và chủ động trích một phần thặng dư tài chính để tài trợ quỹ khuyến học tại xã Y, thể hiện vai trò là một công dân tốt đối với cộng đồng.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Ý tưởng sản xuất dòng trà túi lọc thảo mộc từ nguồn dược liệu địa phương của chị K là biểu hiện của ý tưởng kinh doanh mới.",
+            "ans": "S",
+            "explain": "SAI (theo đáp án đề cương): Trà túi lọc thảo mộc đã phổ biến trên thị trường; chị K dựa trên nhu cầu tăng cao sẵn có để tận dụng nguồn dược liệu địa phương chứ không phải phát minh ý tưởng kinh doanh hoàn toàn mới."
+          },
+          {
+            "sub": "B",
+            "text": "Việc chị K chủ động trích thặng dư tài chính tài trợ cho quỹ khuyến học tại xã Y phản ánh việc thực hiện trách nhiệm từ thiện và nhân văn.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Chủ động trích một phần thặng dư tài chính tài trợ quỹ khuyến học, đóng góp cho cộng đồng là biểu hiện rõ của trách nhiệm từ thiện và nhân văn."
+          },
+          {
+            "sub": "C",
+            "text": "Khả năng xây dựng kế hoạch và duy trì tốt các mối hợp tác với nhà vườn đạt chuẩn thể hiện năng lực chuyên môn kỹ thuật sâu của chị.",
+            "ans": "S",
+            "explain": "SAI: Xây dựng kế hoạch và thiết lập, duy trì quan hệ hợp tác thuộc năng lực tổ chức, quản lý và lãnh đạo, không phải năng lực chuyên môn kỹ thuật."
+          },
+          {
+            "sub": "D",
+            "text": "Tinh thần giữ vững lập trường, nỗ lực tìm giải pháp vượt qua khó khăn về thời tiết phản ánh năng lực kiên trì với mục tiêu của người kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Kiên trì mục tiêu, giữ vững lập trường và nỗ lực tìm giải pháp vượt qua rủi ro thời tiết phản ánh năng lực kiên trì với mục tiêu của người kinh doanh."
+          }
+        ]
+      },
+      {
+        "id": 57,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 3: Đạo đức kinh doanh (Cơ sở thực phẩm hữu cơ chị K)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là chủ một cơ sở chế biến thực phẩm hữu cơ tại xã X thuộc tỉnh N. Trong quản lý, chị luôn chú trọng xây dựng môi trường làm việc công bằng, liêm chính và văn minh. Cơ sở của chị luôn cung cấp thông tin chính xác về thành phần sản phẩm trên nhãn mác, không quảng cáo sai sự thật để lừa dối người tiêu dùng. Để gắn kết các lợi ích, chị K tự nguyện trích một phần lợi nhuận hằng năm để tham gia các hoạt động thiện nguyện, hỗ trợ những gia đình có hoàn cảnh khó khăn tại địa phương, thể hiện vai trò là một công dân tốt. Đối với công nhân, chị luôn lắng nghe ý kiến, bảo đảm thù lao xứng đáng và không phân biệt đối xử. Đối với các cơ sở cạnh tranh cùng lĩnh vực tại địa bàn, chị luôn thực hiện cạnh tranh công bằng, không tung tin sai sự thật nhằm hạ thấp uy tín của đối thủ để giành lợi thế kinh doanh.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Việc cơ sở chị K cung cấp thông tin chính xác về thành phần và không quảng cáo sai sự thật phản ánh biểu hiện trung thực của đạo đức kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Cung cấp thông tin chính xác về thành phần trên nhãn mác và không quảng cáo gian dối lừa dối khách hàng là biểu hiện cốt lõi của phẩm chất trung thực trong đạo đức kinh doanh."
+          },
+          {
+            "sub": "B",
+            "text": "Hoạt động tự nguyện trích lợi nhuận tham gia thiện nguyện, hỗ trợ hộ nghèo tại địa phương thuộc nội dung biểu hiện gắn kết các lợi ích.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tự nguyện chia sẻ lợi nhuận để tham gia thiện nguyện, hỗ trợ hộ nghèo địa phương thể hiện sự gắn kết hài hòa giữa lợi ích của cơ sở kinh doanh với lợi ích cộng đồng."
+          },
+          {
+            "sub": "C",
+            "text": "Việc chị K luôn lắng nghe ý kiến, bảo đảm thù lao xứng đáng và không phân biệt đối xử với công nhân phản ánh biểu hiện tuân thủ nội quy đơn vị.",
+            "ans": "S",
+            "explain": "SAI: Lắng nghe ý kiến, trả thù lao xứng đáng và không phân biệt đối xử với công nhân là biểu hiện của nguyên tắc tôn trọng con người trong đạo đức kinh doanh, không phải tuân thủ nội quy đơn vị."
+          },
+          {
+            "sub": "D",
+            "text": "Thực hiện cạnh tranh công bằng, không tung tin sai sự thật nhằm hạ uy tín đối thủ phản ánh biểu hiện tôn trọng con người trong đạo đức kinh doanh.",
+            "ans": "S",
+            "explain": "SAI: Cạnh tranh công bằng, không tung tin sai sự thật hạ uy tín đối thủ thể hiện nguyên tắc trung thực và trách nhiệm cạnh tranh lành mạnh, không thuộc biểu hiện tôn trọng con người."
+          }
+        ]
+      },
+      {
+        "id": 58,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 4: Đạo đức kinh doanh & Quản lý thu chi (Chị An & anh Bình)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nTại một xã vùng cao thuộc tỉnh L, gia đình chị An và anh Bình cùng vận hành một cơ sở sản xuất đồ thủ công mỹ nghệ từ tre nứa truyền thống. Để đạt được hiệu quả kinh tế dài hạn, anh chị đã lên kế hoạch và phân bổ nguồn lực tài chính, nhân sự rất hệ thống từ khâu thu mua nguyên liệu đến chế biến. Cơ sở luôn bán đúng giá niêm yết, hướng tới lợi ích lâu dài của người tiêu dùng và cam kết sử dụng nguyên liệu khai thác hợp lý để tôn trọng thiên nhiên. Trong thời kỳ thị trường biến động, thu nhập sụt giảm do chi phí vận chuyển tăng cao, chị An đã linh hoạt điều chỉnh kế hoạch thu chi, cắt giảm hoàn toàn các khoản chi tiêu không thiết yếu của gia đình để bảo toàn dòng vốn sản xuất, quyết không nâng giá bán sản phẩm. Sự kiên trì và trách nhiệm của cơ sở đã giúp gia đình luôn làm chủ dòng tiền, nâng cao uy tín thương hiệu và tránh được các rủi ro nợ nần.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Việc cơ sở thủ công của gia đình chị An bán đúng giá niêm yết và thông tin trung thực về sản phẩm phản ánh phẩm chất trung thực của đạo đức kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Bán đúng giá niêm yết, giữ uy tín và thông tin trung thực về sản phẩm là biểu hiện trực tiếp của phẩm chất trung thực trong đạo đức kinh doanh."
+          },
+          {
+            "sub": "B",
+            "text": "Hoạt động lên kế hoạch, phân bổ hệ thống nguồn lực và linh hoạt điều chỉnh chi tiêu cá nhân để bảo toàn vốn phản ánh khái niệm đạo đức kinh doanh.",
+            "ans": "S",
+            "explain": "SAI: Lên kế hoạch, phân bổ nguồn lực và điều chỉnh thu chi gia đình để bảo toàn vốn phản ánh kỹ năng quản lý tài chính và lập kế hoạch kinh doanh, không phải khái niệm đạo đức kinh doanh."
+          },
+          {
+            "sub": "C",
+            "text": "Quyết định sử dụng nguồn nguyên liệu tre nứa khai thác hợp lý để bảo vệ môi trường tự nhiên phản ánh biểu hiện trách nhiệm của đạo đức kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Cam kết khai thác nguyên liệu hợp lý, tôn trọng và bảo vệ môi trường tự nhiên thể hiện tinh thần trách nhiệm với cộng đồng, xã hội của đạo đức kinh doanh."
+          },
+          {
+            "sub": "D",
+            "text": "Thực hiện tốt đạo đức kinh doanh trong tình huống trên giúp cơ sở của gia đình chị An nâng cao uy tín thương hiệu và hướng tới phát triển bền vững.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Thực hiện tốt đạo đức kinh doanh giúp cơ sở giữ vững lòng tin của khách hàng, nâng cao uy tín thương hiệu và phát triển bền vững."
+          }
+        ]
       }
     ]
   },
@@ -8632,6 +8728,113 @@ window.INITIAL_EXAMS = [
         "correct": "A",
         "correct_index": 0,
         "explain": "Đáp án đúng là A. Thất nghiệp tự nhiên là mức thất nghiệp bình thường mà nền kinh tế luôn phải chịu đựng, không thể loại bỏ hoàn toàn kể cả khi kinh tế ổn định."
+      }
+    ]
+  },
+  {
+    "id": "gdktpl-11-ck1-tf",
+    "title": "GDKT&PL 11 (CK1) — Phần Đúng / Sai: Ý Tưởng & Đạo Đức Kinh Doanh (3 Câu Chùm • 12 Ý)",
+    "subject": "GDKT&PL",
+    "grade": "11",
+    "duration": 15,
+    "description": "Trọn bộ 3 câu chùm Đúng / Sai (Câu 2, Câu 3, Câu 4 — 12 ý nhận định kèm giải thích chi tiết) về ý tưởng kinh doanh, năng lực người kinh doanh và đạo đức kinh doanh.",
+    "author": "Đề Cương CK1 — GDKT&PL 11",
+    "questions": [
+      {
+        "id": 1,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 2: Ý tưởng kinh doanh & Năng lực người kinh doanh (Chị K)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là cử nhân chuyên ngành công nghệ thực phẩm, có năng lực chuyên môn nghiệp vụ tốt và luôn rèn luyện kỹ năng quản lý hằng ngày. Nhận thấy nhu cầu sử dụng trà thảo mộc tự nhiên tại thành phố A tăng cao, chị K đã hình thành ý tưởng kinh doanh dòng trà túi lọc từ thảo dược địa phương. Chị chủ động xây dựng kế hoạch, thiết lập quan hệ hợp tác chặt chẽ với các nhà vườn đạt chuẩn tại xã Y để đảm bảo nguồn cung ứng ổn định. Cửa hàng đặt mục tiêu cụ thể tuân thủ nguyên tắc SMART về doanh thu và cam kết bảo vệ quyền lợi người tiêu dùng thông qua sản phẩm chất lượng an toàn. Dù gặp rủi ro thời tiết làm ảnh hưởng sản lượng, chị K vẫn kiên trì với mục tiêu, nỗ lực tìm giải pháp xử lý và chủ động trích một phần thặng dư tài chính để tài trợ quỹ khuyến học tại xã Y, thể hiện vai trò là một công dân tốt đối với cộng đồng.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Ý tưởng sản xuất dòng trà túi lọc thảo mộc từ nguồn dược liệu địa phương của chị K là biểu hiện của ý tưởng kinh doanh mới.",
+            "ans": "S",
+            "explain": "SAI (theo đáp án đề cương): Trà túi lọc thảo mộc đã phổ biến trên thị trường; chị K dựa trên nhu cầu tăng cao sẵn có để tận dụng nguồn dược liệu địa phương chứ không phải phát minh ý tưởng kinh doanh hoàn toàn mới."
+          },
+          {
+            "sub": "B",
+            "text": "Việc chị K chủ động trích thặng dư tài chính tài trợ cho quỹ khuyến học tại xã Y phản ánh việc thực hiện trách nhiệm từ thiện và nhân văn.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Chủ động trích một phần thặng dư tài chính tài trợ quỹ khuyến học, đóng góp cho cộng đồng là biểu hiện rõ của trách nhiệm từ thiện và nhân văn."
+          },
+          {
+            "sub": "C",
+            "text": "Khả năng xây dựng kế hoạch và duy trì tốt các mối hợp tác với nhà vườn đạt chuẩn thể hiện năng lực chuyên môn kỹ thuật sâu của chị.",
+            "ans": "S",
+            "explain": "SAI: Xây dựng kế hoạch và thiết lập, duy trì quan hệ hợp tác thuộc năng lực tổ chức, quản lý và lãnh đạo, không phải năng lực chuyên môn kỹ thuật."
+          },
+          {
+            "sub": "D",
+            "text": "Tinh thần giữ vững lập trường, nỗ lực tìm giải pháp vượt qua khó khăn về thời tiết phản ánh năng lực kiên trì với mục tiêu của người kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Kiên trì mục tiêu, giữ vững lập trường và nỗ lực tìm giải pháp vượt qua rủi ro thời tiết phản ánh năng lực kiên trì với mục tiêu của người kinh doanh."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 3: Đạo đức kinh doanh (Cơ sở thực phẩm hữu cơ chị K)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nChị K là chủ một cơ sở chế biến thực phẩm hữu cơ tại xã X thuộc tỉnh N. Trong quản lý, chị luôn chú trọng xây dựng môi trường làm việc công bằng, liêm chính và văn minh. Cơ sở của chị luôn cung cấp thông tin chính xác về thành phần sản phẩm trên nhãn mác, không quảng cáo sai sự thật để lừa dối người tiêu dùng. Để gắn kết các lợi ích, chị K tự nguyện trích một phần lợi nhuận hằng năm để tham gia các hoạt động thiện nguyện, hỗ trợ những gia đình có hoàn cảnh khó khăn tại địa phương, thể hiện vai trò là một công dân tốt. Đối với công nhân, chị luôn lắng nghe ý kiến, bảo đảm thù lao xứng đáng và không phân biệt đối xử. Đối với các cơ sở cạnh tranh cùng lĩnh vực tại địa bàn, chị luôn thực hiện cạnh tranh công bằng, không tung tin sai sự thật nhằm hạ thấp uy tín của đối thủ để giành lợi thế kinh doanh.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Việc cơ sở chị K cung cấp thông tin chính xác về thành phần và không quảng cáo sai sự thật phản ánh biểu hiện trung thực của đạo đức kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Cung cấp thông tin chính xác về thành phần trên nhãn mác và không quảng cáo gian dối lừa dối khách hàng là biểu hiện cốt lõi của phẩm chất trung thực trong đạo đức kinh doanh."
+          },
+          {
+            "sub": "B",
+            "text": "Hoạt động tự nguyện trích lợi nhuận tham gia thiện nguyện, hỗ trợ hộ nghèo tại địa phương thuộc nội dung biểu hiện gắn kết các lợi ích.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Tự nguyện chia sẻ lợi nhuận để tham gia thiện nguyện, hỗ trợ hộ nghèo địa phương thể hiện sự gắn kết hài hòa giữa lợi ích của cơ sở kinh doanh với lợi ích cộng đồng."
+          },
+          {
+            "sub": "C",
+            "text": "Việc chị K luôn lắng nghe ý kiến, bảo đảm thù lao xứng đáng và không phân biệt đối xử với công nhân phản ánh biểu hiện tuân thủ nội quy đơn vị.",
+            "ans": "S",
+            "explain": "SAI: Lắng nghe ý kiến, trả thù lao xứng đáng và không phân biệt đối xử với công nhân là biểu hiện của nguyên tắc tôn trọng con người trong đạo đức kinh doanh, không phải tuân thủ nội quy đơn vị."
+          },
+          {
+            "sub": "D",
+            "text": "Thực hiện cạnh tranh công bằng, không tung tin sai sự thật nhằm hạ uy tín đối thủ phản ánh biểu hiện tôn trọng con người trong đạo đức kinh doanh.",
+            "ans": "S",
+            "explain": "SAI: Cạnh tranh công bằng, không tung tin sai sự thật hạ uy tín đối thủ thể hiện nguyên tắc trung thực và trách nhiệm cạnh tranh lành mạnh, không thuộc biểu hiện tôn trọng con người."
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "type": "true_false",
+        "topic": "Phần Đúng / Sai — Câu 4: Đạo đức kinh doanh & Quản lý thu chi (Chị An & anh Bình)",
+        "question": "Đọc thông tin sau và trả lời các nhận định:\nTại một xã vùng cao thuộc tỉnh L, gia đình chị An và anh Bình cùng vận hành một cơ sở sản xuất đồ thủ công mỹ nghệ từ tre nứa truyền thống. Để đạt được hiệu quả kinh tế dài hạn, anh chị đã lên kế hoạch và phân bổ nguồn lực tài chính, nhân sự rất hệ thống từ khâu thu mua nguyên liệu đến chế biến. Cơ sở luôn bán đúng giá niêm yết, hướng tới lợi ích lâu dài của người tiêu dùng và cam kết sử dụng nguyên liệu khai thác hợp lý để tôn trọng thiên nhiên. Trong thời kỳ thị trường biến động, thu nhập sụt giảm do chi phí vận chuyển tăng cao, chị An đã linh hoạt điều chỉnh kế hoạch thu chi, cắt giảm hoàn toàn các khoản chi tiêu không thiết yếu của gia đình để bảo toàn dòng vốn sản xuất, quyết không nâng giá bán sản phẩm. Sự kiên trì và trách nhiệm của cơ sở đã giúp gia đình luôn làm chủ dòng tiền, nâng cao uy tín thương hiệu và tránh được các rủi ro nợ nần.",
+        "items": [
+          {
+            "sub": "A",
+            "text": "Việc cơ sở thủ công của gia đình chị An bán đúng giá niêm yết và thông tin trung thực về sản phẩm phản ánh phẩm chất trung thực của đạo đức kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Bán đúng giá niêm yết, giữ uy tín và thông tin trung thực về sản phẩm là biểu hiện trực tiếp của phẩm chất trung thực trong đạo đức kinh doanh."
+          },
+          {
+            "sub": "B",
+            "text": "Hoạt động lên kế hoạch, phân bổ hệ thống nguồn lực và linh hoạt điều chỉnh chi tiêu cá nhân để bảo toàn vốn phản ánh khái niệm đạo đức kinh doanh.",
+            "ans": "S",
+            "explain": "SAI: Lên kế hoạch, phân bổ nguồn lực và điều chỉnh thu chi gia đình để bảo toàn vốn phản ánh kỹ năng quản lý tài chính và lập kế hoạch kinh doanh, không phải khái niệm đạo đức kinh doanh."
+          },
+          {
+            "sub": "C",
+            "text": "Quyết định sử dụng nguồn nguyên liệu tre nứa khai thác hợp lý để bảo vệ môi trường tự nhiên phản ánh biểu hiện trách nhiệm của đạo đức kinh doanh.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Cam kết khai thác nguyên liệu hợp lý, tôn trọng và bảo vệ môi trường tự nhiên thể hiện tinh thần trách nhiệm với cộng đồng, xã hội của đạo đức kinh doanh."
+          },
+          {
+            "sub": "D",
+            "text": "Thực hiện tốt đạo đức kinh doanh trong tình huống trên giúp cơ sở của gia đình chị An nâng cao uy tín thương hiệu và hướng tới phát triển bền vững.",
+            "ans": "Đ",
+            "explain": "ĐÚNG: Thực hiện tốt đạo đức kinh doanh giúp cơ sở giữ vững lòng tin của khách hàng, nâng cao uy tín thương hiệu và phát triển bền vững."
+          }
+        ]
       }
     ]
   },
