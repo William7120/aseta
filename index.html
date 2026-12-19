@@ -81,7 +81,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Pre-compiled Static Tailwind CSS v3 (Zero runtime JS, zero FOUC, strict CSP!) -->
-    <link rel="stylesheet" href="css/tailwind.min.css?v=20261219_1">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=20261219_7">
 
     <!-- KaTeX for Math & Science formulas (Deferred, non-blocking) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" media="print" onload="this.media='all'">
@@ -392,7 +392,7 @@
     <div class="app-layout min-h-screen flex flex-col lg:flex-row bg-transparent text-slate-800 dark:text-slate-100 relative z-10">
 
         <!-- Mobile Drawer Backdrop Overlay -->
-        <div id="sidebarBackdrop" onclick="AzotaApp.toggleSidebar(false)" class="fixed inset-0 bg-black/60 z-40 lg:hidden hidden backdrop-blur-xs transition-opacity duration-200"></div>
+        <div id="sidebarBackdrop" onclick="AzotaApp.toggleSidebar(false)" class="fixed inset-0 bg-black/60 z-40 lg:hidden hidden backdrop-blur-sm transition-opacity duration-200"></div>
 
         <!-- ======================================================== -->
         <!-- LEFT VERTICAL SIDEBAR: GRADIENT EXPANDING ICON RAIL      -->
@@ -737,7 +737,7 @@
             <main id="appMainContent" class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
 
                 <!-- RESUME EXAM BANNER -->
-                <div id="resumeExamBanner" class="hidden mb-6 p-4.5 rounded-3xl bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-xl shadow-orange-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fade-in">
+                <div id="resumeExamBanner" class="hidden mb-6 p-4 rounded-3xl bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-xl shadow-orange-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fade-in">
                     <div class="flex items-center gap-3.5">
                         <div class="text-3xl">⏳</div>
                         <div>
@@ -746,7 +746,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 self-end sm:self-center">
-                        <button type="button" onclick="if(window.AzotaApp){window.AzotaApp.resumeExam();}else if(window.AsetaApp){window.AsetaApp.resumeExam();}" class="px-4.5 py-2 rounded-xl text-xs font-black bg-white text-orange-700 shadow-md hover:bg-orange-50 transition-all cursor-pointer active:scale-95">
+                        <button type="button" onclick="if(window.AzotaApp){window.AzotaApp.resumeExam();}else if(window.AsetaApp){window.AsetaApp.resumeExam();}" class="px-4 py-2 rounded-xl text-xs font-black bg-white text-orange-700 shadow-md hover:bg-orange-50 transition-all cursor-pointer active:scale-95">
                             Tiếp tục làm bài
                         </button>
                         <button type="button" onclick="AzotaApp.discardInProgressExam()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-black/20 hover:bg-black/30 text-white transition-all cursor-pointer">
@@ -1153,10 +1153,10 @@
                                 <button type="button" onclick="AzotaApp.showWrongQuestionsReview()" class="px-5 py-2.5 rounded-2xl font-black text-xs sm:text-sm bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white shadow-lg shadow-rose-500/25 transition-all cursor-pointer flex items-center gap-2">
                                     <span>🔍</span> Xem Lại Câu Sai
                                 </button>
-                                <button type="button" onclick="AzotaApp.retryCurrentExam()" class="px-4.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-sky-600 hover:bg-sky-700 text-white shadow-lg shadow-sky-600/30 transition-all cursor-pointer flex items-center gap-1.5">
+                                <button type="button" onclick="AzotaApp.retryCurrentExam()" class="px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-sky-600 hover:bg-sky-700 text-white shadow-lg shadow-sky-600/30 transition-all cursor-pointer flex items-center gap-1.5">
                                     <span>🔄</span> Làm Lại Đề Này
                                 </button>
-                                <button type="button" onclick="AzotaApp.showView('notebook')" class="px-4.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 transition-all cursor-pointer flex items-center gap-1.5">
+                                <button type="button" onclick="AzotaApp.showView('notebook')" class="px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 transition-all cursor-pointer flex items-center gap-1.5">
                                     <span>📖</span> Câu Cần Ghi Nhớ
                                 </button>
                                 <button type="button" onclick="AzotaApp.showView('home')" class="px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-500 transition-all cursor-pointer">
@@ -1363,7 +1363,7 @@
                                 <button type="button" onclick="AzotaApp.goBack()"
                                         class="h-11 px-4 sm:px-5 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:opacity-90 shadow-md transition-all flex items-center gap-2 text-xs sm:text-sm font-black shrink-0 cursor-pointer active:scale-95 group"
                                         title="Quay Lại trang trước">
-                                    <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
                                     </svg>
                                     <span>Quay Lại</span>
@@ -2160,7 +2160,7 @@
     <div id="class11A7Modal" class="fixed inset-0 flex items-center justify-center bg-black/90 backdrop-blur-md hidden transition-opacity duration-200" style="display:none; z-index:999999 !important;"></div>
 
     <!-- Floating Security & Anti-Flood Toast -->
-    <div id="securityToast" class="flex items-center gap-3 px-4.5 py-3 rounded-2xl bg-slate-900/95 border border-amber-500/50 text-white shadow-2xl backdrop-blur-xl">
+    <div id="securityToast" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900/95 border border-amber-500/50 text-white shadow-2xl backdrop-blur-xl">
         <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">🛡️</div>
         <div>
             <h5 class="text-xs font-black text-amber-400 leading-tight">Cảnh Báo An Ninh Hệ Thống</h5>
@@ -2183,18 +2183,18 @@
     <script src="js/progress_cloud_engine.js?v=20261216_1"></script>
     <script src="js/social_profile_engine.js?v=20261219_1"></script>
     <script src="js/online_presence_engine.js?v=20261219_1"></script>
-    <script src="js/exam_engine.js?v=20261210_1"></script>
+    <script src="js/exam_engine.js?v=20261219_7"></script>
     <script src="js/essay_engine.js?v=20261203_5"></script>
     <script src="js/dock.js"></script>
-    <script src="js/solution_engine.js?v=20261210_1"></script>
+    <script src="js/solution_engine.js?v=20261219_7"></script>
     <script src="js/timetable_engine.js?v=6"></script>
     <script src="js/vocab_engine.js?v=20261210_1"></script>
     <script src="js/grade_calc_engine.js?v=6"></script>
     <script src="js/school_news_engine.js?v=20261214_3"></script>
-    <script src="js/exam_schedule_engine.js?v=20261214_2"></script>
+    <script src="js/exam_schedule_engine.js?v=20261219_7"></script>
     <script src="js/dashboard_hub_engine.js?v=20261219_4"></script>
     <script src="js/class11a7_journal_engine.js?v=20261210_1"></script>
-    <script src="js/app-v4.js?v=20261219_6"></script>
+    <script src="js/app-v4.js?v=20261219_7"></script>
 
     <!-- DIRECT INLINE RUNTIME FAIL-SAFE FOR file:/// BROWSER CACHE & 3D TILT EFFECT -->
     <script>

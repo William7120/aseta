@@ -1255,6 +1255,7 @@ window.AzotaApp = (function() {
     };
 
     // Make globally accessible for inline HTML onclicks
+    window.SecurityGuard = SecurityGuard;
     window.AuthGate = AuthGate;
     window.AccountManager = AccountManager;
 
@@ -3098,7 +3099,7 @@ window.AzotaApp = (function() {
 
         // Sleek Subject Header (Back button moved up to toolbar)
         const headerDiv = document.createElement("div");
-        headerDiv.className = "mb-5 p-4 sm:p-4.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs";
+        headerDiv.className = "mb-5 p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm";
         headerDiv.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0 border border-emerald-500/25">
@@ -3265,7 +3266,7 @@ window.AzotaApp = (function() {
 
         // Sleek Subject Header (Back button moved up to toolbar)
         const headerDiv = document.createElement("div");
-        headerDiv.className = "mb-5 p-4 sm:p-4.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs";
+        headerDiv.className = "mb-5 p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm";
         headerDiv.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center text-xl shrink-0 border border-sky-500/25">
@@ -3368,8 +3369,12 @@ window.AzotaApp = (function() {
             ? "grid grid-cols-1 md:grid-cols-2 gap-4" 
             : "space-y-3";
 
-        // Sort so that CK1 Geography (dia-11-ck1-*) and Chủ Đề 4 (Tin) appear first
-        const ck1Order = ["dia-11-ck1-full", "dia-11-ck1-eu", "dia-11-ck1-dna", "dia-11-ck1-asean", "dia-11-ck1-tf"];
+        // Sort so that newest CK1 review packs (Địa Lí, Tin Học 100q, GDKT&PL 92q+4TF) always appear first
+        const ck1Order = [
+            "dia-11-ck1-full", "dia-11-ck1-eu", "dia-11-ck1-dna", "dia-11-ck1-asean", "dia-11-ck1-tf",
+            "th-11-ck1-full", "th-11-ck1-bai10", "th-11-ck1-bai11", "th-11-ck1-bai12", "th-11-ck1-bai13", "th-11-ck1-csdl",
+            "gdktpl-11-ck1-full", "gdktpl-11-ck1-bai1", "gdktpl-11-ck1-bai2", "gdktpl-11-ck1-bai3-4", "gdktpl-11-ck1-bai5-7", "gdktpl-11-ck1-tf"
+        ];
         const sortedExams = [...exams].sort((a, b) => {
             const ai = ck1Order.indexOf(a.id);
             const bi = ck1Order.indexOf(b.id);
@@ -3384,8 +3389,8 @@ window.AzotaApp = (function() {
         });
 
         sortedExams.forEach(exam => {
-            const isCk1Full = (exam.id === "dia-11-ck1-full");
-            const isCk1Part = exam.id && exam.id.startsWith("dia-11-ck1-") && !isCk1Full;
+            const isCk1Full = (exam.id === "dia-11-ck1-full" || exam.id === "th-11-ck1-full" || exam.id === "gdktpl-11-ck1-full");
+            const isCk1Part = exam.id && (exam.id.startsWith("dia-11-ck1-") || exam.id.startsWith("th-11-ck1-") || exam.id.startsWith("gdktpl-11-ck1-")) && !isCk1Full;
             const isChude4 = (exam.id === "th-11-chude-4");
             const isFull64 = (exam.id === "dia-11-full-64");
             const isHighlight = isCk1Full || isCk1Part || isChude4 || isFull64;

@@ -536,7 +536,7 @@
                 <!-- MOBILE SLIDE-UP BOTTOM SHEET (FOR SUBJECT DETAILS) -->
                 <div id="hk1MobileSheetOverlay"
                      onclick="if (event.target === this) ExamScheduleEngine.closeMobileSheet()"
-                     class="${this.mobileSheetOpen ? '' : 'hidden'} lg:hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end justify-center p-2 pb-20">
+                     class="${this.mobileSheetOpen ? '' : 'hidden'} lg:hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-end justify-center p-2 pb-20">
                     <div id="hk1MobileSheetBody"
                          class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#0e1017] border border-slate-200 dark:border-white/15 p-5 shadow-2xl max-h-[75vh] overflow-y-auto">
                         ${this.buildDetailInnerHtml(activeSubj, true)}
@@ -546,7 +546,7 @@
                 <!-- OPTIONAL TIMELINE & OFFICIAL SCHEDULE MODAL -->
                 <div id="hk1TimelineModal"
                      onclick="if (event.target === this) ExamScheduleEngine.closeTimeline()"
-                     class="${this.timelineModalOpen ? '' : 'hidden'} fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+                     class="${this.timelineModalOpen ? '' : 'hidden'} fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
                     <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#0e1017] border border-slate-200 dark:border-white/15 p-6 shadow-2xl space-y-5 max-h-[82vh] overflow-y-auto">
                         <div class="flex items-center justify-between gap-2">
                             <div>

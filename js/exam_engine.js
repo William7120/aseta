@@ -946,7 +946,7 @@ window.ExamEngine = (function() {
             </div>
 
             ${isPractice ? `
-                <div class="p-4.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-slate-200 space-y-2 mb-4">
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-slate-200 space-y-2 mb-4">
                     <div class="font-black text-emerald-400 flex items-center gap-1.5">
                         <span>💡</span> ĐÁP ÁN CHUẨN & BAREM ĐIỂM:
                     </div>
