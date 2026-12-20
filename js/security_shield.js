@@ -84,7 +84,7 @@
 
     function isSafeAvatarDataUrl(url) {
         if (typeof url !== "string" || !url) return false;
-        if (url.length > 42000) return false;
+        if (url.length > 64000) return false;
         return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
     }
 

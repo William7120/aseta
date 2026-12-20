@@ -90,14 +90,35 @@ window.AsetaSocialProfile = (function () {
         return String(str || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, maxLen || 60);
     }
 
-    function isSafeImageDataUrl(url, maxLen = 42000) {
+    function isSafeImageDataUrl(url, maxLen = 64000) {
         if (typeof url !== "string" || !url) return false;
         if (url.length > maxLen) return false;
         return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
     }
 
     function isSafeCoverDataUrl(url) {
-        return isSafeImageDataUrl(url, 68000);
+        return isSafeImageDataUrl(url, 165000);
+    }
+
+    // Export sharpest possible WebP (preferred) or JPEG staying under maxChars
+    function encodeSharpCanvas(canvas, maxChars) {
+        const attempts = [
+            ["image/webp", 0.90],
+            ["image/webp", 0.82],
+            ["image/webp", 0.72],
+            ["image/jpeg", 0.88],
+            ["image/jpeg", 0.78],
+            ["image/jpeg", 0.66],
+            ["image/jpeg", 0.54]
+        ];
+        for (let i = 0; i < attempts.length; i++) {
+            const [mime, q] = attempts[i];
+            const out = canvas.toDataURL(mime, q);
+            if (out && out.startsWith("data:" + mime) && out.length <= maxChars) {
+                return out;
+            }
+        }
+        return canvas.toDataURL("image/jpeg", 0.48);
     }
 
     function getCurrentAccountId() {
@@ -588,15 +609,18 @@ window.AsetaSocialProfile = (function () {
         reader.onload = () => {
             const img = new Image();
             img.onload = () => {
+                // High-DPI crisp 320x320 avatar (WebP/JPEG)
                 const canvas = document.createElement("canvas");
-                canvas.width = 128;
-                canvas.height = 128;
+                canvas.width = 320;
+                canvas.height = 320;
                 const ctx = canvas.getContext("2d");
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = "high";
                 const side = Math.min(img.width, img.height);
                 const sx = Math.floor((img.width - side) / 2);
                 const sy = Math.floor((img.height - side) / 2);
-                ctx.drawImage(img, sx, sy, side, side, 0, 0, 128, 128);
-                const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, 320, 320);
+                const dataUrl = encodeSharpCanvas(canvas, 60000);
                 if (isSafeImageDataUrl(dataUrl) && editDraft) {
                     editDraft.avatarImg = dataUrl;
                     renderModal();
@@ -624,13 +648,15 @@ window.AsetaSocialProfile = (function () {
         reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-                // Center-crop portrait editorial cover 360x420 JPEG, adaptive quality to keep fast cloud sync
-                const targetW = 360;
-                const targetH = 420;
+                // Retina-sharp 720x840 portrait editorial cover (WebP preferred -> JPEG fallback)
+                const targetW = 720;
+                const targetH = 840;
                 const canvas = document.createElement("canvas");
                 canvas.width = targetW;
                 canvas.height = targetH;
                 const ctx = canvas.getContext("2d");
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = "high";
                 const srcRatio = img.width / img.height;
                 const dstRatio = targetW / targetH;
                 let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -643,9 +669,7 @@ window.AsetaSocialProfile = (function () {
                 }
                 ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
 
-                let dataUrl = canvas.toDataURL("image/jpeg", 0.74);
-                if (dataUrl.length > 65000) dataUrl = canvas.toDataURL("image/jpeg", 0.58);
-                if (dataUrl.length > 65000) dataUrl = canvas.toDataURL("image/jpeg", 0.44);
+                const dataUrl = encodeSharpCanvas(canvas, 160000);
 
                 if (isSafeCoverDataUrl(dataUrl)) {
                     if (!editDraft) {
@@ -659,7 +683,7 @@ window.AsetaSocialProfile = (function () {
                     if (editDraft) {
                         editDraft.coverImg = dataUrl;
                         renderModal();
-                        if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã tải ảnh bìa! Bấm Lưu để đồng bộ Cloud.");
+                        if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã tải ảnh bìa HD sắc nét! Bấm Lưu & Đồng Bộ.");
                     }
                 } else if (window.SecurityGuard) {
                     window.SecurityGuard.showSecurityToast("⚠️ Ảnh bìa quá chi tiết, hãy thử ảnh nhẹ hơn!");
@@ -754,11 +778,19 @@ window.AsetaSocialProfile = (function () {
             ? `<img src="${p.avatarImg}" alt="${esc(p.displayName)}" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:9999px;">`
             : `<span style="font-size:24px;line-height:1;">${esc(p.avatar || "🎓")}</span>`;
 
-        // Full-bleed hero background: custom coverImg -> custom avatarImg (editorial zoom) -> studio gradient
-        const heroBgHtml = p.coverImg
+        // Full-bleed hero background:
+        // 1. Custom HD coverImg -> crystal-clear full-bleed portrait
+        // 2. Old 128px avatarImg (no coverImg yet) -> intentional soft ambient studio aura + crisp centered portrait (zero ugly pixelation!)
+        // 3. No photo -> dark luxury studio gradient
+        const hasDedicatedCover = !!p.coverImg;
+        const heroBgHtml = hasDedicatedCover
             ? `<img src="${p.coverImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;">`
             : (p.avatarImg
-                ? `<img src="${p.avatarImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);filter:brightness(0.84) contrast(1.08);display:block;">`
+                ? `<div style="position:absolute;inset:0;background:${bannerObj.studio};"></div>
+                   <img src="${p.avatarImg}" alt="" style="position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(26px) saturate(1.3) brightness(0.55);transform:scale(1.08);pointer-events:none;">
+                   <div style="position:absolute;top:52px;left:50%;transform:translateX(-50%);width:152px;height:152px;border-radius:9999px;overflow:hidden;border:2px solid rgba(255,255,255,0.22);box-shadow:0 24px 60px rgba(0,0,0,0.72),0 0 0 8px rgba(255,255,255,0.04);pointer-events:none;">
+                       <img src="${p.avatarImg}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
+                   </div>`
                 : `<div style="position:absolute;inset:0;background:${bannerObj.studio};"></div>
                    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 30%, rgba(255,255,255,0.12), transparent 55%);"></div>
                    <div style="position:absolute;top:14%;left:50%;transform:translateX(-50%);font-size:112px;opacity:0.16;filter:blur(1px);user-select:none;pointer-events:none;">${esc(p.avatar || "🎓")}</div>`);
@@ -984,6 +1016,13 @@ window.AsetaSocialProfile = (function () {
                             <button type="button" onclick="AsetaSocialProfile.toggleBookmark('${activeProfileId}')" aria-label="Ghim hồ sơ" title="${isBookmarked ? "Bỏ ghim hồ sơ" : "Ghim hồ sơ"}" style="width:36px;height:36px;border-radius:9999px;background:rgba(5,5,7,0.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);color:${isBookmarked ? "#facc15" : "#ffffff"};display:grid;place-items:center;cursor:pointer;">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="${isBookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
                             </button>
+
+                            ${isMe && !hasDedicatedCover ? `
+                                <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:9999px;background:rgba(5,5,7,0.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);color:#f4f4f5;font-size:11px;font-weight:700;cursor:pointer;">
+                                    <span>🖼️ Chọn ảnh bìa HD</span>
+                                    <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
+                                </label>
+                            ` : ""}
 
                             <div style="display:flex;align-items:center;gap:8px;">
                                 <button type="button" onclick="AsetaSocialProfile.shareProfile('${activeProfileId}')" aria-label="Chia sẻ hồ sơ" title="Sao chép thông tin hồ sơ" style="width:36px;height:36px;border-radius:9999px;background:rgba(5,5,7,0.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);color:#ffffff;display:grid;place-items:center;cursor:pointer;">
