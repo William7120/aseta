@@ -4305,11 +4305,53 @@ window.AzotaApp = (function() {
         const allQuestions = currentResultData.examQuestions || currentResultData.questions || [];
         const userAnsMap = currentResultData.userAnswers || {};
 
+        const evaluateQuestionReview = (q, userAns) => {
+            if (q.type === "true_false" && Array.isArray(q.items)) {
+                const userTF = (userAns && typeof userAns === "object") ? userAns : {};
+                let answeredSub = 0;
+                let correctSub = 0;
+                const wrongSubs = [];
+                q.items.forEach((it, idx) => {
+                    const key = it.sub || ["A", "B", "C", "D"][idx] || String(idx + 1);
+                    const picked = userTF[key];
+                    if (picked) answeredSub++;
+                    if (picked && it.ans && picked === it.ans) {
+                        correctSub++;
+                    } else {
+                        wrongSubs.push(String(key).toUpperCase());
+                    }
+                });
+                const totalSub = q.items.length;
+                return {
+                    isCorrect: totalSub > 0 && correctSub === totalSub,
+                    isUnanswered: answeredSub === 0,
+                    answeredSub,
+                    correctSub,
+                    totalSub,
+                    wrongSubs,
+                    userTF
+                };
+            }
+            if (q.type === "essay") {
+                const txt = typeof userAns === "string" ? userAns.trim() : "";
+                return {
+                    isCorrect: false,
+                    isUnanswered: !txt,
+                    essayText: txt
+                };
+            }
+            return {
+                isCorrect: !!userAns && userAns === q.correct,
+                isUnanswered: !userAns
+            };
+        };
+
+        const tfLabel = (val) => val === "Đ" ? "Đúng" : (val === "S" ? "Sai" : "Chưa chọn");
+
         let filteredQs = allQuestions.filter(q => {
-            const userAns = userAnsMap[q.id];
-            const isCorrect = (q.type === 'mcq') ? (userAns === q.correct) : false;
-            if (filter === 'correct') return isCorrect;
-            if (filter === 'incorrect') return !isCorrect;
+            const ev = evaluateQuestionReview(q, userAnsMap[q.id]);
+            if (filter === 'correct') return ev.isCorrect;
+            if (filter === 'incorrect') return !ev.isCorrect;
             return true;
         });
 
@@ -4323,26 +4365,46 @@ window.AzotaApp = (function() {
             return;
         }
 
-        filteredQs.forEach((q) => {
+        filteredQs.forEach((q, qIdx) => {
             const userAns = userAnsMap[q.id];
-            const isCorrect = (userAns === q.correct);
-            const isUnanswered = !userAns;
+            const ev = evaluateQuestionReview(q, userAns);
+            const isCorrect = ev.isCorrect;
+            const isUnanswered = ev.isUnanswered;
             const isSaved = isQuestionInNotebook(q.id);
 
             const card = document.createElement("div");
             card.className = `p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-500/5 border-emerald-500/30' : (isUnanswered ? 'bg-slate-500/5 border-slate-500/30' : 'bg-rose-500/5 border-rose-500/30')} space-y-3`;
 
             let ansStatusBadge = "";
-            if (isCorrect) {
+            if (q.type === "true_false") {
+                if (isCorrect) {
+                    ansStatusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">✓ Chính xác (${ev.correctSub}/${ev.totalSub} ý)</span>`;
+                } else if (isUnanswered) {
+                    ansStatusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-500/20 text-slate-400 border border-slate-500/30">Chưa trả lời (0/${ev.totalSub} ý)</span>`;
+                } else {
+                    const wrongList = ev.wrongSubs.length > 0 ? ` • Sai ý ${ev.wrongSubs.join(", ")}` : "";
+                    ansStatusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-500 dark:text-rose-400 border border-rose-500/30">✕ Đúng ${ev.correctSub}/${ev.totalSub} ý${wrongList}</span>`;
+                }
+            } else if (q.type === "essay") {
+                ansStatusBadge = isUnanswered
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-500/20 text-slate-400 border border-slate-500/30">Chưa trả lời</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-500 dark:text-sky-300 border border-sky-500/30">✍️ Đã trả lời tự luận</span>`;
+            } else if (isCorrect) {
                 ansStatusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">✓ Chính xác</span>`;
             } else if (isUnanswered) {
                 ansStatusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-500/20 text-slate-400 border border-slate-500/30">Chưa trả lời</span>`;
             } else {
-                ansStatusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">✕ Làm sai (Bạn chọn ${userAns})</span>`;
+                const safeChoice = typeof userAns === "string" ? userAns : "—";
+                ansStatusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-500 dark:text-rose-400 border border-rose-500/30">✕ Làm sai (Bạn chọn ${safeChoice})</span>`;
             }
 
+            const stimulusText = q.passage || q.context || q.stimulus || "";
+            const stimulusHTML = stimulusText
+                ? `<div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${stimulusText}</div>`
+                : "";
+
             let optsHTML = "";
-            if (q.type === 'mcq' && q.options) {
+            if ((q.type === 'mcq' || !q.type) && Array.isArray(q.options)) {
                 const letters = ["A", "B", "C", "D"];
                 optsHTML = `
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 my-3">
@@ -4367,12 +4429,69 @@ window.AzotaApp = (function() {
                         }).join('')}
                     </div>
                 `;
+            } else if (q.type === "true_false" && Array.isArray(q.items)) {
+                const userTF = ev.userTF || {};
+                optsHTML = `
+                    <div class="space-y-2.5 my-3">
+                        ${q.items.map((it, idx) => {
+                            const subKey = it.sub || ["A", "B", "C", "D"][idx] || String(idx + 1);
+                            const picked = userTF[subKey];
+                            const rightAns = it.ans;
+                            const subRight = !!(picked && rightAns && picked === rightAns);
+                            const subSkipped = !picked;
+
+                            const rowCls = subRight
+                                ? "bg-emerald-500/12 border-emerald-500/45 text-emerald-950 dark:text-emerald-50"
+                                : (subSkipped
+                                    ? "bg-slate-500/10 border-slate-400/35 text-slate-700 dark:text-slate-200"
+                                    : "bg-rose-500/12 border-rose-500/45 text-rose-950 dark:text-rose-50");
+
+                            const letterBg = subRight
+                                ? "bg-emerald-600 text-white"
+                                : (subSkipped ? "bg-slate-500 text-white" : "bg-rose-600 text-white");
+
+                            const userPill = subRight
+                                ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-600 text-white whitespace-nowrap">✓ Bạn chọn: ${tfLabel(picked)}</span>`
+                                : (subSkipped
+                                    ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-slate-500/25 text-slate-600 dark:text-slate-300 whitespace-nowrap">Chưa chọn</span>`
+                                    : `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-600 text-white whitespace-nowrap">✕ Bạn chọn: ${tfLabel(picked)}</span>`);
+
+                            const keyPill = rightAns
+                                ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 whitespace-nowrap">Đáp án: ${tfLabel(rightAns)}</span>`
+                                : "";
+
+                            return `
+                                <div class="p-3.5 rounded-2xl border ${rowCls} space-y-2">
+                                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                                            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${letterBg}">${String(subKey).toUpperCase()}</span>
+                                            <span class="text-xs sm:text-sm font-semibold leading-relaxed break-words flex-1">${it.text || ""}</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-wrap shrink-0 sm:justify-end pl-8 sm:pl-0">
+                                            ${userPill}
+                                            ${!subRight ? keyPill : ""}
+                                        </div>
+                                    </div>
+                                    ${it.explain ? `<div class="pl-8 text-[11.5px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed">↳ ${it.explain}</div>` : ""}
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+            } else if (q.type === "essay") {
+                optsHTML = `
+                    <div class="p-3.5 rounded-2xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200 dark:border-white/10 text-xs sm:text-sm space-y-1 my-2">
+                        <div class="font-bold text-slate-500 dark:text-slate-400">Bài làm của bạn:</div>
+                        <div class="text-slate-800 dark:text-slate-100 whitespace-pre-wrap">${ev.essayText ? SecurityGuard.sanitize(ev.essayText) : '<span class="italic text-slate-400">(Chưa nhập câu trả lời)</span>'}</div>
+                    </div>
+                `;
             }
 
             card.innerHTML = `
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-sky-400 text-sm">Câu ${q.id}</span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-extrabold text-sky-500 dark:text-sky-400 text-sm">Câu ${q.id || (qIdx + 1)}</span>
+                        ${q.type === "true_false" ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-500 dark:text-indigo-300 border border-indigo-500/30">Đúng / Sai</span>' : ''}
                         ${ansStatusBadge}
                     </div>
                     <button type="button" 
@@ -4383,10 +4502,11 @@ window.AzotaApp = (function() {
                         <span>${isSaved ? 'Đã Lưu Vào Ghi Nhớ' : 'Thêm Vào Câu Cần Ghi Nhớ'}</span>
                     </button>
                 </div>
-                <div class="text-slate-900 dark:text-white font-bold">${q.question}</div>
+                ${stimulusHTML}
+                <div class="text-slate-900 dark:text-white font-bold leading-relaxed">${q.question}</div>
                 ${optsHTML}
                 <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-sky-950 dark:text-sky-200 text-xs sm:text-sm mt-3">
-                    <div class="font-bold text-sky-400 mb-1">💡 Lời giải chi tiết:</div>
+                    <div class="font-bold text-sky-500 dark:text-sky-400 mb-1">💡 Lời giải chi tiết:</div>
                     <div>${q.explain || 'Kiến thức trọng tâm bài học chuẩn SGK.'}</div>
                 </div>
             `;
@@ -4477,6 +4597,17 @@ window.AzotaApp = (function() {
                         `).join('')}
                     </div>
                 `;
+            } else if (q.type === "true_false" && Array.isArray(q.items)) {
+                optsHTML = `
+                    <div class="space-y-1.5 my-2">
+                        ${q.items.map((it, i) => `
+                            <div class="p-2.5 rounded-xl border text-xs sm:text-sm flex items-start justify-between gap-2 bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+                                <span><strong class="text-sky-500 mr-1">${String(it.sub || ["A", "B", "C", "D"][i]).toUpperCase()}.</strong> ${it.text || ""}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${it.ans === 'Đ' ? 'bg-emerald-500/20 text-emerald-500' : 'bg-rose-500/20 text-rose-500'}">${it.ans === 'Đ' ? 'Đúng' : 'Sai'}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
             }
 
             card.innerHTML = `
@@ -4487,7 +4618,7 @@ window.AzotaApp = (function() {
                 <div class="text-slate-900 dark:text-white font-extrabold text-sm sm:text-base">${q.question}</div>
                 ${optsHTML}
                 <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-900 dark:text-sky-200 text-xs">
-                    <span class="font-bold text-sky-500">💡 Đáp án đúng: ${q.correct}.</span> ${q.explain || 'Kiến thức bài học.'}
+                    <span class="font-bold text-sky-500">${q.type === 'true_false' ? '💡 Gợi ý:' : `💡 Đáp án đúng: ${q.correct || '—'}.`}</span> ${q.explain || 'Kiến thức bài học.'}
                 </div>
             `;
             container.appendChild(card);
@@ -4544,6 +4675,17 @@ window.AzotaApp = (function() {
                                 <span class="w-5 h-5 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${item.correct === letters[i] ? 'bg-emerald-600 text-white' : (item.userAnswer === letters[i] ? 'bg-rose-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300')}">${letters[i]}</span>
                                 <span>${opt}</span>
                                 ${item.correct === letters[i] ? '<span class="ml-auto text-emerald-500 text-xs font-bold">✓ Đáp án đúng</span>' : (item.userAnswer === letters[i] ? '<span class="ml-auto text-rose-500 text-xs font-bold">✕ Bạn chọn</span>' : '')}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (item.type === "true_false" && Array.isArray(item.items)) {
+                optsHTML = `
+                    <div class="space-y-1.5 my-2">
+                        ${item.items.map((it, i) => `
+                            <div class="p-2.5 rounded-xl border text-xs sm:text-sm flex items-start justify-between gap-2 bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+                                <span><strong class="text-amber-500 mr-1">${String(it.sub || ["A", "B", "C", "D"][i]).toUpperCase()}.</strong> ${it.text || ""}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${it.ans === 'Đ' ? 'bg-emerald-500/20 text-emerald-500' : 'bg-rose-500/20 text-rose-500'}">${it.ans === 'Đ' ? 'Đúng' : 'Sai'}</span>
                             </div>
                         `).join('')}
                     </div>
