@@ -339,6 +339,15 @@ window.Class11A7JournalEngine = (function () {
   let bgAudio = null;
   let musicEnabled = false;
   let wasMusicPlayingBeforeVideo = false;
+  let pendingUnlockHandler = null;
+
+  function clearPendingMusicUnlock() {
+    if (pendingUnlockHandler) {
+      document.removeEventListener("pointerdown", pendingUnlockHandler, true);
+      document.removeEventListener("keydown", pendingUnlockHandler, true);
+      pendingUnlockHandler = null;
+    }
+  }
 
   function getBgAudio() {
     if (!bgAudio) {
@@ -375,10 +384,24 @@ window.Class11A7JournalEngine = (function () {
     }
 
     if (musicEnabled) {
-      audio.play().catch((err) => {
-        console.warn("Audio autoplay blocked or interaction needed:", err);
-      });
+      clearPendingMusicUnlock();
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch((err) => {
+          console.warn("Audio autoplay blocked or interaction needed:", err);
+          if (!musicEnabled) return;
+          pendingUnlockHandler = function () {
+            clearPendingMusicUnlock();
+            if (musicEnabled && containerEl && !containerEl.classList.contains("hidden")) {
+              audio.play().catch(() => {});
+            }
+          };
+          document.addEventListener("pointerdown", pendingUnlockHandler, true);
+          document.addEventListener("keydown", pendingUnlockHandler, true);
+        });
+      }
     } else {
+      clearPendingMusicUnlock();
       audio.pause();
     }
   }
@@ -1388,6 +1411,9 @@ window.Class11A7JournalEngine = (function () {
       containerEl.style.setProperty("display", "flex", "important");
       containerEl.classList.remove("hidden");
       document.body.style.overflow = "hidden";
+      if (!musicEnabled) {
+        toggleMusic(true);
+      }
       setTimeout(() => {
         setupVideoObserver();
         setupSliderObserver();
@@ -1401,6 +1427,7 @@ window.Class11A7JournalEngine = (function () {
       containerEl.classList.add("hidden");
       document.body.style.overflow = "";
       wasMusicPlayingBeforeVideo = false;
+      clearPendingMusicUnlock();
       if (musicEnabled) toggleMusic(false);
       closeLightbox();
       closeVideoModal();

@@ -234,8 +234,11 @@ window.AsetaSocialProfile = (function () {
                 avatar: cleanText(p.avatar || "", 8) || DIRECTORY_DEFAULTS[id].avatar,
                 avatarImg: isSafeImageDataUrl(p.avatarImg) ? p.avatarImg : "",
                 coverImg: isSafeCoverDataUrl(p.coverImg) ? p.coverImg : "",
+                coverFit: p.coverFit === "contain" ? "contain" : "cover",
+                coverFrame: (p.coverFrame === "tall" || p.coverFrame === "full") ? p.coverFrame : "standard",
+                coverPosX: numClamp(p.coverPosX, 0, 100, 50),
                 coverPosY: numClamp(p.coverPosY, 0, 100, 22),
-                coverZoom: numClamp(p.coverZoom, 100, 145, 100),
+                coverZoom: numClamp(p.coverZoom, 70, 150, 100),
                 coverDim: numClamp(p.coverDim, 0, 65, 18),
                 bio: cleanText(p.bio || "", 110),
                 vibe: cleanText(p.vibe || "", 36),
@@ -267,8 +270,11 @@ window.AsetaSocialProfile = (function () {
         const avatar = custom.avatar || def.avatar;
         const avatarImg = isSafeImageDataUrl(custom.avatarImg) ? custom.avatarImg : "";
         const coverImg = isSafeCoverDataUrl(custom.coverImg) ? custom.coverImg : "";
+        const coverFit = custom.coverFit === "contain" ? "contain" : "cover";
+        const coverFrame = (custom.coverFrame === "tall" || custom.coverFrame === "full") ? custom.coverFrame : "standard";
+        const coverPosX = Number.isFinite(Number(custom.coverPosX)) ? Math.min(100, Math.max(0, Math.round(Number(custom.coverPosX)))) : 50;
         const coverPosY = Number.isFinite(Number(custom.coverPosY)) ? Math.min(100, Math.max(0, Math.round(Number(custom.coverPosY)))) : 22;
-        const coverZoom = Number.isFinite(Number(custom.coverZoom)) ? Math.min(145, Math.max(100, Math.round(Number(custom.coverZoom)))) : 100;
+        const coverZoom = Number.isFinite(Number(custom.coverZoom)) ? Math.min(150, Math.max(70, Math.round(Number(custom.coverZoom)))) : 100;
         const coverDim = Number.isFinite(Number(custom.coverDim)) ? Math.min(65, Math.max(0, Math.round(Number(custom.coverDim)))) : 18;
         const bannerObj = BANNER_THEMES.find(b => b.id === (custom.banner || def.banner)) || BANNER_THEMES[0];
         const likedBy = Array.isArray(custom.likedBy) ? custom.likedBy : [];
@@ -279,6 +285,9 @@ window.AsetaSocialProfile = (function () {
             avatar,
             avatarImg,
             coverImg,
+            coverFit,
+            coverFrame,
+            coverPosX,
             coverPosY,
             coverZoom,
             coverDim,
@@ -472,6 +481,9 @@ window.AsetaSocialProfile = (function () {
             avatar: curr.avatar,
             avatarImg: curr.avatarImg || "",
             coverImg: curr.coverImg || "",
+            coverFit: curr.coverFit,
+            coverFrame: curr.coverFrame,
+            coverPosX: curr.coverPosX,
             coverPosY: curr.coverPosY,
             coverZoom: curr.coverZoom,
             coverDim: curr.coverDim,
@@ -623,6 +635,37 @@ window.AsetaSocialProfile = (function () {
     function clearCoverPhoto() {
         if (!editDraft) return;
         editDraft.coverImg = "";
+        editDraft.coverFit = "cover";
+        editDraft.coverFrame = "standard";
+        editDraft.coverPosX = 50;
+        editDraft.coverPosY = 22;
+        editDraft.coverZoom = 100;
+        editDraft.coverDim = 18;
+        renderModal();
+    }
+
+    function setCoverFit(mode) {
+        if (!editDraft) return;
+        editDraft.coverFit = mode === "contain" ? "contain" : "cover";
+        if (editDraft.coverFit === "contain") {
+            editDraft.coverPosX = 50;
+            editDraft.coverPosY = 50;
+            editDraft.coverZoom = 100;
+        }
+        renderModal();
+    }
+
+    function setCoverFrame(frame) {
+        if (!editDraft) return;
+        editDraft.coverFrame = (frame === "tall" || frame === "full") ? frame : "standard";
+        renderModal();
+    }
+
+    function resetCoverFrame() {
+        if (!editDraft) return;
+        editDraft.coverFit = "cover";
+        editDraft.coverFrame = "standard";
+        editDraft.coverPosX = 50;
         editDraft.coverPosY = 22;
         editDraft.coverZoom = 100;
         editDraft.coverDim = 18;
@@ -633,25 +676,34 @@ window.AsetaSocialProfile = (function () {
         if (!editDraft) return;
         const n = Math.round(Number(rawVal));
         if (!Number.isFinite(n)) return;
+        if (field === "posX") editDraft.coverPosX = Math.min(100, Math.max(0, n));
         if (field === "posY") editDraft.coverPosY = Math.min(100, Math.max(0, n));
-        if (field === "zoom") editDraft.coverZoom = Math.min(145, Math.max(100, n));
+        if (field === "zoom") editDraft.coverZoom = Math.min(150, Math.max(70, n));
         if (field === "dim") editDraft.coverDim = Math.min(65, Math.max(0, n));
+
+        const posX = Number.isFinite(Number(editDraft.coverPosX)) ? editDraft.coverPosX : 50;
+        const posY = Number.isFinite(Number(editDraft.coverPosY)) ? editDraft.coverPosY : 22;
+        const zoom = Number.isFinite(Number(editDraft.coverZoom)) ? editDraft.coverZoom : 100;
+        const dim = Number.isFinite(Number(editDraft.coverDim)) ? editDraft.coverDim : 18;
 
         const imgEl = document.getElementById("spHeroCoverImg");
         const dimEl = document.getElementById("spHeroCoverDim");
         if (imgEl) {
-            imgEl.style.objectPosition = `center ${editDraft.coverPosY}%`;
-            imgEl.style.transform = `scale(${(editDraft.coverZoom / 100).toFixed(2)})`;
+            imgEl.style.objectPosition = `${posX}% ${posY}%`;
+            imgEl.style.transformOrigin = `${posX}% ${posY}%`;
+            imgEl.style.transform = `scale(${(zoom / 100).toFixed(2)})`;
         }
         if (dimEl) {
-            dimEl.style.background = `rgba(5,5,7,${(editDraft.coverDim / 100).toFixed(2)})`;
+            dimEl.style.background = `rgba(5,5,7,${(dim / 100).toFixed(2)})`;
         }
-        const lblPos = document.getElementById("spCoverPosYVal");
+        const lblPosX = document.getElementById("spCoverPosXVal");
+        const lblPosY = document.getElementById("spCoverPosYVal");
         const lblZoom = document.getElementById("spCoverZoomVal");
         const lblDim = document.getElementById("spCoverDimVal");
-        if (lblPos) lblPos.textContent = `${editDraft.coverPosY}%`;
-        if (lblZoom) lblZoom.textContent = `${editDraft.coverZoom}%`;
-        if (lblDim) lblDim.textContent = `${editDraft.coverDim}%`;
+        if (lblPosX) lblPosX.textContent = `${posX}%`;
+        if (lblPosY) lblPosY.textContent = `${posY}%`;
+        if (lblZoom) lblZoom.textContent = `${zoom}%`;
+        if (lblDim) lblDim.textContent = `${dim}%`;
     }
 
     function selectQuickVibe(vibeText) {
@@ -715,26 +767,18 @@ window.AsetaSocialProfile = (function () {
         reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-                // Retina-sharp 720x840 portrait editorial cover (WebP preferred -> JPEG fallback)
-                const targetW = 720;
-                const targetH = 840;
+                // Preserve full original aspect ratio (no destructive crop!) up to 960px longest side
+                const maxSide = 960;
+                const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                const targetW = Math.max(1, Math.round(img.width * scale));
+                const targetH = Math.max(1, Math.round(img.height * scale));
                 const canvas = document.createElement("canvas");
                 canvas.width = targetW;
                 canvas.height = targetH;
                 const ctx = canvas.getContext("2d");
                 ctx.imageSmoothingEnabled = true;
                 ctx.imageSmoothingQuality = "high";
-                const srcRatio = img.width / img.height;
-                const dstRatio = targetW / targetH;
-                let sx = 0, sy = 0, sw = img.width, sh = img.height;
-                if (srcRatio > dstRatio) {
-                    sw = img.height * dstRatio;
-                    sx = (img.width - sw) / 2;
-                } else {
-                    sh = img.width / dstRatio;
-                    sy = (img.height - sh) / 2;
-                }
-                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+                ctx.drawImage(img, 0, 0, targetW, targetH);
 
                 const dataUrl = encodeSharpCanvas(canvas, 160000);
 
@@ -749,8 +793,11 @@ window.AsetaSocialProfile = (function () {
                     }
                     if (editDraft) {
                         editDraft.coverImg = dataUrl;
+                        editDraft.coverPosX = 50;
+                        editDraft.coverPosY = editDraft.coverFit === "contain" ? 50 : 22;
+                        editDraft.coverZoom = 100;
                         renderModal();
-                        if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã tải ảnh bìa HD sắc nét! Bấm Lưu & Đồng Bộ.");
+                        if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã tải toàn bộ ảnh bìa HD! Chọn khung hiển thị rồi bấm Lưu.");
                     }
                 } else if (window.SecurityGuard) {
                     window.SecurityGuard.showSecurityToast("⚠️ Ảnh bìa quá chi tiết, hãy thử ảnh nhẹ hơn!");
@@ -779,8 +826,11 @@ window.AsetaSocialProfile = (function () {
             avatar: cleanText(editDraft.avatar, 8) || DIRECTORY_DEFAULTS[myId].avatar,
             avatarImg: isSafeImageDataUrl(editDraft.avatarImg) ? editDraft.avatarImg : "",
             coverImg: isSafeCoverDataUrl(editDraft.coverImg) ? editDraft.coverImg : "",
+            coverFit: editDraft.coverFit === "contain" ? "contain" : "cover",
+            coverFrame: (editDraft.coverFrame === "tall" || editDraft.coverFrame === "full") ? editDraft.coverFrame : "standard",
+            coverPosX: Number.isFinite(Number(editDraft.coverPosX)) ? Math.min(100, Math.max(0, Math.round(Number(editDraft.coverPosX)))) : 50,
             coverPosY: Number.isFinite(Number(editDraft.coverPosY)) ? Math.min(100, Math.max(0, Math.round(Number(editDraft.coverPosY)))) : 22,
-            coverZoom: Number.isFinite(Number(editDraft.coverZoom)) ? Math.min(145, Math.max(100, Math.round(Number(editDraft.coverZoom)))) : 100,
+            coverZoom: Number.isFinite(Number(editDraft.coverZoom)) ? Math.min(150, Math.max(70, Math.round(Number(editDraft.coverZoom)))) : 100,
             coverDim: Number.isFinite(Number(editDraft.coverDim)) ? Math.min(65, Math.max(0, Math.round(Number(editDraft.coverDim)))) : 18,
             bio,
             vibe,
@@ -853,11 +903,16 @@ window.AsetaSocialProfile = (function () {
         // 2. Old 128px avatarImg (no coverImg yet) -> intentional soft ambient studio aura + crisp centered portrait (zero ugly pixelation!)
         // 3. No photo -> dark luxury studio gradient
         const hasDedicatedCover = !!p.coverImg;
+        const coverFit = p.coverFit === "contain" ? "contain" : "cover";
+        const coverFrame = (p.coverFrame === "tall" || p.coverFrame === "full") ? p.coverFrame : "standard";
+        const coverHeightPx = coverFrame === "full" ? 560 : (coverFrame === "tall" ? 470 : 372);
+        const coverPosX = Number.isFinite(Number(p.coverPosX)) ? p.coverPosX : 50;
         const coverPosY = Number.isFinite(Number(p.coverPosY)) ? p.coverPosY : 22;
         const coverZoom = Number.isFinite(Number(p.coverZoom)) ? p.coverZoom : 100;
         const coverDim = Number.isFinite(Number(p.coverDim)) ? p.coverDim : 18;
         const heroBgHtml = hasDedicatedCover
-            ? `<img id="spHeroCoverImg" src="${p.coverImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center ${coverPosY}%;transform:scale(${(coverZoom / 100).toFixed(2)});transform-origin:center ${coverPosY}%;display:block;transition:transform .08s linear;">
+            ? `${coverFit === "contain" ? `<img id="spHeroCoverBackdrop" src="${p.coverImg}" alt="" style="position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(24px) saturate(1.25) brightness(0.42);transform:scale(1.12);pointer-events:none;">` : ""}
+               <img id="spHeroCoverImg" src="${p.coverImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${coverFit};object-position:${coverPosX}% ${coverPosY}%;transform:scale(${(coverZoom / 100).toFixed(2)});transform-origin:${coverPosX}% ${coverPosY}%;display:block;transition:transform .08s linear;">
                <div id="spHeroCoverDim" style="position:absolute;inset:0;pointer-events:none;background:rgba(5,5,7,${(coverDim / 100).toFixed(2)});"></div>`
             : (p.avatarImg
                 ? `<div style="position:absolute;inset:0;background:${bannerObj.studio};"></div>
@@ -892,20 +947,47 @@ window.AsetaSocialProfile = (function () {
                         </div>
 
                         ${hasDedicatedCover ? `
-                            <div style="display:grid;gap:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);">
+                            <div style="display:grid;gap:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07);">
+                                <div style="display:grid;gap:5px;">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:700;">
+                                        <span>Chế độ khung hình</span>
+                                        <button type="button" onclick="AsetaSocialProfile.resetCoverFrame()" style="background:transparent;border:0;color:#a1a1aa;font-size:10.5px;font-weight:700;cursor:pointer;padding:0;">↺ Đặt lại</button>
+                                    </div>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                                        <button type="button" id="spCoverFitCoverBtn" onclick="AsetaSocialProfile.setCoverFit('cover')" style="height:32px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid ${coverFit === "cover" ? "#facc15" : "rgba(255,255,255,0.12)"};background:${coverFit === "cover" ? "rgba(250,204,21,0.16)" : "#18181b"};color:${coverFit === "cover" ? "#fef08a" : "#d4d4d8"};">🖼️ Lấp đầy khung</button>
+                                        <button type="button" id="spCoverFitContainBtn" onclick="AsetaSocialProfile.setCoverFit('contain')" style="height:32px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid ${coverFit === "contain" ? "#facc15" : "rgba(255,255,255,0.12)"};background:${coverFit === "contain" ? "rgba(250,204,21,0.16)" : "#18181b"};color:${coverFit === "contain" ? "#fef08a" : "#d4d4d8"};">🔲 Hiện toàn bộ ảnh</button>
+                                    </div>
+                                </div>
+
+                                <div style="display:grid;gap:5px;">
+                                    <div style="font-size:11px;color:#d4d4d8;font-weight:700;">Chiều cao khung ảnh bìa</div>
+                                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                                        <button type="button" id="spCoverFrameStdBtn" onclick="AsetaSocialProfile.setCoverFrame('standard')" style="height:30px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid ${coverFrame === "standard" ? "#facc15" : "rgba(255,255,255,0.12)"};background:${coverFrame === "standard" ? "rgba(250,204,21,0.16)" : "#18181b"};color:${coverFrame === "standard" ? "#fef08a" : "#d4d4d8"};">Vừa</button>
+                                        <button type="button" id="spCoverFrameTallBtn" onclick="AsetaSocialProfile.setCoverFrame('tall')" style="height:30px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid ${coverFrame === "tall" ? "#facc15" : "rgba(255,255,255,0.12)"};background:${coverFrame === "tall" ? "rgba(250,204,21,0.16)" : "#18181b"};color:${coverFrame === "tall" ? "#fef08a" : "#d4d4d8"};">Cao</button>
+                                        <button type="button" id="spCoverFrameFullBtn" onclick="AsetaSocialProfile.setCoverFrame('full')" style="height:30px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid ${coverFrame === "full" ? "#facc15" : "rgba(255,255,255,0.12)"};background:${coverFrame === "full" ? "rgba(250,204,21,0.16)" : "#18181b"};color:${coverFrame === "full" ? "#fef08a" : "#d4d4d8"};">Toàn cảnh</button>
+                                    </div>
+                                </div>
+
                                 <label style="display:grid;gap:3px;">
                                     <div style="display:flex;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:600;">
-                                        <span>Vị trí ảnh (Lên / Xuống)</span>
+                                        <span>Vị trí Ngang (Trái / Phải)</span>
+                                        <span id="spCoverPosXVal" style="font-family:monospace;color:#facc15;">${coverPosX}%</span>
+                                    </div>
+                                    <input type="range" id="spCoverPosXRange" min="0" max="100" value="${coverPosX}" oninput="AsetaSocialProfile.updateCoverAdjust('posX', this.value)" style="width:100%;accent-color:#facc15;cursor:pointer;">
+                                </label>
+                                <label style="display:grid;gap:3px;">
+                                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:600;">
+                                        <span>Vị trí Dọc (Lên / Xuống)</span>
                                         <span id="spCoverPosYVal" style="font-family:monospace;color:#facc15;">${coverPosY}%</span>
                                     </div>
                                     <input type="range" id="spCoverPosYRange" min="0" max="100" value="${coverPosY}" oninput="AsetaSocialProfile.updateCoverAdjust('posY', this.value)" style="width:100%;accent-color:#facc15;cursor:pointer;">
                                 </label>
                                 <label style="display:grid;gap:3px;">
                                     <div style="display:flex;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:600;">
-                                        <span>Phóng to ảnh bìa</span>
+                                        <span>Thu phóng ảnh bìa</span>
                                         <span id="spCoverZoomVal" style="font-family:monospace;color:#facc15;">${coverZoom}%</span>
                                     </div>
-                                    <input type="range" id="spCoverZoomRange" min="100" max="145" value="${coverZoom}" oninput="AsetaSocialProfile.updateCoverAdjust('zoom', this.value)" style="width:100%;accent-color:#facc15;cursor:pointer;">
+                                    <input type="range" id="spCoverZoomRange" min="70" max="150" value="${coverZoom}" oninput="AsetaSocialProfile.updateCoverAdjust('zoom', this.value)" style="width:100%;accent-color:#facc15;cursor:pointer;">
                                 </label>
                                 <label style="display:grid;gap:3px;">
                                     <div style="display:flex;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:600;">
@@ -1116,11 +1198,11 @@ window.AsetaSocialProfile = (function () {
                 <div class="school-scrollbar" style="flex:1;min-height:0;overflow-y:auto;">
 
                     <!-- FULL-BLEED PORTRAIT HERO -->
-                    <div style="position:relative;min-height:372px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#050507;">
+                    <div id="spHeroWrap" style="position:relative;min-height:${coverHeightPx}px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#050507;transition:min-height .2s ease;">
                         ${heroBgHtml}
 
                         <!-- Multi-stop Dramatic Fade into Pure Obsidian -->
-                        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(5,5,7,0.42) 0%, rgba(5,5,7,0.06) 28%, rgba(5,5,7,0.34) 55%, rgba(5,5,7,0.88) 84%, #050507 100%);"></div>
+                        <div style="position:absolute;inset:0;pointer-events:none;background:${coverFit === "contain" ? "linear-gradient(180deg, rgba(5,5,7,0.34) 0%, rgba(5,5,7,0.02) 22%, rgba(5,5,7,0.06) 62%, rgba(5,5,7,0.72) 86%, #050507 100%)" : "linear-gradient(180deg, rgba(5,5,7,0.42) 0%, rgba(5,5,7,0.06) 28%, rgba(5,5,7,0.34) 55%, rgba(5,5,7,0.88) 84%, #050507 100%)"};"></div>
 
                         <!-- Floating Top Minimal Bar (Bookmark Left | Share + More/Close Right) -->
                         <div style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0;">
@@ -1260,6 +1342,9 @@ window.AsetaSocialProfile = (function () {
         selectEditEmoji,
         selectEditBanner,
         clearCoverPhoto,
+        setCoverFit,
+        setCoverFrame,
+        resetCoverFrame,
         updateCoverAdjust,
         selectQuickVibe,
         handleAvatarUpload,
