@@ -97,9 +97,12 @@
 
   let enabled = true;
   let snowRaf = 0;
+  let lastSnowFrame = 0;
   let flakes = [];
   let canvas = null;
   let ctx = null;
+  let lifecycleBound = false;
+  const SNOW_FRAME_MS = 42; // ~24fps: silky gentle snowfall, 2.5x lower GPU/CPU load
 
   function readSaved() {
     try {
@@ -112,9 +115,13 @@
 
   function isMotionAllowed() {
     if (!enabled) return false;
+    const root = document.documentElement;
+    if (root && (root.dataset.perfNoAnim === "true" || root.dataset.perfNoAmbient === "true")) return false;
     if (document.body && document.body.classList.contains("aseta-no-anim")) return false;
-    if (window.AsetaPerfEngine && typeof window.AsetaPerfEngine.isEnabled === "function" && !window.AsetaPerfEngine.isEnabled("animations")) {
-      return false;
+    if (window.AsetaPerfEngine && typeof window.AsetaPerfEngine.isEnabled === "function") {
+      if (!window.AsetaPerfEngine.isEnabled("animations") || !window.AsetaPerfEngine.isEnabled("ambientBg")) {
+        return false;
+      }
     }
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
     return true;
@@ -125,7 +132,7 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     const isMobile = canvas.width < 768;
-    const targetCount = isMobile ? 22 : 44;
+    const targetCount = isMobile ? 12 : 20;
     if (flakes.length !== targetCount) {
       flakes = Array.from({ length: targetCount }, () => makeFlake(true));
     }
@@ -137,35 +144,62 @@
     return {
       x: Math.random() * w,
       y: randomY ? Math.random() * h : -10 - Math.random() * 40,
-      r: 1.4 + Math.random() * 2.8,
-      vy: 0.45 + Math.random() * 0.95,
-      vx: -0.25 + Math.random() * 0.5,
+      r: 1.4 + Math.random() * 2.2,
+      vy: 0.75 + Math.random() * 1.15,
+      vx: -0.3 + Math.random() * 0.6,
       swayPhase: Math.random() * Math.PI * 2,
-      swaySpeed: 0.008 + Math.random() * 0.014,
-      alpha: 0.35 + Math.random() * 0.5
+      swaySpeed: 0.014 + Math.random() * 0.02,
+      alpha: 0.4 + Math.random() * 0.45
     };
   }
 
-  function tickSnow() {
-    snowRaf = 0;
-    if (!canvas || !ctx || !enabled) return;
-
-    if (!isMotionAllowed() || document.hidden) {
+  function stopSnow() {
+    if (snowRaf) {
+      cancelAnimationFrame(snowRaf);
+      snowRaf = 0;
+    }
+    if (ctx && canvas) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  function startSnowIfAllowed() {
+    if (!enabled || document.hidden || !isMotionAllowed()) {
+      stopSnow();
+      return;
+    }
+    ensureOverlays();
+    if (!snowRaf) {
+      lastSnowFrame = 0;
+      snowRaf = requestAnimationFrame(tickSnow);
+    }
+  }
+
+  function tickSnow(now) {
+    snowRaf = 0;
+    if (!canvas || !ctx || !enabled || document.hidden || !isMotionAllowed()) {
+      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
+    if (now - lastSnowFrame < SNOW_FRAME_MS) {
       snowRaf = requestAnimationFrame(tickSnow);
       return;
     }
+    lastSnowFrame = now;
 
     const w = canvas.width;
     const h = canvas.height;
     const isDark = document.documentElement.classList.contains("dark");
     ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = isDark ? "rgba(241, 245, 249, 0.78)" : "rgba(56, 148, 210, 0.36)";
 
+    ctx.beginPath();
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       f.swayPhase += f.swaySpeed;
       f.y += f.vy;
-      f.x += f.vx + Math.sin(f.swayPhase) * 0.38;
+      f.x += f.vx + Math.sin(f.swayPhase) * 0.42;
 
       if (f.y > h + 12) {
         flakes[i] = makeFlake(false);
@@ -174,23 +208,10 @@
       if (f.x < -12) f.x = w + 10;
       if (f.x > w + 12) f.x = -10;
 
-      ctx.beginPath();
+      ctx.moveTo(f.x + f.r, f.y);
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      if (isDark) {
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
-      } else {
-        ctx.fillStyle = `rgba(56, 148, 210, ${(f.alpha * 0.48).toFixed(2)})`;
-      }
-      ctx.fill();
-
-      // Tiny crisp core highlight for bokeh snow
-      if (f.r > 2.4) {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 0.48, 0, Math.PI * 2);
-        ctx.fillStyle = isDark ? `rgba(224, 242, 254, ${(f.alpha * 0.95).toFixed(2)})` : `rgba(255, 255, 255, 0.92)`;
-        ctx.fill();
-      }
     }
+    ctx.fill();
 
     snowRaf = requestAnimationFrame(tickSnow);
   }
@@ -233,15 +254,21 @@
   function applyState() {
     document.documentElement.classList.toggle("xmas-mode", enabled);
     updateToggleButton();
+    if (!lifecycleBound) {
+      lifecycleBound = true;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopSnow();
+        else startSnowIfAllowed();
+      });
+      window.addEventListener("aseta:perf-changed", () => {
+        startSnowIfAllowed();
+      });
+    }
     if (enabled) {
       ensureOverlays();
-      if (!snowRaf) snowRaf = requestAnimationFrame(tickSnow);
+      startSnowIfAllowed();
     } else {
-      if (snowRaf) {
-        cancelAnimationFrame(snowRaf);
-        snowRaf = 0;
-      }
-      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stopSnow();
     }
   }
 

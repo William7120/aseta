@@ -56,22 +56,22 @@ html.xmas-mode #asetaXmasGarland {
   display: block;
 }
 
-/* Twinkling LED Fairy Bulbs */
+/* Twinkling LED Fairy Bulbs — opacity-only (100% GPU composited, zero filter repaints!) */
 @keyframes xmas-twinkle-a {
-  0%, 100% { opacity: 0.95; filter: drop-shadow(0 0 6px currentColor); }
-  50% { opacity: 0.45; filter: drop-shadow(0 0 2px currentColor); }
+  0%, 100% { opacity: 0.96; }
+  50% { opacity: 0.42; }
 }
 @keyframes xmas-twinkle-b {
-  0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 2px currentColor); }
-  50% { opacity: 0.98; filter: drop-shadow(0 0 7px currentColor); }
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.96; }
 }
 @keyframes xmas-tree-sway {
-  0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
-  50% { transform: rotate(2.5deg) translateY(-1px); }
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
 }
 @keyframes xmas-star-pulse {
   0%, 100% { opacity: 0.85; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.14); }
+  50% { opacity: 1; transform: scale(1.1); }
 }
 
 .xmas-bulb-a { animation: xmas-twinkle-a 2.4s ease-in-out infinite; }
@@ -87,7 +87,6 @@ html.xmas-mode #asetaXmasGarland {
   flex-shrink: 0;
   transform-origin: 50% 90%;
   animation: xmas-tree-sway 4.2s ease-in-out infinite;
-  filter: drop-shadow(0 2px 5px rgba(16, 185, 129, 0.35));
 }
 .xmas-pine-inline.delay-1 { animation-delay: 0.8s; }
 .xmas-pine-inline.delay-2 { animation-delay: 1.5s; }
@@ -99,7 +98,6 @@ html.xmas-mode #asetaXmasGarland {
   vertical-align: middle;
   flex-shrink: 0;
   animation: xmas-star-pulse 2.6s ease-in-out infinite;
-  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.65));
 }
 
 /* Festive Heading Typography Treatment */
@@ -218,13 +216,22 @@ html.xmas-mode #examLaunchConfigCard {
   border-color: rgba(52, 211, 153, 0.34) !important;
 }
 
-/* Respect Siêu Mượt & Reduced Motion: stop animations cleanly while keeping static ornaments */
+/* Respect Siêu Mượt, Cân Bằng & Reduced Motion: stop animations cleanly while keeping static ornaments */
+html[data-perf-no-anim="true"] .xmas-bulb-a,
+html[data-perf-no-anim="true"] .xmas-bulb-b,
+html[data-perf-no-anim="true"] .xmas-bulb-c,
+html[data-perf-no-anim="true"] .xmas-pine-inline,
+html[data-perf-no-anim="true"] .xmas-star-inline,
 body.aseta-no-anim .xmas-bulb-a,
 body.aseta-no-anim .xmas-bulb-b,
 body.aseta-no-anim .xmas-bulb-c,
 body.aseta-no-anim .xmas-pine-inline,
 body.aseta-no-anim .xmas-star-inline {
   animation: none !important;
+}
+html[data-perf-no-anim="true"] #asetaXmasSnowCanvas,
+html[data-perf-no-ambient="true"] #asetaXmasSnowCanvas {
+  display: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .xmas-bulb-a, .xmas-bulb-b, .xmas-bulb-c, .xmas-pine-inline, .xmas-star-inline {

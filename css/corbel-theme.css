@@ -330,49 +330,44 @@ html, body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  contain: strict;
 }
 .cb-mesh i {
   position: absolute;
   border-radius: 50%;
-  filter: blur(64px);
-  opacity: 0.92;
-  will-change: transform;
+  /* radial-gradient already fades smoothly to transparent — no GPU-killing blur(64px) needed! */
+  opacity: 0.72;
 }
 .cb-mesh i:nth-child(1) {
   width: 62vmax;
   height: 62vmax;
   left: -18vmax;
   top: -24vmax;
-  background: radial-gradient(closest-side, var(--cb-mesh-a), transparent);
-  animation: cb-drift-a 26s ease-in-out infinite alternate;
+  background: radial-gradient(closest-side, var(--cb-mesh-a), transparent 72%);
 }
 .cb-mesh i:nth-child(2) {
   width: 70vmax;
   height: 70vmax;
   right: -24vmax;
   bottom: -30vmax;
-  background: radial-gradient(closest-side, var(--cb-mesh-b), transparent);
-  animation: cb-drift-b 32s ease-in-out infinite alternate;
+  background: radial-gradient(closest-side, var(--cb-mesh-b), transparent 72%);
 }
 .cb-mesh i:nth-child(3) {
   width: 46vmax;
   height: 46vmax;
   right: 8vmax;
   top: -16vmax;
-  background: radial-gradient(closest-side, var(--cb-mesh-c), transparent);
-  animation: cb-drift-c 22s ease-in-out infinite alternate;
+  background: radial-gradient(closest-side, var(--cb-mesh-c), transparent 72%);
 }
 
-@keyframes cb-drift-a { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
-@keyframes cb-drift-b { to { transform: translate3d(-7vmax, -5vmax, 0) scale(1.1); } }
-@keyframes cb-drift-c { to { transform: translate3d(-6vmax, 7vmax, 0) scale(0.92); } }
-
+html[data-perf-no-ambient="true"] .cb-mesh,
+html.perf-ultra-low .cb-mesh {
+  display: none !important;
+}
+html[data-perf-no-anim="true"] .cb-mesh i,
 html.perf-low .cb-mesh i,
-html.perf-ultra-low .cb-mesh i,
 html.reduce-motion .cb-mesh i {
   animation: none !important;
-  filter: blur(36px);
-  opacity: 0.65;
 }
 @media (prefers-reduced-motion: reduce) {
   .cb-mesh i, .cb-ping::after { animation: none !important; }
@@ -397,10 +392,17 @@ html.cb-theme-xfade header {
   border-radius: 22px;
   background: var(--cb-glass);
   box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--cb-text);
   contain: layout style;
+}
+html[data-perf-no-blur="true"] .cb-pane,
+html[data-perf-no-blur="true"] #explorerView .exam-clean-card,
+html[data-perf-no-blur="true"] #explorerView .subject-folder-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--cb-float) !important;
 }
 
 .cb-float {
@@ -1230,11 +1232,9 @@ html.dark .cb-subj-card:hover {
 /* Mini timetable strip inside Kho Đề */
 #explorerContentArea > div:first-child > div {
   border-radius: 20px !important;
-  background: var(--cb-glass) !important;
+  background: var(--cb-glass-2) !important;
   border: 1px solid var(--cb-rim) !important;
   box-shadow: var(--cb-shadow) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 #explorerContentArea > div:first-child button {
   background: var(--cb-pill) !important;
@@ -1250,8 +1250,6 @@ html.dark .cb-subj-card:hover {
   border-radius: 20px !important;
   box-shadow: var(--cb-shadow) !important;
   color: var(--cb-text) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 #explorerView .exam-clean-card:hover,
 #explorerView .subject-folder-card:hover {
@@ -1286,10 +1284,8 @@ html:not(.dark) #historyView .bg-white,
 html:not(.dark) #solutionsView .bg-white,
 html:not(.dark) #gradeCalcView .bg-white,
 html:not(.dark) #examScheduleView .bg-white {
-  background-color: var(--cb-glass-2) !important;
+  background-color: var(--cb-float) !important;
   color: var(--cb-text);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 html.dark #essayView .dark\:bg-\[\#0f1422\],
@@ -1304,11 +1300,9 @@ html.dark #solutionsView .dark\:bg-slate-900,
 html.dark #gradeCalcView .dark\:bg-slate-900,
 html.dark #examScheduleView .dark\:bg-\[\#0e1017\],
 html.dark #examScheduleView .dark\:bg-\[\#111521\] {
-  background-color: var(--cb-glass) !important;
+  background-color: var(--cb-surface) !important;
   border-color: var(--cb-rim) !important;
   color: var(--cb-text);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }
 
 /* Harmonize Exam Schedule subject chips to Corbel pills */
@@ -1465,10 +1459,10 @@ html.dark .gw-board {
   padding: 0;
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.18);
   transform: perspective(900px) rotateX(var(--gw-rx, 0deg)) rotateY(var(--gw-ry, 0deg)) scale(var(--gw-s, 1));
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
-  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
 }
 .gw-shell:hover {
+  will-change: transform;
   --gw-s: 1.015;
 }
 .gw-shell:active {
@@ -1526,6 +1520,18 @@ html.dark .gw-board {
 .gw-wave-a { animation: gw-wave-drift 6.5s ease-in-out infinite; }
 .gw-wave-b { animation: gw-wave-drift 8.5s ease-in-out infinite reverse; }
 
+html[data-perf-no-3d="true"] .gw-shell {
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+html[data-perf-no-anim="true"] .gw-shell,
+html[data-perf-no-anim="true"] .gw-breathe,
+html[data-perf-no-anim="true"] .gw-fly,
+html[data-perf-no-anim="true"] .gw-trail,
+html[data-perf-no-anim="true"] .gw-bob,
+html[data-perf-no-anim="true"] .gw-wave-a,
+html[data-perf-no-anim="true"] .gw-wave-b,
 body.aseta-no-anim .gw-shell,
 body.aseta-no-anim .gw-breathe,
 body.aseta-no-anim .gw-fly,

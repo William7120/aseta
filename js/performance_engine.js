@@ -246,6 +246,9 @@
         }
 
         wrapConfettiSafely();
+        try {
+            window.dispatchEvent(new CustomEvent("aseta:perf-changed", { detail: s }));
+        } catch (_) {}
     }
 
     function ensureModalContainers() {
