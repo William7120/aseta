@@ -8371,8 +8371,8 @@ window.INITIAL_EXAMS = [
           {
             "sub": "A",
             "text": "Ý tưởng sản xuất dòng trà túi lọc thảo mộc từ nguồn dược liệu địa phương của chị K là biểu hiện của ý tưởng kinh doanh mới.",
-            "ans": "S",
-            "explain": "SAI (theo đáp án đề cương): Trà túi lọc thảo mộc đã phổ biến trên thị trường; chị K dựa trên nhu cầu tăng cao sẵn có để tận dụng nguồn dược liệu địa phương chứ không phải phát minh ý tưởng kinh doanh hoàn toàn mới."
+            "ans": "Đ",
+            "explain": "ĐÚNG: Nhận thấy nhu cầu sử dụng trà thảo mộc tự nhiên tại thành phố A tăng cao và hình thành ý tưởng sản xuất dòng trà túi lọc từ thảo dược địa phương là biểu hiện của ý tưởng kinh doanh mới."
           },
           {
             "sub": "B",
@@ -9934,8 +9934,8 @@ window.INITIAL_EXAMS = [
           {
             "sub": "A",
             "text": "Ý tưởng sản xuất dòng trà túi lọc thảo mộc từ nguồn dược liệu địa phương của chị K là biểu hiện của ý tưởng kinh doanh mới.",
-            "ans": "S",
-            "explain": "SAI (theo đáp án đề cương): Trà túi lọc thảo mộc đã phổ biến trên thị trường; chị K dựa trên nhu cầu tăng cao sẵn có để tận dụng nguồn dược liệu địa phương chứ không phải phát minh ý tưởng kinh doanh hoàn toàn mới."
+            "ans": "Đ",
+            "explain": "ĐÚNG: Nhận thấy nhu cầu sử dụng trà thảo mộc tự nhiên tại thành phố A tăng cao và hình thành ý tưởng sản xuất dòng trà túi lọc từ thảo dược địa phương là biểu hiện của ý tưởng kinh doanh mới."
           },
           {
             "sub": "B",
