@@ -1,8 +1,10 @@
 // =========================================================================
-// ASETA SOCIAL PROFILE ENGINE (v1.0)
-// Personalized student/admin profiles with custom Avatar (Emoji or Photo),
-// Display Nickname, Bio, Status Vibe, Banner Themes, Real Stats & Badges,
-// Cross-Device Cloud Sync via GitHub Gist (`aseta_profiles_v1.json`)
+// ASETA SOCIAL PROFILE ENGINE (v2.0 — EDITORIAL FULL-BLEED CARD)
+// - Full-bleed portrait/cover photo fading into pure obsidian (#050507)
+// - Floating circular avatar badge + massive stacked editorial display name
+// - Overlapping classmate trio + live EXP counter + twin 62px circular buttons
+// - 3-tab bottom icon bar (Overview / Classmates / Edit or Subject Stats)
+// - Cloud sync via GitHub Gist (`aseta_profiles_v1.json`) incl. coverImg & kudos
 // =========================================================================
 
 window.AsetaSocialProfile = (function () {
@@ -11,16 +13,18 @@ window.AsetaSocialProfile = (function () {
     const GIST_API_URL = "https://api.github.com/gists/589a26500953aa5bbd464b463c1cfd65";
     const PROFILE_FILENAME = "aseta_profiles_v1.json";
     const LOCAL_CACHE_KEY = "aseta_social_profiles_v1";
+    const BOOKMARK_KEY = "aseta_profile_bookmarks_v1";
 
+    // Curated dark studio editorial cover gradients (used when no custom coverImg uploaded)
     const BANNER_THEMES = [
-        { id: "aurora", name: "Cực Quang", css: "from-sky-500 via-indigo-500 to-purple-600" },
-        { id: "emerald", name: "Ngọc Bích", css: "from-emerald-500 via-teal-500 to-cyan-600" },
-        { id: "sunset", name: "Hoàng Hôn", css: "from-amber-500 via-orange-500 to-rose-600" },
-        { id: "sakura", name: "Hoa Anh Đào", css: "from-pink-500 via-rose-500 to-fuchsia-600" },
-        { id: "ocean", name: "Đại Dương", css: "from-cyan-500 via-blue-600 to-indigo-700" },
-        { id: "gold", name: "Hoàng Kim", css: "from-amber-400 via-yellow-500 to-orange-600" },
-        { id: "midnight", name: "Đêm Sao", css: "from-slate-800 via-indigo-900 to-slate-950" },
-        { id: "violet", name: "Tím Neon", css: "from-violet-600 via-purple-600 to-pink-600" }
+        { id: "aurora", name: "Cực Quang", css: "from-sky-500 via-indigo-500 to-purple-600", studio: "radial-gradient(85% 70% at 55% 24%, rgba(76, 134, 214, 0.52), rgba(26, 39, 74, 0.78) 54%, #050507 100%)" },
+        { id: "emerald", name: "Ngọc Bích", css: "from-emerald-500 via-teal-500 to-cyan-600", studio: "radial-gradient(85% 70% at 52% 24%, rgba(16, 185, 129, 0.45), rgba(12, 48, 44, 0.80) 54%, #050507 100%)" },
+        { id: "sunset", name: "Hoàng Hôn", css: "from-amber-500 via-orange-500 to-rose-600", studio: "radial-gradient(85% 70% at 52% 24%, rgba(234, 88, 12, 0.52), rgba(66, 23, 28, 0.82) 54%, #050507 100%)" },
+        { id: "sakura", name: "Hoa Anh Đào", css: "from-pink-500 via-rose-500 to-fuchsia-600", studio: "radial-gradient(85% 70% at 52% 24%, rgba(236, 72, 153, 0.46), rgba(68, 20, 48, 0.82) 54%, #050507 100%)" },
+        { id: "ocean", name: "Đại Dương", css: "from-cyan-500 via-blue-600 to-indigo-700", studio: "radial-gradient(85% 70% at 52% 24%, rgba(14, 165, 233, 0.48), rgba(14, 34, 68, 0.82) 54%, #050507 100%)" },
+        { id: "gold", name: "Hoàng Kim", css: "from-amber-400 via-yellow-500 to-orange-600", studio: "radial-gradient(85% 70% at 52% 24%, rgba(245, 158, 11, 0.46), rgba(56, 38, 10, 0.82) 54%, #050507 100%)" },
+        { id: "midnight", name: "Đêm Sao", css: "from-slate-800 via-indigo-900 to-slate-950", studio: "radial-gradient(85% 70% at 52% 24%, rgba(100, 116, 139, 0.42), rgba(20, 26, 44, 0.85) 54%, #050507 100%)" },
+        { id: "violet", name: "Tím Neon", css: "from-violet-600 via-purple-600 to-pink-600", studio: "radial-gradient(85% 70% at 52% 24%, rgba(139, 92, 246, 0.50), rgba(44, 20, 74, 0.82) 54%, #050507 100%)" }
     ];
 
     const EMOJI_AVATARS = [
@@ -38,20 +42,21 @@ window.AsetaSocialProfile = (function () {
     ];
 
     const DIRECTORY_DEFAULTS = {
-        acc_vanthua: { id: "acc_vanthua", name: "Văn Thừa (Admin)", shortName: "Văn Thừa", nickname: "VanThua", grade: "Quản Trị Hệ Thống", role: "👑 Admin", avatar: "👑", banner: "gold", bio: "Quản trị viên & xây dựng hệ thống ôn thi Aseta 11A7.", vibe: "⚡ Quản trị hệ thống", isAdmin: true },
-        acc_ngocbinh: { id: "acc_ngocbinh", name: "Ngọc Bình", shortName: "Ngọc Bình", nickname: "NgocBinh", grade: "Lớp 11A7", role: "🎓 Học Sinh", avatar: "🌟", banner: "aurora", bio: "Chinh phục điểm cao Học Kỳ 1!", vibe: "🎯 Mục tiêu 9.0+", isAdmin: false },
-        acc_minhtri: { id: "acc_minhtri", name: "Minh Trí", shortName: "Minh Trí", nickname: "MinhTri", grade: "Lớp 11A7", role: "🎓 Học Sinh", avatar: "👦", banner: "emerald", bio: "Quyết tâm 9.0+ Học Kỳ 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
-        acc_tuanminh: { id: "acc_tuanminh", name: "Tuấn Minh", shortName: "Tuấn Minh", nickname: "TuanMinh", grade: "Lớp 11A7", role: "🎓 Học Sinh", avatar: "🧑‍🎓", banner: "violet", bio: "Thủ khoa khối A / D!", vibe: "🇬🇧 Luyện từ vựng Anh", isAdmin: false },
-        acc_thanhtruc: { id: "acc_thanhtruc", name: "Thanh Trúc", shortName: "Thanh Trúc", nickname: "ThanhTruc", grade: "Lớp 11A7", role: "🎓 Học Sinh", avatar: "🌸", banner: "sakura", bio: "Chăm chỉ mỗi ngày để bứt phá!", vibe: "🎧 Vừa học vừa nghe nhạc", isAdmin: false },
-        acc_minhtrieu: { id: "acc_minhtrieu", name: "Minh Triều", shortName: "Minh Triều", nickname: "MinhTrieu", grade: "Lớp 11A7", role: "🎓 Học Sinh", avatar: "🚀", banner: "ocean", bio: "Tăng tốc ôn tập Cuối Kì 1!", vibe: "🌍 Chinh phục Địa 11", isAdmin: false },
-        acc_phuocthinh: { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", grade: "Lớp 11A7", role: "🎓 Học Sinh", avatar: "⚡", banner: "sunset", bio: "Sẵn sàng bứt phá Cuối Kì 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
-        acc_huykhanh: { id: "acc_huykhanh", name: "Huy Khánh", shortName: "Huy Khánh", nickname: "HuyKhanh", grade: "Lớp 11A7", role: "🎓 Học Sinh", avatar: "🎯", banner: "nebula", bio: "Tập trung hết tốc lực ôn thi HK1!", vibe: "🎯 Đang ôn thi CK1", isAdmin: false }
+        acc_vanthua: { id: "acc_vanthua", name: "Văn Thừa (Admin)", shortName: "Văn Thừa", nickname: "VanThua", grade: "Quản Trị Hệ Thống", role: "Admin 11A7", avatar: "👑", banner: "gold", bio: "Quản trị viên & xây dựng hệ thống ôn thi Aseta 11A7.", vibe: "⚡ Quản trị hệ thống", isAdmin: true },
+        acc_ngocbinh: { id: "acc_ngocbinh", name: "Ngọc Bình", shortName: "Ngọc Bình", nickname: "NgocBinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🌟", banner: "aurora", bio: "Chinh phục điểm cao Học Kỳ 1!", vibe: "🎯 Mục tiêu 9.0+", isAdmin: false },
+        acc_minhtri: { id: "acc_minhtri", name: "Minh Trí", shortName: "Minh Trí", nickname: "MinhTri", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "👦", banner: "emerald", bio: "Quyết tâm 9.0+ Học Kỳ 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
+        acc_tuanminh: { id: "acc_tuanminh", name: "Tuấn Minh", shortName: "Tuấn Minh", nickname: "TuanMinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🧑‍🎓", banner: "violet", bio: "Thủ khoa khối A / D!", vibe: "🇬🇧 Luyện từ vựng Anh", isAdmin: false },
+        acc_thanhtruc: { id: "acc_thanhtruc", name: "Thanh Trúc", shortName: "Thanh Trúc", nickname: "ThanhTruc", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🌸", banner: "sakura", bio: "Chăm chỉ mỗi ngày để bứt phá!", vibe: "🎧 Vừa học vừa nghe nhạc", isAdmin: false },
+        acc_minhtrieu: { id: "acc_minhtrieu", name: "Minh Triều", shortName: "Minh Triều", nickname: "MinhTrieu", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🚀", banner: "ocean", bio: "Tăng tốc ôn tập Cuối Kì 1!", vibe: "🌍 Chinh phục Địa 11", isAdmin: false },
+        acc_phuocthinh: { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "⚡", banner: "sunset", bio: "Sẵn sàng bứt phá Cuối Kì 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
+        acc_huykhanh: { id: "acc_huykhanh", name: "Huy Khánh", shortName: "Huy Khánh", nickname: "HuyKhanh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🎯", banner: "midnight", bio: "Tập trung hết tốc lực ôn thi HK1!", vibe: "🎯 Đang ôn thi CK1", isAdmin: false }
     };
 
     const OFFICIAL_IDS = Object.keys(DIRECTORY_DEFAULTS);
 
-    let profilesMap = {}; // { [accId]: { displayName, avatar, avatarImg, bio, vibe, banner, updatedAt } }
+    let profilesMap = {}; // { [accId]: { displayName, avatar, avatarImg, coverImg, bio, vibe, banner, likedBy, updatedAt } }
     let activeProfileId = null;
+    let activeTab = "overview"; // 'overview' | 'peers' | 'edit' | 'subjects'
     let isEditing = false;
     let editDraft = null;
     let isSavingCloud = false;
@@ -85,13 +90,14 @@ window.AsetaSocialProfile = (function () {
         return String(str || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, maxLen || 60);
     }
 
-    function isSafeImageDataUrl(url) {
-        if (window.AsetaSecurity && typeof window.AsetaSecurity.isSafeAvatarDataUrl === "function") {
-            return window.AsetaSecurity.isSafeAvatarDataUrl(url);
-        }
-        if (typeof url !== "string") return false;
-        if (url.length > 42000) return false;
+    function isSafeImageDataUrl(url, maxLen = 42000) {
+        if (typeof url !== "string" || !url) return false;
+        if (url.length > maxLen) return false;
         return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
+    }
+
+    function isSafeCoverDataUrl(url) {
+        return isSafeImageDataUrl(url, 68000);
     }
 
     function getCurrentAccountId() {
@@ -102,6 +108,48 @@ window.AsetaSocialProfile = (function () {
             return localStorage.getItem("azota_current_account_id") || null;
         } catch (_) {
             return null;
+        }
+    }
+
+    function getBookmarks() {
+        try {
+            const arr = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]");
+            return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function toggleBookmark(accId) {
+        const list = getBookmarks();
+        const idx = list.indexOf(accId);
+        let pinned = false;
+        if (idx >= 0) {
+            list.splice(idx, 1);
+            pinned = false;
+        } else {
+            list.push(accId);
+            pinned = true;
+        }
+        try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list)); } catch (_) {}
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+        const p = getProfile(accId);
+        if (window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
+            window.SecurityGuard.showSecurityToast(pinned ? `🔖 Đã ghim hồ sơ ${p.displayName}!` : `Đã bỏ ghim hồ sơ ${p.displayName}.`);
+        }
+        renderModal();
+    }
+
+    function shareProfile(accId) {
+        const p = getProfile(accId);
+        const { prog, rank } = computeRankAndStats(accId);
+        const text = `Aseta 11A7 • ${p.displayName} (@${p.nickname}) • Hạng #${rank} • ${(prog.exp || 0).toLocaleString("vi-VN")} EXP • TB ${prog.doneCount > 0 ? prog.gpa + "đ" : "—"}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+        }
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+        if (window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
+            window.SecurityGuard.showSecurityToast(`📤 Đã sao chép thẻ hồ sơ của ${p.displayName}!`);
         }
     }
 
@@ -130,13 +178,18 @@ window.AsetaSocialProfile = (function () {
             const p = raw[id];
             if (!p || typeof p !== "object") return;
             const validBanner = BANNER_THEMES.some(b => b.id === p.banner) ? p.banner : DIRECTORY_DEFAULTS[id].banner;
+            const likedBy = Array.isArray(p.likedBy)
+                ? [...new Set(p.likedBy.filter(x => OFFICIAL_IDS.includes(x)))].slice(0, 16)
+                : [];
             clean[id] = {
                 displayName: cleanText(p.displayName || "", 28),
                 avatar: cleanText(p.avatar || "", 8) || DIRECTORY_DEFAULTS[id].avatar,
                 avatarImg: isSafeImageDataUrl(p.avatarImg) ? p.avatarImg : "",
+                coverImg: isSafeCoverDataUrl(p.coverImg) ? p.coverImg : "",
                 bio: cleanText(p.bio || "", 110),
                 vibe: cleanText(p.vibe || "", 36),
                 banner: validBanner,
+                likedBy,
                 updatedAt: p.updatedAt || null
             };
         });
@@ -151,7 +204,7 @@ window.AsetaSocialProfile = (function () {
             shortName: "Thành Viên",
             nickname: "member",
             grade: "Lớp 11A7",
-            role: "🎓 Học Sinh",
+            role: "Học Sinh 11A7",
             avatar: "🎓",
             banner: "aurora",
             bio: "Cùng ôn tập hiệu quả mỗi ngày!",
@@ -162,17 +215,22 @@ window.AsetaSocialProfile = (function () {
         const displayName = custom.displayName || def.shortName || def.name;
         const avatar = custom.avatar || def.avatar;
         const avatarImg = isSafeImageDataUrl(custom.avatarImg) ? custom.avatarImg : "";
+        const coverImg = isSafeCoverDataUrl(custom.coverImg) ? custom.coverImg : "";
         const bannerObj = BANNER_THEMES.find(b => b.id === (custom.banner || def.banner)) || BANNER_THEMES[0];
+        const likedBy = Array.isArray(custom.likedBy) ? custom.likedBy : [];
 
         return {
             ...def,
             displayName,
             avatar,
             avatarImg,
+            coverImg,
             bio: custom.bio !== undefined && custom.bio !== "" ? custom.bio : def.bio,
             vibe: custom.vibe !== undefined && custom.vibe !== "" ? custom.vibe : def.vibe,
             banner: bannerObj.id,
             bannerCss: bannerObj.css,
+            bannerStudio: bannerObj.studio,
+            likedBy,
             updatedAt: custom.updatedAt || null
         };
     }
@@ -238,7 +296,6 @@ window.AsetaSocialProfile = (function () {
                     : JSON.parse(fileObj.content);
                 if (parsed && parsed.profiles) {
                     const remoteClean = sanitizeProfilesMap(parsed.profiles);
-                    // Merge keeping newer updatedAt per account
                     OFFICIAL_IDS.forEach(id => {
                         const r = remoteClean[id];
                         const l = profilesMap[id];
@@ -254,7 +311,7 @@ window.AsetaSocialProfile = (function () {
             if (window.AsetaOnlinePresence && window.AsetaOnlinePresence.render) {
                 window.AsetaOnlinePresence.render();
             }
-            if (activeProfileId && isModalOpen()) renderModal();
+            if (activeProfileId && isModalOpen() && !isEditing) renderModal();
             return true;
         } catch (_) {
             return false;
@@ -265,7 +322,6 @@ window.AsetaSocialProfile = (function () {
         if (!OFFICIAL_IDS.includes(accId) || isSavingCloud) return false;
         isSavingCloud = true;
         try {
-            // Pull latest remote profiles first to avoid clobbering classmates
             let remoteProfiles = { ...profilesMap };
             try {
                 let gFiles = null;
@@ -303,7 +359,7 @@ window.AsetaSocialProfile = (function () {
 
             remoteProfiles[accId] = profilesMap[accId];
             const contentStr = JSON.stringify({
-                version: 1,
+                version: 2,
                 updatedAt: new Date().toISOString(),
                 profiles: remoteProfiles
             }, null, 2);
@@ -341,9 +397,42 @@ window.AsetaSocialProfile = (function () {
         }
     }
 
+    async function toggleKudos(targetId) {
+        const myId = getCurrentAccountId();
+        if (!myId || !OFFICIAL_IDS.includes(targetId) || targetId === myId) return;
+        const curr = getProfile(targetId);
+        const set = new Set(Array.isArray(curr.likedBy) ? curr.likedBy : []);
+        let added = false;
+        if (set.has(myId)) {
+            set.delete(myId);
+            added = false;
+        } else {
+            set.add(myId);
+            added = true;
+        }
+        profilesMap[targetId] = {
+            displayName: curr.displayName,
+            avatar: curr.avatar,
+            avatarImg: curr.avatarImg || "",
+            coverImg: curr.coverImg || "",
+            bio: curr.bio,
+            vibe: curr.vibe,
+            banner: curr.banner,
+            likedBy: Array.from(set),
+            updatedAt: new Date().toISOString()
+        };
+        saveCache();
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+        if (window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
+            window.SecurityGuard.showSecurityToast(added ? `❤️ Đã cổ vũ cho ${curr.displayName}!` : `Đã bỏ cổ vũ ${curr.displayName}.`);
+        }
+        renderModal();
+        await pushProfileToCloud(targetId);
+    }
+
     function computeRankAndStats(accId) {
         const cloud = window.AsetaProgressCloud;
-        const prog = (cloud && cloud.getAccountProgress) ? cloud.getAccountProgress(accId) : { exp: 0, doneCount: 0, gpa: 0, accuracy: 0, recentExams: [], recentActivities: [] };
+        const prog = (cloud && cloud.getAccountProgress) ? cloud.getAccountProgress(accId) : { exp: 0, doneCount: 0, gpa: 0, accuracy: 0, recentExams: [], recentActivities: [], subjectStats: {} };
         const streak = (cloud && cloud.getStreakInfo) ? cloud.getStreakInfo(accId) : { count: 0, best: 0 };
 
         let rank = 1;
@@ -357,15 +446,14 @@ window.AsetaSocialProfile = (function () {
             });
         }
 
-        // Compute real earned badges
         const badges = [];
         const def = DIRECTORY_DEFAULTS[accId];
-        if (def && def.isAdmin) badges.push({ ico: "👑", label: "Quản Trị Viên", cls: "bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30" });
-        if (rank === 1 && (prog.exp || 0) > 0) badges.push({ ico: "🏆", label: "Top 1 Lớp", cls: "bg-yellow-500/15 text-yellow-700 dark:text-yellow-300 border-yellow-500/35" });
-        if ((streak.count || 0) >= 3 || (streak.best || 0) >= 3) badges.push({ ico: "🔥", label: `Chuỗi ${Math.max(streak.count, streak.best)} Ngày`, cls: "bg-orange-500/15 text-orange-600 dark:text-orange-300 border-orange-500/30" });
-        if ((prog.gpa || 0) >= 8.5 && (prog.doneCount || 0) > 0) badges.push({ ico: "⭐", label: "Học Bá 8.5+", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30" });
-        if ((prog.doneCount || 0) >= 5) badges.push({ ico: "📚", label: "Siêng Năng", cls: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30" });
-        badges.push({ ico: "💎", label: "Thành Viên 11A7", cls: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25" });
+        if (def && def.isAdmin) badges.push({ ico: "👑", label: "Admin" });
+        if (rank === 1 && (prog.exp || 0) > 0) badges.push({ ico: "🏆", label: "Top 1 Lớp" });
+        if ((streak.count || 0) >= 2 || (streak.best || 0) >= 3) badges.push({ ico: "🔥", label: `Chuỗi ${Math.max(streak.count || 0, streak.best || 0)} ngày` });
+        if ((prog.gpa || 0) >= 8.5 && (prog.doneCount || 0) > 0) badges.push({ ico: "⭐", label: "Học Bá 8.5+" });
+        if ((prog.doneCount || 0) >= 5) badges.push({ ico: "📚", label: `${prog.doneCount} đề` });
+        badges.push({ ico: "💎", label: "11A7" });
 
         return { prog, streak, rank, badges };
     }
@@ -375,7 +463,8 @@ window.AsetaSocialProfile = (function () {
         if (!modal) {
             modal = document.createElement("div");
             modal.id = "asetaSocialProfileModal";
-            modal.className = "hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md";
+            modal.className = "hidden";
+            modal.style.cssText = "position:fixed;inset:0;z-index:1000010;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,0.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);";
             modal.addEventListener("click", (e) => {
                 if (e.target === modal) close();
             });
@@ -386,7 +475,7 @@ window.AsetaSocialProfile = (function () {
 
     function isModalOpen() {
         const m = document.getElementById("asetaSocialProfileModal");
-        return !!(m && !m.classList.contains("hidden"));
+        return !!(m && !m.classList.contains("hidden") && m.style.display !== "none");
     }
 
     function open(accId, startEdit = false) {
@@ -394,10 +483,12 @@ window.AsetaSocialProfile = (function () {
         const targetId = accId || myId || "acc_ngocbinh";
         activeProfileId = targetId;
         isEditing = !!(startEdit && targetId === myId);
+        activeTab = isEditing ? "edit" : "overview";
         editDraft = isEditing ? { ...getProfile(targetId) } : null;
 
         const modal = ensureModalElement();
         modal.classList.remove("hidden");
+        modal.style.display = "flex";
         renderModal();
         syncFromCloud(false);
 
@@ -408,21 +499,46 @@ window.AsetaSocialProfile = (function () {
 
     function close() {
         const modal = document.getElementById("asetaSocialProfileModal");
-        if (modal) modal.classList.add("hidden");
+        if (modal) {
+            modal.classList.add("hidden");
+            modal.style.display = "none";
+        }
         isEditing = false;
         editDraft = null;
+    }
+
+    function switchTab(tab) {
+        const myId = getCurrentAccountId();
+        const isMe = activeProfileId === myId;
+        if (tab === "edit") {
+            if (!isMe) {
+                activeTab = "subjects";
+                isEditing = false;
+            } else {
+                activeTab = "edit";
+                isEditing = true;
+                if (!editDraft) editDraft = { ...getProfile(myId) };
+            }
+        } else {
+            activeTab = tab || "overview";
+            isEditing = false;
+        }
+        if (window.AudioHelper && window.AudioHelper.playTap) window.AudioHelper.playTap();
+        renderModal();
     }
 
     function startEditMode() {
         const myId = getCurrentAccountId();
         if (!myId || activeProfileId !== myId) return;
         isEditing = true;
+        activeTab = "edit";
         editDraft = { ...getProfile(myId) };
         renderModal();
     }
 
     function cancelEditMode() {
         isEditing = false;
+        activeTab = "overview";
         editDraft = null;
         renderModal();
     }
@@ -440,6 +556,13 @@ window.AsetaSocialProfile = (function () {
         if (!found) return;
         editDraft.banner = found.id;
         editDraft.bannerCss = found.css;
+        editDraft.bannerStudio = found.studio;
+        renderModal();
+    }
+
+    function clearCoverPhoto() {
+        if (!editDraft) return;
+        editDraft.coverImg = "";
         renderModal();
     }
 
@@ -457,15 +580,14 @@ window.AsetaSocialProfile = (function () {
             if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP!");
             return;
         }
-        if (file.size > 5 * 1024 * 1024) {
-            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Ảnh quá lớn (tối đa 5MB)!");
+        if (file.size > 6 * 1024 * 1024) {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Ảnh quá lớn (tối đa 6MB)!");
             return;
         }
         const reader = new FileReader();
         reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-                // Center-crop square 128x128 JPEG for fast cloud sync & zero lag
                 const canvas = document.createElement("canvas");
                 canvas.width = 128;
                 canvas.height = 128;
@@ -479,7 +601,68 @@ window.AsetaSocialProfile = (function () {
                     editDraft.avatarImg = dataUrl;
                     renderModal();
                 } else if (window.SecurityGuard) {
-                    window.SecurityGuard.showSecurityToast("⚠️ Ảnh sau nén vượt giới hạn an toàn!");
+                    window.SecurityGuard.showSecurityToast("⚠️ Ảnh avatar sau nén vượt giới hạn an toàn!");
+                }
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function handleCoverUpload(inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return;
+        if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP!");
+            return;
+        }
+        if (file.size > 8 * 1024 * 1024) {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Ảnh bìa quá lớn (tối đa 8MB)!");
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                // Center-crop portrait editorial cover 360x420 JPEG, adaptive quality to keep fast cloud sync
+                const targetW = 360;
+                const targetH = 420;
+                const canvas = document.createElement("canvas");
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext("2d");
+                const srcRatio = img.width / img.height;
+                const dstRatio = targetW / targetH;
+                let sx = 0, sy = 0, sw = img.width, sh = img.height;
+                if (srcRatio > dstRatio) {
+                    sw = img.height * dstRatio;
+                    sx = (img.width - sw) / 2;
+                } else {
+                    sh = img.width / dstRatio;
+                    sy = (img.height - sh) / 2;
+                }
+                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+
+                let dataUrl = canvas.toDataURL("image/jpeg", 0.74);
+                if (dataUrl.length > 65000) dataUrl = canvas.toDataURL("image/jpeg", 0.58);
+                if (dataUrl.length > 65000) dataUrl = canvas.toDataURL("image/jpeg", 0.44);
+
+                if (isSafeCoverDataUrl(dataUrl)) {
+                    if (!editDraft) {
+                        const myId = getCurrentAccountId();
+                        if (myId && activeProfileId === myId) {
+                            editDraft = { ...getProfile(myId) };
+                            isEditing = true;
+                            activeTab = "edit";
+                        }
+                    }
+                    if (editDraft) {
+                        editDraft.coverImg = dataUrl;
+                        renderModal();
+                        if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã tải ảnh bìa! Bấm Lưu để đồng bộ Cloud.");
+                    }
+                } else if (window.SecurityGuard) {
+                    window.SecurityGuard.showSecurityToast("⚠️ Ảnh bìa quá chi tiết, hãy thử ảnh nhẹ hơn!");
                 }
             };
             img.src = reader.result;
@@ -498,18 +681,22 @@ window.AsetaSocialProfile = (function () {
         const displayName = cleanText(nameInp ? nameInp.value : editDraft.displayName, 28) || DIRECTORY_DEFAULTS[myId].shortName;
         const bio = cleanText(bioInp ? bioInp.value : editDraft.bio, 110);
         const vibe = cleanText(vibeInp ? vibeInp.value : editDraft.vibe, 36);
+        const prev = getProfile(myId);
 
         profilesMap[myId] = {
             displayName,
             avatar: cleanText(editDraft.avatar, 8) || DIRECTORY_DEFAULTS[myId].avatar,
             avatarImg: isSafeImageDataUrl(editDraft.avatarImg) ? editDraft.avatarImg : "",
+            coverImg: isSafeCoverDataUrl(editDraft.coverImg) ? editDraft.coverImg : "",
             bio,
             vibe,
             banner: BANNER_THEMES.some(b => b.id === editDraft.banner) ? editDraft.banner : "aurora",
+            likedBy: Array.isArray(prev.likedBy) ? prev.likedBy : [],
             updatedAt: new Date().toISOString()
         };
         saveCache();
         isEditing = false;
+        activeTab = "overview";
         editDraft = null;
 
         applyCurrentUserToNavbar();
@@ -524,8 +711,17 @@ window.AsetaSocialProfile = (function () {
         }
         const ok = await pushProfileToCloud(myId);
         if (ok && window.SecurityGuard) {
-            window.SecurityGuard.showSecurityToast("☁️ Đã đồng bộ hồ sơ cá nhân lên Cloud cho cả lớp thấy!");
+            window.SecurityGuard.showSecurityToast("☁️ Đã đồng bộ hồ sơ & ảnh bìa lên Cloud cho cả lớp thấy!");
         }
+    }
+
+    // Format display name into dramatic stacked 2 lines like "Slava / Kornilov"
+    function formatStackedDisplayName(name) {
+        const clean = String(name || "Thành Viên").trim();
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (words.length <= 1) return esc(clean);
+        const mid = Math.ceil(words.length / 2);
+        return `${esc(words.slice(0, mid).join(" "))}<br>${esc(words.slice(mid).join(" "))}`;
     }
 
     function renderModal() {
@@ -543,213 +739,338 @@ window.AsetaSocialProfile = (function () {
         const liveActivity = (presenceInfo && presenceInfo.isOnline && presenceInfo.activity) ? presenceInfo.activity : "";
 
         const bannerObj = BANNER_THEMES.find(b => b.id === p.banner) || BANNER_THEMES[0];
+        const bookmarks = getBookmarks();
+        const isBookmarked = bookmarks.includes(activeProfileId);
+        const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
+        const hasLiked = !!(myId && likedBy.includes(myId));
 
-        const avatarPreviewHtml = p.avatarImg
-            ? `<img src="${p.avatarImg}" alt="${esc(p.displayName)}" class="w-full h-full object-cover rounded-full">`
-            : `<span class="text-4xl leading-none select-none">${esc(p.avatar || "🎓")}</span>`;
+        // Pick 3 classmates for the iconic overlapping trio cluster (prefer likers, then top peers)
+        const trioIds = [
+            ...likedBy.filter(id => id !== activeProfileId),
+            ...OFFICIAL_IDS.filter(id => id !== activeProfileId && !likedBy.includes(id))
+        ].slice(0, 3);
 
-        const peerSwitcherHtml = OFFICIAL_IDS.map(id => {
-            const peer = getProfile(id);
-            const active = id === activeProfileId;
-            const peerOnline = onlineDir.some(u => u.id === id && u.isOnline);
-            return `
-                <button type="button" onclick="AsetaSocialProfile.open('${id}')" title="Xem hồ sơ ${esc(peer.displayName)}" class="aseta-tap-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer transition-all ${
-                    active
-                        ? "bg-sky-600 text-white border-sky-500 shadow-sm"
-                        : "bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-white/[0.08] hover:border-sky-500/40"
-                }">
-                    <span class="relative w-5 h-5 rounded-full overflow-hidden bg-white/80 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                        ${renderAvatarInner(id, "text-[11px]")}
-                        ${peerOnline ? '<span class="absolute bottom-0 right-0 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' : ''}
-                    </span>
-                    <span class="max-w-[82px] truncate">${esc(peer.displayName)}</span>
-                </button>
-            `;
-        }).join("");
+        const avatarInnerHtml = p.avatarImg
+            ? `<img src="${p.avatarImg}" alt="${esc(p.displayName)}" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:9999px;">`
+            : `<span style="font-size:24px;line-height:1;">${esc(p.avatar || "🎓")}</span>`;
 
-        modal.innerHTML = `
-            <div class="relative w-full max-w-xl max-h-[92vh] rounded-3xl bg-white dark:bg-[#0d1220] border border-slate-200/90 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col text-slate-900 dark:text-white animate-scaleIn">
-                <!-- Floating Top-Right Actions (Always Accessible) -->
-                <div class="absolute top-3 right-3 z-20 flex items-center gap-2">
-                    ${isMe && !isEditing ? `
-                        <button type="button" onclick="AsetaSocialProfile.startEditMode()" class="aseta-tap-btn px-3 py-1.5 rounded-xl bg-black/35 hover:bg-black/55 backdrop-blur-md text-white text-xs font-extrabold border border-white/25 cursor-pointer flex items-center gap-1.5">
-                            <span>✏️</span> <span>Chỉnh sửa</span>
-                        </button>
-                    ` : ""}
-                    <button type="button" onclick="AsetaSocialProfile.close()" class="aseta-tap-btn w-8 h-8 rounded-xl bg-black/35 hover:bg-black/55 backdrop-blur-md text-white text-xs font-bold border border-white/25 flex items-center justify-center cursor-pointer" title="Đóng">
-                        ✕
-                    </button>
-                </div>
+        // Full-bleed hero background: custom coverImg -> custom avatarImg (editorial zoom) -> studio gradient
+        const heroBgHtml = p.coverImg
+            ? `<img src="${p.coverImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;">`
+            : (p.avatarImg
+                ? `<img src="${p.avatarImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);filter:brightness(0.84) contrast(1.08);display:block;">`
+                : `<div style="position:absolute;inset:0;background:${bannerObj.studio};"></div>
+                   <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 30%, rgba(255,255,255,0.12), transparent 55%);"></div>
+                   <div style="position:absolute;top:14%;left:50%;transform:translateX(-50%);font-size:112px;opacity:0.16;filter:blur(1px);user-select:none;pointer-events:none;">${esc(p.avatar || "🎓")}</div>`);
 
-                <!-- Unified Scrollable Banner + Body (Prevents Avatar Clipping) -->
-                <div class="flex-1 min-h-0 overflow-y-auto school-scrollbar">
-                    <!-- Banner Header -->
-                    <div class="relative ${isEditing ? 'h-20 sm:h-24' : 'h-28 sm:h-32'} bg-gradient-to-r ${bannerObj.css} shrink-0">
-                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,0.28),transparent_55%)]"></div>
+        // Build tab panel body
+        let tabBodyHtml = "";
+
+        if (activeTab === "edit" && isMe) {
+            tabBodyHtml = `
+                <div style="display:grid;gap:14px;padding:16px 20px 20px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:13px;font-weight:800;color:#ffffff;">Tùy chỉnh hồ sơ</span>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:#ffffff;color:#050507;font-size:11.5px;font-weight:800;cursor:pointer;">
+                                <span>🖼️ Ảnh bìa</span>
+                                <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
+                            </label>
+                            <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:#18181b;color:#f4f4f5;border:1px solid rgba(255,255,255,0.14);font-size:11.5px;font-weight:700;cursor:pointer;">
+                                <span>📷 Avatar</span>
+                                <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleAvatarUpload(this)">
+                            </label>
+                            ${p.coverImg ? `<button type="button" onclick="AsetaSocialProfile.clearCoverPhoto()" style="padding:6px 10px;border-radius:999px;background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.3);font-size:11px;font-weight:700;cursor:pointer;">Xóa bìa</button>` : ""}
+                        </div>
                     </div>
 
-                    <div class="px-5 sm:px-6 pb-5">
-                        <!-- Avatar & Identity Row -->
-                        <div class="-mt-10 flex items-end justify-between gap-3 mb-3.5 relative z-10">
-                            <div class="relative">
-                                <div class="w-20 h-20 rounded-full bg-white dark:bg-[#0d1220] p-1 shadow-xl">
-                                    <div class="w-full h-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-white/10">
-                                        ${avatarPreviewHtml}
-                                    </div>
-                                </div>
-                                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full border-[3px] border-white dark:border-[#0d1220] ${isOnline ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}" title="${isOnline ? "Đang Online" : "Ngoại tuyến"}"></span>
-                            </div>
+                    <div style="display:grid;gap:10px;">
+                        <div>
+                            <label style="display:block;font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:5px;">Tên hiển thị</label>
+                            <input type="text" id="spEditName" maxlength="28" value="${esc(p.displayName)}" placeholder="VD: Huy Khánh" style="width:100%;height:38px;padding:0 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:13px;font-weight:700;outline:none;">
+                        </div>
+                        <div>
+                            <label style="display:block;font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:5px;">Trạng thái / Tagline</label>
+                            <input type="text" id="spEditVibe" maxlength="36" value="${esc(p.vibe)}" placeholder="VD: 🔥 Đang cày đề CK1" style="width:100%;height:38px;padding:0 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:12.5px;font-weight:600;outline:none;">
+                        </div>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                            ${QUICK_VIBES.map(v => `
+                                <button type="button" onclick="AsetaSocialProfile.selectQuickVibe('${esc(v)}')" style="padding:4px 9px;border-radius:999px;background:#18181b;border:1px solid rgba(255,255,255,0.09);color:#d4d4d8;font-size:10.5px;font-weight:600;cursor:pointer;">${esc(v)}</button>
+                            `).join("")}
+                        </div>
+                        <div>
+                            <label style="display:block;font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:5px;">Giới thiệu bản thân</label>
+                            <textarea id="spEditBio" rows="2" maxlength="110" placeholder="Viết vài dòng giới thiệu..." style="width:100%;padding:9px 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:12.5px;outline:none;resize:none;">${esc(p.bio)}</textarea>
+                        </div>
+                    </div>
 
-                            <div class="flex items-center gap-1.5 flex-wrap pb-1">
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-black ${isOnline ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30" : "bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/10"}">
-                                    ${isOnline ? ("🟢 " + esc(liveActivity || "Đang Online")) : "⚪ Ngoại tuyến"}
-                                </span>
+                    <div>
+                        <div style="font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:6px;">Biểu tượng Avatar</div>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                            ${EMOJI_AVATARS.map(em => `
+                                <button type="button" onclick="AsetaSocialProfile.selectEditEmoji('${em}')" style="width:32px;height:32px;border-radius:10px;border:1px solid ${(!p.avatarImg && p.avatar === em) ? "#facc15" : "rgba(255,255,255,0.1)"};background:${(!p.avatarImg && p.avatar === em) ? "rgba(250,204,21,0.18)" : "#121216"};font-size:15px;display:grid;place-items:center;cursor:pointer;">${em}</button>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:6px;">Tông nền studio mặc định</div>
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+                            ${BANNER_THEMES.map(b => `
+                                <button type="button" onclick="AsetaSocialProfile.selectEditBanner('${b.id}')" class="bg-gradient-to-r ${b.css}" style="height:30px;border-radius:10px;font-size:10px;font-weight:800;color:#fff;cursor:pointer;border:${p.banner === b.id ? "2px solid #facc15" : "1px solid rgba(255,255,255,0.14)"};opacity:${p.banner === b.id ? "1" : "0.78"};">${b.name}</button>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">
+                        <button type="button" onclick="AsetaSocialProfile.cancelEditMode()" style="height:36px;padding:0 14px;border-radius:999px;background:#18181b;border:1px solid rgba(255,255,255,0.12);color:#d4d4d8;font-size:12px;font-weight:700;cursor:pointer;">Hủy</button>
+                        <button type="button" onclick="AsetaSocialProfile.saveProfileEdits()" style="height:36px;padding:0 18px;border-radius:999px;background:#ffffff;border:0;color:#050507;font-size:12px;font-weight:800;cursor:pointer;">Lưu &amp; Đồng Bộ</button>
+                    </div>
+                </div>
+            `;
+        } else if (activeTab === "peers") {
+            const peerRows = OFFICIAL_IDS.map(id => {
+                const peer = getProfile(id);
+                const st = computeRankAndStats(id);
+                const peerOnline = onlineDir.some(u => u.id === id && u.isOnline);
+                const isActive = id === activeProfileId;
+                return `
+                    <button type="button" onclick="AsetaSocialProfile.open('${id}')" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;background:${isActive ? "rgba(250,204,21,0.12)" : "#101014"};border:1px solid ${isActive ? "rgba(250,204,21,0.38)" : "rgba(255,255,255,0.07)"};color:#ffffff;text-align:left;cursor:pointer;transition:background-color .15s;">
+                        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                            <span style="position:relative;width:36px;height:36px;border-radius:9999px;overflow:hidden;background:#1c1c22;display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,0.1);">
+                                ${renderAvatarInner(id, "text-base")}
+                                ${peerOnline ? '<span style="position:absolute;bottom:1px;right:1px;width:8px;height:8px;border-radius:9999px;background:#22c55e;border:1.5px solid #050507;"></span>' : ""}
+                            </span>
+                            <div style="min-width:0;">
+                                <div style="font-size:13px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(peer.displayName)}</div>
+                                <div style="font-size:11px;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">@${esc(peer.nickname)} · Hạng #${st.rank}</div>
                             </div>
                         </div>
+                        <div style="text-align:right;flex:none;">
+                            <div style="font-size:12px;font-weight:800;font-family:monospace;color:#facc15;">${(st.prog.exp || 0).toLocaleString("vi-VN")} EXP</div>
+                            <div style="font-size:10.5px;color:#71717a;">${st.prog.doneCount || 0} đề</div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
 
-                    ${isEditing ? `
-                        <!-- EDIT PROFILE FORM -->
-                        <div class="space-y-4 aseta-panel-enter">
-                            <div class="flex items-center justify-between">
-                                <h3 class="text-base font-black text-slate-900 dark:text-white">🎨 Tùy Chỉnh Trang Cá Nhân</h3>
-                                <label class="aseta-tap-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/30 hover:bg-sky-600 hover:text-white cursor-pointer flex items-center gap-1.5">
-                                    <span>📷</span> <span>Tải Ảnh Avatar</span>
-                                    <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="AsetaSocialProfile.handleAvatarUpload(this)">
-                                </label>
-                            </div>
-
-                            <!-- Emoji Picker -->
+            tabBodyHtml = `
+                <div style="padding:14px 18px 18px;display:grid;gap:8px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#71717a;padding:0 2px;">
+                        <span>Thành viên lớp 11A7 (${OFFICIAL_IDS.length})</span>
+                        <span>Chạm để xem</span>
+                    </div>
+                    ${peerRows}
+                </div>
+            `;
+        } else if (activeTab === "subjects") {
+            const subDefs = [
+                { key: "gd-11", name: "GDKT & PL 11", ico: "⚖️" },
+                { key: "th-11", name: "Tin Học 11", ico: "💻" },
+                { key: "dia-11", name: "Địa Lí 11", ico: "🌍" },
+                { key: "en-11", name: "Tiếng Anh 11", ico: "🇬🇧" },
+                { key: "ls-11", name: "Lịch Sử 11", ico: "🏛️" },
+                { key: "tu-luan", name: "Tự Luận", ico: "✍️" }
+            ];
+            const subMap = prog.subjectStats || {};
+            const rows = subDefs.map(sd => {
+                const s = subMap[sd.key];
+                const done = s && s.doneCount ? s.doneCount : 0;
+                const gpa = done > 0 ? Number(((s.totalScoreSum || 0) / done).toFixed(2)) : 0;
+                const exp = s && s.exp ? Math.floor(s.exp) : 0;
+                return `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:#101014;border:1px solid rgba(255,255,255,0.07);">
+                        <div style="display:flex;align-items:center;gap:9px;">
+                            <span style="font-size:16px;">${sd.ico}</span>
                             <div>
-                                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hoặc chọn biểu tượng Avatar</label>
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    ${EMOJI_AVATARS.map(em => `
-                                        <button type="button" onclick="AsetaSocialProfile.selectEditEmoji('${em}')" class="w-9 h-9 rounded-xl border text-base flex items-center justify-center cursor-pointer transition-all ${
-                                            (!p.avatarImg && p.avatar === em)
-                                                ? "bg-sky-500/15 border-sky-500 scale-105"
-                                                : "bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 hover:border-sky-400"
-                                        }">${em}</button>
-                                    `).join("")}
-                                </div>
+                                <div style="font-size:12.5px;font-weight:700;color:#ffffff;">${sd.name}</div>
+                                <div style="font-size:11px;color:#71717a;">${done > 0 ? `${done} đề · TB ${gpa}đ` : "Chưa làm đề"}</div>
                             </div>
+                        </div>
+                        <span style="font-size:12px;font-weight:800;font-family:monospace;color:${exp > 0 ? "#4ade80" : "#52525b"};">${exp} EXP</span>
+                    </div>
+                `;
+            }).join("");
 
-                            <!-- Banner Picker -->
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Màu Ảnh Bìa (Banner)</label>
-                                <div class="grid grid-cols-4 gap-2">
-                                    ${BANNER_THEMES.map(b => `
-                                        <button type="button" onclick="AsetaSocialProfile.selectEditBanner('${b.id}')" class="h-9 rounded-xl bg-gradient-to-r ${b.css} text-[10px] font-black text-white shadow-xs cursor-pointer transition-all ${
-                                            p.banner === b.id ? "ring-2 ring-offset-2 ring-sky-500 dark:ring-offset-[#0d1220] scale-[1.02]" : "opacity-80 hover:opacity-100"
-                                        }">${b.name}</button>
-                                    `).join("")}
-                                </div>
+            tabBodyHtml = `
+                <div style="padding:14px 18px 18px;display:grid;gap:8px;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#71717a;padding:0 2px;">Thành tích theo môn học</div>
+                    ${rows}
+                </div>
+            `;
+        } else {
+            // DEFAULT TAB: OVERVIEW (Clean editorial dark cards + recent activity)
+            tabBodyHtml = `
+                <div style="padding:14px 18px 18px;display:grid;gap:12px;">
+                    ${p.bio ? `
+                        <p style="margin:0;padding:11px 13px;border-radius:16px;background:#101014;border:1px solid rgba(255,255,255,0.07);font-size:12.5px;line-height:1.5;color:#d4d4d8;">
+                            “${esc(p.bio)}”
+                        </p>
+                    ` : ""}
+
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
+                        <div style="padding:10px 6px;border-radius:14px;background:#101014;border:1px solid rgba(255,255,255,0.07);text-align:center;">
+                            <div style="font-size:10px;font-weight:700;color:#71717a;text-transform:uppercase;">Hạng</div>
+                            <div style="font-size:15px;font-weight:900;font-family:monospace;color:#facc15;margin-top:2px;">#${rank}</div>
+                        </div>
+                        <div style="padding:10px 6px;border-radius:14px;background:#101014;border:1px solid rgba(255,255,255,0.07);text-align:center;">
+                            <div style="font-size:10px;font-weight:700;color:#71717a;text-transform:uppercase;">Điểm TB</div>
+                            <div style="font-size:15px;font-weight:900;font-family:monospace;color:#4ade80;margin-top:2px;">${prog.doneCount > 0 ? prog.gpa : "—"}</div>
+                        </div>
+                        <div style="padding:10px 6px;border-radius:14px;background:#101014;border:1px solid rgba(255,255,255,0.07);text-align:center;">
+                            <div style="font-size:10px;font-weight:700;color:#71717a;text-transform:uppercase;">Streak</div>
+                            <div style="font-size:15px;font-weight:900;font-family:monospace;color:#fb923c;margin-top:2px;">🔥${streak.count || 0}</div>
+                        </div>
+                        <div style="padding:10px 6px;border-radius:14px;background:#101014;border:1px solid rgba(255,255,255,0.07);text-align:center;">
+                            <div style="font-size:10px;font-weight:700;color:#71717a;text-transform:uppercase;">Số đề</div>
+                            <div style="font-size:15px;font-weight:900;font-family:monospace;color:#38bdf8;margin-top:2px;">${prog.doneCount || 0}</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span style="padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:${isOnline ? "rgba(34,197,94,0.16)" : "#141418"};color:${isOnline ? "#4ade80" : "#a1a1aa"};border:1px solid ${isOnline ? "rgba(34,197,94,0.3)" : "rgba(255,255,255,0.08)"};">
+                            ${isOnline ? ("● " + esc(liveActivity || "Đang Online")) : "○ Ngoại tuyến"}
+                        </span>
+                        ${badges.map(b => `<span style="padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:#141418;color:#e4e4e7;border:1px solid rgba(255,255,255,0.08);">${b.ico} ${b.label}</span>`).join("")}
+                        ${likedBy.length > 0 ? `<span style="padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.28);">❤️ ${likedBy.length} cổ vũ</span>` : ""}
+                    </div>
+
+                    <div style="display:grid;gap:6px;">
+                        <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#71717a;">Hoạt động gần đây</div>
+                        ${(prog.recentActivities && prog.recentActivities.length > 0) ? prog.recentActivities.slice(0, 3).map(act => `
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:13px;background:#101014;border:1px solid rgba(255,255,255,0.06);font-size:12px;">
+                                <span style="color:#e4e4e7;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(act.label || "Hoàn thành đề thi")}</span>
+                                <span style="font-family:monospace;font-weight:800;color:#4ade80;flex:none;">+${act.exp || 0} EXP</span>
                             </div>
-
-                            <!-- Name, Vibe, Bio -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên hiển thị / Biệt danh</label>
-                                    <input type="text" id="spEditName" maxlength="28" value="${esc(p.displayName)}" placeholder="Nhập biệt danh..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Trạng thái (Vibe)</label>
-                                    <input type="text" id="spEditVibe" maxlength="36" value="${esc(p.vibe)}" placeholder="VD: 🔥 Đang cày đề CK1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-                                </div>
+                        `).join("") : `
+                            <div style="padding:12px;border-radius:13px;background:#101014;border:1px solid rgba(255,255,255,0.06);font-size:12px;color:#71717a;text-align:center;">
+                                Chưa có hoạt động gần đây
                             </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
 
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                ${QUICK_VIBES.map(v => `
-                                    <button type="button" onclick="AsetaSocialProfile.selectQuickVibe('${esc(v)}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-white/[0.05] hover:bg-sky-500/15 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-300 border border-slate-200/80 dark:border-white/10 cursor-pointer">${esc(v)}</button>
-                                `).join("")}
-                            </div>
+        // Twin circular action buttons (exact signature of reference image!)
+        const primaryCircleBtn = isMe
+            ? `<button type="button" id="spPrimaryActionBtn" onclick="AsetaSocialProfile.switchTab('${activeTab === "edit" ? "overview" : "edit"}')" style="width:62px;height:62px;border-radius:9999px;background:#ffffff;color:#050507;border:0;font-size:12px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(255,255,255,0.14);flex:none;transition:transform .16s;">${activeTab === "edit" ? "Xong" : "Sửa"}</button>`
+            : `<button type="button" id="spPrimaryActionBtn" onclick="AsetaSocialProfile.toggleKudos('${activeProfileId}')" style="width:62px;height:62px;border-radius:9999px;background:${hasLiked ? "#facc15" : "#ffffff"};color:#050507;border:0;font-size:11.5px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(255,255,255,0.14);flex:none;transition:transform .16s;">${hasLiked ? "Đã cổ vũ" : "Cổ vũ"}</button>`;
 
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Giới thiệu bản thân / Slogan học tập</label>
-                                <textarea id="spEditBio" rows="2" maxlength="110" placeholder="Viết vài dòng giới thiệu..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">${esc(p.bio)}</textarea>
-                            </div>
+        const secondaryCircleBtn = isMe
+            ? (p.isAdmin
+                ? `<button type="button" id="spSecondaryActionBtn" onclick="AsetaSocialProfile.close(); AzotaApp.openUserProfileModal();" style="width:62px;height:62px;border-radius:9999px;background:#121216;color:#ffffff;border:1px solid rgba(255,255,255,0.16);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex:none;">Admin</button>`
+                : `<label id="spSecondaryActionBtn" title="Đổi ảnh bìa toàn màn hình" style="width:62px;height:62px;border-radius:9999px;background:#121216;color:#ffffff;border:1px solid rgba(255,255,255,0.16);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex:none;"><span>Ảnh bìa</span><input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)"></label>`)
+            : `<button type="button" id="spSecondaryActionBtn" onclick="AsetaSocialProfile.switchTab('peers')" style="width:62px;height:62px;border-radius:9999px;background:#121216;color:#ffffff;border:1px solid rgba(255,255,255,0.16);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex:none;">Lớp 11A7</button>`;
 
-                            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/80 dark:border-white/10">
-                                <button type="button" onclick="AsetaSocialProfile.cancelEditMode()" class="aseta-tap-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 cursor-pointer">Hủy</button>
-                                <button type="button" onclick="AsetaSocialProfile.saveProfileEdits()" class="aseta-tap-btn px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white shadow-md cursor-pointer">
-                                    💾 Lưu &amp; Đồng Bộ Cloud
+        const tabBtnStyle = (isAct) =>
+            `height:46px;border-radius:14px;border:0;background:${isAct ? "#1b1b1f" : "transparent"};color:${isAct ? "#facc15" : "#71717a"};display:grid;place-items:center;cursor:pointer;transition:background-color .18s,color .18s;`;
+
+        modal.innerHTML = `
+            <div id="asetaEditorialProfileCard" style="position:relative;width:100%;max-width:410px;max-height:92dvh;border-radius:34px;background:#050507;color:#ffffff;border:1px solid rgba(255,255,255,0.11);box-shadow:0 34px 80px -20px rgba(0,0,0,0.92);overflow:hidden;display:flex;flex-direction:column;">
+
+                <!-- Scrollable Portrait Hero + Active Tab Content -->
+                <div class="school-scrollbar" style="flex:1;min-height:0;overflow-y:auto;">
+
+                    <!-- FULL-BLEED PORTRAIT HERO -->
+                    <div style="position:relative;min-height:372px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#050507;">
+                        ${heroBgHtml}
+
+                        <!-- Multi-stop Dramatic Fade into Pure Obsidian -->
+                        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(5,5,7,0.42) 0%, rgba(5,5,7,0.06) 28%, rgba(5,5,7,0.34) 55%, rgba(5,5,7,0.88) 84%, #050507 100%);"></div>
+
+                        <!-- Floating Top Minimal Bar (Bookmark Left | Share + More/Close Right) -->
+                        <div style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0;">
+                            <button type="button" onclick="AsetaSocialProfile.toggleBookmark('${activeProfileId}')" aria-label="Ghim hồ sơ" title="${isBookmarked ? "Bỏ ghim hồ sơ" : "Ghim hồ sơ"}" style="width:36px;height:36px;border-radius:9999px;background:rgba(5,5,7,0.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);color:${isBookmarked ? "#facc15" : "#ffffff"};display:grid;place-items:center;cursor:pointer;">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="${isBookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                            </button>
+
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <button type="button" onclick="AsetaSocialProfile.shareProfile('${activeProfileId}')" aria-label="Chia sẻ hồ sơ" title="Sao chép thông tin hồ sơ" style="width:36px;height:36px;border-radius:9999px;background:rgba(5,5,7,0.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);color:#ffffff;display:grid;place-items:center;cursor:pointer;">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                                </button>
+                                <button type="button" onclick="AsetaSocialProfile.close()" aria-label="Đóng hồ sơ" title="Đóng (Esc)" style="width:36px;height:36px;border-radius:9999px;background:rgba(5,5,7,0.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);color:#ffffff;display:grid;place-items:center;cursor:pointer;font-size:14px;font-weight:700;">
+                                    ✕
                                 </button>
                             </div>
                         </div>
-                    ` : `
-                        <!-- VIEW PROFILE MODE -->
-                        <div class="space-y-4">
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">${esc(p.displayName)}</h3>
-                                    ${isMe ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500 text-white">Bạn</span>' : ''}
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-white/[0.07] text-slate-600 dark:text-slate-300">${esc(p.role)}</span>
+
+                        <!-- Bottom Editorial Identity Stack -->
+                        <div style="position:relative;z-index:10;padding:0 20px 14px;">
+                            <!-- Floating Small Circular Avatar -->
+                            <div style="position:relative;width:52px;height:52px;margin-bottom:12px;">
+                                <div style="width:52px;height:52px;border-radius:9999px;overflow:hidden;background:#18181b;border:2px solid rgba(255,255,255,0.22);box-shadow:0 10px 24px rgba(0,0,0,0.65);display:grid;place-items:center;">
+                                    ${avatarInnerHtml}
                                 </div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap">
-                                    <span class="font-mono font-bold">@${esc(p.nickname)}</span>
-                                    <span>•</span>
-                                    <span>${esc(p.grade)}</span>
-                                    ${p.vibe ? `<span>•</span><span class="text-sky-600 dark:text-sky-400 font-bold">${esc(p.vibe)}</span>` : ""}
-                                </div>
-                                ${p.bio ? `
-                                    <p class="mt-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed">
-                                        “${esc(p.bio)}”
-                                    </p>
-                                ` : ""}
+                                <span style="position:absolute;bottom:1px;right:1px;width:12px;height:12px;border-radius:9999px;background:${isOnline ? "#22c55e" : "#52525b"};border:2.5px solid #050507;" title="${isOnline ? "Đang Online" : "Ngoại tuyến"}"></span>
                             </div>
 
-                            <!-- 4 Live Stats -->
-                            <div class="grid grid-cols-4 gap-2">
-                                <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] text-center">
-                                    <div class="text-[10px] font-bold text-slate-400 uppercase">Hạng</div>
-                                    <div class="text-base font-black text-amber-500 font-mono mt-0.5">#${rank}</div>
-                                </div>
-                                <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] text-center">
-                                    <div class="text-[10px] font-bold text-slate-400 uppercase">EXP</div>
-                                    <div class="text-base font-black text-sky-600 dark:text-sky-400 font-mono mt-0.5">${(prog.exp || 0).toLocaleString("vi-VN")}</div>
-                                </div>
-                                <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] text-center">
-                                    <div class="text-[10px] font-bold text-slate-400 uppercase">Streak</div>
-                                    <div class="text-base font-black text-orange-500 font-mono mt-0.5">🔥 ${streak.count || 0}</div>
-                                </div>
-                                <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] text-center">
-                                    <div class="text-[10px] font-bold text-slate-400 uppercase">Điểm TB</div>
-                                    <div class="text-base font-black text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">${prog.doneCount > 0 ? prog.gpa : "—"}</div>
-                                </div>
-                            </div>
+                            <!-- Massive Stacked Bold Display Name -->
+                            <h2 style="margin:0;font-size:40px;font-weight:800;line-height:0.98;letter-spacing:-0.035em;color:#ffffff;word-break:break-word;">
+                                ${formatStackedDisplayName(p.displayName)}
+                            </h2>
 
-                            <!-- Badges -->
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                ${badges.map(b => `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${b.cls}">${b.ico} ${b.label}</span>`).join("")}
-                            </div>
-
-                            <!-- Recent Activity -->
-                            <div class="space-y-1.5">
-                                <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Hoạt động gần đây (${prog.doneCount || 0} đề đã hoàn thành)</div>
-                                ${(prog.recentActivities && prog.recentActivities.length > 0) ? `
-                                    <div class="space-y-1.5">
-                                        ${prog.recentActivities.slice(0, 3).map(act => `
-                                            <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs">
-                                                <span class="font-semibold text-slate-700 dark:text-slate-200 truncate">${esc(act.label || "Hoạt động học tập")}</span>
-                                                <span class="font-mono font-black text-emerald-600 dark:text-emerald-400 shrink-0">+${act.exp || 0} EXP</span>
-                                            </div>
-                                        `).join("")}
-                                    </div>
-                                ` : `
-                                    <div class="px-3 py-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] text-xs text-slate-400 text-center">
-                                        Chưa có hoạt động gần đây
-                                    </div>
-                                `}
+                            <!-- Compact Metadata Line: Aseta @handle · Role/Vibe -->
+                            <div style="margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;line-height:1.35;">
+                                <strong style="color:#ffffff;font-weight:700;">Aseta</strong>
+                                <span style="color:#a1a1aa;font-weight:500;">@${esc(p.nickname)}</span>
+                                <span style="color:#52525b;">·</span>
+                                <span style="color:#a1a1aa;font-weight:500;">${esc(p.vibe || p.role)}</span>
                             </div>
                         </div>
-                    `}
+                    </div>
+
+                    <!-- METRICS CLUSTER + TWIN CIRCULAR ACTION BUTTONS -->
+                    <div style="padding:10px 20px 16px;background:#050507;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                        <!-- Left: Overlapping 3-Circle Cluster + Bold EXP Counter -->
+                        <button type="button" onclick="AsetaSocialProfile.switchTab('peers')" style="display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;min-width:0;">
+                            <div style="position:relative;width:54px;height:46px;flex:none;">
+                                ${trioIds.map((tid, idx) => {
+                                    const pos = [
+                                        "top:0;left:0;z-index:2;",
+                                        "top:1px;left:22px;z-index:1;",
+                                        "bottom:0;left:11px;z-index:3;"
+                                    ][idx];
+                                    return `<span style="position:absolute;${pos}width:28px;height:28px;border-radius:9999px;overflow:hidden;background:#ffffff;color:#050507;border:2px solid #050507;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,0.45);">${renderAvatarInner(tid, "text-xs")}</span>`;
+                                }).join("")}
+                            </div>
+                            <div style="min-width:0;">
+                                <div style="font-size:21px;font-weight:800;line-height:1.05;letter-spacing:-0.02em;color:#ffffff;font-variant-numeric:tabular-nums;">
+                                    ${(prog.exp || 0).toLocaleString("vi-VN")}
+                                </div>
+                                <div style="font-size:11.5px;font-weight:500;color:#71717a;margin-top:2px;white-space:nowrap;">
+                                    EXP · Hạng #${rank}
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Right: Twin 62px Circular Action Buttons -->
+                        <div style="display:flex;align-items:center;gap:8px;flex:none;">
+                            ${primaryCircleBtn}
+                            ${secondaryCircleBtn}
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT PANEL -->
+                    <div style="background:#050507;border-top:1px solid rgba(255,255,255,0.06);">
+                        ${tabBodyHtml}
                     </div>
                 </div>
 
-                <!-- Bottom Quick Classmate Switcher -->
-                <div class="px-4 py-3 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] shrink-0">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Xem trang cá nhân thành viên khác</div>
-                    <div class="flex items-center gap-1.5 overflow-x-auto aseta-chip-strip">
-                        ${peerSwitcherHtml}
-                    </div>
+                <!-- BOTTOM 3-TAB ICON BAR (Exact Match: Active Dark Pill + Yellow Icon) -->
+                <div style="padding:8px 10px 10px;background:#08080b;border-top:1px solid rgba(255,255,255,0.08);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:none;">
+                    <button type="button" data-sp-tab="overview" onclick="AsetaSocialProfile.switchTab('overview')" aria-label="Tổng quan" title="Tổng quan & Thành tích" style="${tabBtnStyle(activeTab === "overview")}">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </button>
+                    <button type="button" data-sp-tab="peers" onclick="AsetaSocialProfile.switchTab('peers')" aria-label="Thành viên 11A7" title="Thành viên 11A7" style="${tabBtnStyle(activeTab === "peers")}">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+                    </button>
+                    <button type="button" data-sp-tab="${isMe ? "edit" : "subjects"}" onclick="AsetaSocialProfile.switchTab('${isMe ? "edit" : "subjects"}')" aria-label="${isMe ? "Chỉnh sửa hồ sơ" : "Thành tích theo môn"}" title="${isMe ? "Chỉnh sửa ảnh bìa, avatar & tiểu sử" : "Thành tích theo môn học"}" style="${tabBtnStyle(activeTab === "edit" || activeTab === "subjects")}">
+                        ${isMe
+                            ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>`
+                            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>`
+                        }
+                    </button>
                 </div>
             </div>
         `;
@@ -780,12 +1101,18 @@ window.AsetaSocialProfile = (function () {
         renderAvatarInner,
         applyCurrentUserToNavbar,
         syncFromCloud,
+        switchTab,
+        toggleBookmark,
+        shareProfile,
+        toggleKudos,
         startEditMode,
         cancelEditMode,
         selectEditEmoji,
         selectEditBanner,
+        clearCoverPhoto,
         selectQuickVibe,
         handleAvatarUpload,
+        handleCoverUpload,
         saveProfileEdits
     };
 })();
