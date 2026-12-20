@@ -18,11 +18,67 @@ window.ExamEngine = (function() {
         startTime: null,
         endTime: null,
         shuffleQuestions: false,
-        shuffleOptions: false
+        shuffleOptions: false,
+        autoNext: false,
+        autoNextTimer: null
     };
+
+    function clearAutoNextTimer() {
+        if (state.autoNextTimer) {
+            clearTimeout(state.autoNextTimer);
+            state.autoNextTimer = null;
+        }
+    }
+
+    function updateAutoNextUI() {
+        const btn = document.getElementById("toggleAutoNextBtn");
+        if (!btn) return;
+        const on = !!state.autoNext;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.title = on
+            ? "Đang bật tự động chuyển câu sau khi chọn đáp án (bấm để tắt)"
+            : "Đang tắt tự động chuyển câu (bấm để bật)";
+        if (on) {
+            btn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/45 text-emerald-600 dark:text-emerald-300 transition-all cursor-pointer flex items-center gap-1.5";
+            btn.innerHTML = `<span>⚡</span> <span class="hidden sm:inline">Tự chuyển: Bật</span>`;
+        } else {
+            btn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-sky-400 transition-all cursor-pointer flex items-center gap-1.5";
+            btn.innerHTML = `<span>⚡</span> <span class="hidden sm:inline">Tự chuyển: Tắt</span>`;
+        }
+    }
+
+    function toggleAutoNext(forceVal) {
+        state.autoNext = (typeof forceVal === "boolean") ? forceVal : !state.autoNext;
+        try { localStorage.setItem("azota_auto_next", state.autoNext ? "true" : "false"); } catch (_) {}
+        if (!state.autoNext) clearAutoNextTimer();
+        updateAutoNextUI();
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+        else if (window.AudioHelper && window.AudioHelper.playClick) window.AudioHelper.playClick();
+    }
+
+    function scheduleAutoNext(qId, isCorrect = true) {
+        clearAutoNextTimer();
+        if (!state.autoNext || state.isSubmitted || state.layout !== "single") return;
+        if (state.currentIndex >= state.questions.length - 1) return;
+
+        const delayMs = state.mode === "practice"
+            ? (isCorrect ? 950 : 1450)
+            : 400;
+
+        state.autoNextTimer = setTimeout(() => {
+            state.autoNextTimer = null;
+            if (state.isSubmitted || !state.autoNext || state.layout !== "single") return;
+            const currQ = state.questions[state.currentIndex];
+            if (!currQ || String(currQ.id) !== String(qId)) return;
+            if (state.currentIndex < state.questions.length - 1) {
+                nextQuestion();
+            }
+        }, delayMs);
+    }
 
     function startExam(examData, mode = "exam", customConfig = {}) {
         clearInterval(state.timerInterval);
+        clearAutoNextTimer();
 
         state.exam = JSON.parse(JSON.stringify(examData));
         state.mode = mode;
@@ -35,6 +91,9 @@ window.ExamEngine = (function() {
         state.endTime = null;
         state.shuffleQuestions = !!customConfig.shuffleQuestions;
         state.shuffleOptions = !!customConfig.shuffleOptions;
+        let savedAutoNext = false;
+        try { savedAutoNext = localStorage.getItem("azota_auto_next") === "true"; } catch (_) {}
+        state.autoNext = (typeof customConfig.autoNext === "boolean") ? customConfig.autoNext : savedAutoNext;
 
         // Clone questions
         let qs = JSON.parse(JSON.stringify(state.exam.questions));
@@ -160,10 +219,11 @@ window.ExamEngine = (function() {
         window.AudioHelper.playClick();
 
         const q = state.questions.find(item => item.id === qId);
+        let isCorrectChoice = true;
 
         if (state.mode === "practice" && q) {
-            const isCorrect = (selectedOption === q.correct);
-            if (isCorrect) {
+            isCorrectChoice = (selectedOption === q.correct);
+            if (isCorrectChoice) {
                 window.AudioHelper.playCorrect();
             } else {
                 window.AudioHelper.playIncorrect();
@@ -175,6 +235,7 @@ window.ExamEngine = (function() {
         updatePaletteButton(qId);
         updateProgressUI();
         saveInProgress();
+        scheduleAutoNext(qId, isCorrectChoice);
     }
 
     function selectTFAnswer(qId, subLetter, answerVal) {
@@ -206,6 +267,16 @@ window.ExamEngine = (function() {
         updatePaletteButton(qId);
         updateProgressUI();
         saveInProgress();
+
+        // Auto-advance True/False only once ALL sub-items (A, B, C, D) in this cluster have been answered
+        if (q && Array.isArray(q.items) && q.items.length > 0) {
+            const userTF = state.userAnswers[qId] || {};
+            const allDone = q.items.every(it => !!userTF[it.sub]);
+            if (allDone) {
+                const allCorrect = q.items.every(it => !it.ans || userTF[it.sub] === it.ans);
+                scheduleAutoNext(qId, allCorrect);
+            }
+        }
     }
 
     function toggleFlag(qId) {
@@ -218,6 +289,7 @@ window.ExamEngine = (function() {
 
     function goToQuestion(index) {
         if (index < 0 || index >= state.questions.length) return;
+        clearAutoNextTimer();
         state.currentIndex = index;
 
         if (state.layout === "single") {
@@ -307,6 +379,7 @@ window.ExamEngine = (function() {
     }
 
     function toggleLayout() {
+        clearAutoNextTimer();
         state.layout = (state.layout === "single") ? "list" : "single";
         renderExamView();
         window.AudioHelper.playClick();
@@ -408,6 +481,7 @@ window.ExamEngine = (function() {
         }
 
         clearInterval(state.timerInterval);
+        clearAutoNextTimer();
         state.isSubmitted = true;
         state.endTime = new Date();
 
@@ -683,6 +757,7 @@ window.ExamEngine = (function() {
                 ? `<span>📜</span> <span class="hidden sm:inline">Toàn Bộ Đề</span>` 
                 : `<span>👁️</span> <span class="hidden sm:inline">Lướt Từng Câu</span>`;
         }
+        updateAutoNextUI();
 
         // Render palette buttons (support 100 questions cleanly)
         state.questions.forEach((q, idx) => {
@@ -1091,6 +1166,8 @@ window.ExamEngine = (function() {
         state.timeRemaining = (typeof inProgress.timeRemaining === "number") ? inProgress.timeRemaining : state.totalDurationSeconds;
         state.startTime = inProgress.startTime || Date.now();
         state.isSubmitted = false;
+        clearAutoNextTimer();
+        try { state.autoNext = localStorage.getItem("azota_auto_next") === "true"; } catch (_) { state.autoNext = false; }
         state.currentIndex = (typeof inProgress.currentIndex === "number" && inProgress.currentIndex >= 0 && inProgress.currentIndex < state.questions.length)
             ? inProgress.currentIndex
             : 0;
@@ -1133,6 +1210,7 @@ window.ExamEngine = (function() {
         nextQuestion: nextQuestion,
         prevQuestion: prevQuestion,
         toggleLayout: toggleLayout,
+        toggleAutoNext: toggleAutoNext,
         submitExam: submitExam,
         restoreInProgress: restoreInProgress,
         getState: () => state

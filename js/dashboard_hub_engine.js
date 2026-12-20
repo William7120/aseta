@@ -562,6 +562,33 @@
         // =========================================================================
         // VIEW 1: CORBEL FLAGSHIP ANALYTICS & STUDY DASHBOARD (100% REAL CLOUD DATA)
         // =========================================================================
+        attachGlowTilt: function(rootEl) {
+            if (!rootEl) return;
+            if (window.AsetaPerfEngine && !window.AsetaPerfEngine.isEnabled('tilt3d')) return;
+            const supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (!supportsHover) return;
+            rootEl.querySelectorAll('.gw-shell').forEach(el => {
+                const wide = el.dataset.gwWide === '1';
+                el.addEventListener('pointermove', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    const r = el.getBoundingClientRect();
+                    if (!r.width || !r.height) return;
+                    const x = (e.clientX - r.left) / r.width;
+                    const y = (e.clientY - r.top) / r.height;
+                    el.style.setProperty('--gw-rx', `${(0.5 - y) * (wide ? 4 : 6)}deg`);
+                    el.style.setProperty('--gw-ry', `${(x - 0.5) * (wide ? 4 : 6)}deg`);
+                    el.style.setProperty('--gw-mx', `${(x * 100).toFixed(1)}%`);
+                    el.style.setProperty('--gw-my', `${(y * 100).toFixed(1)}%`);
+                    el.style.setProperty('--gw-hl', '1');
+                }, { passive: true });
+                el.addEventListener('pointerleave', () => {
+                    el.style.setProperty('--gw-rx', '0deg');
+                    el.style.setProperty('--gw-ry', '0deg');
+                    el.style.setProperty('--gw-hl', '0');
+                }, { passive: true });
+            });
+        },
+
         renderDashboard: function(containerId = 'dashboardHubContainer', skipCloudSync = false) {
             const container = document.getElementById(containerId);
             if (!container) return;
@@ -594,48 +621,71 @@
                 ? `Trung bình ${payload.gpa}đ (${payload.accuracy}% chính xác) qua ${doneCount} đề. Tiếp tục giữ nhịp nhé!`
                 : 'Làm thử 1 đề trắc nghiệm hoặc khảo 10 từ vựng Anh để kích hoạt điểm hiệu suất & chuỗi ngày học!';
 
-            // Build Corbel 31-tick Gauge SVG geometry
-            const TICKS = 31;
-            const litTicks = perfScore > 0 ? Math.round((perfScore / 100) * (TICKS - 1)) : -1;
-            const tickSvg = Array.from({ length: TICKS }, (_, i) => {
-                const a = Math.PI - (i / (TICKS - 1)) * Math.PI;
-                const r1 = 104, r2 = i % 5 === 0 ? 113 : 109;
-                const x1 = (120 + r1 * Math.cos(a)).toFixed(1);
-                const y1 = (125 - r1 * Math.sin(a)).toFixed(1);
-                const x2 = (120 + r2 * Math.cos(a)).toFixed(1);
-                const y2 = (125 - r2 * Math.sin(a)).toFixed(1);
-                return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--cb-primary)" stroke-width="2" stroke-linecap="round" opacity="${i <= litTicks ? '0.88' : '0.16'}" />`;
-            }).join('');
+            // GlowWidget #1: Golden Hour Arc (De Casteljau point along M18 66 Q200 -4 382 70)
+            const gwArcP = Math.max(0.08, Math.min(0.94, perfScore > 0 ? perfScore / 100 : 0.14));
+            const lerpNum = (a, b, t) => a + (b - a) * t;
+            const arcA = [lerpNum(18, 200, gwArcP), lerpNum(66, -4, gwArcP)];
+            const arcB = [lerpNum(200, 382, gwArcP), lerpNum(-4, 70, gwArcP)];
+            const gwDotX = lerpNum(arcA[0], arcB[0], gwArcP);
+            const gwDotY = lerpNum(arcA[1], arcB[1], gwArcP);
+            const gwDotCx = arcB[0];
+            const gwDotCy = arcB[1];
+            const gwSunPct = ((gwDotX / 400) * 100).toFixed(1);
 
-            const knobAngle = Math.PI - (perfScore / 100) * Math.PI;
-            const kx = (120 + 90 * Math.cos(knobAngle)).toFixed(1);
-            const ky = (125 - 90 * Math.sin(knobAngle)).toFixed(1);
-            const arcDash = `${perfScore} 100`;
+            // GlowWidget #2: Smooth Catmull-Rom Sparkline for EXP / Recent Score Curve
+            const rawCurve = hasRealExams && bars.length >= 3
+                ? bars.slice(-8).map(b => Math.max(15, Math.min(100, b.h || 50)))
+                : (hasRealExams
+                    ? [38, 52, 64, 72, Math.max(45, Math.round((payload.gpa || 8) * 10))]
+                    : [24, 38, 34, 52, 46, 66, 74]);
+            const curveMin = Math.min(...rawCurve);
+            const curveMax = Math.max(...rawCurve);
+            const curveSpan = curveMax - curveMin;
+            const curvePts = rawCurve.map((v, i) => {
+                // If scores are clustered tightly near 9.5-10, create an expressive climbing wave instead of a flat line
+                const norm = curveSpan >= 14
+                    ? (v - curveMin) / curveSpan
+                    : Math.min(1, Math.max(0.15, (i / Math.max(1, rawCurve.length - 1)) * 0.65 + ((v - 50) / 100) * 0.35));
+                return [
+                    (i / Math.max(1, rawCurve.length - 1)) * 200,
+                    88 - norm * 56
+                ];
+            });
+            let gwStepsPath = `M${curvePts[0][0].toFixed(1)} ${curvePts[0][1].toFixed(1)}`;
+            for (let i = 0; i < curvePts.length - 1; i++) {
+                const p0 = curvePts[i - 1] || curvePts[i];
+                const p1 = curvePts[i];
+                const p2 = curvePts[i + 1];
+                const p3 = curvePts[i + 2] || p2;
+                const c1x = (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1);
+                const c1y = (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1);
+                const c2x = (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1);
+                const c2y = (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1);
+                gwStepsPath += ` C${c1x} ${c1y} ${c2x} ${c2y} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+            }
 
-            // Sparkline points for Tile 2 (GPA)
-            const sparkPts = hasRealExams
-                ? bars.slice(-7).map(b => Math.max(15, Math.min(100, b.h || 50)))
-                : [28, 36, 32, 48, 44, 58, 66];
-            const sparkXY = sparkPts.map((v, i) => [4 + i * (76 / Math.max(1, sparkPts.length - 1)), 35 - (v / 100) * 28]);
-            const sparkPath = sparkXY.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
-            const sparkEnd = sparkXY[sparkXY.length - 1] || [80, 18];
+            // GlowWidget #3: Liquid Wave surface for Accuracy / GPA
+            const accRatio = hasRealExams ? Math.max(0.18, Math.min(0.84, (Number(payload.accuracy) || 60) / 100)) : 0.42;
+            const waveX = (accRatio * 200).toFixed(1);
+            const waveYBase = 104 - (accRatio - 0.5) * 18;
+            const makeWavePath = (baseY, amp, phase) => {
+                let d = `M-20 ${(baseY + amp * Math.sin(phase)).toFixed(1)}`;
+                for (let x = 0; x <= 220; x += 10) {
+                    const y = baseY + amp * Math.sin(x * 0.028 + phase) + 2.5 * Math.sin(x * 0.06 - phase);
+                    d += ` L${x} ${y.toFixed(1)}`;
+                }
+                return `${d} L220 200 L-20 200 Z`;
+            };
+            const gwWaveBack = makeWavePath(waveYBase - 8, 9.5, 1.7);
+            const gwWaveFront = makeWavePath(waveYBase, 8, 0.2);
+            const gwKnobY = (waveYBase + 8 * Math.sin(Number(waveX) * 0.028 + 0.2) + 2.5 * Math.sin(Number(waveX) * 0.06 - 0.2)).toFixed(1);
 
-            // MiniBars for Tile 1 (EXP progression)
-            const expMiniBars = [
-                Math.max(22, Math.round(lv.pct * 0.45)),
-                Math.max(38, Math.round(lv.pct * 0.72)),
-                Math.max(55, Math.min(96, lv.pct || 62))
-            ];
-
-            // 7-Day Equaliser bars for Tile 4 (Day Streak)
-            const eqHeights = weekDays.map(d => d.isActive ? 92 : (d.isToday ? 46 : 22));
-
-            // Subject breakdown (clean 2x3 interactive cards — zero busy axes!)
+            const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
+            const todayCap = todayLabel.charAt(0).toUpperCase() + todayLabel.slice(1);
             const subjSeries = this.getSubjectBreakdown();
             const firstName = String(u.name || 'Học Sinh').replace(/\s*\([^)]*\)\s*/g, '').trim();
             const expNeedNext = Math.max(1, (lv.xpPerLevel || 500) - (lv.currentInLevel || 0));
 
-            // Monochrome Lucide SVG icon per subject for ultra-clean Corbel look
             const subjIcons = {
                 'Địa Lí': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
                 'Tiếng Anh': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>',
@@ -645,211 +695,246 @@
                 'Tự Luận': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>'
             };
 
-            // Minimalist 7-day dot strip for Focus Card
-            const miniWeekDotsHtml = weekDays.map(d => {
-                const activeBg = d.isActive ? 'var(--cb-oc-2)' : (d.isToday ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.09)');
-                const textColor = d.isActive ? '#14202a' : 'rgba(243,247,248,0.75)';
-                return `
-                    <div class="flex flex-col items-center gap-1.5 flex-1" title="${d.label} (${d.dateNum}) ${d.isActive ? '• Đã học' : (d.isToday ? '• Hôm nay' : '• Chưa học')}">
-                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-[10.5px] font-bold transition-transform"
-                              style="background:${activeBg}; color:${textColor}; ${d.isToday && !d.isActive ? 'box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.55);' : ''}">
-                            ${d.label.replace('T', '')}
-                        </span>
-                    </div>
-                `;
-            }).join('');
-
             container.innerHTML = `
-                <div class="space-y-6">
-                    <!-- ROW 0: AIRY EDITORIAL WELCOME HEADER -->
-                    <div class="flex flex-wrap items-end justify-between gap-4">
-                        <div class="space-y-1.5">
-                            <h1 class="text-[30px] sm:text-[36px] font-bold leading-[1.05] tracking-[-0.03em] text-[var(--cb-text)]">
-                                Chào, ${firstName}
-                            </h1>
-                            <div class="flex flex-wrap items-center gap-2 text-[13px] cb-faint">
-                                <span>Lớp 11A7</span>
-                                <span>•</span>
-                                <span>Hạng <strong class="text-[var(--cb-text)]">#${payload.rank}</strong></span>
-                                <span class="hidden sm:inline">•</span>
-                                <button type="button" onclick="AzotaApp.showView('examSchedule')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full cb-well text-[12px] font-semibold text-[var(--cb-text)] hover:opacity-80 transition-opacity cursor-pointer">
-                                    <span class="w-1.5 h-1.5 rounded-full" style="background:var(--cb-warn)"></span>
-                                    <span>HK1:</span>
-                                    <span id="dashHk1LiveClock" class="font-mono">03d : 12h</span>
-                                </button>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- LEFT COLUMN (5/12): COMPACT GLOW WIDGETS BOARD (4 ESSENTIAL WIDGETS) -->
+                    <section aria-label="Tổng quan hôm nay" class="lg:col-span-5 gw-board cb-land mx-auto w-full max-w-[490px] lg:max-w-none">
+                        <header class="flex items-center justify-between gap-3 px-2.5 pb-3.5 pt-1">
+                            <div class="min-w-0">
+                                <h1 class="truncate text-[22px] sm:text-[24px] font-bold leading-tight tracking-[-0.025em] text-[var(--cb-text)]">
+                                    Chào, ${firstName}
+                                </h1>
+                                <p class="mt-0.5 truncate text-[12.5px] cb-faint">${todayCap}</p>
+                            </div>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full cb-well border border-[var(--cb-line)] px-3 py-1.5 text-[12px] font-bold text-[var(--cb-text)]">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="opacity-65" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span>11A7 • <span id="dashLiveRankNum">#${payload.rank}</span></span>
+                            </span>
+                        </header>
+
+                        <div class="gw-grid-wrap">
+                            <div class="gw-grid">
+                                <!-- WIDGET 1 (WIDE, AMBER GOLD): HK1 COUNTDOWN & STREAK -->
+                                <div class="gw-slot-wide">
+                                    <button type="button" data-gw-wide="1" onclick="AzotaApp.showView('examSchedule')" class="gw-shell"
+                                            style="background: radial-gradient(70% 115% at ${gwSunPct}% 58%, rgba(196,160,0,.62), rgba(96,82,0,.72) 42%, rgba(52,45,2,.96) 78%), #2b2603;">
+                                        <div class="absolute inset-0 flex flex-col justify-between" style="padding: 6.8cqw 7.4cqw 6.2cqw;">
+                                            <div class="flex items-start justify-between gap-2">
+                                                <div id="dashHk1LiveClock" class="tabular-nums font-mono" style="font-size: 6cqw; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;">
+                                                    03d : 12h
+                                                </div>
+                                                <div class="text-right gw-label" style="font-size: 4.5cqw; line-height: 1.1; color: #c7ab2a;">
+                                                    CUỐI KÌ I<br>SẴN SÀNG ${perfScore}%
+                                                </div>
+                                            </div>
+                                            <div class="flex items-end justify-between gap-2">
+                                                <div class="tabular-nums gw-label truncate" style="font-size: 3.45cqw; color: #ffd60a;">
+                                                    Chuỗi <span id="dashAnimatedStreak">${streak.count}</span> ngày • ${streak.didStudyToday ? 'Đã học hôm nay' : 'Chưa học hôm nay'}
+                                                </div>
+                                                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 7.2cqw; height: 7.2cqw; color: #b5991b; flex: none;" aria-hidden="true">
+                                                    <path d="M12 7a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5zm0-4a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm-7.07 2.93a1 1 0 0 1 1.41 0l1.06 1.06a1 1 0 1 1-1.41 1.41L4.93 7.34a1 1 0 0 1 0-1.41zm14.14 0a1 1 0 0 1 0 1.41l-1.06 1.06a1 1 0 1 1-1.41-1.41l1.06-1.06a1 1 0 0 1 1.41 0zM3 15a1 1 0 0 1 1-1h16a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm3 4a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1z"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+
+                                        <div class="pointer-events-none absolute inset-x-0" style="top: 13.8cqw; height: 22cqw;">
+                                            <svg viewBox="0 0 400 92" class="h-full w-full overflow-visible" aria-hidden="true">
+                                                <defs>
+                                                    <radialGradient id="gwSunGlow">
+                                                        <stop offset="0" stop-color="#ffe600" stop-opacity=".7" />
+                                                        <stop offset=".45" stop-color="#ffd000" stop-opacity=".22" />
+                                                        <stop offset="1" stop-color="#ffd000" stop-opacity="0" />
+                                                    </radialGradient>
+                                                    <linearGradient id="gwSunLine" gradientUnits="userSpaceOnUse" x1="${gwDotX.toFixed(1)}" y1="0" x2="382" y2="0">
+                                                        <stop offset="0" stop-color="#fff27a" />
+                                                        <stop offset=".35" stop-color="#ffe100" />
+                                                        <stop offset="1" stop-color="#ffb400" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <circle class="gw-breathe" cx="${gwDotX.toFixed(1)}" cy="${gwDotY.toFixed(1)}" r="115" fill="url(#gwSunGlow)" />
+                                                <path d="M18 66 Q200 -4 382 70" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="12" stroke-linecap="round" />
+                                                <path d="M${gwDotX.toFixed(1)} ${gwDotY.toFixed(1)} Q${gwDotCx.toFixed(1)} ${gwDotCy.toFixed(1)} 382 70" fill="none" stroke="url(#gwSunLine)" stroke-width="12" stroke-linecap="round" style="filter: drop-shadow(0 0 10px rgba(255,214,10,.55));" />
+                                                <circle cx="${gwDotX.toFixed(1)}" cy="${gwDotY.toFixed(1)}" r="8.5" fill="#fff" style="filter: drop-shadow(0 1px 4px rgba(0,0,0,.35));" />
+                                            </svg>
+                                        </div>
+                                        <span class="gw-sheen"></span><span class="gw-rim"></span>
+                                    </button>
+                                </div>
+
+                                <!-- WIDGET 2 (SQUARE, DEEP LIME): EXP & SCORE CURVE -->
+                                <div class="gw-slot-sq">
+                                    <button type="button" onclick="AzotaApp.showView('history')" class="gw-shell"
+                                            style="background: linear-gradient(180deg, #1f2a0a 0%, #151c07 46%, #0b0c09 100%);">
+                                        <div class="absolute inset-x-0 top-0 z-10 flex items-start justify-between" style="padding: 7cqw 7.4cqw 0;">
+                                            <div>
+                                                <div class="tabular-nums font-mono" style="font-size: 6.8cqw; font-weight: 700; letter-spacing: -0.025em; line-height: 1;">
+                                                    <span id="dashAnimatedExp">${(payload.exp || 0).toLocaleString('vi-VN')}</span>
+                                                </div>
+                                                <div class="gw-label" style="margin-top: 2cqw; color: rgba(255,255,255,.58);">
+                                                    EXP • Cấp ${lv.level}
+                                                </div>
+                                            </div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" style="width: 7cqw; height: 7cqw; color: #b9f53b; flex: none;" aria-hidden="true">
+                                                <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
+                                            </svg>
+                                        </div>
+
+                                        <div class="pointer-events-none absolute inset-x-0 bottom-0" style="height: 62%;">
+                                            <svg viewBox="0 0 200 124" class="h-full w-full overflow-visible" preserveAspectRatio="none" aria-hidden="true">
+                                                <defs>
+                                                    <linearGradient id="gwExpArea" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0" stop-color="#b9f53b" stop-opacity=".34" />
+                                                        <stop offset=".75" stop-color="#b9f53b" stop-opacity="0" />
+                                                    </linearGradient>
+                                                    <linearGradient id="gwExpFade" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset=".45" stop-color="#0b0c09" stop-opacity="0" />
+                                                        <stop offset="1" stop-color="#0b0c09" stop-opacity=".95" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <path d="M0 62C22 38 44 34 66 52S108 78 132 50s52-14 68 6V124H0Z" fill="#000" fill-opacity=".34" />
+                                                <path d="${gwStepsPath} L200 124 L0 124 Z" fill="url(#gwExpArea)" />
+                                                <rect x="0" y="0" width="200" height="124" fill="url(#gwExpFade)" />
+                                                <path d="${gwStepsPath}" fill="none" stroke="#b9f53b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 7px rgba(185,245,59,.55));" />
+                                            </svg>
+                                        </div>
+                                        <span class="gw-sheen"></span><span class="gw-rim"></span>
+                                    </button>
+                                </div>
+
+                                <!-- WIDGET 3 (SQUARE, DEEP SAPPHIRE): GPA & ACCURACY LIQUID WAVE -->
+                                <div class="gw-slot-sq">
+                                    <button type="button" onclick="AzotaApp.openFileExplorer('root')" class="gw-shell"
+                                            style="background: linear-gradient(180deg, #06204f 0%, #082f7c 42%, #0a4fc4 100%);">
+                                        <svg viewBox="0 0 200 200" class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="gwWaveGrad" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset=".4" stop-color="#1d6fe6" />
+                                                    <stop offset="1" stop-color="#1787ff" />
+                                                </linearGradient>
+                                            </defs>
+                                            <path class="gw-wave-b" d="${gwWaveBack}" fill="#2a7df0" fill-opacity=".42" />
+                                            <path class="gw-wave-a" d="${gwWaveFront}" fill="url(#gwWaveGrad)" />
+                                            <line x1="${waveX}" x2="${waveX}" y1="0" y2="200" stroke="#7cc4ff" stroke-opacity=".8" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+                                            <g transform="translate(${waveX} ${gwKnobY})">
+                                                <circle r="9.5" fill="#2f8fff" style="filter: drop-shadow(0 2px 5px rgba(0,20,80,.45));" />
+                                                <circle r="5.5" fill="#fff" />
+                                            </g>
+                                        </svg>
+
+                                        <div class="pointer-events-none absolute inset-0 flex flex-col justify-between" style="padding: 6.6cqw 7.4cqw 6.8cqw;">
+                                            <div class="flex items-start justify-between">
+                                                <div>
+                                                    <div class="gw-label" style="color: rgba(190,220,255,.76);">Điểm TB</div>
+                                                    <div id="dashAnimatedAcc" class="tabular-nums font-mono" style="margin-top: 1.4cqw; font-size: ${hasRealExams ? '6.6cqw' : '5.2cqw'}; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;">
+                                                        ${hasRealExams ? `${payload.gpa}đ` : 'Chưa thi'}
+                                                    </div>
+                                                </div>
+                                                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 7cqw; height: 7cqw; color: #2f9bff; flex: none;" aria-hidden="true">
+                                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                                </svg>
+                                            </div>
+                                            <div style="font-size: 3.45cqw; font-weight: 600; line-height: 1.3;">
+                                                ${hasRealExams ? `Chính xác ${payload.accuracy}%` : 'Làm 1 đề để có điểm'}<br>
+                                                <span style="color: rgba(255,255,255,.76);">${doneCount}/${totalExamsCatalog} đề đã làm</span>
+                                            </div>
+                                        </div>
+                                        <span class="gw-sheen"></span><span class="gw-rim"></span>
+                                    </button>
+                                </div>
+
+                                <!-- WIDGET 4 (WIDE, DEEP PLUM): STUDY FLIGHT ROUTE 11A7 -> CK1 -->
+                                <div class="gw-slot-wide">
+                                    <button type="button" data-gw-wide="1" onclick="AzotaApp.startRandomMockQuiz()" class="gw-shell"
+                                            style="background: linear-gradient(180deg, #1c1a21 0%, #2c2636 38%, #4c3f61 78%, #5d4c76 100%);">
+                                        <div class="absolute inset-0 flex flex-col justify-between" style="padding: 6.8cqw 7.4cqw;">
+                                            <div class="flex justify-between gw-label" style="font-size: 3.4cqw; color: rgba(232,222,248,.58);">
+                                                <span>Đã làm: ${doneCount}/${totalExamsCatalog} đề</span>
+                                                <span>Lên Cấp ${lv.level + 1}: còn ${expNeedNext} EXP</span>
+                                            </div>
+
+                                            <div>
+                                                <div class="flex items-center" style="gap: 3.2cqw;">
+                                                    <div style="font-size: 7cqw; font-weight: 700; letter-spacing: -0.015em; line-height: 1;">11A7</div>
+                                                    <div class="relative flex-1" style="height: 6.8cqw;">
+                                                        <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+                                                            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(232,222,248,.3)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8" />
+                                                        </svg>
+                                                        <div class="gw-trail absolute inset-0" style="clip-path: inset(0 95% 0 0);">
+                                                            <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+                                                                <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#e3d4ff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8" />
+                                                            </svg>
+                                                        </div>
+                                                        <span class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e3d4ff]" style="width: 1.4cqw; height: 1.4cqw;"></span>
+                                                        <span class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 rounded-full" style="width: 1.4cqw; height: 1.4cqw; background: rgba(232,222,248,.55);"></span>
+                                                        <div class="gw-fly absolute top-1/2" style="left: 5%; margin-top: -3.5cqw; margin-left: -3.5cqw;">
+                                                            <svg class="gw-bob" viewBox="0 0 24 24" fill="currentColor" style="display: block; width: 7cqw; height: 7cqw; color: #e3d4ff; filter: drop-shadow(0 0 8px rgba(227,212,255,.45));" aria-hidden="true">
+                                                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                                                            </svg>
+                                                        </div>
+                                                    </div>
+                                                    <div style="font-size: 7cqw; font-weight: 700; letter-spacing: -0.015em; line-height: 1;">CK1</div>
+                                                </div>
+                                                <div class="relative flex justify-between gw-label" style="font-size: 3.3cqw; margin-top: 1.6cqw; color: rgba(232,222,248,.58);">
+                                                    <span>Lớp 11A7</span>
+                                                    <span class="absolute left-1/2 -translate-x-1/2">${Math.round(doneShare * 100)}% hoàn thành</span>
+                                                    <span>Cuối Kì I</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="flex items-baseline justify-between gw-label" style="font-size: 3.4cqw;">
+                                                <span style="color: rgba(232,222,248,.62);">Thi Thử Ngẫu Nhiên</span>
+                                                <span style="color: #ffffff;">Bắt đầu ngay →</span>
+                                            </div>
+                                        </div>
+                                        <span class="gw-sheen"></span><span class="gw-rim"></span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-
-                        <div class="flex items-center gap-2.5">
-                            <button type="button" onclick="AzotaApp.openFileExplorer('root')" class="cb-btn">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
-                                <span>Kho Đề</span>
-                            </button>
-                            <button type="button" onclick="AzotaApp.startRandomMockQuiz()" class="cb-btn cb-btn-ink">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-                                <span>Luyện Đề Ngay</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- ROW 1: 3 SPACIOUS MINIMALIST METRIC CARDS (ZERO CLUTTER) -->
-                    <section aria-label="Tổng quan nhanh" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <!-- Card 1: EXP & Level -->
-                        <article onclick="AzotaApp.openLeaderboard()" class="cb-tile cb-sky cb-land flex flex-col justify-between gap-4 p-5 sm:p-6 cursor-pointer" style="animation-delay:40ms">
-                            <div class="flex items-center justify-between">
-                                <span class="cb-muted text-[13px] font-semibold">Điểm kinh nghiệm</span>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full cb-well">Cấp ${lv.level}</span>
-                            </div>
-                            <div class="flex items-end justify-between gap-3">
-                                <div>
-                                    <p class="text-[32px] font-bold leading-none tracking-[-0.03em] font-mono">
-                                        <span id="dashAnimatedExp">${(payload.exp || 0).toLocaleString('vi-VN')}</span><span class="text-sm font-semibold ml-1 opacity-70">EXP</span>
-                                    </p>
-                                    <p class="cb-faint text-xs mt-2">Còn ${expNeedNext} EXP lên Cấp ${lv.level + 1}</p>
-                                </div>
-                                <div class="flex h-[36px] items-stretch gap-[5px] shrink-0" aria-hidden="true">
-                                    ${expMiniBars.map((h, i) => `
-                                        <span class="cb-well relative w-[10px] overflow-hidden rounded-[5px]">
-                                            <span class="absolute inset-x-0 bottom-0 rounded-[5px]" style="height:${h}%; background:${i === 2 ? 'var(--cb-primary)' : 'var(--cb-c2)'}"></span>
-                                        </span>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Card 2: Average Score & Class Rank -->
-                        <article onclick="AzotaApp.showView('history')" class="cb-tile cb-mint cb-land flex flex-col justify-between gap-4 p-5 sm:p-6 cursor-pointer" style="animation-delay:95ms">
-                            <div class="flex items-center justify-between">
-                                <span class="cb-muted text-[13px] font-semibold">Điểm trung bình</span>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full cb-well whitespace-nowrap">Hạng <span id="dashLiveRankNum">#${payload.rank}</span></span>
-                            </div>
-                            <div class="flex items-end justify-between gap-3">
-                                <div>
-                                    <p id="dashAnimatedAcc" class="text-[30px] font-bold leading-none tracking-[-0.03em] ${hasRealExams ? 'font-mono' : ''}">
-                                        ${hasRealExams ? `${payload.gpa}đ` : 'Chưa thi'}
-                                    </p>
-                                    <p class="cb-faint text-xs mt-2">${hasRealExams ? `Chính xác ${payload.accuracy}%` : 'Làm 1 đề để có điểm'}</p>
-                                </div>
-                                <svg viewBox="0 0 84 40" class="h-9 w-[76px] overflow-visible shrink-0" aria-hidden="true">
-                                    <path d="${sparkPath} L80 40 L4 40 Z" fill="var(--cb-c1)" opacity="0.14" />
-                                    <path d="${sparkPath}" fill="none" stroke="var(--cb-c1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                                    <circle cx="${sparkEnd[0].toFixed(1)}" cy="${sparkEnd[1].toFixed(1)}" r="3.2" fill="var(--cb-surface)" stroke="var(--cb-c1)" stroke-width="2.2" />
-                                </svg>
-                            </div>
-                        </article>
-
-                        <!-- Card 3: Exam Progress & Streak -->
-                        <article onclick="AzotaApp.openFileExplorer('root')" class="cb-tile cb-lemon cb-land flex flex-col justify-between gap-4 p-5 sm:p-6 cursor-pointer" style="animation-delay:150ms">
-                            <div class="flex items-center justify-between">
-                                <span class="cb-muted text-[13px] font-semibold">Tiến độ ôn thi</span>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full cb-well font-mono">Chuỗi <span id="dashAnimatedStreak">${streak.count}</span> ngày</span>
-                            </div>
-                            <div class="flex items-end justify-between gap-3">
-                                <div>
-                                    <p class="text-[32px] font-bold leading-none tracking-[-0.03em] font-mono">
-                                        ${doneCount}<span class="text-base font-semibold opacity-65">/${totalExamsCatalog}</span>
-                                    </p>
-                                    <p class="cb-faint text-xs mt-2">Đề thi đã hoàn thành</p>
-                                </div>
-                                <span class="relative h-[44px] w-[44px] shrink-0" aria-hidden="true">
-                                    <svg viewBox="0 0 44 44" class="h-full w-full -rotate-90">
-                                        <circle cx="22" cy="22" r="17" fill="none" stroke-width="5" stroke="var(--cb-well)" />
-                                        <circle cx="22" cy="22" r="17" fill="none" stroke-width="5" stroke="var(--cb-c3)" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(doneShare * 100))} 100" />
-                                    </svg>
-                                    <b class="absolute inset-0 grid place-items-center text-[11px] font-bold">${Math.round(doneShare * 100)}%</b>
-                                </span>
-                            </div>
-                        </article>
                     </section>
 
-                    <!-- ROW 2 (12-COL): 2x3 CLEAN SUBJECT CARDS (7) + DARK OCEAN FOCUS CARD (5) -->
-                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-                        <!-- Left 7: Inviting 1-Click Subject Bento Grid -->
-                        <section class="cb-pane cb-land xl:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4" style="animation-delay:210ms">
-                            <header class="flex items-center justify-between gap-2">
+                    <!-- RIGHT COLUMN (7/12): ONLY ESSENTIAL SUBJECTS + LIVE CLASS LEADERBOARD -->
+                    <div class="lg:col-span-7 space-y-5 min-w-0">
+                        <!-- 1. Chọn Môn Ôn Tập (1-Click Subject Grid) -->
+                        <section class="cb-pane cb-land p-5 flex flex-col gap-4" style="animation-delay:80ms">
+                            <header class="flex items-center justify-between gap-2 flex-wrap">
                                 <div>
                                     <h2 class="text-[16px] font-bold tracking-tight">Chọn môn ôn tập</h2>
                                     <p class="cb-faint text-xs mt-0.5">Chạm vào môn bất kỳ để mở kho đề ngay</p>
                                 </div>
-                                <button type="button" onclick="AzotaApp.openFileExplorer('root')" class="cb-btn cb-btn-sm">
-                                    <span>Tất cả</span>
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                                </button>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="AzotaApp.openFileExplorer('root')" class="cb-btn cb-btn-sm">
+                                        <span>Kho Đề</span>
+                                    </button>
+                                    <button type="button" onclick="AzotaApp.startRandomMockQuiz()" class="cb-btn cb-btn-ink cb-btn-sm">
+                                        <span>Luyện Ngay →</span>
+                                    </button>
+                                </div>
                             </header>
 
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                                 ${subjSeries.map((s, idx) => `
                                     <button type="button"
                                             onclick="DashboardHubEngine.openSubjectAction(${idx})"
-                                            class="cb-subj-card group text-left p-4 flex flex-col justify-between gap-4 cursor-pointer">
+                                            class="cb-subj-card group text-left p-3.5 flex flex-col justify-between gap-3 cursor-pointer">
                                         <div class="flex items-center justify-between">
-                                            <span class="w-9 h-9 rounded-xl cb-well flex items-center justify-center text-[var(--cb-text)] group-hover:scale-105 transition-transform">
+                                            <span class="w-8 h-8 rounded-xl cb-well flex items-center justify-center text-[var(--cb-text)] group-hover:scale-105 transition-transform">
                                                 ${subjIcons[s.short] || subjIcons['Tự Luận']}
                                             </span>
-                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cb-faint opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cb-faint opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                         </div>
                                         <div>
-                                            <div class="text-[14.5px] font-bold text-[var(--cb-text)] leading-tight">${s.short}</div>
-                                            <div class="text-[12px] cb-faint mt-1 font-mono">${s.examCount} đề • ${s.qCount} câu</div>
+                                            <div class="text-[14px] font-bold text-[var(--cb-text)] leading-tight">${s.short}</div>
+                                            <div class="text-[11.5px] cb-faint mt-0.5 font-mono">${s.examCount} đề • ${s.qCount} câu</div>
                                         </div>
                                     </button>
                                 `).join('')}
                             </div>
                         </section>
 
-                        <!-- Right 5: Sleek Dark Ocean Readiness & Weekly Cadence Card -->
-                        <section class="cb-ocean cb-land xl:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4" style="animation-delay:260ms">
-                            <header class="flex items-center justify-between">
-                                <h2 class="text-[15.5px] font-bold">Mức độ sẵn sàng</h2>
-                                <span class="text-[11px] px-2.5 py-0.5 rounded-full cb-well font-semibold">${perfHeadline}</span>
-                            </header>
-
-                            <div class="relative mx-auto w-full max-w-[235px]">
-                                <svg viewBox="0 0 240 136" class="block h-auto w-full overflow-visible" role="img" aria-label="Mức độ sẵn sàng ${perfScore} trên 100">
-                                    <defs>
-                                        <linearGradient id="cbGaugeGrad" x1="0" x2="1" y1="0" y2="0">
-                                            <stop offset="0%" style="stop-color:var(--cb-c2)" />
-                                            <stop offset="55%" style="stop-color:var(--cb-c1)" />
-                                            <stop offset="100%" style="stop-color:var(--cb-c4)" />
-                                        </linearGradient>
-                                    </defs>
-                                    <g>${tickSvg}</g>
-                                    <path d="M30 125 A90 90 0 0 1 210 125" fill="none" stroke="var(--cb-well)" stroke-width="15" stroke-linecap="round" />
-                                    <path d="M30 125 A90 90 0 0 1 210 125" fill="none" stroke="url(#cbGaugeGrad)" stroke-width="15" stroke-linecap="round" pathLength="100" stroke-dasharray="${arcDash}" />
-                                    <circle r="9.5" cx="${kx}" cy="${ky}" fill="var(--cb-surface)" stroke="var(--cb-primary)" stroke-width="3" />
-                                    <circle r="3.8" cx="${kx}" cy="${ky}" fill="var(--cb-primary)" />
-                                </svg>
-                                <div class="absolute inset-x-0 bottom-0 grid justify-items-center">
-                                    <p class="flex items-baseline gap-1">
-                                        <b class="text-[36px] font-bold leading-none tracking-[-0.035em] font-mono">${perfScore}</b>
-                                        <span class="cb-faint text-xs font-mono">/ 100</span>
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Minimal 7-Day Study Dots -->
-                            <div class="space-y-2 pt-3 border-t border-[var(--cb-line)]">
-                                <div class="flex items-center justify-between text-[11px] cb-faint">
-                                    <span>Tuần này</span>
-                                    <span>${streak.didStudyToday ? 'Hôm nay đã học' : 'Hôm nay chưa học'}</span>
-                                </div>
-                                <div class="flex items-center justify-between gap-1">
-                                    ${miniWeekDotsHtml}
-                                </div>
-                            </div>
-
-                            <button type="button" onclick="AzotaApp.startRandomMockQuiz()" class="w-full py-2.5 px-4 rounded-full bg-white text-[#14202a] hover:opacity-90 font-bold text-xs flex items-center justify-center gap-1.5 transition-opacity cursor-pointer">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-                                <span>Làm thử 1 đề ngay</span>
-                            </button>
-                        </section>
-                    </div>
-
-                    <!-- ROW 3 (12-COL): CLEAN LEADERBOARD (7) + SCHOOL NOTICES & EXAM SCHEDULE (5) -->
-                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-                        <!-- Left 7: Minimalist Class 11A7 Leaderboard -->
-                        <section class="cb-pane cb-land xl:col-span-7 p-5 sm:p-6 space-y-4" style="animation-delay:310ms">
-                            <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <!-- 2. Bảng Xếp Hạng 11A7 (Real-Time Cloud Leaderboard) -->
+                        <section class="cb-pane cb-land p-5 space-y-3.5" style="animation-delay:140ms">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <div class="flex items-center gap-2">
                                     <h3 class="text-[15.5px] font-bold tracking-tight">Bảng Xếp Hạng 11A7</h3>
                                     <span data-progress-sync-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--cb-up-soft); color:var(--cb-up)">
@@ -861,51 +946,24 @@
                                     </button>
                                 </div>
 
-                                <div class="flex items-center gap-2">
-                                    <div class="relative w-36 sm:w-44">
-                                        <input type="text"
-                                               value="${this.lbSearch}"
-                                               oninput="DashboardHubEngine.setLeaderboardSearch(this.value)"
-                                               placeholder="Tìm bạn..."
-                                               class="cb-input !h-8 !pl-8 !text-xs">
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-2.5 top-1/2 -translate-y-1/2 cb-faint pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                                    </div>
+                                <div class="relative w-36 sm:w-44">
+                                    <input type="text"
+                                           value="${this.lbSearch}"
+                                           oninput="DashboardHubEngine.setLeaderboardSearch(this.value)"
+                                           placeholder="Tìm bạn..."
+                                           class="cb-input !h-8 !pl-8 !text-xs">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-2.5 top-1/2 -translate-y-1/2 cb-faint pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                                 </div>
                             </div>
 
-                            <div id="dashboardLeaderboardList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1 school-scrollbar"></div>
-                        </section>
-
-                        <!-- Right 5: Clean School Notices & Quick Exam Schedule -->
-                        <section class="cb-pane cb-land xl:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4" style="animation-delay:350ms">
-                            <div class="space-y-3.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <h3 class="text-[15.5px] font-bold tracking-tight">Tin THPT Trần Văn Giàu</h3>
-                                    <button type="button" onclick="window.SchoolNewsEngine && window.SchoolNewsEngine.openModal()" class="cb-btn cb-btn-sm">
-                                        <span>Tất cả</span>
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                                    </button>
-                                </div>
-
-                                <!-- Compact HK1 Schedule Shortcut -->
-                                <button type="button" onclick="AzotaApp.showView('examSchedule')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl cb-well hover:opacity-90 transition-opacity text-left cursor-pointer">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-75" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-                                        <span class="text-xs font-semibold truncate">Lịch thi HK1 (14/12 – 22/12)</span>
-                                    </div>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 cb-faint" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                </button>
-
-                                <div id="dashboardNoticesList" class="space-y-2"></div>
-                            </div>
+                            <div id="dashboardLeaderboardList" class="space-y-2 max-h-[300px] overflow-y-auto pr-1 school-scrollbar"></div>
                         </section>
                     </div>
                 </div>
             `;
 
             this.renderLeaderboardRowsOnly();
-            this.renderNoticesSlotOnly();
-            this.ensureNoticesLoaded();
+            this.attachGlowTilt(container);
             this.startDashboardHk1Ticker();
 
             if (!skipCloudSync && window.AsetaProgressCloud && typeof window.AsetaProgressCloud.syncFromCloud === 'function') {

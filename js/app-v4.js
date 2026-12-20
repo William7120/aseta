@@ -3733,11 +3733,15 @@ window.AzotaApp = (function() {
         const layout = customOpts.layout || document.getElementById("prefLayoutSelect")?.value || "single";
         const useShuffleQ = (typeof customOpts.shuffleQuestions === "boolean") ? customOpts.shuffleQuestions : shuffleQuestions;
         const useShuffleOpt = (typeof customOpts.shuffleOptions === "boolean") ? customOpts.shuffleOptions : shuffleOptions;
+        let savedAutoNext = false;
+        try { savedAutoNext = localStorage.getItem("azota_auto_next") === "true"; } catch (_) {}
+        const useAutoNext = (typeof customOpts.autoNext === "boolean") ? customOpts.autoNext : savedAutoNext;
 
         window.ExamEngine.startExam(exam, mode, {
             layout: layout,
             shuffleQuestions: useShuffleQ,
-            shuffleOptions: useShuffleOpt
+            shuffleOptions: useShuffleOpt,
+            autoNext: useAutoNext
         });
         showView("exam");
         updateActiveAppName(customOpts.appName || exam.title);
@@ -3757,7 +3761,7 @@ window.AzotaApp = (function() {
 
     function updateExamLaunchModalUI() {
         if (!pendingExamLaunch) return;
-        const { exam, mode, layout, shuffleQ, shuffleOpt, hasChoiceOptions } = pendingExamLaunch;
+        const { exam, mode, layout, shuffleQ, shuffleOpt, autoNext, hasChoiceOptions } = pendingExamLaunch;
         const modePracticeBtn = document.getElementById("launchModePracticeBtn");
         const modeExamBtn = document.getElementById("launchModeExamBtn");
         const layoutSingleBtn = document.getElementById("launchLayoutSingleBtn");
@@ -3768,6 +3772,9 @@ window.AzotaApp = (function() {
         const toggleOptBtn = document.getElementById("launchShuffleOptBtn");
         const toggleOptKnob = document.getElementById("launchShuffleOptKnob");
         const toggleOptState = document.getElementById("launchShuffleOptState");
+        const toggleAutoBtn = document.getElementById("launchAutoNextBtn");
+        const toggleAutoKnob = document.getElementById("launchAutoNextKnob");
+        const toggleAutoState = document.getElementById("launchAutoNextState");
         const startBtn = document.getElementById("examLaunchStartBtn");
         const modeHint = document.getElementById("launchModeHint");
 
@@ -3813,6 +3820,7 @@ window.AzotaApp = (function() {
 
         setSwitchStyle(toggleQBtn, toggleQKnob, toggleQState, !!shuffleQ, false);
         setSwitchStyle(toggleOptBtn, toggleOptKnob, toggleOptState, hasChoiceOptions && !!shuffleOpt, !hasChoiceOptions);
+        setSwitchStyle(toggleAutoBtn, toggleAutoKnob, toggleAutoState, hasChoiceOptions && !!autoNext, !hasChoiceOptions);
 
         if (startBtn) {
             const qCount = (exam && exam.questions) ? exam.questions.length : 0;
@@ -3858,6 +3866,14 @@ window.AzotaApp = (function() {
         updateExamLaunchModalUI();
     }
 
+    function toggleLaunchAutoNext() {
+        if (!pendingExamLaunch || !pendingExamLaunch.hasChoiceOptions) return;
+        pendingExamLaunch.autoNext = !pendingExamLaunch.autoNext;
+        try { localStorage.setItem("azota_auto_next", pendingExamLaunch.autoNext ? "true" : "false"); } catch (_) {}
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+        updateExamLaunchModalUI();
+    }
+
     function confirmExamLaunch() {
         if (!pendingExamLaunch) return;
         const snap = { ...pendingExamLaunch };
@@ -3869,6 +3885,7 @@ window.AzotaApp = (function() {
             localStorage.setItem("azota_shuffle_q", shuffleQuestions);
             if (snap.hasChoiceOptions) {
                 localStorage.setItem("azota_shuffle_opt", shuffleOptions);
+                localStorage.setItem("azota_auto_next", snap.autoNext ? "true" : "false");
             }
         } catch (_) {}
         updateShuffleUI();
@@ -3878,6 +3895,7 @@ window.AzotaApp = (function() {
             layout: snap.layout,
             shuffleQuestions: !!snap.shuffleQ,
             shuffleOptions: snap.hasChoiceOptions ? !!snap.shuffleOpt : false,
+            autoNext: snap.hasChoiceOptions ? !!snap.autoNext : false,
             appName: snap.appName
         });
     }
@@ -3949,6 +3967,19 @@ window.AzotaApp = (function() {
                             <span id="launchShuffleOptKnob" style="width:20px;height:20px;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .18s ease;"></span>
                         </span>
                     </button>
+
+                    <button type="button" id="launchAutoNextBtn" role="switch" aria-checked="false" onclick="AzotaApp.toggleLaunchAutoNext()" style="width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid var(--cb-line-2, rgba(255,255,255,.14));background:var(--cb-well, rgba(255,255,255,.06));display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:all .18s;">
+                        <div style="min-width:0;">
+                            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                                <span style="font-size:13.5px;font-weight:700;color:var(--cb-text, #e8eef1);">⚡ Tự động chuyển câu hỏi</span>
+                                <span id="launchAutoNextState" style="font-size:11px;font-weight:700;"></span>
+                            </div>
+                            <div style="font-size:11.5px;color:var(--cb-muted, #a7b3bb);margin-top:2px;line-height:1.35;">Tự nhảy sang câu tiếp theo sau khi chọn đáp án (hỗ trợ bật/tắt ngay trong bài).</div>
+                        </div>
+                        <span data-switch-track style="width:44px;height:24px;border-radius:999px;padding:2px;display:inline-flex;align-items:center;flex:none;transition:background-color .18s;">
+                            <span id="launchAutoNextKnob" style="width:20px;height:20px;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .18s ease;"></span>
+                        </span>
+                    </button>
                 </div>
 
                 <!-- Layout Selector -->
@@ -3994,12 +4025,16 @@ window.AzotaApp = (function() {
         );
         const defaultLayout = opts.layout || document.getElementById("prefLayoutSelect")?.value || "single";
 
+        let savedAutoNext = false;
+        try { savedAutoNext = localStorage.getItem("azota_auto_next") === "true"; } catch (_) {}
+
         pendingExamLaunch = {
             exam: exam,
             mode: (mode === "practice") ? "practice" : "exam",
             layout: (defaultLayout === "full") ? "full" : "single",
             shuffleQ: (typeof opts.shuffleQuestions === "boolean") ? opts.shuffleQuestions : !!shuffleQuestions,
             shuffleOpt: hasChoiceOptions ? ((typeof opts.shuffleOptions === "boolean") ? opts.shuffleOptions : !!shuffleOptions) : false,
+            autoNext: hasChoiceOptions ? ((typeof opts.autoNext === "boolean") ? opts.autoNext : savedAutoNext) : false,
             hasChoiceOptions: hasChoiceOptions,
             appName: opts.appName || exam.title
         };
@@ -4844,6 +4879,7 @@ window.AzotaApp = (function() {
         setLaunchConfigLayout: setLaunchConfigLayout,
         toggleLaunchShuffleQ: toggleLaunchShuffleQ,
         toggleLaunchShuffleOpt: toggleLaunchShuffleOpt,
+        toggleLaunchAutoNext: toggleLaunchAutoNext,
         launchFullTinHoc: launchFullTinHoc,
         startRandomMockQuiz: startRandomMockQuiz,
         showResultView: showResultView,
