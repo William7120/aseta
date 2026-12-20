@@ -225,11 +225,18 @@ window.AsetaSocialProfile = (function () {
             const likedBy = Array.isArray(p.likedBy)
                 ? [...new Set(p.likedBy.filter(x => OFFICIAL_IDS.includes(x)))].slice(0, 16)
                 : [];
+            const numClamp = (v, lo, hi, def) => {
+                const n = Number(v);
+                return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : def;
+            };
             clean[id] = {
                 displayName: cleanText(p.displayName || "", 28),
                 avatar: cleanText(p.avatar || "", 8) || DIRECTORY_DEFAULTS[id].avatar,
                 avatarImg: isSafeImageDataUrl(p.avatarImg) ? p.avatarImg : "",
                 coverImg: isSafeCoverDataUrl(p.coverImg) ? p.coverImg : "",
+                coverPosY: numClamp(p.coverPosY, 0, 100, 22),
+                coverZoom: numClamp(p.coverZoom, 100, 145, 100),
+                coverDim: numClamp(p.coverDim, 0, 65, 18),
                 bio: cleanText(p.bio || "", 110),
                 vibe: cleanText(p.vibe || "", 36),
                 banner: validBanner,
@@ -260,6 +267,9 @@ window.AsetaSocialProfile = (function () {
         const avatar = custom.avatar || def.avatar;
         const avatarImg = isSafeImageDataUrl(custom.avatarImg) ? custom.avatarImg : "";
         const coverImg = isSafeCoverDataUrl(custom.coverImg) ? custom.coverImg : "";
+        const coverPosY = Number.isFinite(Number(custom.coverPosY)) ? Math.min(100, Math.max(0, Math.round(Number(custom.coverPosY)))) : 22;
+        const coverZoom = Number.isFinite(Number(custom.coverZoom)) ? Math.min(145, Math.max(100, Math.round(Number(custom.coverZoom)))) : 100;
+        const coverDim = Number.isFinite(Number(custom.coverDim)) ? Math.min(65, Math.max(0, Math.round(Number(custom.coverDim)))) : 18;
         const bannerObj = BANNER_THEMES.find(b => b.id === (custom.banner || def.banner)) || BANNER_THEMES[0];
         const likedBy = Array.isArray(custom.likedBy) ? custom.likedBy : [];
 
@@ -269,6 +279,9 @@ window.AsetaSocialProfile = (function () {
             avatar,
             avatarImg,
             coverImg,
+            coverPosY,
+            coverZoom,
+            coverDim,
             bio: custom.bio !== undefined && custom.bio !== "" ? custom.bio : def.bio,
             vibe: custom.vibe !== undefined && custom.vibe !== "" ? custom.vibe : def.vibe,
             banner: bannerObj.id,
@@ -459,6 +472,9 @@ window.AsetaSocialProfile = (function () {
             avatar: curr.avatar,
             avatarImg: curr.avatarImg || "",
             coverImg: curr.coverImg || "",
+            coverPosY: curr.coverPosY,
+            coverZoom: curr.coverZoom,
+            coverDim: curr.coverDim,
             bio: curr.bio,
             vibe: curr.vibe,
             banner: curr.banner,
@@ -607,7 +623,35 @@ window.AsetaSocialProfile = (function () {
     function clearCoverPhoto() {
         if (!editDraft) return;
         editDraft.coverImg = "";
+        editDraft.coverPosY = 22;
+        editDraft.coverZoom = 100;
+        editDraft.coverDim = 18;
         renderModal();
+    }
+
+    function updateCoverAdjust(field, rawVal) {
+        if (!editDraft) return;
+        const n = Math.round(Number(rawVal));
+        if (!Number.isFinite(n)) return;
+        if (field === "posY") editDraft.coverPosY = Math.min(100, Math.max(0, n));
+        if (field === "zoom") editDraft.coverZoom = Math.min(145, Math.max(100, n));
+        if (field === "dim") editDraft.coverDim = Math.min(65, Math.max(0, n));
+
+        const imgEl = document.getElementById("spHeroCoverImg");
+        const dimEl = document.getElementById("spHeroCoverDim");
+        if (imgEl) {
+            imgEl.style.objectPosition = `center ${editDraft.coverPosY}%`;
+            imgEl.style.transform = `scale(${(editDraft.coverZoom / 100).toFixed(2)})`;
+        }
+        if (dimEl) {
+            dimEl.style.background = `rgba(5,5,7,${(editDraft.coverDim / 100).toFixed(2)})`;
+        }
+        const lblPos = document.getElementById("spCoverPosYVal");
+        const lblZoom = document.getElementById("spCoverZoomVal");
+        const lblDim = document.getElementById("spCoverDimVal");
+        if (lblPos) lblPos.textContent = `${editDraft.coverPosY}%`;
+        if (lblZoom) lblZoom.textContent = `${editDraft.coverZoom}%`;
+        if (lblDim) lblDim.textContent = `${editDraft.coverDim}%`;
     }
 
     function selectQuickVibe(vibeText) {
@@ -735,6 +779,9 @@ window.AsetaSocialProfile = (function () {
             avatar: cleanText(editDraft.avatar, 8) || DIRECTORY_DEFAULTS[myId].avatar,
             avatarImg: isSafeImageDataUrl(editDraft.avatarImg) ? editDraft.avatarImg : "",
             coverImg: isSafeCoverDataUrl(editDraft.coverImg) ? editDraft.coverImg : "",
+            coverPosY: Number.isFinite(Number(editDraft.coverPosY)) ? Math.min(100, Math.max(0, Math.round(Number(editDraft.coverPosY)))) : 22,
+            coverZoom: Number.isFinite(Number(editDraft.coverZoom)) ? Math.min(145, Math.max(100, Math.round(Number(editDraft.coverZoom)))) : 100,
+            coverDim: Number.isFinite(Number(editDraft.coverDim)) ? Math.min(65, Math.max(0, Math.round(Number(editDraft.coverDim)))) : 18,
             bio,
             vibe,
             banner: BANNER_THEMES.some(b => b.id === editDraft.banner) ? editDraft.banner : "aurora",
@@ -806,8 +853,12 @@ window.AsetaSocialProfile = (function () {
         // 2. Old 128px avatarImg (no coverImg yet) -> intentional soft ambient studio aura + crisp centered portrait (zero ugly pixelation!)
         // 3. No photo -> dark luxury studio gradient
         const hasDedicatedCover = !!p.coverImg;
+        const coverPosY = Number.isFinite(Number(p.coverPosY)) ? p.coverPosY : 22;
+        const coverZoom = Number.isFinite(Number(p.coverZoom)) ? p.coverZoom : 100;
+        const coverDim = Number.isFinite(Number(p.coverDim)) ? p.coverDim : 18;
         const heroBgHtml = hasDedicatedCover
-            ? `<img src="${p.coverImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;">`
+            ? `<img id="spHeroCoverImg" src="${p.coverImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center ${coverPosY}%;transform:scale(${(coverZoom / 100).toFixed(2)});transform-origin:center ${coverPosY}%;display:block;transition:transform .08s linear;">
+               <div id="spHeroCoverDim" style="position:absolute;inset:0;pointer-events:none;background:rgba(5,5,7,${(coverDim / 100).toFixed(2)});"></div>`
             : (p.avatarImg
                 ? `<div style="position:absolute;inset:0;background:${bannerObj.studio};"></div>
                    <img src="${p.avatarImg}" alt="" style="position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(26px) saturate(1.3) brightness(0.55);transform:scale(1.08);pointer-events:none;">
@@ -824,19 +875,56 @@ window.AsetaSocialProfile = (function () {
         if (activeTab === "edit" && isMe) {
             tabBodyHtml = `
                 <div style="display:grid;gap:14px;padding:16px 20px 20px;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                        <span style="font-size:13px;font-weight:800;color:#ffffff;">Tùy chỉnh hồ sơ</span>
-                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                            <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:#ffffff;color:#050507;font-size:11.5px;font-weight:800;cursor:pointer;">
-                                <span>🖼️ Ảnh bìa</span>
-                                <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
-                            </label>
-                            <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:#18181b;color:#f4f4f5;border:1px solid rgba(255,255,255,0.14);font-size:11.5px;font-weight:700;cursor:pointer;">
-                                <span>📷 Avatar</span>
-                                <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleAvatarUpload(this)">
-                            </label>
-                            ${p.coverImg ? `<button type="button" onclick="AsetaSocialProfile.clearCoverPhoto()" style="padding:6px 10px;border-radius:999px;background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.3);font-size:11px;font-weight:700;cursor:pointer;">Xóa bìa</button>` : ""}
+                    <!-- DEDICATED HD COVER PHOTO EDITOR BOX -->
+                    <div style="padding:12px 13px;border-radius:16px;background:#101015;border:1px solid rgba(255,255,255,0.1);display:grid;gap:10px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                            <div>
+                                <div style="font-size:12.5px;font-weight:800;color:#ffffff;">🖼️ Ảnh Bìa Nền (Full-Bleed HD)</div>
+                                <div style="font-size:11px;color:#a1a1aa;margin-top:1px;">${hasDedicatedCover ? "Kéo thanh trượt bên dưới để căn chỉnh góc ảnh bìa" : "Tải ảnh nền riêng (720×840 HD) sắc nét tràn viền"}</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <label id="spUploadCoverBtn" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#ffffff;color:#050507;font-size:11.5px;font-weight:800;cursor:pointer;">
+                                    <span>${hasDedicatedCover ? "Đổi ảnh bìa" : "Tải ảnh bìa"}</span>
+                                    <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
+                                </label>
+                                ${hasDedicatedCover ? `<button type="button" onclick="AsetaSocialProfile.clearCoverPhoto()" style="padding:7px 10px;border-radius:999px;background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.3);font-size:11px;font-weight:700;cursor:pointer;">Xóa</button>` : ""}
+                            </div>
                         </div>
+
+                        ${hasDedicatedCover ? `
+                            <div style="display:grid;gap:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);">
+                                <label style="display:grid;gap:3px;">
+                                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:600;">
+                                        <span>Vị trí ảnh (Lên / Xuống)</span>
+                                        <span id="spCoverPosYVal" style="font-family:monospace;color:#facc15;">${coverPosY}%</span>
+                                    </div>
+                                    <input type="range" id="spCoverPosYRange" min="0" max="100" value="${coverPosY}" oninput="AsetaSocialProfile.updateCoverAdjust('posY', this.value)" style="width:100%;accent-color:#facc15;cursor:pointer;">
+                                </label>
+                                <label style="display:grid;gap:3px;">
+                                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:600;">
+                                        <span>Phóng to ảnh bìa</span>
+                                        <span id="spCoverZoomVal" style="font-family:monospace;color:#facc15;">${coverZoom}%</span>
+                                    </div>
+                                    <input type="range" id="spCoverZoomRange" min="100" max="145" value="${coverZoom}" oninput="AsetaSocialProfile.updateCoverAdjust('zoom', this.value)" style="width:100%;accent-color:#facc15;cursor:pointer;">
+                                </label>
+                                <label style="display:grid;gap:3px;">
+                                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#d4d4d8;font-weight:600;">
+                                        <span>Độ tối phủ nền (dễ đọc tên)</span>
+                                        <span id="spCoverDimVal" style="font-family:monospace;color:#facc15;">${coverDim}%</span>
+                                    </div>
+                                    <input type="range" id="spCoverDimRange" min="0" max="65" value="${coverDim}" oninput="AsetaSocialProfile.updateCoverAdjust('dim', this.value)" style="width:100%;accent-color:#facc15;cursor:pointer;">
+                                </label>
+                            </div>
+                        ` : ""}
+                    </div>
+
+                    <!-- AVATAR UPLOAD + EMOJI PICKER -->
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:12px;font-weight:700;color:#d4d4d8;">📷 Ảnh đại diện (Avatar tròn)</span>
+                        <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#18181b;color:#f4f4f5;border:1px solid rgba(255,255,255,0.14);font-size:11.5px;font-weight:700;cursor:pointer;">
+                            <span>Tải ảnh Avatar</span>
+                            <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleAvatarUpload(this)">
+                        </label>
                     </div>
 
                     <div style="display:grid;gap:10px;">
@@ -1040,9 +1128,9 @@ window.AsetaSocialProfile = (function () {
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="${isBookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
                             </button>
 
-                            ${isMe && !hasDedicatedCover ? `
+                            ${isMe ? `
                                 <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:9999px;background:rgba(5,5,7,0.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);color:#f4f4f5;font-size:11px;font-weight:700;cursor:pointer;">
-                                    <span>🖼️ Chọn ảnh bìa HD</span>
+                                    <span>🖼️ ${hasDedicatedCover ? "Đổi ảnh bìa" : "Chọn ảnh bìa HD"}</span>
                                     <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
                                 </label>
                             ` : ""}
@@ -1172,6 +1260,7 @@ window.AsetaSocialProfile = (function () {
         selectEditEmoji,
         selectEditBanner,
         clearCoverPhoto,
+        updateCoverAdjust,
         selectQuickVibe,
         handleAvatarUpload,
         handleCoverUpload,

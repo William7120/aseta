@@ -1724,6 +1724,16 @@
 
                 <!-- TAB 4 CONTENT: EDIT CURRENT PROFILE -->
                 <div id="accPaneEdit" class="hidden space-y-3.5">
+                    <div class="p-3.5 rounded-2xl bg-slate-900 text-white border border-white/10 flex items-center justify-between gap-3 flex-wrap">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold flex items-center gap-1.5"><span>🖼️</span> <span>Ảnh Bìa HD &amp; Căn Chỉnh Trang Cá Nhân</span></div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Tải ảnh bìa nền 720×840, chỉnh vị trí, phóng to, độ tối &amp; Avatar ảnh.</div>
+                        </div>
+                        <button type="button" onclick="AzotaApp.closeUserProfileModal(); window.AsetaSocialProfile && window.AsetaSocialProfile.open(null, true);" class="aseta-tap-btn px-3.5 py-2 rounded-full bg-white text-slate-950 hover:bg-slate-200 text-xs font-extrabold cursor-pointer shrink-0">
+                            Chỉnh ảnh bìa →
+                        </button>
+                    </div>
+
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Ảnh Đại Diện Nhanh</label>
                         <div class="flex items-center gap-2 overflow-x-auto pb-1.5 aseta-chip-strip" id="avatarOptionList">
@@ -2206,7 +2216,7 @@
     <script src="js/audio_helper.js"></script>
     <script src="js/smart_parser.js"></script>
     <script src="js/progress_cloud_engine.js?v=20261220_7"></script>
-    <script src="js/social_profile_engine.js?v=20261220_7"></script>
+    <script src="js/social_profile_engine.js?v=20261220_11"></script>
     <script src="js/online_presence_engine.js?v=20261220_10"></script>
     <script src="js/exam_engine.js?v=20261220_3"></script>
     <script src="js/essay_engine.js?v=20261203_5"></script>
