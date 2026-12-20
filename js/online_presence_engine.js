@@ -239,19 +239,21 @@ window.AsetaOnlinePresence = (function () {
                     force: !!force,
                     caller: "online_presence"
                 });
-                if (busRes.notModified) {
+                if (!busRes.ok) {
+                    syncError = true;
+                    render();
+                    return false;
+                }
+                // Always read sharedFiles even on 304 Not Modified in case another engine
+                // (e.g. progress_cloud) fetched the newer Gist and advanced the shared ETag!
+                files = busRes.files || null;
+                if (!files && busRes.notModified) {
                     lastRemoteFetchAt = Date.now();
                     lastSyncOkAt = Date.now();
                     syncError = false;
                     render();
                     return true;
                 }
-                if (!busRes.ok || !busRes.files) {
-                    syncError = true;
-                    render();
-                    return false;
-                }
-                files = busRes.files;
             } else {
                 const headers = {
                     "Accept": "application/vnd.github.v3+json",
