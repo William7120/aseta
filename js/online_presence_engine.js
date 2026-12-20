@@ -17,16 +17,26 @@ window.AsetaOnlinePresence = (function () {
     const POLL_MS = 25000;             // 25s ETag 304 polling
     const ACTIVITY_DEBOUNCE_MS = 15000;
 
-    const OFFICIAL_DIRECTORY = [
-        { id: "acc_vanthua", name: "Văn Thừa (Admin)", shortName: "Văn Thừa", nickname: "VanThua", avatar: "👑", isAdmin: true, grad: "from-amber-400 to-orange-500" },
-        { id: "acc_ngocbinh", name: "Ngọc Bình", shortName: "Ngọc Bình", nickname: "NgocBinh", avatar: "🌟", isAdmin: false, grad: "from-sky-400 to-indigo-500" },
-        { id: "acc_minhtri", name: "Minh Trí", shortName: "Minh Trí", nickname: "MinhTri", avatar: "👦", isAdmin: false, grad: "from-emerald-400 to-teal-500" },
-        { id: "acc_tuanminh", name: "Tuấn Minh", shortName: "Tuấn Minh", nickname: "TuanMinh", avatar: "🧑‍🎓", isAdmin: false, grad: "from-violet-400 to-fuchsia-500" },
-        { id: "acc_thanhtruc", name: "Thanh Trúc", shortName: "Thanh Trúc", nickname: "ThanhTruc", avatar: "🌸", isAdmin: false, grad: "from-pink-400 to-rose-500" },
-        { id: "acc_minhtrieu", name: "Minh Triều", shortName: "Minh Triều", nickname: "MinhTrieu", avatar: "🚀", isAdmin: false, grad: "from-cyan-400 to-blue-500" },
-        { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", avatar: "⚡", isAdmin: false, grad: "from-amber-400 to-rose-500" },
-        { id: "acc_huykhanh", name: "Huy Khánh", shortName: "Huy Khánh", nickname: "HuyKhanh", avatar: "🎯", isAdmin: false, grad: "from-indigo-400 to-violet-500" }
-    ];
+    const OFFICIAL_DIRECTORY = (Array.isArray(window.ASETA_CLASS_11A7_ROSTER) && window.ASETA_CLASS_11A7_ROSTER.length > 0)
+        ? window.ASETA_CLASS_11A7_ROSTER.map(a => ({
+            id: a.id,
+            name: a.name,
+            shortName: a.shortName || a.name,
+            nickname: a.nickname,
+            avatar: a.avatar || "🎓",
+            isAdmin: !!a.isAdmin,
+            grad: a.grad || "from-sky-400 to-indigo-500"
+        }))
+        : [
+            { id: "acc_vanthua", name: "Văn Thừa (Admin)", shortName: "Văn Thừa", nickname: "VanThua", avatar: "👑", isAdmin: true, grad: "from-amber-400 to-orange-500" },
+            { id: "acc_ngocbinh", name: "Ngọc Bình", shortName: "Ngọc Bình", nickname: "NgocBinh", avatar: "🌟", isAdmin: false, grad: "from-sky-400 to-indigo-500" },
+            { id: "acc_minhtri", name: "Minh Trí", shortName: "Minh Trí", nickname: "MinhTri", avatar: "👦", isAdmin: false, grad: "from-emerald-400 to-teal-500" },
+            { id: "acc_tuanminh", name: "Tuấn Minh", shortName: "Tuấn Minh", nickname: "TuanMinh", avatar: "🧑‍🎓", isAdmin: false, grad: "from-violet-400 to-fuchsia-500" },
+            { id: "acc_thanhtruc", name: "Thanh Trúc", shortName: "Thanh Trúc", nickname: "ThanhTruc", avatar: "🌸", isAdmin: false, grad: "from-pink-400 to-rose-500" },
+            { id: "acc_minhtrieu", name: "Minh Triều", shortName: "Minh Triều", nickname: "MinhTrieu", avatar: "🚀", isAdmin: false, grad: "from-cyan-400 to-blue-500" },
+            { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", avatar: "⚡", isAdmin: false, grad: "from-amber-400 to-rose-500" },
+            { id: "acc_huykhanh", name: "Huy Khánh", shortName: "Huy Khánh", nickname: "HuyKhanh", avatar: "🎯", isAdmin: false, grad: "from-indigo-400 to-violet-500" }
+        ];
 
     const OFFICIAL_IDS = new Set(OFFICIAL_DIRECTORY.map(u => u.id));
 

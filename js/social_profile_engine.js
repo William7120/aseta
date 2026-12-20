@@ -41,16 +41,39 @@ window.AsetaSocialProfile = (function () {
         "☕ Đang nghỉ giải lao"
     ];
 
-    const DIRECTORY_DEFAULTS = {
-        acc_vanthua: { id: "acc_vanthua", name: "Văn Thừa (Admin)", shortName: "Văn Thừa", nickname: "VanThua", grade: "Quản Trị Hệ Thống", role: "Admin 11A7", avatar: "👑", banner: "gold", bio: "Quản trị viên & xây dựng hệ thống ôn thi Aseta 11A7.", vibe: "⚡ Quản trị hệ thống", isAdmin: true },
-        acc_ngocbinh: { id: "acc_ngocbinh", name: "Ngọc Bình", shortName: "Ngọc Bình", nickname: "NgocBinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🌟", banner: "aurora", bio: "Chinh phục điểm cao Học Kỳ 1!", vibe: "🎯 Mục tiêu 9.0+", isAdmin: false },
-        acc_minhtri: { id: "acc_minhtri", name: "Minh Trí", shortName: "Minh Trí", nickname: "MinhTri", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "👦", banner: "emerald", bio: "Quyết tâm 9.0+ Học Kỳ 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
-        acc_tuanminh: { id: "acc_tuanminh", name: "Tuấn Minh", shortName: "Tuấn Minh", nickname: "TuanMinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🧑‍🎓", banner: "violet", bio: "Thủ khoa khối A / D!", vibe: "🇬🇧 Luyện từ vựng Anh", isAdmin: false },
-        acc_thanhtruc: { id: "acc_thanhtruc", name: "Thanh Trúc", shortName: "Thanh Trúc", nickname: "ThanhTruc", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🌸", banner: "sakura", bio: "Chăm chỉ mỗi ngày để bứt phá!", vibe: "🎧 Vừa học vừa nghe nhạc", isAdmin: false },
-        acc_minhtrieu: { id: "acc_minhtrieu", name: "Minh Triều", shortName: "Minh Triều", nickname: "MinhTrieu", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🚀", banner: "ocean", bio: "Tăng tốc ôn tập Cuối Kì 1!", vibe: "🌍 Chinh phục Địa 11", isAdmin: false },
-        acc_phuocthinh: { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "⚡", banner: "sunset", bio: "Sẵn sàng bứt phá Cuối Kì 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
-        acc_huykhanh: { id: "acc_huykhanh", name: "Huy Khánh", shortName: "Huy Khánh", nickname: "HuyKhanh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🎯", banner: "midnight", bio: "Tập trung hết tốc lực ôn thi HK1!", vibe: "🎯 Đang ôn thi CK1", isAdmin: false }
-    };
+    const DIRECTORY_DEFAULTS = (function buildDirectoryDefaults() {
+        const fallback = {
+            acc_vanthua: { id: "acc_vanthua", name: "Văn Thừa (Admin)", shortName: "Văn Thừa", nickname: "VanThua", grade: "Quản Trị Hệ Thống", role: "Admin 11A7", avatar: "👑", banner: "gold", bio: "Quản trị viên & xây dựng hệ thống ôn thi Aseta 11A7.", vibe: "⚡ Quản trị hệ thống", isAdmin: true },
+            acc_ngocbinh: { id: "acc_ngocbinh", name: "Ngọc Bình", shortName: "Ngọc Bình", nickname: "NgocBinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🌟", banner: "aurora", bio: "Chinh phục điểm cao Học Kỳ 1!", vibe: "🎯 Mục tiêu 9.0+", isAdmin: false },
+            acc_minhtri: { id: "acc_minhtri", name: "Minh Trí", shortName: "Minh Trí", nickname: "MinhTri", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "👦", banner: "emerald", bio: "Quyết tâm 9.0+ Học Kỳ 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
+            acc_tuanminh: { id: "acc_tuanminh", name: "Tuấn Minh", shortName: "Tuấn Minh", nickname: "TuanMinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🧑‍🎓", banner: "violet", bio: "Thủ khoa khối A / D!", vibe: "🇬🇧 Luyện từ vựng Anh", isAdmin: false },
+            acc_thanhtruc: { id: "acc_thanhtruc", name: "Thanh Trúc", shortName: "Thanh Trúc", nickname: "ThanhTruc", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🌸", banner: "sakura", bio: "Chăm chỉ mỗi ngày để bứt phá!", vibe: "🎧 Vừa học vừa nghe nhạc", isAdmin: false },
+            acc_minhtrieu: { id: "acc_minhtrieu", name: "Minh Triều", shortName: "Minh Triều", nickname: "MinhTrieu", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🚀", banner: "ocean", bio: "Tăng tốc ôn tập Cuối Kì 1!", vibe: "🌍 Chinh phục Địa 11", isAdmin: false },
+            acc_phuocthinh: { id: "acc_phuocthinh", name: "Phước Thịnh", shortName: "Phước Thịnh", nickname: "PhuocThinh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "⚡", banner: "sunset", bio: "Sẵn sàng bứt phá Cuối Kì 1!", vibe: "🔥 Đang cày đề CK1", isAdmin: false },
+            acc_huykhanh: { id: "acc_huykhanh", name: "Huy Khánh", shortName: "Huy Khánh", nickname: "HuyKhanh", grade: "Lớp 11A7", role: "Học Sinh 11A7", avatar: "🎯", banner: "midnight", bio: "Tập trung hết tốc lực ôn thi HK1!", vibe: "🎯 Đang ôn thi CK1", isAdmin: false }
+        };
+        if (Array.isArray(window.ASETA_CLASS_11A7_ROSTER) && window.ASETA_CLASS_11A7_ROSTER.length > 0) {
+            const map = {};
+            window.ASETA_CLASS_11A7_ROSTER.forEach(a => {
+                map[a.id] = {
+                    id: a.id,
+                    name: a.name,
+                    fullName: a.fullName || a.name,
+                    shortName: a.shortName || a.name,
+                    nickname: a.nickname,
+                    grade: a.grade || "Lớp 11A7",
+                    role: a.profileRole || (a.isAdmin ? "Admin 11A7" : "Học Sinh 11A7"),
+                    avatar: a.avatar || "🎓",
+                    banner: a.banner || "aurora",
+                    bio: a.bio || "Cùng ôn tập hiệu quả mỗi ngày!",
+                    vibe: a.vibe || "📚 Đang ôn thi CK1",
+                    isAdmin: !!a.isAdmin
+                };
+            });
+            return map;
+        }
+        return fallback;
+    })();
 
     const OFFICIAL_IDS = Object.keys(DIRECTORY_DEFAULTS);
 

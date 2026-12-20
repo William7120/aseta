@@ -265,6 +265,22 @@ window.AzotaApp = (function() {
         SCHEMA_VERSION: "v4_strict_6_accounts",
 
         getDefaultAccounts: function() {
+            if (Array.isArray(window.ASETA_CLASS_11A7_ROSTER) && window.ASETA_CLASS_11A7_ROSTER.length > 0) {
+                return window.ASETA_CLASS_11A7_ROSTER.map(a => ({
+                    id: a.id,
+                    name: a.name,
+                    fullName: a.fullName || a.name,
+                    nickname: a.nickname,
+                    grade: a.grade || "Lớp 11A7",
+                    role: a.role || (a.isAdmin ? "👑 Quản Trị Viên (Admin)" : "🎓 Học Sinh"),
+                    pin: a.pin,
+                    avatar: a.avatar || "🎓",
+                    goal: a.goal || "Chinh phục điểm cao Học Kỳ 1",
+                    isAdmin: !!a.isAdmin,
+                    isDefault: true,
+                    createdAt: a.createdAt || "2026-12-20T00:00:00.000Z"
+                }));
+            }
             return [
                 {
                     id: "acc_vanthua",
@@ -1007,6 +1023,8 @@ window.AzotaApp = (function() {
                 (a.nickname && stripDiacritics(a.nickname) === usernameFold) ||
                 (a.name && a.name.toLowerCase() === username.toLowerCase()) ||
                 (a.name && stripDiacritics(a.name) === usernameFold) ||
+                (a.fullName && a.fullName.toLowerCase() === username.toLowerCase()) ||
+                (a.fullName && stripDiacritics(a.fullName) === usernameFold) ||
                 (a.id && a.id.toLowerCase() === username.toLowerCase())
             );
 

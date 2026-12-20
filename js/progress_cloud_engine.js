@@ -14,7 +14,9 @@
     const DIRTY_STORAGE_KEY = "aseta_progress_dirty_v1";
     const DEDUPE_STORAGE_KEY = "aseta_exp_dedupe_v1";
     const LIVE_POLL_INTERVAL_MS = 10000;
-    const OFFICIAL_ACCOUNT_IDS = ["acc_ngocbinh", "acc_minhtri", "acc_tuanminh", "acc_thanhtruc", "acc_minhtrieu", "acc_phuocthinh", "acc_huykhanh", "acc_vanthua"];
+    const OFFICIAL_ACCOUNT_IDS = (Array.isArray(window.ASETA_CLASS_11A7_ROSTER) && window.ASETA_CLASS_11A7_ROSTER.length > 0)
+        ? window.ASETA_CLASS_11A7_ROSTER.map(a => a.id)
+        : ["acc_ngocbinh", "acc_minhtri", "acc_tuanminh", "acc_thanhtruc", "acc_minhtrieu", "acc_phuocthinh", "acc_huykhanh", "acc_vanthua"];
 
     let memoryState = null; // { version: 1, updatedAt: string, accounts: { [accId]: AccountProgress } }
     let dirtyAccounts = new Set();
