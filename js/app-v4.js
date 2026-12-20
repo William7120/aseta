@@ -2045,6 +2045,7 @@ window.AzotaApp = (function() {
         try { if (window.AsetaSocialProfile && typeof window.AsetaSocialProfile.close === "function") window.AsetaSocialProfile.close(); } catch (_) {}
         try { if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.togglePopover === "function") window.AsetaOnlinePresence.togglePopover(false); } catch (_) {}
         try { if (window.CorbelUI && typeof window.CorbelUI.togglePalettePopover === "function") window.CorbelUI.togglePalettePopover(false); } catch (_) {}
+        try { closeExamLaunchConfig(); } catch (_) {}
 
         if (!isBackNav && currentActiveViewId && currentActiveViewId !== viewId && viewId !== "home") {
             viewHistoryStack.push(currentActiveViewId);
@@ -3725,27 +3726,320 @@ window.AzotaApp = (function() {
         }
     }
 
-    function startExam(examId, mode = "exam") {
+    let pendingExamLaunch = null;
+
+    function launchExamNow(exam, mode = "exam", customOpts = {}) {
+        if (!exam) return;
+        const layout = customOpts.layout || document.getElementById("prefLayoutSelect")?.value || "single";
+        const useShuffleQ = (typeof customOpts.shuffleQuestions === "boolean") ? customOpts.shuffleQuestions : shuffleQuestions;
+        const useShuffleOpt = (typeof customOpts.shuffleOptions === "boolean") ? customOpts.shuffleOptions : shuffleOptions;
+
+        window.ExamEngine.startExam(exam, mode, {
+            layout: layout,
+            shuffleQuestions: useShuffleQ,
+            shuffleOptions: useShuffleOpt
+        });
+        showView("exam");
+        updateActiveAppName(customOpts.appName || exam.title);
+        if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.updateActivity === "function") {
+            window.AsetaOnlinePresence.updateActivity("exam", "Làm đề: " + (exam.subject || exam.title));
+        }
+    }
+
+    function closeExamLaunchConfig() {
+        const modal = document.getElementById("examLaunchConfigModal");
+        if (modal) {
+            modal.style.display = "none";
+            modal.setAttribute("aria-hidden", "true");
+        }
+        pendingExamLaunch = null;
+    }
+
+    function updateExamLaunchModalUI() {
+        if (!pendingExamLaunch) return;
+        const { exam, mode, layout, shuffleQ, shuffleOpt, hasChoiceOptions } = pendingExamLaunch;
+        const modePracticeBtn = document.getElementById("launchModePracticeBtn");
+        const modeExamBtn = document.getElementById("launchModeExamBtn");
+        const layoutSingleBtn = document.getElementById("launchLayoutSingleBtn");
+        const layoutFullBtn = document.getElementById("launchLayoutFullBtn");
+        const toggleQBtn = document.getElementById("launchShuffleQBtn");
+        const toggleQKnob = document.getElementById("launchShuffleQKnob");
+        const toggleQState = document.getElementById("launchShuffleQState");
+        const toggleOptBtn = document.getElementById("launchShuffleOptBtn");
+        const toggleOptKnob = document.getElementById("launchShuffleOptKnob");
+        const toggleOptState = document.getElementById("launchShuffleOptState");
+        const startBtn = document.getElementById("examLaunchStartBtn");
+        const modeHint = document.getElementById("launchModeHint");
+
+        const setSegStyle = (btn, active) => {
+            if (!btn) return;
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+            btn.style.background = active ? "var(--cb-pill, #14202a)" : "transparent";
+            btn.style.color = active ? "var(--cb-on-pill, #ffffff)" : "var(--cb-muted, #64748b)";
+            btn.style.boxShadow = active ? "0 4px 12px rgba(15,23,42,.18)" : "none";
+        };
+
+        setSegStyle(modePracticeBtn, mode === "practice");
+        setSegStyle(modeExamBtn, mode === "exam");
+        setSegStyle(layoutSingleBtn, layout === "single");
+        setSegStyle(layoutFullBtn, layout === "full");
+
+        if (modeHint) {
+            modeHint.textContent = mode === "practice"
+                ? "Luyện Tập: Chọn xong hiện ngay đáp án & lời giải chi tiết. Bấm Nộp Bài để nhận EXP."
+                : "Thi Thử: Tính giờ chuẩn như thi thật, chấm điểm & cộng EXP ngay khi nộp bài.";
+        }
+
+        const setSwitchStyle = (rowBtn, knob, stateBadge, on, disabled) => {
+            if (!rowBtn) return;
+            rowBtn.setAttribute("aria-checked", on ? "true" : "false");
+            rowBtn.disabled = !!disabled;
+            rowBtn.style.opacity = disabled ? "0.52" : "1";
+            rowBtn.style.cursor = disabled ? "not-allowed" : "pointer";
+            rowBtn.style.borderColor = on ? "var(--cb-primary, #2a6f9a)" : "var(--cb-line-2, rgba(148,163,184,.25))";
+            rowBtn.style.background = on ? "var(--cb-primary-soft, rgba(42,111,154,.12))" : "var(--cb-well, rgba(148,163,184,.08))";
+            const track = rowBtn.querySelector("[data-switch-track]");
+            if (track) {
+                track.style.background = on ? "var(--cb-primary, #2a6f9a)" : "var(--cb-line-2, rgba(148,163,184,.35))";
+            }
+            if (knob) {
+                knob.style.transform = on ? "translateX(20px)" : "translateX(0px)";
+            }
+            if (stateBadge) {
+                stateBadge.textContent = disabled ? "Không áp dụng" : (on ? "Đang bật" : "Đang tắt");
+                stateBadge.style.color = on && !disabled ? "var(--cb-primary-ink, #2a6f9a)" : "var(--cb-faint, #94a3b8)";
+            }
+        };
+
+        setSwitchStyle(toggleQBtn, toggleQKnob, toggleQState, !!shuffleQ, false);
+        setSwitchStyle(toggleOptBtn, toggleOptKnob, toggleOptState, hasChoiceOptions && !!shuffleOpt, !hasChoiceOptions);
+
+        if (startBtn) {
+            const qCount = (exam && exam.questions) ? exam.questions.length : 0;
+            startBtn.textContent = mode === "practice"
+                ? `Bắt đầu Luyện Tập (${qCount} câu) →`
+                : `Bắt đầu Thi Thử (${qCount} câu) →`;
+        }
+    }
+
+    function setLaunchConfigMode(newMode) {
+        if (!pendingExamLaunch) return;
+        pendingExamLaunch.mode = (newMode === "practice") ? "practice" : "exam";
+        if (window.AudioHelper && window.AudioHelper.playTap) window.AudioHelper.playTap();
+        updateExamLaunchModalUI();
+    }
+
+    function setLaunchConfigLayout(newLayout) {
+        if (!pendingExamLaunch) return;
+        pendingExamLaunch.layout = (newLayout === "full") ? "full" : "single";
+        const sel = document.getElementById("prefLayoutSelect");
+        if (sel) sel.value = pendingExamLaunch.layout;
+        if (window.AudioHelper && window.AudioHelper.playTap) window.AudioHelper.playTap();
+        updateExamLaunchModalUI();
+    }
+
+    function toggleLaunchShuffleQ() {
+        if (!pendingExamLaunch) return;
+        pendingExamLaunch.shuffleQ = !pendingExamLaunch.shuffleQ;
+        shuffleQuestions = pendingExamLaunch.shuffleQ;
+        try { localStorage.setItem("azota_shuffle_q", shuffleQuestions); } catch (_) {}
+        updateShuffleUI();
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+        updateExamLaunchModalUI();
+    }
+
+    function toggleLaunchShuffleOpt() {
+        if (!pendingExamLaunch || !pendingExamLaunch.hasChoiceOptions) return;
+        pendingExamLaunch.shuffleOpt = !pendingExamLaunch.shuffleOpt;
+        shuffleOptions = pendingExamLaunch.shuffleOpt;
+        try { localStorage.setItem("azota_shuffle_opt", shuffleOptions); } catch (_) {}
+        updateShuffleUI();
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+        updateExamLaunchModalUI();
+    }
+
+    function confirmExamLaunch() {
+        if (!pendingExamLaunch) return;
+        const snap = { ...pendingExamLaunch };
+        shuffleQuestions = !!snap.shuffleQ;
+        if (snap.hasChoiceOptions) {
+            shuffleOptions = !!snap.shuffleOpt;
+        }
+        try {
+            localStorage.setItem("azota_shuffle_q", shuffleQuestions);
+            if (snap.hasChoiceOptions) {
+                localStorage.setItem("azota_shuffle_opt", shuffleOptions);
+            }
+        } catch (_) {}
+        updateShuffleUI();
+        closeExamLaunchConfig();
+        if (window.AudioHelper && window.AudioHelper.playClick) window.AudioHelper.playClick();
+        launchExamNow(snap.exam, snap.mode, {
+            layout: snap.layout,
+            shuffleQuestions: !!snap.shuffleQ,
+            shuffleOptions: snap.hasChoiceOptions ? !!snap.shuffleOpt : false,
+            appName: snap.appName
+        });
+    }
+
+    function ensureExamLaunchModalDOM() {
+        let modal = document.getElementById("examLaunchConfigModal");
+        if (modal) return modal;
+
+        modal = document.createElement("div");
+        modal.id = "examLaunchConfigModal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-labelledby", "examLaunchModalTitle");
+        modal.setAttribute("aria-hidden", "true");
+        modal.style.cssText = "position:fixed;inset:0;z-index:1000005;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(9,13,20,.64);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);";
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeExamLaunchConfig();
+        });
+
+        modal.innerHTML = `
+            <div id="examLaunchConfigCard" style="width:100%;max-width:460px;max-height:92dvh;overflow-y:auto;border-radius:24px;padding:22px;background:var(--cb-float, #1a242b);color:var(--cb-text, #e8eef1);border:1px solid var(--cb-line-2, rgba(255,255,255,.14));box-shadow:var(--cb-shadow-pop, 0 24px 60px rgba(0,0,0,.55));">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
+                    <div style="min-width:0;">
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                            <span id="launchExamSubjectBadge" style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--cb-primary-soft, rgba(121,182,227,.16));color:var(--cb-primary-ink, #a9d2f1);"></span>
+                            <span id="launchExamMetaText" style="font-size:11.5px;font-weight:600;color:var(--cb-faint, #8d9aa3);"></span>
+                        </div>
+                        <h3 id="examLaunchModalTitle" style="margin:0;font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-0.015em;color:var(--cb-text, #e8eef1);"></h3>
+                    </div>
+                    <button type="button" onclick="AzotaApp.closeExamLaunchConfig()" aria-label="Đóng" style="width:32px;height:32px;border-radius:999px;border:1px solid var(--cb-line, rgba(255,255,255,.1));background:var(--cb-well, rgba(255,255,255,.06));color:var(--cb-muted, #a7b3bb);display:inline-grid;place-items:center;flex:none;cursor:pointer;font-size:15px;font-weight:700;">✕</button>
+                </div>
+
+                <!-- Mode Selector -->
+                <div style="margin-bottom:14px;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cb-faint, #8d9aa3);margin-bottom:6px;">Chế độ làm bài</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--cb-well, rgba(255,255,255,.06));border:1px solid var(--cb-line, rgba(255,255,255,.08));">
+                        <button type="button" id="launchModePracticeBtn" onclick="AzotaApp.setLaunchConfigMode('practice')" style="height:36px;border:0;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .18s;">💡 Luyện Tập</button>
+                        <button type="button" id="launchModeExamBtn" onclick="AzotaApp.setLaunchConfigMode('exam')" style="height:36px;border:0;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .18s;">⏱️ Thi Thử</button>
+                    </div>
+                    <p id="launchModeHint" style="margin:6px 2px 0;font-size:11.5px;line-height:1.45;color:var(--cb-muted, #a7b3bb);"></p>
+                </div>
+
+                <!-- Shuffle Questions & Shuffle Options Toggles -->
+                <div style="display:grid;gap:9px;margin-bottom:14px;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cb-faint, #8d9aa3);">Tùy chọn trộn đề</div>
+
+                    <button type="button" id="launchShuffleQBtn" role="switch" aria-checked="false" onclick="AzotaApp.toggleLaunchShuffleQ()" style="width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid var(--cb-line-2, rgba(255,255,255,.14));background:var(--cb-well, rgba(255,255,255,.06));display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:all .18s;">
+                        <div style="min-width:0;">
+                            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                                <span style="font-size:13.5px;font-weight:700;color:var(--cb-text, #e8eef1);">🔀 Trộn thứ tự câu hỏi</span>
+                                <span id="launchShuffleQState" style="font-size:11px;font-weight:700;"></span>
+                            </div>
+                            <div style="font-size:11.5px;color:var(--cb-muted, #a7b3bb);margin-top:2px;line-height:1.35;">Đảo ngẫu nhiên thứ tự các câu trong đề mỗi lần vào làm.</div>
+                        </div>
+                        <span data-switch-track style="width:44px;height:24px;border-radius:999px;padding:2px;display:inline-flex;align-items:center;flex:none;transition:background-color .18s;">
+                            <span id="launchShuffleQKnob" style="width:20px;height:20px;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .18s ease;"></span>
+                        </span>
+                    </button>
+
+                    <button type="button" id="launchShuffleOptBtn" role="switch" aria-checked="false" onclick="AzotaApp.toggleLaunchShuffleOpt()" style="width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid var(--cb-line-2, rgba(255,255,255,.14));background:var(--cb-well, rgba(255,255,255,.06));display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:all .18s;">
+                        <div style="min-width:0;">
+                            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                                <span style="font-size:13.5px;font-weight:700;color:var(--cb-text, #e8eef1);">🎲 Trộn thứ tự đáp án (A/B/C/D)</span>
+                                <span id="launchShuffleOptState" style="font-size:11px;font-weight:700;"></span>
+                            </div>
+                            <div id="launchShuffleOptDesc" style="font-size:11.5px;color:var(--cb-muted, #a7b3bb);margin-top:2px;line-height:1.35;">Đảo vị trí A, B, C, D &amp; các ý Đúng/Sai; chấm điểm và lời giải tự khớp.</div>
+                        </div>
+                        <span data-switch-track style="width:44px;height:24px;border-radius:999px;padding:2px;display:inline-flex;align-items:center;flex:none;transition:background-color .18s;">
+                            <span id="launchShuffleOptKnob" style="width:20px;height:20px;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .18s ease;"></span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Layout Selector -->
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cb-faint, #8d9aa3);margin-bottom:6px;">Kiểu hiển thị</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--cb-well, rgba(255,255,255,.06));border:1px solid var(--cb-line, rgba(255,255,255,.08));">
+                        <button type="button" id="launchLayoutSingleBtn" onclick="AzotaApp.setLaunchConfigLayout('single')" style="height:34px;border:0;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;">👁️ Lướt từng câu</button>
+                        <button type="button" id="launchLayoutFullBtn" onclick="AzotaApp.setLaunchConfigLayout('full')" style="height:34px;border:0;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;">📜 Toàn bộ đề</button>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--cb-line, rgba(255,255,255,.1));">
+                    <button type="button" onclick="AzotaApp.closeExamLaunchConfig()" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--cb-line-2, rgba(255,255,255,.16));background:transparent;color:var(--cb-muted, #a7b3bb);font-size:13px;font-weight:700;cursor:pointer;">Hủy</button>
+                    <button type="button" id="examLaunchStartBtn" onclick="AzotaApp.confirmExamLaunch()" style="height:40px;padding:0 20px;border-radius:999px;border:0;background:var(--cb-pill, #e8eef1);color:var(--cb-on-pill, #0f171c);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.22);">Bắt đầu làm bài →</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        if (!window._asetaLaunchModalEscBound) {
+            window._asetaLaunchModalEscBound = true;
+            document.addEventListener("keydown", (e) => {
+                const m = document.getElementById("examLaunchConfigModal");
+                if (!m || m.style.display === "none") return;
+                if (e.key === "Escape") {
+                    e.preventDefault();
+                    closeExamLaunchConfig();
+                }
+            });
+        }
+        return modal;
+    }
+
+    function openExamLaunchConfig(exam, mode = "exam", opts = {}) {
+        if (!exam) return;
+        const modal = ensureExamLaunchModalDOM();
+        const qs = Array.isArray(exam.questions) ? exam.questions : [];
+        const hasChoiceOptions = qs.some(q =>
+            ((q.type === "mcq" || !q.type) && Array.isArray(q.options) && q.options.length >= 2) ||
+            (q.type === "true_false" && Array.isArray(q.items) && q.items.length >= 2)
+        );
+        const defaultLayout = opts.layout || document.getElementById("prefLayoutSelect")?.value || "single";
+
+        pendingExamLaunch = {
+            exam: exam,
+            mode: (mode === "practice") ? "practice" : "exam",
+            layout: (defaultLayout === "full") ? "full" : "single",
+            shuffleQ: (typeof opts.shuffleQuestions === "boolean") ? opts.shuffleQuestions : !!shuffleQuestions,
+            shuffleOpt: hasChoiceOptions ? ((typeof opts.shuffleOptions === "boolean") ? opts.shuffleOptions : !!shuffleOptions) : false,
+            hasChoiceOptions: hasChoiceOptions,
+            appName: opts.appName || exam.title
+        };
+
+        const titleEl = document.getElementById("examLaunchModalTitle");
+        const subjEl = document.getElementById("launchExamSubjectBadge");
+        const metaEl = document.getElementById("launchExamMetaText");
+        const optDescEl = document.getElementById("launchShuffleOptDesc");
+
+        if (titleEl) titleEl.textContent = exam.title || "Chuẩn bị làm bài";
+        if (subjEl) subjEl.textContent = exam.subject || "Đề ôn tập";
+        if (metaEl) {
+            const durText = exam.duration > 0 ? `${exam.duration} phút` : "Tự do";
+            metaEl.textContent = `${qs.length} câu • ${durText}`;
+        }
+        if (optDescEl) {
+            optDescEl.textContent = hasChoiceOptions
+                ? "Đảo vị trí A, B, C, D & các ý Đúng/Sai; chấm điểm và lời giải tự khớp."
+                : "Đề tự luận không có phương án trắc nghiệm để trộn.";
+        }
+
+        updateExamLaunchModalUI();
+        modal.style.display = "flex";
+        modal.setAttribute("aria-hidden", "false");
+        if (window.AudioHelper && window.AudioHelper.playPlip) window.AudioHelper.playPlip();
+    }
+
+    function startExam(examId, mode = "exam", opts = {}) {
         const exam = allExams.find(e => e.id === examId);
         if (!exam) {
             AzotaModal.alert("Không tìm thấy đề thi này!", "Thông Báo", "🔍");
             return;
         }
 
-        const layout = document.getElementById("prefLayoutSelect")?.value || "single";
-        const shuffleQ = shuffleQuestions;
-        const shuffleOpt = shuffleOptions;
-
-        window.ExamEngine.startExam(exam, mode, {
-            layout: layout,
-            shuffleQuestions: shuffleQ,
-            shuffleOptions: shuffleOpt
-        });
-        showView("exam");
-        updateActiveAppName(exam.title);
-        if (window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.updateActivity === "function") {
-            window.AsetaOnlinePresence.updateActivity("exam", "Làm đề: " + (exam.subject || exam.title));
+        if (opts && opts.skipPrompt) {
+            launchExamNow(exam, mode, opts);
+            return;
         }
+
+        openExamLaunchConfig(exam, mode, opts);
     }
 
     function launchFullTinHoc(mode = "practice") {
@@ -3780,9 +4074,11 @@ window.AzotaApp = (function() {
             questions: selected
         };
 
-        window.ExamEngine.startExam(customExam, "exam", { layout: "single", shuffleQuestions: true });
-        showView("exam");
-        updateActiveAppName("Thi Thử Ngẫu Nhiên");
+        openExamLaunchConfig(customExam, "exam", {
+            layout: "single",
+            shuffleQuestions: true,
+            appName: "Thi Thử Ngẫu Nhiên"
+        });
     }
 
     let currentResultReviewFilter = 'all';
@@ -4261,9 +4557,10 @@ window.AzotaApp = (function() {
             questions: notebook
         };
 
-        window.ExamEngine.startExam(customExam, "practice", { layout: "single", shuffleQuestions: false });
-        showView("exam");
-        updateActiveAppName("Luyện Tập Câu Ghi Nhớ");
+        openExamLaunchConfig(customExam, "practice", {
+            layout: "single",
+            appName: "Luyện Tập Câu Ghi Nhớ"
+        });
     }
 
     // ==========================================
@@ -4541,6 +4838,12 @@ window.AzotaApp = (function() {
         setSubjectFilter: setSubjectFilter,
         setGradeFilter: setGradeFilter,
         startExam: startExam,
+        closeExamLaunchConfig: closeExamLaunchConfig,
+        confirmExamLaunch: confirmExamLaunch,
+        setLaunchConfigMode: setLaunchConfigMode,
+        setLaunchConfigLayout: setLaunchConfigLayout,
+        toggleLaunchShuffleQ: toggleLaunchShuffleQ,
+        toggleLaunchShuffleOpt: toggleLaunchShuffleOpt,
         launchFullTinHoc: launchFullTinHoc,
         startRandomMockQuiz: startRandomMockQuiz,
         showResultView: showResultView,

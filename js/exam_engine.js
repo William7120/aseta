@@ -44,25 +44,40 @@ window.ExamEngine = (function() {
             qs = shuffleArray(qs);
         }
 
-        // Shuffle options if requested
+        // Shuffle options if requested (MCQ options + True/False sub-items + sync explanation letter!)
         if (state.shuffleOptions) {
+            const letters = ["A", "B", "C", "D", "E", "F"];
             qs.forEach(q => {
                 if ((q.type === "mcq" || !q.type) && Array.isArray(q.options) && q.options.length >= 2) {
-                    const letters = ["A", "B", "C", "D", "E", "F"];
-                    let correctText = "";
+                    let origCorrectIdx = -1;
                     if (typeof q.correct_index === "number" && q.options[q.correct_index] !== undefined) {
-                        correctText = q.options[q.correct_index];
-                    } else if (q.correct && letters.indexOf(q.correct) !== -1) {
-                        correctText = q.options[letters.indexOf(q.correct)];
+                        origCorrectIdx = q.correct_index;
+                    } else if (q.correct && letters.indexOf(String(q.correct).toUpperCase()) !== -1) {
+                        origCorrectIdx = letters.indexOf(String(q.correct).toUpperCase());
                     }
-                    if (correctText) {
-                        q.options = shuffleArray([...q.options]);
-                        const newCorrectIdx = q.options.indexOf(correctText);
+                    if (origCorrectIdx !== -1) {
+                        const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === origCorrectIdx }));
+                        const shuffled = shuffleArray(indexed);
+                        q.options = shuffled.map(item => item.text);
+                        const newCorrectIdx = shuffled.findIndex(item => item.isCorrect);
                         if (newCorrectIdx !== -1) {
+                            const newLetter = letters[newCorrectIdx] || "A";
                             q.correct_index = newCorrectIdx;
-                            q.correct = letters[newCorrectIdx] || "A";
+                            q.correct = newLetter;
+                            if (typeof q.explain === "string" && q.explain) {
+                                q.explain = q.explain.replace(
+                                    /^(\s*Đáp án đúng là\s+)[A-F]\b/i,
+                                    `$1${newLetter}`
+                                );
+                            }
                         }
                     }
+                } else if (q.type === "true_false" && Array.isArray(q.items) && q.items.length >= 2) {
+                    const shuffledItems = shuffleArray(q.items);
+                    q.items = shuffledItems.map((it, idx) => ({
+                        ...it,
+                        sub: letters[idx] || String(idx + 1)
+                    }));
                 }
             });
         }
@@ -452,6 +467,13 @@ window.ExamEngine = (function() {
                 }
             } else if (q.type === "true_false") {
                 const userTF = state.userAnswers[q.id] || {};
+                const answeredSubCount = Object.keys(userTF).filter(k => userTF[k] === "Đ" || userTF[k] === "S").length;
+                if (answeredSubCount === 0) {
+                    skippedCount++;
+                    mistakeQuestions.push({ ...q, userAns: userTF, correctSubCount: 0 });
+                    questionResults.push({ id: q.id, status: "skipped", userAns: userTF, correctSubCount: 0, earned: 0 });
+                    return;
+                }
                 let correctSubCount = 0;
                 let subTotal = (q.items || []).length;
                 
@@ -647,7 +669,11 @@ window.ExamEngine = (function() {
             }
         }
         if (badgeEl) {
-            badgeEl.textContent = `${state.exam.subject} • ${state.mode === 'exam' ? 'Thi Thử' : 'Luyện Tập'}`;
+            const shuffleTags = [];
+            if (state.shuffleQuestions) shuffleTags.push("Trộn câu");
+            if (state.shuffleOptions) shuffleTags.push("Trộn đáp án");
+            const suffix = shuffleTags.length > 0 ? ` • 🔀 ${shuffleTags.join(" & ")}` : "";
+            badgeEl.textContent = `${state.exam.subject} • ${state.mode === 'exam' ? 'Thi Thử' : 'Luyện Tập'}${suffix}`;
             badgeEl.className = state.mode === 'exam' 
                 ? "px-3 py-1 rounded-full text-xs font-black bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30"
                 : "px-3 py-1 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30";

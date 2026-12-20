@@ -419,12 +419,23 @@
             }
         },
 
+        _lastDashMetricsSig: null,
+
         refreshLiveMetrics: function() {
             const container = document.getElementById('dashboardHubContainer');
             if (!container || !document.getElementById('dashboardLeaderboardList')) return;
             const payload = this.getLiveDashboardPayload();
             const lv = this.getLevelInfo(payload.exp);
             const streak = this.getRealStreak();
+            const sig = `${payload.exp || 0}|${payload.doneCount || 0}|${payload.gpa || 0}|${payload.accuracy || 0}|${payload.rank || 1}|${streak.count || 0}|${streak.didStudyToday ? 1 : 0}`;
+
+            // If EXP / Level / GPA / Done Count / Streak changed (e.g. after Cloud Sync or finishing an exam),
+            // re-render the full Dashboard cards cleanly (without triggering another Cloud sync loop)
+            if (this._lastDashMetricsSig && this._lastDashMetricsSig !== sig) {
+                this.renderDashboard('dashboardHubContainer', true);
+                return;
+            }
+            this._lastDashMetricsSig = sig;
 
             const expEl = document.getElementById('dashAnimatedExp');
             if (expEl) expEl.textContent = (payload.exp || 0).toLocaleString('vi-VN');
@@ -551,7 +562,7 @@
         // =========================================================================
         // VIEW 1: CORBEL FLAGSHIP ANALYTICS & STUDY DASHBOARD (100% REAL CLOUD DATA)
         // =========================================================================
-        renderDashboard: function(containerId = 'dashboardHubContainer') {
+        renderDashboard: function(containerId = 'dashboardHubContainer', skipCloudSync = false) {
             const container = document.getElementById(containerId);
             if (!container) return;
 
@@ -561,9 +572,10 @@
             const streak = this.getRealStreak();
             const weekDays = this.getWeekDaysStrip(streak);
             const bars = this.getAnalyticsBars();
-            const hasRealExams = bars.length > 0;
             const totalExamsCatalog = Array.isArray(window.INITIAL_EXAMS) ? window.INITIAL_EXAMS.length : 18;
             const doneCount = Number(payload.doneCount) || 0;
+            const hasRealExams = doneCount > 0 || bars.length > 0;
+            this._lastDashMetricsSig = `${payload.exp || 0}|${doneCount}|${payload.gpa || 0}|${payload.accuracy || 0}|${payload.rank || 1}|${streak.count || 0}|${streak.didStudyToday ? 1 : 0}`;
             const doneShare = Math.min(1, doneCount / Math.max(1, totalExamsCatalog));
             const vocabStats = (window.VocabHub && window.VocabHub.getSummary)
                 ? window.VocabHub.getSummary()
@@ -896,7 +908,7 @@
             this.ensureNoticesLoaded();
             this.startDashboardHk1Ticker();
 
-            if (window.AsetaProgressCloud && typeof window.AsetaProgressCloud.syncFromCloud === 'function') {
+            if (!skipCloudSync && window.AsetaProgressCloud && typeof window.AsetaProgressCloud.syncFromCloud === 'function') {
                 window.AsetaProgressCloud.syncFromCloud(true);
             }
 
