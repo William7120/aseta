@@ -867,15 +867,15 @@
                                                         <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
                                                             <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(232,222,248,.3)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8" />
                                                         </svg>
-                                                        <div class="gw-trail absolute inset-0" style="clip-path: inset(0 95% 0 0);">
+                                                        <div class="gw-trail absolute inset-0" style="transform: scaleX(${Math.max(0.12, Math.min(0.92, doneShare || 0.28)).toFixed(2)}); transform-origin: left center;">
                                                             <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
                                                                 <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#e3d4ff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8" />
                                                             </svg>
                                                         </div>
                                                         <span class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e3d4ff]" style="width: 1.4cqw; height: 1.4cqw;"></span>
                                                         <span class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 rounded-full" style="width: 1.4cqw; height: 1.4cqw; background: rgba(232,222,248,.55);"></span>
-                                                        <div class="gw-fly absolute top-1/2" style="left: 5%; margin-top: -3.5cqw; margin-left: -3.5cqw;">
-                                                            <svg class="gw-bob" viewBox="0 0 24 24" fill="currentColor" style="display: block; width: 7cqw; height: 7cqw; color: #e3d4ff; filter: drop-shadow(0 0 8px rgba(227,212,255,.45));" aria-hidden="true">
+                                                        <div class="gw-fly absolute top-1/2" style="left: ${Math.max(12, Math.min(88, Math.round((doneShare || 0.28) * 100)))}%; margin-top: -3.5cqw; margin-left: -3.5cqw;">
+                                                            <svg class="gw-bob" viewBox="0 0 24 24" fill="currentColor" style="display: block; width: 7cqw; height: 7cqw; color: #e3d4ff;" aria-hidden="true">
                                                                 <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
                                                             </svg>
                                                         </div>

@@ -74,9 +74,9 @@ html.xmas-mode #asetaXmasGarland {
   50% { opacity: 1; transform: scale(1.1); }
 }
 
-.xmas-bulb-a { animation: xmas-twinkle-a 2.4s ease-in-out infinite; }
-.xmas-bulb-b { animation: xmas-twinkle-b 2.8s ease-in-out infinite; }
-.xmas-bulb-c { animation: xmas-twinkle-a 3.2s ease-in-out 0.6s infinite; }
+html[data-perf-preset="high"] .xmas-bulb-a { animation: xmas-twinkle-a 2.4s ease-in-out infinite; }
+html[data-perf-preset="high"] .xmas-bulb-b { animation: xmas-twinkle-b 2.8s ease-in-out infinite; }
+html[data-perf-preset="high"] .xmas-bulb-c { animation: xmas-twinkle-a 3.2s ease-in-out 0.6s infinite; }
 
 /* Inline Pine Tree & Ornament Accents next to Headings ("các chữ có cây thông các kiểu") */
 .xmas-pine-inline {
@@ -86,6 +86,8 @@ html.xmas-mode #asetaXmasGarland {
   vertical-align: -0.14em;
   flex-shrink: 0;
   transform-origin: 50% 90%;
+}
+html[data-perf-preset="high"] .xmas-pine-inline {
   animation: xmas-tree-sway 4.2s ease-in-out infinite;
 }
 .xmas-pine-inline.delay-1 { animation-delay: 0.8s; }
@@ -97,6 +99,8 @@ html.xmas-mode #asetaXmasGarland {
   justify-content: center;
   vertical-align: middle;
   flex-shrink: 0;
+}
+html[data-perf-preset="high"] .xmas-star-inline {
   animation: xmas-star-pulse 2.6s ease-in-out infinite;
 }
 

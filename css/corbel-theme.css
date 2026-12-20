@@ -320,8 +320,10 @@ html, body {
   transition: none !important;
 }
 .aceternity-grid-lines,
-.aceternity-grid-vignette {
+.aceternity-grid-vignette,
+.aurora-orb {
   display: none !important;
+  animation: none !important;
 }
 
 .cb-mesh {
@@ -1494,31 +1496,33 @@ html.dark .gw-board {
   50% { opacity: 1; }
 }
 @keyframes gw-fly {
-  0% { left: 5%; opacity: 0; }
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
   8% { opacity: 1; }
-  86% { left: 95%; opacity: 1; }
-  94%, 100% { left: 95%; opacity: 0; }
+  86% { transform: translate3d(calc(100% - 14px), 0, 0); opacity: 1; }
+  94%, 100% { transform: translate3d(calc(100% - 14px), 0, 0); opacity: 0; }
 }
 @keyframes gw-trail {
-  0% { clip-path: inset(0 95% 0 0); opacity: 0; }
+  0% { transform: scaleX(0.05); opacity: 0; }
   8% { opacity: 1; }
-  86% { clip-path: inset(0 5% 0 0); opacity: 1; }
-  94%, 100% { clip-path: inset(0 5% 0 0); opacity: 0; }
+  86% { transform: scaleX(0.95); opacity: 1; }
+  94%, 100% { transform: scaleX(0.95); opacity: 0; }
 }
 @keyframes gw-bob {
   0%, 100% { transform: translateY(-1.5px) rotate(90deg); }
   50% { transform: translateY(1.5px) rotate(90deg); }
 }
 @keyframes gw-wave-drift {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(-14px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-14px, 0, 0); }
 }
-.gw-breathe { animation: gw-breathe 3.6s ease-in-out infinite; }
-.gw-fly { animation: gw-fly 7.5s cubic-bezier(0.5, 0, 0.25, 1) infinite; }
-.gw-trail { animation: gw-trail 7.5s cubic-bezier(0.5, 0, 0.25, 1) infinite; }
-.gw-bob { animation: gw-bob 2.4s ease-in-out infinite; }
-.gw-wave-a { animation: gw-wave-drift 6.5s ease-in-out infinite; }
-.gw-wave-b { animation: gw-wave-drift 8.5s ease-in-out infinite reverse; }
+/* Idle decorative animations ONLY run in "high" (Máy mạnh) mode so balanced/ultra_low stay 0% idle CPU & cool */
+html[data-perf-preset="high"] .gw-breathe { animation: gw-breathe 3.6s ease-in-out infinite; }
+html[data-perf-preset="high"] .gw-fly { left: 0 !important; right: 0; animation: gw-fly 7.5s cubic-bezier(0.5, 0, 0.25, 1) infinite; }
+html[data-perf-preset="high"] .gw-trail { transform-origin: left center; animation: gw-trail 7.5s cubic-bezier(0.5, 0, 0.25, 1) infinite; }
+html[data-perf-preset="high"] .gw-bob { animation: gw-bob 2.4s ease-in-out infinite; }
+html[data-perf-preset="high"] .gw-wave-a { animation: gw-wave-drift 6.5s ease-in-out infinite; }
+html[data-perf-preset="high"] .gw-wave-b { animation: gw-wave-drift 8.5s ease-in-out infinite reverse; }
+.gw-bob { transform: rotate(90deg); }
 
 html[data-perf-no-3d="true"] .gw-shell {
   transform: none !important;
