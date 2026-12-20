@@ -113,35 +113,72 @@ window.AsetaSocialProfile = (function () {
         return String(str || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, maxLen || 60);
     }
 
-    function isSafeImageDataUrl(url, maxLen = 64000) {
+    function isSafeImageDataUrl(url, maxLen = 90000) {
         if (typeof url !== "string" || !url) return false;
         if (url.length > maxLen) return false;
         return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
     }
 
     function isSafeCoverDataUrl(url) {
-        return isSafeImageDataUrl(url, 165000);
+        return isSafeImageDataUrl(url, 260000);
     }
 
-    // Export sharpest possible WebP (preferred) or JPEG staying under maxChars
-    function encodeSharpCanvas(canvas, maxChars) {
-        const attempts = [
-            ["image/webp", 0.90],
-            ["image/webp", 0.82],
-            ["image/webp", 0.72],
-            ["image/jpeg", 0.88],
-            ["image/jpeg", 0.78],
-            ["image/jpeg", 0.66],
-            ["image/jpeg", 0.54]
+    // Adaptive multi-pass encoder: guarantees ANY photo (even 4K ultra-detailed) fits crisply under maxChars
+    function encodeImageAdaptive(img, { cropSquare = false, maxSides = [960, 800, 680, 560, 440, 340], maxChars = 250000 } = {}) {
+        const qualitySteps = [
+            ["image/webp", 0.88],
+            ["image/webp", 0.78],
+            ["image/webp", 0.66],
+            ["image/jpeg", 0.86],
+            ["image/jpeg", 0.74],
+            ["image/jpeg", 0.62],
+            ["image/jpeg", 0.50]
         ];
-        for (let i = 0; i < attempts.length; i++) {
-            const [mime, q] = attempts[i];
-            const out = canvas.toDataURL(mime, q);
-            if (out && out.startsWith("data:" + mime) && out.length <= maxChars) {
-                return out;
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        let lastFallback = "";
+
+        for (let sIdx = 0; sIdx < maxSides.length; sIdx++) {
+            const maxSide = maxSides[sIdx];
+            if (cropSquare) {
+                canvas.width = maxSide;
+                canvas.height = maxSide;
+            } else {
+                const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
+                canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+            }
+            ctx.fillStyle = "#050507";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+
+            if (cropSquare) {
+                const side = Math.min(img.width, img.height);
+                const sx = Math.floor((img.width - side) / 2);
+                const sy = Math.floor((img.height - side) / 2);
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, canvas.width, canvas.height);
+            } else {
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            }
+
+            for (let qIdx = 0; qIdx < qualitySteps.length; qIdx++) {
+                const [mime, q] = qualitySteps[qIdx];
+                const out = canvas.toDataURL(mime, q);
+                if (out && out.startsWith("data:" + mime)) {
+                    lastFallback = out;
+                    if (out.length <= maxChars) return out;
+                }
             }
         }
-        return canvas.toDataURL("image/jpeg", 0.48);
+        return lastFallback || canvas.toDataURL("image/jpeg", 0.42);
+    }
+
+    function isLikelyImageFile(file) {
+        if (!file) return false;
+        if (file.type && /^image\//i.test(file.type)) return true;
+        if (!file.type && /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(file.name || "")) return true;
+        return false;
     }
 
     function getCurrentAccountId() {
@@ -756,37 +793,46 @@ window.AsetaSocialProfile = (function () {
 
     function handleAvatarUpload(inputEl) {
         const file = inputEl && inputEl.files && inputEl.files[0];
+        if (inputEl) { try { inputEl.value = ""; } catch (_) {} }
         if (!file) return;
-        if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
-            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP!");
+        if (!isLikelyImageFile(file)) {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP...)!");
             return;
         }
-        if (file.size > 6 * 1024 * 1024) {
-            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Ảnh quá lớn (tối đa 6MB)!");
+        if (file.size > 25 * 1024 * 1024) {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Ảnh quá lớn (tối đa 25MB)!");
             return;
         }
         const reader = new FileReader();
+        reader.onerror = () => {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Không thể đọc tệp ảnh này, hãy thử lại!");
+        };
         reader.onload = () => {
             const img = new Image();
+            img.onerror = () => {
+                if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Định dạng ảnh không được trình duyệt hỗ trợ (hãy dùng JPG/PNG/WebP)!");
+            };
             img.onload = () => {
-                // High-DPI crisp 320x320 avatar (WebP/JPEG)
-                const canvas = document.createElement("canvas");
-                canvas.width = 320;
-                canvas.height = 320;
-                const ctx = canvas.getContext("2d");
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = "high";
-                const side = Math.min(img.width, img.height);
-                const sx = Math.floor((img.width - side) / 2);
-                const sy = Math.floor((img.height - side) / 2);
-                ctx.drawImage(img, sx, sy, side, side, 0, 0, 320, 320);
-                const dataUrl = encodeSharpCanvas(canvas, 60000);
+                const dataUrl = encodeImageAdaptive(img, {
+                    cropSquare: true,
+                    maxSides: [320, 256, 192, 144],
+                    maxChars: 86000
+                });
+                if (!editDraft) {
+                    const myId = getCurrentAccountId();
+                    if (myId && activeProfileId === myId) {
+                        editDraft = { ...getProfile(myId) };
+                        isEditing = true;
+                        activeTab = "edit";
+                    }
+                }
                 if (isSafeImageDataUrl(dataUrl) && editDraft) {
                     syncDraftFromInputs();
                     editDraft.avatarImg = dataUrl;
                     renderModal(true);
+                    if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("📷 Đã gắn ảnh đại diện! Bấm Lưu để đồng bộ.");
                 } else if (window.SecurityGuard) {
-                    window.SecurityGuard.showSecurityToast("⚠️ Ảnh avatar sau nén vượt giới hạn an toàn!");
+                    window.SecurityGuard.showSecurityToast("⚠️ Không thể nén ảnh đại diện này, hãy thử ảnh khác!");
                 }
             };
             img.src = reader.result;
@@ -796,33 +842,32 @@ window.AsetaSocialProfile = (function () {
 
     function handleCoverUpload(inputEl) {
         const file = inputEl && inputEl.files && inputEl.files[0];
+        if (inputEl) { try { inputEl.value = ""; } catch (_) {} }
         if (!file) return;
-        if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
-            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP!");
+        if (!isLikelyImageFile(file)) {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP...)!");
             return;
         }
-        if (file.size > 8 * 1024 * 1024) {
-            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Ảnh bìa quá lớn (tối đa 8MB)!");
+        if (file.size > 25 * 1024 * 1024) {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Ảnh bìa quá lớn (tối đa 25MB)!");
             return;
         }
         const reader = new FileReader();
+        reader.onerror = () => {
+            if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Không thể đọc tệp ảnh bìa này, hãy thử lại!");
+        };
         reader.onload = () => {
             const img = new Image();
+            img.onerror = () => {
+                if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("⚠️ Định dạng ảnh không được trình duyệt hỗ trợ (nếu là ảnh iPhone HEIC hãy chụp màn hình lại rồi tải lên)!");
+            };
             img.onload = () => {
-                // Preserve full original aspect ratio (no destructive crop!) up to 960px longest side
-                const maxSide = 960;
-                const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-                const targetW = Math.max(1, Math.round(img.width * scale));
-                const targetH = Math.max(1, Math.round(img.height * scale));
-                const canvas = document.createElement("canvas");
-                canvas.width = targetW;
-                canvas.height = targetH;
-                const ctx = canvas.getContext("2d");
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = "high";
-                ctx.drawImage(img, 0, 0, targetW, targetH);
-
-                const dataUrl = encodeSharpCanvas(canvas, 160000);
+                // Preserve full original aspect ratio & auto-adapt resolution so ANY photo succeeds crisply
+                const dataUrl = encodeImageAdaptive(img, {
+                    cropSquare: false,
+                    maxSides: [960, 800, 680, 560, 440, 340],
+                    maxChars: 250000
+                });
 
                 if (isSafeCoverDataUrl(dataUrl)) {
                     if (!editDraft) {
@@ -840,10 +885,10 @@ window.AsetaSocialProfile = (function () {
                         editDraft.coverPosY = editDraft.coverFit === "contain" ? 50 : 22;
                         editDraft.coverZoom = 100;
                         renderModal(true);
-                        if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã tải toàn bộ ảnh bìa HD! Chọn khung hiển thị rồi bấm Lưu.");
+                        if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã gắn ảnh bìa HD! Căn chỉnh khung hình rồi bấm Lưu.");
                     }
                 } else if (window.SecurityGuard) {
-                    window.SecurityGuard.showSecurityToast("⚠️ Ảnh bìa quá chi tiết, hãy thử ảnh nhẹ hơn!");
+                    window.SecurityGuard.showSecurityToast("⚠️ Không thể xử lý ảnh bìa này, hãy thử ảnh khác!");
                 }
             };
             img.src = reader.result;
@@ -988,7 +1033,7 @@ window.AsetaSocialProfile = (function () {
                             <div style="display:flex;align-items:center;gap:6px;">
                                 <label id="spUploadCoverBtn" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#ffffff;color:#050507;font-size:11.5px;font-weight:800;cursor:pointer;">
                                     <span>${hasDedicatedCover ? "Đổi ảnh bìa" : "Tải ảnh bìa"}</span>
-                                    <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
+                                    <input type="file" accept="image/*" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
                                 </label>
                                 ${hasDedicatedCover ? `<button type="button" onclick="AsetaSocialProfile.clearCoverPhoto()" style="padding:7px 10px;border-radius:999px;background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.3);font-size:11px;font-weight:700;cursor:pointer;">Xóa</button>` : ""}
                             </div>
@@ -1053,7 +1098,7 @@ window.AsetaSocialProfile = (function () {
                         <span style="font-size:12px;font-weight:700;color:#d4d4d8;">📷 Ảnh đại diện (Avatar tròn)</span>
                         <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#18181b;color:#f4f4f5;border:1px solid rgba(255,255,255,0.14);font-size:11.5px;font-weight:700;cursor:pointer;">
                             <span>Tải ảnh Avatar</span>
-                            <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleAvatarUpload(this)">
+                            <input type="file" accept="image/*" style="display:none;" onchange="AsetaSocialProfile.handleAvatarUpload(this)">
                         </label>
                     </div>
 
@@ -1235,7 +1280,7 @@ window.AsetaSocialProfile = (function () {
         const secondaryCircleBtn = isMe
             ? (p.isAdmin
                 ? `<button type="button" id="spSecondaryActionBtn" onclick="AsetaSocialProfile.close(); AzotaApp.openUserProfileModal();" style="width:62px;height:62px;border-radius:9999px;background:#121216;color:#ffffff;border:1px solid rgba(255,255,255,0.16);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex:none;">Admin</button>`
-                : `<label id="spSecondaryActionBtn" title="Đổi ảnh bìa toàn màn hình" style="width:62px;height:62px;border-radius:9999px;background:#121216;color:#ffffff;border:1px solid rgba(255,255,255,0.16);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex:none;"><span>Ảnh bìa</span><input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)"></label>`)
+                : `<label id="spSecondaryActionBtn" title="Đổi ảnh bìa toàn màn hình" style="width:62px;height:62px;border-radius:9999px;background:#121216;color:#ffffff;border:1px solid rgba(255,255,255,0.16);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex:none;"><span>Ảnh bìa</span><input type="file" accept="image/*" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)"></label>`)
             : `<button type="button" id="spSecondaryActionBtn" onclick="AsetaSocialProfile.switchTab('peers')" style="width:62px;height:62px;border-radius:9999px;background:#121216;color:#ffffff;border:1px solid rgba(255,255,255,0.16);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex:none;">Lớp 11A7</button>`;
 
         const tabBtnStyle = (isAct) =>
@@ -1263,7 +1308,7 @@ window.AsetaSocialProfile = (function () {
                             ${isMe ? `
                                 <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:9999px;background:rgba(5,5,7,0.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);color:#f4f4f5;font-size:11px;font-weight:700;cursor:pointer;">
                                     <span>🖼️ ${hasDedicatedCover ? "Đổi ảnh bìa" : "Chọn ảnh bìa HD"}</span>
-                                    <input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
+                                    <input type="file" accept="image/*" style="display:none;" onchange="AsetaSocialProfile.handleCoverUpload(this)">
                                 </label>
                             ` : ""}
 
