@@ -2691,8 +2691,10 @@ window.AzotaApp = (function() {
         headerDiv.className = "flex items-end justify-between mb-4 flex-wrap gap-2";
         headerDiv.innerHTML = `
             <div>
-                <h2 class="text-[24px] sm:text-[28px] font-bold tracking-[-0.03em] text-[var(--cb-text)] leading-tight">
-                    Kho Đề Thi
+                <h2 class="text-[24px] sm:text-[28px] font-bold tracking-[-0.03em] text-[var(--cb-text)] leading-tight flex items-center gap-2">
+                    ${(window.AsetaChristmas && window.AsetaChristmas.treeSvg) ? window.AsetaChristmas.treeSvg(24) : ''}
+                    <span class="xmas-text-festive">Kho Đề Thi</span>
+                    ${(window.AsetaChristmas && window.AsetaChristmas.hollySvg) ? window.AsetaChristmas.hollySvg(20) : ''}
                 </h2>
                 <p class="text-xs cb-faint mt-1">Chọn môn học hoặc mở nhanh đề thi bên dưới</p>
             </div>
@@ -3920,6 +3922,7 @@ window.AzotaApp = (function() {
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
                     <div style="min-width:0;">
                         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                            ${(window.AsetaChristmas && window.AsetaChristmas.treeSvg) ? window.AsetaChristmas.treeSvg(16) : ''}
                             <span id="launchExamSubjectBadge" style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--cb-primary-soft, rgba(121,182,227,.16));color:var(--cb-primary-ink, #a9d2f1);"></span>
                             <span id="launchExamMetaText" style="font-size:11.5px;font-weight:600;color:var(--cb-faint, #8d9aa3);"></span>
                         </div>

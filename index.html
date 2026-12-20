@@ -91,15 +91,17 @@
     <!-- Canvas Confetti (Deferred, non-blocking) -->
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
-    <!-- Security Shield v4 + Cloud Bus + Graphics Performance Engine + Corbel UI (Early boot!) -->
+    <!-- Security Shield v4 + Cloud Bus + Graphics Performance Engine + Corbel UI + Christmas 2026 (Early boot!) -->
     <script src="js/security_shield.js?v=20261210_1"></script>
     <script src="js/cloud_bus.js?v=20261210_1"></script>
     <script src="js/performance_engine.js?v=20261128_1"></script>
     <script src="js/corbel_ui.js?v=20261220_1"></script>
+    <script src="js/christmas_theme.js?v=20261220_4"></script>
 
-    <!-- Custom OS + Corbel Design System v5 -->
+    <!-- Custom OS + Corbel Design System v5 + Christmas 2026 Festive Layer -->
     <link rel="stylesheet" href="css/custom-v4.css?v=20261210_1">
     <link rel="stylesheet" href="css/corbel-theme.css?v=20261220_3">
+    <link rel="stylesheet" href="css/christmas-theme.css?v=20261220_4">
 
     <!-- Critical AuthGate & Icon Alignment Styles (Immediate In-Memory Render) -->
     <style>
@@ -248,8 +250,9 @@
                 <span class="w-6 h-6 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center p-1">
                     <img src="assets/logo-aseta-7.png" alt="Aseta" class="w-full h-full object-contain">
                 </span>
-                <span class="text-xs font-semibold tracking-[0.14em] uppercase text-zinc-400">
-                    Aseta • Lớp 11A7
+                <span class="text-xs font-semibold tracking-[0.14em] uppercase text-zinc-400 inline-flex items-center gap-1.5">
+                    <span>Aseta • Lớp 11A7</span>
+                    <span class="xmas-only xmas-pine-inline" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 28 28" fill="none"><path d="M14 2.2l1.15 2.33 2.57.37-1.86 1.81.44 2.56L14 8.06l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L14 2.2z" fill="#facc15"/><path d="M14 6.5L7.6 14.3h12.8L14 6.5z" fill="#22c55e"/><path d="M14 11.2L5.6 19.8h16.8L14 11.2z" fill="#16a34a"/><path d="M14 16L4.2 24.4h19.6L14 16z" fill="#15803d"/><rect x="12.1" y="24.2" width="3.8" height="3.1" rx="0.8" fill="#92400e"/><circle cx="11.6" cy="13.2" r="1.2" fill="#fb7185"/><circle cx="16.6" cy="16.4" r="1.2" fill="#fde047"/><circle cx="10.4" cy="19.6" r="1.25" fill="#38bdf8"/></svg></span>
                 </span>
             </div>
             <button type="button"
@@ -265,9 +268,17 @@
             <div id="loginCard3D" class="aseta-login-card-anim rounded-2xl border border-zinc-800 bg-zinc-900/70 backdrop-blur-xl shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
 
                 <!-- Card Header -->
-                <div class="px-6 pt-6 pb-4 space-y-1.5">
-                    <h1 class="text-2xl font-bold tracking-tight text-zinc-50">
-                        Chào mừng trở lại
+                <div class="px-6 pt-6 pb-4 space-y-2">
+                    <div class="xmas-only">
+                        <span class="xmas-season-pill">
+                            <svg width="13" height="13" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 2.2l1.15 2.33 2.57.37-1.86 1.81.44 2.56L14 8.06l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L14 2.2z" fill="#facc15"/><path d="M14 6.5L7.6 14.3h12.8L14 6.5z" fill="#22c55e"/><path d="M14 11.2L5.6 19.8h16.8L14 11.2z" fill="#16a34a"/><path d="M14 16L4.2 24.4h19.6L14 16z" fill="#15803d"/><rect x="12.1" y="24.2" width="3.8" height="3.1" rx="0.8" fill="#92400e"/></svg>
+                            <span>Merry Christmas 2026</span>
+                            <span aria-hidden="true">❄️</span>
+                        </span>
+                    </div>
+                    <h1 class="text-2xl font-bold tracking-tight text-zinc-50 flex items-center gap-2">
+                        <span class="xmas-only xmas-pine-inline" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M14 2.2l1.15 2.33 2.57.37-1.86 1.81.44 2.56L14 8.06l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L14 2.2z" fill="#facc15"/><path d="M14 6.5L7.6 14.3h12.8L14 6.5z" fill="#22c55e"/><path d="M14 11.2L5.6 19.8h16.8L14 11.2z" fill="#16a34a"/><path d="M14 16L4.2 24.4h19.6L14 16z" fill="#15803d"/><rect x="12.1" y="24.2" width="3.8" height="3.1" rx="0.8" fill="#92400e"/><circle cx="11.6" cy="13.2" r="1.15" fill="#fb7185"/><circle cx="16.6" cy="16.4" r="1.2" fill="#fde047"/><circle cx="10.4" cy="19.6" r="1.25" fill="#38bdf8"/><circle cx="16.8" cy="21.4" r="1.25" fill="#f43f5e"/></svg></span>
+                        <span class="xmas-text-festive">Chào mừng trở lại</span>
                     </h1>
                     <p class="text-[13px] leading-relaxed text-zinc-400">
                         Đăng nhập vào không gian ôn thi Aseta lớp 11A7 để tiếp tục học tập.
@@ -623,11 +634,15 @@
                     </button>
 
                     <button type="button" onclick="AzotaApp.showView('dashboard')" class="inline-flex items-center gap-2.5 text-left shrink-0 cursor-pointer group">
-                        <span class="w-9 h-9 rounded-[12px] bg-[var(--cb-pill)] text-[var(--cb-on-pill)] flex items-center justify-center p-1.5 shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                        <span class="xmas-hat-anchor w-9 h-9 rounded-[12px] bg-[var(--cb-pill)] text-[var(--cb-on-pill)] flex items-center justify-center p-1.5 shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                            <svg class="xmas-only xmas-logo-hat" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path d="M6 23C8.5 11.5 17 4.5 27.5 6.8C29 7.1 30.5 8.5 31 10.5C26 9.5 23.2 12.6 24.5 23H6Z" fill="#dc2626"/><path d="M9 21C11 12.5 18 7.5 26 8.5" stroke="#fca5a5" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/><rect x="4" y="21.5" width="22.5" height="6" rx="3" fill="#f8fafc"/><circle cx="31.5" cy="11.5" r="3.4" fill="#ffffff"/></svg>
                             <img src="assets/logo-aseta-7.png" alt="Aseta" class="w-full h-full object-contain">
                         </span>
                         <span class="hidden sm:grid leading-tight shrink-0">
-                            <span class="text-[15.5px] font-extrabold tracking-[-0.02em] whitespace-nowrap text-[var(--cb-text)]" id="appNavbarTitle">Aseta 11A7</span>
+                            <span class="text-[15.5px] font-extrabold tracking-[-0.02em] whitespace-nowrap text-[var(--cb-text)] inline-flex items-center gap-1.5" id="appNavbarTitle">
+                                <span class="xmas-text-festive">Aseta 11A7</span>
+                                <span class="xmas-only xmas-pine-inline" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 28 28" fill="none"><path d="M14 2.2l1.15 2.33 2.57.37-1.86 1.81.44 2.56L14 8.06l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L14 2.2z" fill="#facc15"/><path d="M14 6.5L7.6 14.3h12.8L14 6.5z" fill="#22c55e"/><path d="M14 11.2L5.6 19.8h16.8L14 11.2z" fill="#16a34a"/><path d="M14 16L4.2 24.4h19.6L14 16z" fill="#15803d"/><rect x="12.1" y="24.2" width="3.8" height="3.1" rx="0.8" fill="#92400e"/><circle cx="11.6" cy="13.2" r="1.2" fill="#fb7185"/><circle cx="16.6" cy="16.4" r="1.2" fill="#fde047"/><circle cx="10.4" cy="19.6" r="1.25" fill="#38bdf8"/></svg></span>
+                            </span>
                             <span id="osLiveClock" class="text-[11px] font-medium cb-faint whitespace-nowrap">Lớp 11A7 • Ôn thi HK1</span>
                         </span>
                     </button>
@@ -674,6 +689,11 @@
                             class="cb-btn cb-btn-sm !px-2.5">
                         <span id="corbelPaletteDot" class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15"></span>
                         <span id="corbelPaletteLabel" class="hidden md:inline text-xs font-semibold">Pastel</span>
+                    </button>
+
+                    <!-- 1-Click Christmas Festive Mode Toggle -->
+                    <button type="button" id="toggleXmasBtn" onclick="window.AsetaChristmas && window.AsetaChristmas.toggle()" title="Bật / Tắt giao diện Giáng Sinh" aria-label="Bật hoặc tắt giao diện Giáng Sinh" aria-pressed="true" class="cb-btn cb-btn-sm !w-8 !h-8 !p-0">
+                        <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 2.2l1.15 2.33 2.57.37-1.86 1.81.44 2.56L14 8.06l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L14 2.2z" fill="#facc15"/><path d="M14 6.5L7.6 14.3h12.8L14 6.5z" fill="#22c55e"/><path d="M14 11.2L5.6 19.8h16.8L14 11.2z" fill="#16a34a"/><path d="M14 16L4.2 24.4h19.6L14 16z" fill="#15803d"/><rect x="12.1" y="24.2" width="3.8" height="3.1" rx="0.8" fill="#92400e"/><circle cx="11.6" cy="13.2" r="1.2" fill="#fb7185"/><circle cx="16.6" cy="16.4" r="1.2" fill="#fde047"/></svg>
                     </button>
 
                     <!-- 1-Click Circular Theme Toggle (Lucide SVG) -->
@@ -2196,9 +2216,9 @@
     <script src="js/grade_calc_engine.js?v=6"></script>
     <script src="js/school_news_engine.js?v=20261214_3"></script>
     <script src="js/exam_schedule_engine.js?v=20261219_7"></script>
-    <script src="js/dashboard_hub_engine.js?v=20261220_3"></script>
+    <script src="js/dashboard_hub_engine.js?v=20261220_4"></script>
     <script src="js/class11a7_journal_engine.js?v=20261210_1"></script>
-    <script src="js/app-v4.js?v=20261220_3"></script>
+    <script src="js/app-v4.js?v=20261220_4"></script>
 
     <!-- DIRECT INLINE RUNTIME FAIL-SAFE FOR file:/// BROWSER CACHE & 3D TILT EFFECT -->
     <script>

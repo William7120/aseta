@@ -695,19 +695,27 @@
                 'Tự Luận': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>'
             };
 
+            const xTree = (sz = 20, cls = '') => (window.AsetaChristmas && window.AsetaChristmas.treeSvg) ? window.AsetaChristmas.treeSvg(sz, cls) : '';
+            const xHolly = (sz = 18) => (window.AsetaChristmas && window.AsetaChristmas.hollySvg) ? window.AsetaChristmas.hollySvg(sz) : '';
+            const xSnow = (sz = 14) => (window.AsetaChristmas && window.AsetaChristmas.snowSvg) ? window.AsetaChristmas.snowSvg(sz) : '';
+
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                     <!-- LEFT COLUMN (5/12): COMPACT GLOW WIDGETS BOARD (4 ESSENTIAL WIDGETS) -->
                     <section aria-label="Tổng quan hôm nay" class="lg:col-span-5 gw-board cb-land mx-auto w-full max-w-[490px] lg:max-w-none">
                         <header class="flex items-center justify-between gap-3 px-2.5 pb-3.5 pt-1">
                             <div class="min-w-0">
-                                <h1 class="truncate text-[22px] sm:text-[24px] font-bold leading-tight tracking-[-0.025em] text-[var(--cb-text)]">
-                                    Chào, ${firstName}
+                                <h1 class="truncate text-[22px] sm:text-[24px] font-bold leading-tight tracking-[-0.025em] text-[var(--cb-text)] flex items-center gap-1.5">
+                                    ${xTree(22)}
+                                    <span class="xmas-text-festive truncate">Chào, ${firstName}</span>
                                 </h1>
-                                <p class="mt-0.5 truncate text-[12.5px] cb-faint">${todayCap}</p>
+                                <p class="mt-0.5 truncate text-[12.5px] cb-faint flex items-center gap-1.5">
+                                    <span>${todayCap}</span>
+                                    <span class="xmas-only text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">• Giáng Sinh An Lành ❄️</span>
+                                </p>
                             </div>
                             <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full cb-well border border-[var(--cb-line)] px-3 py-1.5 text-[12px] font-bold text-[var(--cb-text)]">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="opacity-65" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                ${xSnow(13)}
                                 <span>11A7 • <span id="dashLiveRankNum">#${payload.rank}</span></span>
                             </span>
                         </header>
@@ -899,7 +907,10 @@
                         <section class="cb-pane cb-land p-5 flex flex-col gap-4" style="animation-delay:80ms">
                             <header class="flex items-center justify-between gap-2 flex-wrap">
                                 <div>
-                                    <h2 class="text-[16px] font-bold tracking-tight">Chọn môn ôn tập</h2>
+                                    <h2 class="text-[16px] font-bold tracking-tight flex items-center gap-1.5">
+                                        ${xTree(18, 'delay-1')}
+                                        <span class="xmas-text-festive">Chọn môn ôn tập</span>
+                                    </h2>
                                     <p class="cb-faint text-xs mt-0.5">Chạm vào môn bất kỳ để mở kho đề ngay</p>
                                 </div>
                                 <div class="flex items-center gap-2">
@@ -936,7 +947,11 @@
                         <section class="cb-pane cb-land p-5 space-y-3.5" style="animation-delay:140ms">
                             <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <div class="flex items-center gap-2">
-                                    <h3 class="text-[15.5px] font-bold tracking-tight">Bảng Xếp Hạng 11A7</h3>
+                                    <h3 class="text-[15.5px] font-bold tracking-tight flex items-center gap-1.5">
+                                        ${xTree(17, 'delay-2')}
+                                        <span class="xmas-text-festive">Bảng Xếp Hạng 11A7</span>
+                                        ${xHolly(17)}
+                                    </h3>
                                     <span data-progress-sync-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--cb-up-soft); color:var(--cb-up)">
                                         <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
                                         <span>Live</span>
@@ -1156,8 +1171,10 @@
                     <!-- Minimalist Corbel Header -->
                     <div class="flex flex-wrap items-end justify-between gap-4">
                         <div class="space-y-1">
-                            <h1 class="text-[28px] sm:text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--cb-text)]">
-                                Tiện Ích
+                            <h1 class="text-[28px] sm:text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--cb-text)] flex items-center gap-2">
+                                ${(window.AsetaChristmas && window.AsetaChristmas.treeSvg) ? window.AsetaChristmas.treeSvg(26) : ''}
+                                <span class="xmas-text-festive">Tiện Ích</span>
+                                ${(window.AsetaChristmas && window.AsetaChristmas.hollySvg) ? window.AsetaChristmas.hollySvg(22) : ''}
                             </h1>
                             <p class="text-[13px] cb-faint">
                                 Công cụ học tập, lịch trường và cài đặt hệ thống
