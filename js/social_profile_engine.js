@@ -537,8 +537,13 @@ window.AsetaSocialProfile = (function () {
             modal.id = "asetaSocialProfileModal";
             modal.className = "hidden";
             modal.style.cssText = "position:fixed;inset:0;z-index:1000010;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,0.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);";
+            let downOnBackdrop = false;
+            modal.addEventListener("pointerdown", (e) => {
+                downOnBackdrop = (e.target === modal);
+            });
             modal.addEventListener("click", (e) => {
-                if (e.target === modal) close();
+                if (e.target === modal && downOnBackdrop) close();
+                downOnBackdrop = false;
             });
             document.body.appendChild(modal);
         }
@@ -579,9 +584,37 @@ window.AsetaSocialProfile = (function () {
         editDraft = null;
     }
 
+    function syncDraftFromInputs() {
+        if (!editDraft) return;
+        const nameInp = document.getElementById("spEditName");
+        const bioInp = document.getElementById("spEditBio");
+        const vibeInp = document.getElementById("spEditVibe");
+        if (nameInp) editDraft.displayName = nameInp.value;
+        if (bioInp) editDraft.bio = bioInp.value;
+        if (vibeInp) editDraft.vibe = vibeInp.value;
+    }
+
+    function updateDraftField(field, value) {
+        if (!editDraft) return;
+        if (field === "displayName") {
+            editDraft.displayName = String(value || "").slice(0, 28);
+            const heroName = document.getElementById("spHeroDisplayName");
+            if (heroName) heroName.innerHTML = formatStackedDisplayName(editDraft.displayName || "Thành Viên");
+        } else if (field === "vibe") {
+            editDraft.vibe = String(value || "").slice(0, 36);
+            const heroVibe = document.getElementById("spHeroVibeText");
+            if (heroVibe) heroVibe.textContent = editDraft.vibe || editDraft.role || "";
+        } else if (field === "bio") {
+            editDraft.bio = String(value || "").slice(0, 110);
+        }
+    }
+
     function switchTab(tab) {
         const myId = getCurrentAccountId();
         const isMe = activeProfileId === myId;
+        if (isEditing && editDraft) {
+            syncDraftFromInputs();
+        }
         if (tab === "edit") {
             if (!isMe) {
                 activeTab = "subjects";
@@ -596,7 +629,7 @@ window.AsetaSocialProfile = (function () {
             isEditing = false;
         }
         if (window.AudioHelper && window.AudioHelper.playTap) window.AudioHelper.playTap();
-        renderModal();
+        renderModal(false);
     }
 
     function startEditMode() {
@@ -604,36 +637,39 @@ window.AsetaSocialProfile = (function () {
         if (!myId || activeProfileId !== myId) return;
         isEditing = true;
         activeTab = "edit";
-        editDraft = { ...getProfile(myId) };
-        renderModal();
+        if (!editDraft) editDraft = { ...getProfile(myId) };
+        renderModal(false);
     }
 
     function cancelEditMode() {
         isEditing = false;
         activeTab = "overview";
         editDraft = null;
-        renderModal();
+        renderModal(false);
     }
 
     function selectEditEmoji(em) {
         if (!editDraft) return;
+        syncDraftFromInputs();
         editDraft.avatar = em;
         editDraft.avatarImg = "";
-        renderModal();
+        renderModal(true);
     }
 
     function selectEditBanner(bannerId) {
         if (!editDraft) return;
+        syncDraftFromInputs();
         const found = BANNER_THEMES.find(b => b.id === bannerId);
         if (!found) return;
         editDraft.banner = found.id;
         editDraft.bannerCss = found.css;
         editDraft.bannerStudio = found.studio;
-        renderModal();
+        renderModal(true);
     }
 
     function clearCoverPhoto() {
         if (!editDraft) return;
+        syncDraftFromInputs();
         editDraft.coverImg = "";
         editDraft.coverFit = "cover";
         editDraft.coverFrame = "standard";
@@ -641,35 +677,38 @@ window.AsetaSocialProfile = (function () {
         editDraft.coverPosY = 22;
         editDraft.coverZoom = 100;
         editDraft.coverDim = 18;
-        renderModal();
+        renderModal(true);
     }
 
     function setCoverFit(mode) {
         if (!editDraft) return;
+        syncDraftFromInputs();
         editDraft.coverFit = mode === "contain" ? "contain" : "cover";
         if (editDraft.coverFit === "contain") {
             editDraft.coverPosX = 50;
             editDraft.coverPosY = 50;
             editDraft.coverZoom = 100;
         }
-        renderModal();
+        renderModal(true);
     }
 
     function setCoverFrame(frame) {
         if (!editDraft) return;
+        syncDraftFromInputs();
         editDraft.coverFrame = (frame === "tall" || frame === "full") ? frame : "standard";
-        renderModal();
+        renderModal(true);
     }
 
     function resetCoverFrame() {
         if (!editDraft) return;
+        syncDraftFromInputs();
         editDraft.coverFit = "cover";
         editDraft.coverFrame = "standard";
         editDraft.coverPosX = 50;
         editDraft.coverPosY = 22;
         editDraft.coverZoom = 100;
         editDraft.coverDim = 18;
-        renderModal();
+        renderModal(true);
     }
 
     function updateCoverAdjust(field, rawVal) {
@@ -711,6 +750,8 @@ window.AsetaSocialProfile = (function () {
         editDraft.vibe = vibeText;
         const inp = document.getElementById("spEditVibe");
         if (inp) inp.value = vibeText;
+        const heroVibe = document.getElementById("spHeroVibeText");
+        if (heroVibe) heroVibe.textContent = vibeText;
     }
 
     function handleAvatarUpload(inputEl) {
@@ -741,8 +782,9 @@ window.AsetaSocialProfile = (function () {
                 ctx.drawImage(img, sx, sy, side, side, 0, 0, 320, 320);
                 const dataUrl = encodeSharpCanvas(canvas, 60000);
                 if (isSafeImageDataUrl(dataUrl) && editDraft) {
+                    syncDraftFromInputs();
                     editDraft.avatarImg = dataUrl;
-                    renderModal();
+                    renderModal(true);
                 } else if (window.SecurityGuard) {
                     window.SecurityGuard.showSecurityToast("⚠️ Ảnh avatar sau nén vượt giới hạn an toàn!");
                 }
@@ -792,11 +834,12 @@ window.AsetaSocialProfile = (function () {
                         }
                     }
                     if (editDraft) {
+                        syncDraftFromInputs();
                         editDraft.coverImg = dataUrl;
                         editDraft.coverPosX = 50;
                         editDraft.coverPosY = editDraft.coverFit === "contain" ? 50 : 22;
                         editDraft.coverZoom = 100;
-                        renderModal();
+                        renderModal(true);
                         if (window.SecurityGuard) window.SecurityGuard.showSecurityToast("🖼️ Đã tải toàn bộ ảnh bìa HD! Chọn khung hiển thị rồi bấm Lưu.");
                     }
                 } else if (window.SecurityGuard) {
@@ -868,8 +911,13 @@ window.AsetaSocialProfile = (function () {
         return `${esc(words.slice(0, mid).join(" "))}<br>${esc(words.slice(mid).join(" "))}`;
     }
 
-    function renderModal() {
+    function renderModal(preserveScroll = false) {
         const modal = ensureModalElement();
+        if (isEditing && editDraft) {
+            syncDraftFromInputs();
+        }
+        const prevScrollEl = modal.querySelector("#spModalScrollBody");
+        const prevScrollTop = (preserveScroll && prevScrollEl) ? prevScrollEl.scrollTop : 0;
         const myId = getCurrentAccountId();
         const isMe = activeProfileId === myId;
         const p = isEditing && editDraft ? editDraft : getProfile(activeProfileId);
@@ -1012,11 +1060,11 @@ window.AsetaSocialProfile = (function () {
                     <div style="display:grid;gap:10px;">
                         <div>
                             <label style="display:block;font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:5px;">Tên hiển thị</label>
-                            <input type="text" id="spEditName" maxlength="28" value="${esc(p.displayName)}" placeholder="VD: Huy Khánh" style="width:100%;height:38px;padding:0 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:13px;font-weight:700;outline:none;">
+                            <input type="text" id="spEditName" maxlength="28" value="${esc(p.displayName)}" oninput="AsetaSocialProfile.updateDraftField('displayName', this.value)" placeholder="VD: Huy Khánh" style="width:100%;height:38px;padding:0 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:13px;font-weight:700;outline:none;">
                         </div>
                         <div>
                             <label style="display:block;font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:5px;">Trạng thái / Tagline</label>
-                            <input type="text" id="spEditVibe" maxlength="36" value="${esc(p.vibe)}" placeholder="VD: 🔥 Đang cày đề CK1" style="width:100%;height:38px;padding:0 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:12.5px;font-weight:600;outline:none;">
+                            <input type="text" id="spEditVibe" maxlength="36" value="${esc(p.vibe)}" oninput="AsetaSocialProfile.updateDraftField('vibe', this.value)" placeholder="VD: 🔥 Đang cày đề CK1" style="width:100%;height:38px;padding:0 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:12.5px;font-weight:600;outline:none;">
                         </div>
                         <div style="display:flex;gap:5px;flex-wrap:wrap;">
                             ${QUICK_VIBES.map(v => `
@@ -1025,7 +1073,7 @@ window.AsetaSocialProfile = (function () {
                         </div>
                         <div>
                             <label style="display:block;font-size:11px;font-weight:700;color:#a1a1aa;margin-bottom:5px;">Giới thiệu bản thân</label>
-                            <textarea id="spEditBio" rows="2" maxlength="110" placeholder="Viết vài dòng giới thiệu..." style="width:100%;padding:9px 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:12.5px;outline:none;resize:none;">${esc(p.bio)}</textarea>
+                            <textarea id="spEditBio" rows="2" maxlength="110" oninput="AsetaSocialProfile.updateDraftField('bio', this.value)" placeholder="Viết vài dòng giới thiệu..." style="width:100%;padding:9px 12px;border-radius:12px;background:#121216;border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-size:12.5px;outline:none;resize:none;">${esc(p.bio)}</textarea>
                         </div>
                     </div>
 
@@ -1179,7 +1227,9 @@ window.AsetaSocialProfile = (function () {
 
         // Twin circular action buttons (exact signature of reference image!)
         const primaryCircleBtn = isMe
-            ? `<button type="button" id="spPrimaryActionBtn" onclick="AsetaSocialProfile.switchTab('${activeTab === "edit" ? "overview" : "edit"}')" style="width:62px;height:62px;border-radius:9999px;background:#ffffff;color:#050507;border:0;font-size:12px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(255,255,255,0.14);flex:none;transition:transform .16s;">${activeTab === "edit" ? "Xong" : "Sửa"}</button>`
+            ? (activeTab === "edit"
+                ? `<button type="button" id="spPrimaryActionBtn" onclick="AsetaSocialProfile.saveProfileEdits()" style="width:62px;height:62px;border-radius:9999px;background:#facc15;color:#050507;border:0;font-size:12px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(250,204,21,0.28);flex:none;transition:transform .16s;">Lưu</button>`
+                : `<button type="button" id="spPrimaryActionBtn" onclick="AsetaSocialProfile.switchTab('edit')" style="width:62px;height:62px;border-radius:9999px;background:#ffffff;color:#050507;border:0;font-size:12px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(255,255,255,0.14);flex:none;transition:transform .16s;">Sửa</button>`)
             : `<button type="button" id="spPrimaryActionBtn" onclick="AsetaSocialProfile.toggleKudos('${activeProfileId}')" style="width:62px;height:62px;border-radius:9999px;background:${hasLiked ? "#facc15" : "#ffffff"};color:#050507;border:0;font-size:11.5px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(255,255,255,0.14);flex:none;transition:transform .16s;">${hasLiked ? "Đã cổ vũ" : "Cổ vũ"}</button>`;
 
         const secondaryCircleBtn = isMe
@@ -1195,7 +1245,7 @@ window.AsetaSocialProfile = (function () {
             <div id="asetaEditorialProfileCard" style="position:relative;width:100%;max-width:410px;max-height:92dvh;border-radius:34px;background:#050507;color:#ffffff;border:1px solid rgba(255,255,255,0.11);box-shadow:0 34px 80px -20px rgba(0,0,0,0.92);overflow:hidden;display:flex;flex-direction:column;">
 
                 <!-- Scrollable Portrait Hero + Active Tab Content -->
-                <div class="school-scrollbar" style="flex:1;min-height:0;overflow-y:auto;">
+                <div id="spModalScrollBody" class="school-scrollbar" style="flex:1;min-height:0;overflow-y:auto;">
 
                     <!-- FULL-BLEED PORTRAIT HERO -->
                     <div id="spHeroWrap" style="position:relative;min-height:${coverHeightPx}px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#050507;transition:min-height .2s ease;">
@@ -1238,7 +1288,7 @@ window.AsetaSocialProfile = (function () {
                             </div>
 
                             <!-- Massive Stacked Bold Display Name -->
-                            <h2 style="margin:0;font-size:40px;font-weight:800;line-height:0.98;letter-spacing:-0.035em;color:#ffffff;word-break:break-word;">
+                            <h2 id="spHeroDisplayName" style="margin:0;font-size:40px;font-weight:800;line-height:0.98;letter-spacing:-0.035em;color:#ffffff;word-break:break-word;">
                                 ${formatStackedDisplayName(p.displayName)}
                             </h2>
 
@@ -1247,7 +1297,7 @@ window.AsetaSocialProfile = (function () {
                                 <strong style="color:#ffffff;font-weight:700;">Aseta</strong>
                                 <span style="color:#a1a1aa;font-weight:500;">@${esc(p.nickname)}</span>
                                 <span style="color:#52525b;">·</span>
-                                <span style="color:#a1a1aa;font-weight:500;">${esc(p.vibe || p.role)}</span>
+                                <span id="spHeroVibeText" style="color:#a1a1aa;font-weight:500;">${esc(p.vibe || p.role)}</span>
                             </div>
                         </div>
                     </div>
@@ -1306,6 +1356,10 @@ window.AsetaSocialProfile = (function () {
                 </div>
             </div>
         `;
+        if (preserveScroll && prevScrollTop > 0) {
+            const newScrollEl = modal.querySelector("#spModalScrollBody");
+            if (newScrollEl) newScrollEl.scrollTop = prevScrollTop;
+        }
     }
 
     function init() {
@@ -1341,6 +1395,7 @@ window.AsetaSocialProfile = (function () {
         cancelEditMode,
         selectEditEmoji,
         selectEditBanner,
+        updateDraftField,
         clearCoverPhoto,
         setCoverFit,
         setCoverFrame,
