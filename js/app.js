@@ -391,7 +391,7 @@ window.AzotaApp = (function() {
 
         getAllAccounts: function() {
             const coreAccounts = this.getDefaultAccounts();
-            const legacyIds = new Set(["acc_admin", "acc_ban_a", "acc_ban_b", "acc_guest"]);
+            const legacyIds = new Set(["acc_admin", "acc_ban_a", "acc_ban_b", "acc_guest", "acc_dothanhtruc"]);
             const legacyNicks = new Set(["hocsinh11", "hoang11a", "lan11b", "guest"]);
             let list = null;
             let schemaMatch = false;
