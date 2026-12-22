@@ -1,13 +1,13 @@
 {
   "source": "https://thpttranvangiau.hcm.edu.vn",
   "schoolName": "Trường THPT Trần Văn Giàu",
-  "lastUpdated": "2026-12-21T18:42:42.423Z",
-  "lastUpdatedText": "lúc 01:42:42 Thứ Ba, 22 tháng 12, 2026",
+  "lastUpdated": "2026-12-22T03:43:10.918Z",
+  "lastUpdatedText": "lúc 10:43:10 Thứ Ba, 22 tháng 12, 2026",
   "scheduleWeeks": [
     {
       "weekNum": 16,
-      "title": "Lịch công tác tuần 16 từ ngày 21/12/2026 đến ngày 27/12/2026.",
-      "link": "https://thpttranvangiau.hcm.edu.vn/lich-cong-tac-tuan/lich-cong-tac-tuan-16-tu-ngay-21122026-den-ngay-27122026/ct/42158/593289",
+      "title": "Lịch công tác tuần 16 từ ngày 21/12/2026 đến ngày 27/12/2026. (cập nhật)",
+      "link": "https://thpttranvangiau.hcm.edu.vn/lich-cong-tac-tuan/lich-cong-tac-tuan-16-tu-ngay-21122026-den-ngay-27122026-cap-nhat/ct/42158/593289",
       "isLatest": true,
       "tableRows": [
         {
@@ -33,13 +33,6 @@
         },
         {
           "day": "Thứ Ba 22/12/2026",
-          "content": "- Hạn cuối GVBM nhập điểm kiểm tra cuối học kỳ I các môn kiểm tra tại lớp.",
-          "assignee": "GVBM kiểm tra tại lớp",
-          "location": "",
-          "onDuty": ""
-        },
-        {
-          "day": "Thứ Ba 22/12/2026",
           "content": "- Công bố danh sách học sinh vắng được kiểm tra bù và lịch kiểm tra bù trên cổng thông tin điện tử của trường; thông báo đến học sinh qua GVCN.",
           "assignee": "Học vụ, GVCN",
           "location": "",
@@ -49,6 +42,13 @@
           "day": "Thứ Ba 22/12/2026",
           "content": "- 17g00: Hạn cuối cha mẹ học sinh nộp đơn xin kiểm tra bù kèm minh chứng (học sinh vắng có lý do chính đáng) cho GVCN.",
           "assignee": "GVCN, cha mẹ học sinh",
+          "location": "",
+          "onDuty": ""
+        },
+        {
+          "day": "Thứ Ba 22/12/2026",
+          "content": "- Hạn cuối GVBM nhập điểm kiểm tra cuối học kỳ I các môn kiểm tra tại lớp.",
+          "assignee": "GVBM kiểm tra tại lớp",
           "location": "",
           "onDuty": ""
         },
@@ -604,8 +604,8 @@
       "isLatest": true,
       "localPdfUrl": "data/pdf/thuc_don_tuan_14.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_14.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/PxtWx65O8EFGl5UIb475JdFnjUCGFKBTnI4el-h2UpXXXb7YtGaBO0wWlFukPKxDfR_OTuioj330oQmHWGVSGBGqkrBny8gj-38UvoWwu__UmdL6yV_IS0lQt4SQz0ci4zTnLJUeQ7SJM0Zp-6m6UHyASn1qfpFcAU6DZ92-XvCPt5PkogugQNOUwshakDe4Bn2TDoGQ/iW7AjSkW8OkYUTiS_7E1nHPO89KzFYrU09NFT7DKOLnW2bfwX6a_3G-ED2KdrZ7esIMt1A/thuc-don-ban-tru-07-11-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2FxImLRndSYNd4FXWh0Rdt0Dsb5e_N3k9nzLISSjEFJPY-BNkTqL8wAvl2ogTd7gzfxo4xFeoe7oEdsYV5ELZ6HkisGo2PiHA_FtInX6hPya8dtmfmsdMCOyYgTaSzaUvyJTx7MxH20ByxkKmecbVYLPWlkOikiEEfY4Yg5hA-c4g_4PpJClZv_8OGvtVXl5DQyw-EIW7h%2FFtst1ReW9f8Z3OG2VdMQ3RG-dglDM-0nwwc8agaDythU66Iotw1udnJi8ZvwCTBcxqcMBAcyy61f70P1SHE%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/08al_Ju6KuqdCN4bhKG6DHtVgQ8I2foXsakPBSf6jPMxa0i3Hq3iTJ3bEMVG23kv6udj3wk5I1PpjQxA6S9j2DwdNbHscKCDEqVtaIVYikTqWIIAiSQ9kjeAA9KYsxIMqBX2S8HlFEqnXXG6f2p-bLC03Z8T5b-G-pWidIHDj9rJmvCuOTQkl1hDTh1OOW-531ijn5fj/GXzlX6HqPMiRhUBr6f46dMyk6mavcvCTVQvvGcgau1h-ARbloh6PBqV_k2690t7KFDz_zg/thuc-don-ban-tru-07-11-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2FBle9pTdimK3DbDna-CPSRgpedQGIf5Y_9oCHM6P840AgJuXGMMb7d60NKL6KkB0xhiX7JHgVVs1tBQ3fHe4sFDexrpLKdWGaOIqwn7N4c51UrdwCc2VP-tk3SYZzBKRWrxocERZZMYEWJsBaCgSXusfXa3YyNfCgPgUUgCoNfdlATcKHyDLrojnl1b_Dxt1oVUvwnRM3%2FjmVlQAFkq3BiS9aKWkJ_k5GkSWzp824gozIWdZB1aPiZcQpxgHljrfTcJ4Yde8UXTRVqSurOgSXZDhIGXvY%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
       "summary": "Thực đơn bán trú tuần 14 (từ ngày 07/12/2026 đến ngày 11/12/2026)"
     },
     {
@@ -615,8 +615,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_13.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_13.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/z8SVCTXbQH_xkmSFrJJB_GiAKNl6zZOb7dZMwIAjRNcqSPdbwJAz5IdMWRsfTwr46pyh07YsN3T0Tl7htfHb5G6ma6Vfb0INveDEJR3irpiQKBf66lJm9-iEffQimprhh15mjP0g5Rk3GXpMikxorfqLi7pfdm21qk3uKO5jPsA0e7clGPSbAONK1paQtR-fgQ_igeEE/urZQXvQFB_WCeNL5TazRLLB7m99b08uJszqLXwwxpZxdW46DEBgbNxCtKcZUWv8_rg2U3OH3lI82c-rVr1aY9l8/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2FDAYKTUIHD9RDgaUd7GdHmeV1g5nUPJy6xV0NTqa2RfmAE6w_0owmTd_VOjnmeZC9wrBD2Ul11ppdEqwZpOjdOfEYEp-ybhg79DiQlmqyh4G1sLBegYiBJo84LSCNQYuGMjDywQzPtGuXh8t3Ni0IjFkJVaR_Q5jj2dPL3S7u7mQBbQGrUyZzi2w2oRdjjOrCHsAajUCq%2FmO0e9zWSaeR0tzBNxfUx9x08uJISzJwHBJvBRwdEuOK2SYD1pkEVUX87Z1d6-2aJS-fqCs_3Cncya1BYryFzWDnHDXddKNP_Tgzx%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/PjXtijz25zviL-2b0FeLy4ypY_tjGS7eKg3LfURXCgIiU8AGRHXA31QI8GqU71oHlOHknDjsT3bTFz0nCXcpujy7Ro2VjbmGWo0ELZQPdZEPq4hXeCTse1BDPXa-QRc0_fYZnYuCLj5D6gH-gBsKaCoptR5M7PxQewF0iY1VzNzGKnbyQdEww8IvtV1y7a6JxVAMlaxp/8Qb70_sGxOXaKgbIG5NlMDNcBO5a7G7jwG0fUFmriwEnG0M5RQ_WIdQBbR-EdS5qKbrD5hDubLoIJp_DSlzZyCk/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2FmpiU-2k_XrZpYBMSUTF_mZZ5XzTGJLOiS_iZ9k-Dg-yP0Vl5JqLfxPyFjL6Aplz7_2iZfUDvHm_P7XOBcq4Zyi6us-_k_cjJQ5yV08lprmRR-B7W8CQ3sgqOFKA93wSv8mi-fUAvdJPQoqXsrqI5zR-cJKlExw3uL2LLzsdgLf7wzTwGVO_VsMaOl5uDvT_NdVF4Vty2%2FiAcXuBktSTJph_00Uwlqw4c0067chrQcZQGJBi-6fuJK_JNXLxwkAt81eHWXyjJMGF3aZPoq0589PKtemx86027XUOJz7jEk5obC%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
       "summary": "Thực đơn bán trú tuần 13 (từ ngày 30/11/2026 đến ngày 04/12/2026)"
     },
     {
@@ -626,8 +626,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_12.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_12.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/VECa5l_78mEdd-4_ai3pY9KNszSf70hPPzsHdZAgNPNrGUCKLO8QYGmj6rYKBnLSXe2pMZ9TB0hw5W-X53dhC2HQ7UQaFEjx9UVJEo_z7LxlAVZp3MOdTaKGrSnoYMMX-8Am8yXWad6NQhCwXolLcTBaBfOJ2a-1wETaR1wNSk1PGMzjz72oCHmEPGLELXC7J_Py-rKx/Qp1W_Jyk0H6rYIGGbnuJNx2V4ysqDHj-wJMrCcQBhzRkg6qQCAVnzhADD7ZzdiHMR2fv9w/thuc-don-ban-tru-23-27-11-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2FR0bzc5G9kWz9qepQaB199dXgVf1vAWplmQGYx--zE9N6umlRBt7oKfPz7oFw_NOj3IYCp7RSxfF_DdRn0d_zEQ0GLY-1mdVp0UcCTO6uYLSBsJenRduOzr7wBy6gykfVt-5X-VntznDsbGofq17kSoFBlAzEyRb3knMuhZ2ShLQUrR2Gk4pXdtxkblX2sK5AFZ-ojMkg%2FyKvdxBN0vntN1vnPAvPQMBIZplHNL-M2zOUaa0MqKsCBcUmvqV7_sM8gfa_gDVLQivvX3X564e52ewZeqWE%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/iVytxsuy-c7lw3mcUwqi_nsXOZAQLJebrg0Bz2eGCDConLcN98lBSsBVeBGMRedqrp4li16BfC5A8P01y8YQZvAe36MzSObHigej6e5gtz8x1_3ECjKO5fft6XaFMiQgU_LeYGWEdBeJdqhtany_EB-mdS0lAjwvPdh2KFGOsOXSzsoY2R9Ot8KFAO_FHr-CqTimp34R/7Kmcs5-TULAaEWX3pU8zH6LagrstwOLCUtSEwffQA97zv5Be4CqUOQZx-2jr5I-5w3XE7Q/thuc-don-ban-tru-23-27-11-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2FZ_B-hvVQ8HjdN1WgZua7YZln7CzglqKk-Wf0uBXblW3oQvSTXgU-gUa9nvMPoCea_POyNU3bzBOH4zBWzHrsZPtGd1aIBU3Z66tGaMrwIdSWJHodGRV7PNWFdByOoTAAsWTmAHSX7M6kQ1QrukH98r8fzjOwAbKKB-TddoXsWPfP02j1wg6aaef9ApxqP2-g8pbFI-dP%2FPtlNULxs0hgAsF1oEPj0B8IuOBTAJse6YjLN7YwdPYL6EVBFy-1Z3YHWascE-fv2krZRrOy-g_u81dtqb4k%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
       "summary": "Thực đơn bán trú tuần 12 (từ ngày 23/11/2026 đến ngày 27/11/2026)"
     }
   ],
