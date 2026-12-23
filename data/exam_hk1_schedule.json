@@ -3,18 +3,21 @@
   "schoolName": "Trường THPT Trần Văn Giàu",
   "academicYear": "2026 – 2027",
   "semester": "Chuẩn bị Học Kỳ II",
-  "lastUpdated": "2026-12-23T15:25:00.000Z",
-  "lastUpdatedText": "Đã làm sạch dữ liệu Cuối Kỳ I — Sẵn sàng cho Học Kỳ II",
+  "lastUpdated": "2026-12-23T17:46:11.826Z",
+  "lastUpdatedText": "lúc 00:46:11 Thứ Năm, 24 tháng 12, 2026",
   "examWindow": {
     "startDate": "",
     "endDate": "",
     "label": "Đã kết thúc kỳ thi Cuối HK1 — Sẵn sàng cho Học Kỳ II",
-    "status": "completed",
+    "status": "published",
     "statusNote": "Kho đề và lịch thi Cuối Học Kỳ I đã được làm mới. Dữ liệu Học Kỳ II sẽ tự động cập nhật khi có thông báo mới."
   },
-  "officialSchedulePdf": "",
-  "officialScheduleImage": "",
-  "officialScheduleArticle": null,
+  "officialSchedulePdf": "data/pdf/lich_thi_cuoi_hk1.pdf",
+  "officialScheduleImage": "data/pdf/lich_thi_cuoi_hk1.png",
+  "officialScheduleArticle": {
+    "title": "Kế hoạch Kiểm tra đánh giá Cuối HKI năm học 2026-2027.",
+    "link": "https://thpttranvangiau.hcm.edu.vn/thong-bao/ke-hoach-kiem-tra-danh-gia-cuoi-hki-nam-hoc-2026-2027/ct/42154/588847"
+  },
   "milestones": [],
   "subjects": []
 }
