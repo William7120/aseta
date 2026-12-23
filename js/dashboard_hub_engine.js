@@ -212,14 +212,11 @@
             const tick = () => {
                 const slot = document.getElementById('dashHk1LiveClock');
                 if (!slot) return;
-                const c = window.ExamScheduleEngine
-                    ? window.ExamScheduleEngine.getDaysRemaining()
-                    : { days: 18, hours: 0, mins: 0, secs: 0, started: false };
-                if (c.started) {
-                    slot.textContent = 'Đang diễn ra';
-                } else {
-                    slot.textContent = `${String(c.days).padStart(2, '0')}d : ${String(c.hours).padStart(2, '0')}h : ${String(c.mins).padStart(2, '0')}m : ${String(c.secs).padStart(2, '0')}s`;
-                }
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const ss = String(now.getSeconds()).padStart(2, '0');
+                slot.textContent = `${hh}:${mm}:${ss}`;
             };
             tick();
             this._hk1TickTimer = setInterval(tick, 1000);
@@ -722,17 +719,17 @@
 
                         <div class="gw-grid-wrap">
                             <div class="gw-grid">
-                                <!-- WIDGET 1 (WIDE, AMBER GOLD): HK1 COUNTDOWN & STREAK -->
+                                <!-- WIDGET 1 (WIDE, AMBER GOLD): LIVE CLOCK & STUDY STREAK -->
                                 <div class="gw-slot-wide">
-                                    <button type="button" data-gw-wide="1" onclick="AzotaApp.showView('examSchedule')" class="gw-shell"
+                                    <button type="button" data-gw-wide="1" onclick="AzotaApp.openTimetable()" class="gw-shell"
                                             style="background: radial-gradient(70% 115% at ${gwSunPct}% 58%, rgba(196,160,0,.62), rgba(96,82,0,.72) 42%, rgba(52,45,2,.96) 78%), #2b2603;">
                                         <div class="absolute inset-0 flex flex-col justify-between" style="padding: 6.8cqw 7.4cqw 6.2cqw;">
                                             <div class="flex items-start justify-between gap-2">
                                                 <div id="dashHk1LiveClock" class="tabular-nums font-mono" style="font-size: 6cqw; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;">
-                                                    03d : 12h
+                                                    --:--:--
                                                 </div>
                                                 <div class="text-right gw-label" style="font-size: 4.5cqw; line-height: 1.1; color: #c7ab2a;">
-                                                    CUỐI KÌ I<br>SẴN SÀNG ${perfScore}%
+                                                    HỌC KỲ II<br>SẴN SÀNG ${perfScore}%
                                                 </div>
                                             </div>
                                             <div class="flex items-end justify-between gap-2">
@@ -850,9 +847,9 @@
                                     </button>
                                 </div>
 
-                                <!-- WIDGET 4 (WIDE, DEEP PLUM): STUDY FLIGHT ROUTE 11A7 -> CK1 -->
+                                <!-- WIDGET 4 (WIDE, DEEP PLUM): STUDY FLIGHT ROUTE 11A7 -> HK2 -->
                                 <div class="gw-slot-wide">
-                                    <button type="button" data-gw-wide="1" onclick="AzotaApp.startRandomMockQuiz()" class="gw-shell"
+                                    <button type="button" data-gw-wide="1" onclick="AzotaApp.openFileExplorer('root')" class="gw-shell"
                                             style="background: linear-gradient(180deg, #1c1a21 0%, #2c2636 38%, #4c3f61 78%, #5d4c76 100%);">
                                         <div class="absolute inset-0 flex flex-col justify-between" style="padding: 6.8cqw 7.4cqw;">
                                             <div class="flex justify-between gw-label" style="font-size: 3.4cqw; color: rgba(232,222,248,.58);">
@@ -880,18 +877,18 @@
                                                             </svg>
                                                         </div>
                                                     </div>
-                                                    <div style="font-size: 7cqw; font-weight: 700; letter-spacing: -0.015em; line-height: 1;">CK1</div>
+                                                    <div style="font-size: 7cqw; font-weight: 700; letter-spacing: -0.015em; line-height: 1;">HK2</div>
                                                 </div>
                                                 <div class="relative flex justify-between gw-label" style="font-size: 3.3cqw; margin-top: 1.6cqw; color: rgba(232,222,248,.58);">
                                                     <span>Lớp 11A7</span>
                                                     <span class="absolute left-1/2 -translate-x-1/2">${Math.round(doneShare * 100)}% hoàn thành</span>
-                                                    <span>Cuối Kì I</span>
+                                                    <span>Học Kỳ II</span>
                                                 </div>
                                             </div>
 
                                             <div class="flex items-baseline justify-between gw-label" style="font-size: 3.4cqw;">
-                                                <span style="color: rgba(232,222,248,.62);">Thi Thử Ngẫu Nhiên</span>
-                                                <span style="color: #ffffff;">Bắt đầu ngay →</span>
+                                                <span style="color: rgba(232,222,248,.62);">Kho Đề Học Tập</span>
+                                                <span style="color: #ffffff;">Mở kho đề →</span>
                                             </div>
                                         </div>
                                         <span class="gw-sheen"></span><span class="gw-rim"></span>
@@ -1010,10 +1007,7 @@
             const container = document.getElementById(containerId);
             if (!container) return;
 
-            const daysInfo = window.ExamScheduleEngine
-                ? window.ExamScheduleEngine.getDaysRemaining()
-                : { days: 18, started: false };
-            const countdownLabel = daysInfo.started ? 'Đang thi HK1' : `Còn ${daysInfo.days} ngày`;
+            const countdownLabel = 'Học Kỳ II';
 
             let attemptsCount = 0;
             try {
@@ -1023,7 +1017,7 @@
 
             const vocabSummary = (window.VocabHub && window.VocabHub.getSummary)
                 ? window.VocabHub.getSummary()
-                : { totalWords: 192, masteredCount: 0 };
+                : { totalWords: 0, masteredCount: 0 };
 
             const svg = {
                 book: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
@@ -1084,7 +1078,7 @@
                 {
                     cat: 'study',
                     title: 'Từ Vựng Anh 11',
-                    desc: '9 chủ đề Units 3–4–5, Cô khảo & Flashcard.',
+                    desc: 'Kho từ vựng Tiếng Anh 11 — sẵn sàng cập nhật HK2.',
                     icon: svg.lang,
                     badge: `${vocabSummary.masteredCount}/${vocabSummary.totalWords}`,
                     action: "if(window.VocabHub){window.VocabHub.open('topics');}else{AzotaApp.openFileExplorer('Tiếng Anh');}"
@@ -1107,8 +1101,8 @@
                 },
                 {
                     cat: 'school',
-                    title: 'Lịch Thi & Đề Cương HK1',
-                    desc: 'Lịch thi 14/12 – 22/12 & trọn bộ 14 đề cương.',
+                    title: 'Lịch Thi & Kế Hoạch',
+                    desc: 'Cập nhật lịch kiểm tra & đề cương Học Kỳ II.',
                     icon: svg.calendar,
                     badge: countdownLabel,
                     badgeId: 'dashboardHk1Countdown',

@@ -1532,13 +1532,13 @@ window.AzotaApp = (function() {
             badgeBg: "bg-blue-500 text-white",
             lineBg: "bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.7)]",
             progressTextColor: "text-blue-400 font-bold",
-            defaultProgress: 100,
-            defaultFiles: 3,
-            defaultQuestions: 197,
+            defaultProgress: 0,
+            defaultFiles: 0,
+            defaultQuestions: 0,
             colorClass: "from-blue-600 to-indigo-600",
             bgLight: "bg-blue-500/10 text-blue-500 border-blue-500/20",
-            description: "Trọn bộ 197 từ vựng Global Success 11 (Units 3, 4, 5) chia 9 chủ đề dễ học. Tích hợp Cô Khảo Bài FULL, Flashcard 3D & Trắc nghiệm.",
-            tags: ["Global Success 11", "197 Từ • 9 Chủ Đề", "Units 3–4–5"]
+            description: "Kho đề & từ vựng Tiếng Anh 11 — sẵn sàng cập nhật Học Kỳ II.",
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "Ngữ Văn",
@@ -1558,7 +1558,7 @@ window.AzotaApp = (function() {
             colorClass: "from-rose-500 via-pink-600 to-red-600",
             bgLight: "bg-rose-500/10 text-rose-400 border-rose-500/20",
             description: "Đọc hiểu văn bản, nghị luận văn học, nghị luận xã hội & phân tích tác phẩm văn học 11.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "Toán",
@@ -1578,7 +1578,7 @@ window.AzotaApp = (function() {
             colorClass: "from-blue-600 to-indigo-600",
             bgLight: "bg-blue-500/10 text-blue-400 border-blue-500/20",
             description: "Đại số & Giải tích, Hình học không gian 11.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "Vật Lí",
@@ -1598,7 +1598,7 @@ window.AzotaApp = (function() {
             colorClass: "from-amber-500 to-orange-600",
             bgLight: "bg-amber-500/10 text-amber-500 border-amber-500/20",
             description: "Dao động điều hòa, Sóng cơ & sóng âm, Điện trường.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "Địa Lí",
@@ -1612,13 +1612,13 @@ window.AzotaApp = (function() {
             badgeBg: "bg-cyan-500 text-slate-950",
             lineBg: "bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.7)]",
             progressTextColor: "text-cyan-400 font-bold",
-            defaultProgress: 100,
-            defaultFiles: 5,
-            defaultQuestions: 54,
+            defaultProgress: 0,
+            defaultFiles: 0,
+            defaultQuestions: 0,
             colorClass: "from-teal-500 via-cyan-600 to-blue-600",
             bgLight: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
-            description: "Đề cương ôn tập Cuối Kì I (2026–2027): EU & CHLB Đức, Đông Nam Á, ASEAN (52 câu TN + 2 câu Đúng/Sai).",
-            tags: ["🔥 Cuối Kì I", "EU • ĐNA • ASEAN", "52 TN + Đ/S"]
+            description: "Địa Lí 11 — sẵn sàng cập nhật đề cương Học Kỳ II.",
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "Tin Học",
@@ -1638,7 +1638,7 @@ window.AzotaApp = (function() {
             colorClass: "from-rose-500 via-pink-600 to-purple-600",
             bgLight: "bg-rose-500/10 text-rose-500 border-rose-500/20",
             description: "Hệ điều hành, Kiến trúc máy tính & Lưu trữ đám mây.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "Lịch Sử",
@@ -1658,7 +1658,7 @@ window.AzotaApp = (function() {
             colorClass: "from-amber-500 to-orange-600",
             bgLight: "bg-amber-500/10 text-amber-500 border-amber-500/20",
             description: "Lịch sử thế giới cận hiện đại & Lịch sử Việt Nam.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "GDKT&PL",
@@ -1678,7 +1678,7 @@ window.AzotaApp = (function() {
             colorClass: "from-purple-600 to-fuchsia-600",
             bgLight: "bg-purple-500/10 text-purple-500 border-purple-500/20",
             description: "Giáo dục kinh tế & pháp luật 11.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "GDQP&AN",
@@ -1698,7 +1698,7 @@ window.AzotaApp = (function() {
             colorClass: "from-emerald-600 to-teal-600",
             bgLight: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
             description: "Giáo dục quốc phòng & an ninh 11.",
-            tags: ["⭐ Tạm Thời Rỗng", "Đã Qua Cuối Kì", "Chờ Cập Nhật"]
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         },
         {
             id: "Hoc_Tu_Luan",
@@ -1712,13 +1712,13 @@ window.AzotaApp = (function() {
             badgeBg: "bg-emerald-500 text-slate-950",
             lineBg: "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]",
             progressTextColor: "text-emerald-400 font-bold",
-            defaultProgress: 100,
-            defaultFiles: 1,
-            defaultQuestions: 5,
+            defaultProgress: 0,
+            defaultFiles: 0,
+            defaultQuestions: 0,
             colorClass: "from-emerald-500 via-teal-600 to-green-600",
             bgLight: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-            description: "Thư mục riêng học Tự Luận 11: Môn Địa Lí 11 (5 câu CK1), Flashcard Mật Mã 10s, Active Recall & Chấm AI.",
-            tags: ["📁 Môn Địa Lí 11", "🔥 5 Câu CK1", "Mật Mã 10s"]
+            description: "Thư mục học Tự Luận 11 — sẵn sàng cập nhật Học Kỳ II.",
+            tags: ["✨ Học Kỳ II", "Chờ Cập Nhật"]
         }
     ];
 
@@ -2160,7 +2160,7 @@ window.AzotaApp = (function() {
                 window.DashboardHubEngine.renderUtilities("utilitiesHubContainer");
             }
         } else if (viewId === "examSchedule") {
-            updateActiveAppName("Lịch Thi & Đề Cương Cuối HK1");
+            updateActiveAppName("Lịch Thi & Kế Hoạch");
             updateSidebarActive("sidebar-nav-exam-schedule");
             if (window.ExamScheduleEngine && typeof window.ExamScheduleEngine.render === "function") {
                 window.ExamScheduleEngine.render("examScheduleContainer");
@@ -2334,122 +2334,119 @@ window.AzotaApp = (function() {
             id: "ta-11",
             subjectName: "Tiếng Anh",
             title: "Tiếng Anh 11",
-            meta: "3 đề • 197 từ vựng Units 3, 4, 5 (9 chủ đề)",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "glacier",
             sheets: [
-                { id: "ta-gs11-unit3-vocab", name: "Unit 3: Cities of the Future", meta: "48 câu • 35p", art: "aurora" },
-                { id: "ta-gs11-unit4-vocab", name: "Unit 4: ASEAN and Viet Nam", meta: "68 câu • 45p", art: "glacier" },
-                { id: "ta-gs11-unit5-vocab", name: "Unit 5: Global Warming", meta: "81 câu • 50p", art: "ember" }
+                { id: "ta-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "glacier", isEmpty: true },
+                { id: "ta-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "van-11",
             subjectName: "Ngữ Văn",
             title: "Ngữ Văn 11",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "dusk",
             sheets: [
-                { id: "van-11-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "dusk", isEmpty: true },
-                { id: "van-11-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "van-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "dusk", isEmpty: true },
+                { id: "van-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "toan-11",
             subjectName: "Toán",
             title: "Toán 11",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "aurora",
             sheets: [
-                { id: "toan-11-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "aurora", isEmpty: true },
-                { id: "toan-11-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "toan-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "aurora", isEmpty: true },
+                { id: "toan-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "ly-11",
             subjectName: "Vật Lí",
             title: "Vật Lí 11",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "ember",
             sheets: [
-                { id: "ly-11-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "ember", isEmpty: true },
-                { id: "ly-11-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "ly-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "ember", isEmpty: true },
+                { id: "ly-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "dia-11",
             subjectName: "Địa Lí",
             title: "Địa Lí 11",
-            meta: "🔥 Đề cương CK1 • 52 TN + 2 Đ/S",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "aurora",
             sheets: [
-                { id: "dia-11-ck1-full", name: "Trọn Bộ CK1 (52 TN + 2 Đ/S)", meta: "54 câu • 45p", art: "aurora" },
-                { id: "dia-11-ck1-dna", name: "Phần C: Khu Vực Đông Nam Á", meta: "26 câu • 25p", art: "glacier" },
-                { id: "dia-11-ck1-asean", name: "Phần D: ASEAN (Câu 36–52)", meta: "17 câu • 20p", art: "verdant" }
+                { id: "dia-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "aurora", isEmpty: true },
+                { id: "dia-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "th-11",
             subjectName: "Tin Học",
             title: "Tin Học 11",
-            meta: "9 đề • 100 câu Ôn Thi CK1 (Bài 10–13 + 20 CSDL)",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "ember",
             sheets: [
-                { id: "th-11-ck1-full", name: "Trọn Bộ 100 Câu CK1", meta: "100 câu • 60p", art: "ember" },
-                { id: "th-11-ck1-csdl", name: "Thực Hành 20 CSDL (80–100)", meta: "21 câu • 20p", art: "aurora" },
-                { id: "th-11-ck1-bai10", name: "Bài 10: Lưu Trữ Dữ Liệu", meta: "20 câu • 15p", art: "glacier" }
+                { id: "th-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "ember", isEmpty: true },
+                { id: "th-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "ls-11",
             subjectName: "Lịch Sử",
             title: "Lịch Sử 11",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "dusk",
             sheets: [
-                { id: "ls-11-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "dusk", isEmpty: true },
-                { id: "ls-11-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "ls-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "dusk", isEmpty: true },
+                { id: "ls-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "gdkt-11",
             subjectName: "GDKT&PL",
             title: "GDKT & PL 11",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "dusk",
             sheets: [
-                { id: "gdkt-11-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "dusk", isEmpty: true },
-                { id: "gdkt-11-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "gdkt-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "dusk", isEmpty: true },
+                { id: "gdkt-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "gdqp-11",
             subjectName: "GDQP&AN",
             title: "GDQP & AN 11",
-            meta: "0 đề • Tạm thời rỗng",
+            meta: "0 đề • Sẵn sàng cho HK2",
             category: "tracnghiem",
             art: "verdant",
             sheets: [
-                { id: "gdqp-11-coming", name: "Chưa có đề thi", meta: "Đã qua cuối kì", art: "verdant", isEmpty: true },
-                { id: "gdqp-11-coming-2", name: "Tạm thời rỗng", meta: "Chờ cập nhật", lines: true, isEmpty: true }
+                { id: "gdqp-11-coming", name: "Chưa có đề thi", meta: "Sẵn sàng cập nhật HK2", art: "verdant", isEmpty: true },
+                { id: "gdqp-11-coming-2", name: "Kho đề đang trống", meta: "Chờ cập nhật", lines: true, isEmpty: true }
             ]
         },
         {
             id: "tuluan",
             subjectName: "Hoc_Tu_Luan",
             title: "Học Tự Luận",
-            meta: "📁 1 thư mục môn • Địa Lí 11 (5 câu CK1)",
+            meta: "0 bài • Sẵn sàng cho HK2",
             category: "tuluan",
             art: "verdant",
             sheets: [
-                { id: "dia-11-ck1-tu-luan", name: "📁 Địa Lí 11: 5 Câu Tự Luận CK1", meta: "5 câu • Mật mã 10s", art: "verdant", isEssay: true }
+                { id: "tuluan-coming", name: "Chưa có bài tự luận", meta: "Sẵn sàng cập nhật HK2", art: "verdant", isEmpty: true }
             ]
         }
     ];
