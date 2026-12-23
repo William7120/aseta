@@ -11,6 +11,56 @@
 window.Class11A7JournalEngine = (function () {
   "use strict";
 
+  // Công tắc bật/tắt tính năng Kỷ Niệm 11A7.
+  // Đang tạm đặt false để bảo trì & nâng cấp lưu trữ video ngoài GitHub Pages.
+  // Khi phát triển xong, đổi lại thành true để mở lại toàn bộ tính năng.
+  const FEATURE_ENABLED = false;
+
+  function buildMaintenanceModalHtml() {
+    return `
+      <div class="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md"
+           onclick="if(event.target === this) window.Class11A7JournalEngine.closeModal()">
+        <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-2xl p-6 sm:p-8 text-center space-y-4">
+          <button type="button"
+                  onclick="window.Class11A7JournalEngine.closeModal()"
+                  aria-label="Đóng thông báo"
+                  class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 font-bold transition-all cursor-pointer flex items-center justify-center">
+            ✕
+          </button>
+
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-3xl">
+            🛠️
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+              Đang nâng cấp
+            </span>
+            <h3 class="text-xl font-black text-slate-900 dark:text-white">
+              Kỷ Niệm Lớp 11A7 đang bảo trì
+            </h3>
+          </div>
+
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Tính năng <strong>Kỷ Niệm Lớp 11A7</strong> đang được tạm đóng để nâng cấp hệ thống lưu trữ ảnh &amp; video giúp tải mượt hơn và bảo vệ băng thông website.
+          </p>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Mọi dữ liệu kỷ niệm vẫn được lưu giữ an toàn và sẽ sớm quay trở lại trong phiên bản mới!
+          </p>
+
+          <div class="pt-2">
+            <button type="button"
+                    onclick="window.Class11A7JournalEngine.closeModal()"
+                    class="w-full py-3 px-5 rounded-2xl text-sm font-black bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-500/25 transition-all cursor-pointer">
+              Đã hiểu — Quay lại học tập
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   // --- 11A7 Photos (8 Authentic Photos) ---
   const PHOTOS_11A7 = [
     {
@@ -1372,6 +1422,16 @@ window.Class11A7JournalEngine = (function () {
     containerEl = document.getElementById("class11A7Modal");
     if (!containerEl) return;
 
+    if (!FEATURE_ENABLED) {
+      containerEl.innerHTML = buildMaintenanceModalHtml();
+      window.addEventListener("keydown", function (e) {
+        if (!containerEl || containerEl.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeModal();
+      });
+      isInitialized = true;
+      return;
+    }
+
     containerEl.innerHTML = buildModalHtml();
     renderPhotosSection();
     renderVideosSection();
@@ -1411,6 +1471,7 @@ window.Class11A7JournalEngine = (function () {
       containerEl.style.setProperty("display", "flex", "important");
       containerEl.classList.remove("hidden");
       document.body.style.overflow = "hidden";
+      if (!FEATURE_ENABLED) return;
       if (!musicEnabled) {
         toggleMusic(true);
       }
