@@ -123,9 +123,12 @@ window.AzotaApp = (function() {
         },
 
         showSecurityToast: function(msg) {
+            if (window.AsetaAnimatedToast && typeof window.AsetaAnimatedToast.show === "function") {
+                return window.AsetaAnimatedToast.show(msg);
+            }
             const toast = document.getElementById("securityToast");
             const msgEl = document.getElementById("securityToastMsg");
-            if (msgEl) msgEl.textContent = msg;
+            if (msgEl) msgEl.textContent = typeof msg === "string" ? msg : (msg && (msg.description || msg.message) || "");
             if (toast) {
                 toast.classList.add("show");
                 clearTimeout(this.toastTimeout);
