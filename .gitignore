@@ -1,7 +1,8 @@
 .vercel
 .env
 *.backup.js
-*.backup_all.js
+*.backup_*.js
+*.backup_*.json
 *.xlsx
 *.zip
 assets/10a7/videos/*.mp4

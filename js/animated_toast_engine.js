@@ -32,7 +32,7 @@
                 flex-direction: column;
                 align-items: flex-end;
                 gap: 10px;
-                width: min(390px, calc(100vw - 24px));
+                width: min(340px, calc(100vw - 24px));
                 pointer-events: none;
             }
             @media (max-width: 640px) {
@@ -42,8 +42,8 @@
                     right: auto;
                     transform: translateX(-50%);
                     align-items: center;
-                    width: calc(100vw - 24px);
-                    max-width: 390px;
+                    width: calc(100vw - 28px);
+                    max-width: 340px;
                 }
             }
 
@@ -58,12 +58,12 @@
                 position: relative;
                 width: 100%;
                 overflow: hidden;
-                border-radius: 16px;
-                padding: 13px 15px;
+                border-radius: 14px;
+                padding: 10px 12px;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
-                gap: 12px;
+                gap: 10px;
                 transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
                             box-shadow 200ms ease,
                             border-color 200ms ease;
@@ -90,17 +90,17 @@
             }
 
             .aseta-al-icon {
-                width: 40px;
-                height: 40px;
-                min-width: 40px;
-                border-radius: 14px;
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+                border-radius: 11px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 18px;
+                font-size: 16px;
                 line-height: 1;
                 color: #ffffff;
-                box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.25);
+                box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.25);
                 user-select: none;
             }
 
@@ -152,10 +152,14 @@
             }
 
             .aseta-al-desc {
-                font-size: 12.5px;
-                line-height: 1.4;
+                font-size: 12px;
+                line-height: 1.35;
                 font-weight: 450;
                 color: #475569;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
                 word-break: break-word;
             }
             .dark .aseta-al-desc,
@@ -260,20 +264,63 @@
             .trim();
     }
 
+    function shortenMessage(text) {
+        let s = stripLeadingEmoji(text).replace(/\s+/g, " ").trim();
+        if (!s) return "";
+
+        // Rút gọn các mẫu câu dài quen thuộc trong hệ thống
+        const mSwitch = s.match(/Đã chuyển sang tài khoản:\s*[^(@]+(\(@[^)]+\))?/i);
+        if (mSwitch) {
+            const handle = s.match(/@[A-Za-z0-9_]+/);
+            return handle ? `Đã chuyển sang ${handle[0]}` : "Đã chuyển tài khoản";
+        }
+        const mWelcome = s.match(/Chào mừng\s+([^(!@]+)/i);
+        if (mWelcome) {
+            return `Chào mừng ${mWelcome[1].trim()}`;
+        }
+        if (/Phát hiện thao tác quá nhanh/i.test(s)) return "Thao tác quá nhanh, chờ 1 giây";
+        if (/Mật khẩu Admin không đúng/i.test(s)) return "Sai mật khẩu Admin";
+        if (/đăng xuất an toàn/i.test(s)) return "Đã đăng xuất an toàn";
+        if (/lưu thay đổi hồ sơ thành công/i.test(s)) return "Đã lưu hồ sơ";
+        if (/Đã dọn sạch\s+\d+/i.test(s)) {
+            const n = s.match(/\d+/);
+            return n ? `Đã dọn ${n[0]} mục cache tạm` : "Đã dọn cache tạm";
+        }
+        if (/Đã chuyển đồ họa sang:/i.test(s)) {
+            const mode = s.split(":")[1] || "";
+            return `Đồ họa: ${mode.trim().split(/[(.!]/)[0].trim()}`;
+        }
+        if (/Đã đồng bộ Lịch Thi/i.test(s)) return "Đã đồng bộ lịch thi mới nhất";
+        if (/Đã đồng bộ thông báo/i.test(s)) return "Đã đồng bộ tin trường";
+        if (/Đang dùng dữ liệu dự phòng/i.test(s)) return "Đang dùng dữ liệu dự phòng";
+
+        // Bỏ các câu thừa sau dấu chấm than / chấm nếu chuỗi quá dài
+        if (s.length > 64) {
+            const firstSentence = s.split(/[.!]/)[0].trim();
+            if (firstSentence.length >= 12 && firstSentence.length <= 64) {
+                s = firstSentence;
+            }
+        }
+        if (s.length > 64) {
+            s = s.slice(0, 61).trimEnd() + "…";
+        }
+        return s;
+    }
+
     function classifyNotification(input) {
         if (input && typeof input === "object") {
             const presets = {
                 success: { title: "Thành công", icon: "✅", color: "#00C9A7" },
-                error: { title: "Cảnh báo bảo mật", icon: "🛡️", color: "#FF3D71" },
-                warning: { title: "Cảnh báo hệ thống", icon: "⚠️", color: "#FFB800" },
-                info: { title: "Thông báo Aseta", icon: "💬", color: "#1E86FF" },
-                sync: { title: "Đồng bộ dữ liệu", icon: "🔄", color: "#1E86FF" },
-                theme: { title: "Tùy chỉnh giao diện", icon: "✨", color: "#8B5CF6" }
+                error: { title: "Bảo mật", icon: "🛡️", color: "#FF3D71" },
+                warning: { title: "Lưu ý", icon: "⚠️", color: "#FFB800" },
+                info: { title: "Thông báo", icon: "💬", color: "#1E86FF" },
+                sync: { title: "Đồng bộ", icon: "🔄", color: "#1E86FF" },
+                theme: { title: "Giao diện", icon: "✨", color: "#8B5CF6" }
             };
             const p = presets[input.type] || presets.info;
             return {
                 title: input.title || p.title,
-                description: String(input.description || input.message || "").trim(),
+                description: shortenMessage(input.description || input.message || ""),
                 icon: input.icon || p.icon,
                 color: input.color || p.color,
                 duration: Number(input.duration) || DEFAULT_DURATION_MS
@@ -282,7 +329,7 @@
 
         const raw = String(input || "").trim();
         const lower = raw.toLowerCase();
-        const cleanDesc = stripLeadingEmoji(raw) || raw;
+        const cleanDesc = shortenMessage(raw) || raw;
 
         // 1. Security / Error / Denied
         if (
