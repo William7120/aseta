@@ -807,7 +807,7 @@
                         <img src="${imgUrl}"
                              alt="Thực đơn bán trú tuần ${currentMeal.weekNum}"
                              class="max-w-full max-h-[56vh] object-contain rounded-2xl border border-[var(--cb-line)] cursor-pointer hover:opacity-95 transition-opacity"
-                             onclick="window.open(this.src, '_blank')"
+                             onclick="window.open(this.src, '_blank', 'noopener,noreferrer')"
                              onerror="this.onerror=null; this.src='data/pdf/thuc_don_latest.png';"
                              title="Bấm vào ảnh để phóng to toàn màn hình">
                         <p class="text-[11px] cb-faint mt-2.5 shrink-0">

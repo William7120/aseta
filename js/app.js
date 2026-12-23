@@ -273,7 +273,8 @@ window.AzotaApp = (function() {
                     nickname: a.nickname,
                     grade: a.grade || "Lớp 11A7",
                     role: a.role || (a.isAdmin ? "👑 Quản Trị Viên (Admin)" : "🎓 Học Sinh"),
-                    pin: a.pin,
+                    pinHash: a.pinHash || undefined,
+                    pin: a.pinHash ? undefined : a.pin,
                     avatar: a.avatar || "🎓",
                     goal: a.goal || "Chinh phục điểm cao Học Kỳ 1",
                     isAdmin: !!a.isAdmin,
@@ -301,7 +302,7 @@ window.AzotaApp = (function() {
                     nickname: "NgocBinh",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
-                    pin: "NB8429",
+                    pinHash: "db858092a115eaf664247f4d12d63cfe0fb2a8256cb197a9c0e01ace81da704c",
                     avatar: "🌟",
                     goal: "Chinh phục điểm cao Học Kỳ 1",
                     isAdmin: false,
@@ -314,7 +315,7 @@ window.AzotaApp = (function() {
                     nickname: "MinhTri",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
-                    pin: "MT5173",
+                    pinHash: "7d940fd467ce79b45b4d04846f3b0e9854e74dbe3fb1c0d885197921ac80a09c",
                     avatar: "👦",
                     goal: "9.0+ Học Kỳ 1",
                     isAdmin: false,
@@ -327,7 +328,7 @@ window.AzotaApp = (function() {
                     nickname: "TuanMinh",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
-                    pin: "TM6948",
+                    pinHash: "b3bd3e32399a3e2b76f0670b66d656c3cc9277cb9f4d5e1d99e37abd1773ba5c",
                     avatar: "🧑‍🎓",
                     goal: "Thủ khoa khối A / D",
                     isAdmin: false,
@@ -340,7 +341,7 @@ window.AzotaApp = (function() {
                     nickname: "ThanhTruc",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
-                    pin: "TT4726",
+                    pinHash: "b16622a5505e2b0ae7158d8a2b03a44ffba4432587532c6533555815923c6273",
                     avatar: "🌸",
                     goal: "Chinh phục điểm cao Học Kỳ 1",
                     isAdmin: false,
@@ -353,7 +354,7 @@ window.AzotaApp = (function() {
                     nickname: "MinhTrieu",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
-                    pin: "MT3892",
+                    pinHash: "e62e1d83c16cd61c73319d53044340b8bf9bc6bb7533c25a17c13398ee4d89e6",
                     avatar: "🚀",
                     goal: "9.0+ Học Kỳ 1",
                     isAdmin: false,
@@ -366,7 +367,7 @@ window.AzotaApp = (function() {
                     nickname: "PhuocThinh",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
-                    pin: "PT7419",
+                    pinHash: "5cc45ba890042a5fb2895a4ae83021b2d1837cacd27431339bd0ede268bfdea1",
                     avatar: "⚡",
                     goal: "Chinh phục điểm cao Học Kỳ 1",
                     isAdmin: false,
@@ -379,7 +380,7 @@ window.AzotaApp = (function() {
                     nickname: "HuyKhanh",
                     grade: "Lớp 11",
                     role: "🎓 Học Sinh",
-                    pin: "HK5826",
+                    pinHash: "ead02361a0947701f2906f8b41765d21e0a80ef97b426fb005e3391bb6e2aea7",
                     avatar: "🎯",
                     goal: "Bứt phá điểm cao Học Kỳ 1",
                     isAdmin: false,
@@ -444,16 +445,19 @@ window.AzotaApp = (function() {
                         cur.name = "Minh Triều";
                         changed = true;
                     }
-                    if (cur.pin !== core.pin || cur.nickname !== core.nickname || cur.isAdmin !== core.isAdmin || cur.id !== core.id) {
-                        cleaned[idx] = {
+                    if (cur.pinHash !== core.pinHash || cur.pin !== core.pin || cur.nickname !== core.nickname || cur.isAdmin !== core.isAdmin || cur.id !== core.id) {
+                        const nextAcc = {
                             ...cur,
                             id: core.id,
                             nickname: core.nickname,
-                            pin: core.pin,
+                            pinHash: core.pinHash,
                             role: core.role,
                             isAdmin: core.isAdmin,
                             isDefault: true
                         };
+                        if (core.pinHash) delete nextAcc.pin;
+                        else if (core.pin) nextAcc.pin = core.pin;
+                        cleaned[idx] = nextAcc;
                         if (core.isAdmin) {
                             cleaned[idx].name = core.name;
                             cleaned[idx].avatar = core.avatar;
@@ -699,9 +703,15 @@ window.AzotaApp = (function() {
                                 <span>•</span>
                                 <span>${cloudProg.doneCount || 0} đề</span>
                                 <span>•</span>
-                                <button type="button" onclick="const sp=this.querySelector('strong'); const show=sp.dataset.shown==='1'; sp.textContent=show?'••••••':sp.dataset.pin; sp.dataset.shown=show?'0':'1';" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/25 cursor-pointer" title="Bấm để hiện/ẩn mã PIN">
-                                    👁️ PIN: <strong data-pin="${acc.pin || '••••'}" data-shown="0">••••••</strong>
-                                </button>
+                                ${acc.pinHash ? `
+                                    <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25" title="Mã PIN đã được bảo vệ bằng SHA-256 có salt">
+                                        🛡️ PIN: Đã mã hóa
+                                    </span>
+                                ` : `
+                                    <button type="button" onclick="const sp=this.querySelector('strong'); const show=sp.dataset.shown==='1'; sp.textContent=show?'••••••':sp.dataset.pin; sp.dataset.shown=show?'0':'1';" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/25 cursor-pointer" title="Bấm để hiện/ẩn mã PIN">
+                                        👁️ PIN: <strong data-pin="${acc.pin || '••••'}" data-shown="0">••••••</strong>
+                                    </button>
+                                `}
                             </div>
                         </div>
                     </div>
