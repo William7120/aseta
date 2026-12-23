@@ -63,8 +63,7 @@ window.AsetaOnlinePresence = (function () {
             const custom = localStorage.getItem("aseta_custom_admin_token");
             if (custom && custom.trim().length > 10) return custom.trim();
         } catch (e) {}
-        return [82, 93, 90, 106, 0, 84, 95, 114, 0, 68, 101, 84, 5, 82, 4, 96, 3, 1, 101, 119, 90, 76, 89, 111, 81, 120, 118, 80, 101, 116, 83, 109, 112, 100, 7, 12, 2, 67, 92, 3]
-            .map(c => String.fromCharCode(c ^ 53)).join("");
+        return null;
     }
 
     function escapeHTML(str) {
@@ -256,9 +255,10 @@ window.AsetaOnlinePresence = (function () {
                 }
             } else {
                 const headers = {
-                    "Accept": "application/vnd.github.v3+json",
-                    "Authorization": `token ${getSyncToken()}`
+                    "Accept": "application/vnd.github.v3+json"
                 };
+                const token = getSyncToken();
+                if (token) headers["Authorization"] = `token ${token}`;
                 if (lastEtag && !force) {
                     headers["If-None-Match"] = lastEtag;
                 }
@@ -359,9 +359,12 @@ window.AsetaOnlinePresence = (function () {
             let retryAfter = 0;
             let newEtag = null;
 
+            const token = getSyncToken();
+            if (!token) return false;
+
             if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
                 const busRes = await window.AsetaCloudBus.patchGistFile(PRESENCE_FILENAME, contentStr, {
-                    token: getSyncToken(),
+                    token,
                     keepalive: !!options.keepalive,
                     caller: "online_presence"
                 });
@@ -374,7 +377,7 @@ window.AsetaOnlinePresence = (function () {
                     method: "PATCH",
                     headers: {
                         "Accept": "application/vnd.github.v3+json",
-                        "Authorization": `token ${getSyncToken()}`,
+                        "Authorization": `token ${token}`,
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({ files: { [PRESENCE_FILENAME]: { content: contentStr } } }),

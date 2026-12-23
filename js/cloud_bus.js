@@ -224,6 +224,9 @@
         if (!filename || typeof contentString !== "string") {
             return Promise.resolve({ ok: false, status: 400 });
         }
+        if (!opts.token || !String(opts.token).trim()) {
+            return Promise.resolve({ ok: false, status: 401, noToken: true });
+        }
 
         if (opts.keepalive) {
             const headers = {

@@ -2,6 +2,18 @@
 // Tự động phân tích đề thi từ văn bản dạng Word/PDF/Text
 window.AzotaSmartParser = (function() {
 
+    function safeText(str) {
+        if (window.AsetaSecurity && typeof window.AsetaSecurity.escapeHTML === "function") {
+            return window.AsetaSecurity.escapeHTML(str);
+        }
+        return String(str == null ? "" : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
     function parseRawText(rawText) {
         if (!rawText || !rawText.trim()) {
             throw new Error("Văn bản đề thi không được để trống!");
@@ -158,11 +170,11 @@ window.AzotaSmartParser = (function() {
         return {
             id: qNum,
             type: "mcq",
-            question: questionText || `Câu hỏi số ${qNum}`,
-            options: options,
+            question: safeText(questionText || `Câu hỏi số ${qNum}`),
+            options: options.map(opt => safeText(opt)),
             correct: correctAnswer,
             correct_index: correctIndex,
-            explain: explain || `Đáp án đúng là ${correctAnswer}.`
+            explain: safeText(explain || `Đáp án đúng là ${correctAnswer}.`)
         };
     }
 
@@ -196,7 +208,7 @@ window.AzotaSmartParser = (function() {
                 
                 subItems.push({
                     sub: letter.toUpperCase(),
-                    text: subContent,
+                    text: safeText(subContent),
                     ans: ans,
                     explain: `Mệnh đề ${letter.toUpperCase()} là ${ans === 'Đ' ? 'ĐÚNG' : 'SAI'}.`
                 });
@@ -206,7 +218,7 @@ window.AzotaSmartParser = (function() {
         return {
             id: qNum,
             type: "true_false",
-            question: introText || `Nhận định Đúng / Sai số ${qNum}`,
+            question: safeText(introText || `Nhận định Đúng / Sai số ${qNum}`),
             items: subItems
         };
     }

@@ -93,7 +93,10 @@ window.ExamEngine = (function() {
         state.shuffleOptions = !!customConfig.shuffleOptions;
         let savedAutoNext = false;
         try { savedAutoNext = localStorage.getItem("azota_auto_next") === "true"; } catch (_) {}
-        state.autoNext = (typeof customConfig.autoNext === "boolean") ? customConfig.autoNext : savedAutoNext;
+        // Chỉ tự động kế thừa autoNext ở chế độ luyện tập; khi vào thi thử mặc định tắt để tránh nhảy câu 400ms ngoài ý muốn
+        state.autoNext = (typeof customConfig.autoNext === "boolean")
+            ? customConfig.autoNext
+            : (state.mode === "practice" ? savedAutoNext : false);
 
         // Clone questions
         let qs = JSON.parse(JSON.stringify(state.exam.questions));
@@ -216,7 +219,7 @@ window.ExamEngine = (function() {
         if (state.isSubmitted) return;
 
         state.userAnswers[qId] = selectedOption;
-        window.AudioHelper.playClick();
+        if (window.AudioHelper && window.AudioHelper.playClick) window.AudioHelper.playClick();
 
         const q = state.questions.find(item => item.id === qId);
         let isCorrectChoice = true;
@@ -224,9 +227,9 @@ window.ExamEngine = (function() {
         if (state.mode === "practice" && q) {
             isCorrectChoice = (selectedOption === q.correct);
             if (isCorrectChoice) {
-                window.AudioHelper.playCorrect();
+                if (window.AudioHelper && window.AudioHelper.playCorrect) window.AudioHelper.playCorrect();
             } else {
-                window.AudioHelper.playIncorrect();
+                if (window.AudioHelper && window.AudioHelper.playIncorrect) window.AudioHelper.playIncorrect();
             }
         }
 
@@ -281,7 +284,7 @@ window.ExamEngine = (function() {
 
     function toggleFlag(qId) {
         state.flags[qId] = !state.flags[qId];
-        window.AudioHelper.playClick();
+        if (window.AudioHelper && window.AudioHelper.playClick) window.AudioHelper.playClick();
 
         updateQuestionCardUI(qId);
         updatePaletteButton(qId);
@@ -382,7 +385,7 @@ window.ExamEngine = (function() {
         clearAutoNextTimer();
         state.layout = (state.layout === "single") ? "list" : "single";
         renderExamView();
-        window.AudioHelper.playClick();
+        if (window.AudioHelper && window.AudioHelper.playClick) window.AudioHelper.playClick();
     }
 
     function updatePaletteActive() {
@@ -449,7 +452,8 @@ window.ExamEngine = (function() {
     }
 
     function handleKeydown(e) {
-        if (state.isSubmitted || document.getElementById("examView").classList.contains("hidden")) return;
+        const examViewEl = document.getElementById("examView");
+        if (state.isSubmitted || !examViewEl || examViewEl.classList.contains("hidden")) return;
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
         const key = e.key.toUpperCase();
@@ -502,15 +506,17 @@ window.ExamEngine = (function() {
         }
 
         if (result.score >= 8.0) {
-            window.AudioHelper.playSuccessFanfare();
+            if (window.AudioHelper && window.AudioHelper.playSuccessFanfare) window.AudioHelper.playSuccessFanfare();
             if (window.confetti) {
                 window.confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
             }
         } else {
-            window.AudioHelper.playClick();
+            if (window.AudioHelper && window.AudioHelper.playClick) window.AudioHelper.playClick();
         }
 
-        window.AzotaApp.showResultView(result);
+        if (window.AzotaApp && typeof window.AzotaApp.showResultView === "function") {
+            window.AzotaApp.showResultView(result);
+        }
     }
 
     function gradeExam() {
@@ -604,7 +610,11 @@ window.ExamEngine = (function() {
         });
 
         const finalScore = Math.min(10.0, Math.round(totalScore * 100) / 100);
-        const timeSpentSec = Math.max(1, Math.round((new Date() - state.startTime) / 1000));
+        const startMs = state.startTime instanceof Date
+            ? state.startTime.getTime()
+            : (state.startTime ? new Date(state.startTime).getTime() : NaN);
+        const elapsedSec = Number.isFinite(startMs) ? Math.round((Date.now() - startMs) / 1000) : 1;
+        const timeSpentSec = Math.max(1, elapsedSec);
 
         return {
             examId: state.exam.id,
@@ -646,7 +656,7 @@ window.ExamEngine = (function() {
         if (window.AsetaStorage && window.AsetaStorage.setMistakeNotebook) {
             window.AsetaStorage.setMistakeNotebook(notebook);
         } else {
-            localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook));
+            try { localStorage.setItem("azota_mistake_notebook", JSON.stringify(notebook)); } catch (_) {}
         }
     }
 
@@ -676,7 +686,7 @@ window.ExamEngine = (function() {
         if (window.AsetaStorage && window.AsetaStorage.safeSetJson) {
             window.AsetaStorage.safeSetJson("azota_exam_history", history);
         } else {
-            localStorage.setItem("azota_exam_history", JSON.stringify(history));
+            try { localStorage.setItem("azota_exam_history", JSON.stringify(history)); } catch (_) {}
         }
     }
 
@@ -697,7 +707,7 @@ window.ExamEngine = (function() {
         if (window.AsetaStorage && window.AsetaStorage.setInProgressExam) {
             window.AsetaStorage.setInProgressExam(payload);
         } else {
-            localStorage.setItem("azota_in_progress", JSON.stringify(payload));
+            try { localStorage.setItem("azota_in_progress", JSON.stringify(payload)); } catch (_) {}
         }
     }
 
@@ -1059,7 +1069,7 @@ window.ExamEngine = (function() {
             ` : ''}
 
             <div class="flex items-center justify-between gap-3 pt-6 mt-4 border-t border-slate-200/60 dark:border-slate-700/60">
-                <button type="button" onclick="ExamEngine.prevQuestion()" ${state.currentIndex === 0 ? 'disabled class="opacity-40 cursor-not-allowed"' : 'class="cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700"'} class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-2">
+                <button type="button" onclick="ExamEngine.prevQuestion()" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-2 ${state.currentIndex === 0 ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700'}">
                     <span>←</span> Câu trước
                 </button>
                 <div class="flex items-center gap-2">
@@ -1164,10 +1174,15 @@ window.ExamEngine = (function() {
         state.flags = inProgress.flags || {};
         state.totalDurationSeconds = (typeof inProgress.totalDurationSeconds === "number") ? inProgress.totalDurationSeconds : (state.mode === "practice" ? 0 : 900);
         state.timeRemaining = (typeof inProgress.timeRemaining === "number") ? inProgress.timeRemaining : state.totalDurationSeconds;
-        state.startTime = inProgress.startTime || Date.now();
+        const parsedStart = inProgress.startTime ? new Date(inProgress.startTime) : new Date();
+        state.startTime = Number.isNaN(parsedStart.getTime()) ? new Date() : parsedStart;
         state.isSubmitted = false;
         clearAutoNextTimer();
-        try { state.autoNext = localStorage.getItem("azota_auto_next") === "true"; } catch (_) { state.autoNext = false; }
+        try {
+            state.autoNext = state.mode === "practice" && localStorage.getItem("azota_auto_next") === "true";
+        } catch (_) {
+            state.autoNext = false;
+        }
         state.currentIndex = (typeof inProgress.currentIndex === "number" && inProgress.currentIndex >= 0 && inProgress.currentIndex < state.questions.length)
             ? inProgress.currentIndex
             : 0;

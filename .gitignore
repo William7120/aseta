@@ -1,4 +1,6 @@
 .vercel
+.env
 *.backup.js
 *.backup_all.js
-
+*.xlsx
+*.zip

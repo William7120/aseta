@@ -90,8 +90,7 @@ window.AsetaSocialProfile = (function () {
             const custom = localStorage.getItem("aseta_custom_admin_token");
             if (custom && custom.trim().length > 10) return custom.trim();
         } catch (_) {}
-        return [82, 93, 90, 106, 0, 84, 95, 114, 0, 68, 101, 84, 5, 82, 4, 96, 3, 1, 101, 119, 90, 76, 89, 111, 81, 120, 118, 80, 101, 116, 83, 109, 112, 100, 7, 12, 2, 67, 92, 3]
-            .map(c => String.fromCharCode(c ^ 53)).join("");
+        return null;
     }
 
     function esc(str) {
@@ -381,11 +380,11 @@ window.AsetaSocialProfile = (function () {
                 if (!busRes.ok || !busRes.files) return false;
                 files = busRes.files;
             } else {
+                const headers = { "Accept": "application/vnd.github+json" };
+                const token = getSyncToken();
+                if (token) headers["Authorization"] = "Bearer " + token;
                 const res = await fetch(GIST_API_URL, {
-                    headers: {
-                        "Accept": "application/vnd.github+json",
-                        "Authorization": "Bearer " + getSyncToken()
-                    },
+                    headers,
                     cache: "no-store"
                 });
                 if (!res.ok) return false;
@@ -423,6 +422,11 @@ window.AsetaSocialProfile = (function () {
 
     async function pushProfileToCloud(accId) {
         if (!OFFICIAL_IDS.includes(accId) || isSavingCloud) return false;
+        const token = getSyncToken();
+        if (!token) {
+            saveCache();
+            return false;
+        }
         isSavingCloud = true;
         try {
             let remoteProfiles = { ...profilesMap };
@@ -430,7 +434,7 @@ window.AsetaSocialProfile = (function () {
                 let gFiles = null;
                 if (window.AsetaCloudBus && window.AsetaCloudBus.fetchGist) {
                     const busRes = await window.AsetaCloudBus.fetchGist({
-                        token: getSyncToken(),
+                        token,
                         useEtag: false,
                         force: true,
                         caller: "social_profile_merge"
@@ -440,7 +444,7 @@ window.AsetaSocialProfile = (function () {
                     const getRes = await fetch(GIST_API_URL, {
                         headers: {
                             "Accept": "application/vnd.github+json",
-                            "Authorization": "Bearer " + getSyncToken()
+                            "Authorization": "Bearer " + token
                         },
                         cache: "no-store"
                     });
@@ -470,7 +474,7 @@ window.AsetaSocialProfile = (function () {
             let resOk = false;
             if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
                 const busRes = await window.AsetaCloudBus.patchGistFile(PROFILE_FILENAME, contentStr, {
-                    token: getSyncToken(),
+                    token,
                     caller: "social_profile"
                 });
                 resOk = !!busRes.ok;
@@ -479,7 +483,7 @@ window.AsetaSocialProfile = (function () {
                     method: "PATCH",
                     headers: {
                         "Accept": "application/vnd.github+json",
-                        "Authorization": "Bearer " + getSyncToken(),
+                        "Authorization": "Bearer " + token,
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({ files: { [PROFILE_FILENAME]: { content: contentStr } } })

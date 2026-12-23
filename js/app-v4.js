@@ -288,7 +288,7 @@ window.AzotaApp = (function() {
                     nickname: "VanThua",
                     grade: "Quản Trị Hệ Thống",
                     role: "👑 Quản Trị Viên (Admin)",
-                    pin: "VT712010",
+                    pinHash: "98d4a00217b84e3b2626185af02a92ec27461b9435288a8aefd85555b3989ac4",
                     avatar: "👑",
                     goal: "Toàn quyền quản trị hệ thống Aseta",
                     isAdmin: true,
@@ -503,7 +503,26 @@ window.AzotaApp = (function() {
             return acc || list.find(a => a.id === "acc_ngocbinh") || list.find(a => !a.isAdmin) || list[0];
         },
 
-        switchAccount: function(accountId, opts) {
+        verifyPin: async function(account, rawPin) {
+            const candidate = String(rawPin || "").trim().toUpperCase();
+            if (!candidate) return false;
+            const eq = (a, b) => (window.AsetaSecurity && window.AsetaSecurity.constantTimeEqual)
+                ? window.AsetaSecurity.constantTimeEqual(a, b)
+                : (a === b);
+            if (account && account.pinHash) {
+                if (window.AsetaSecurity && typeof window.AsetaSecurity.sha256Salted === "function") {
+                    const hashed = await window.AsetaSecurity.sha256Salted(candidate);
+                    return eq(hashed, String(account.pinHash));
+                }
+                return false;
+            }
+            if (account && account.pin) {
+                return eq(candidate, String(account.pin).toUpperCase());
+            }
+            return true;
+        },
+
+        switchAccount: async function(accountId, opts) {
             const bypassRateLimit = !!(opts && opts.bypassRateLimit);
             if (!bypassRateLimit && !SecurityGuard.checkRateLimit("chuyển tài khoản")) return;
             const list = this.getAllAccounts();
@@ -515,7 +534,8 @@ window.AzotaApp = (function() {
                 const isSessionValid = typeof sessionStorage !== "undefined" && sessionStorage.getItem("azota_session_active_3d") === "true";
                 if (!isCurrentUserAdmin() && !isSessionValid) {
                     const enteredPin = prompt("Vui lòng nhập Mật khẩu Quản Trị Viên (Admin) để xác thực chuyển tài khoản:");
-                    if (!enteredPin || enteredPin.trim() !== (target.pin || "VT712010")) {
+                    const ok = await this.verifyPin(target, enteredPin);
+                    if (!ok) {
                         SecurityGuard.showSecurityToast("❌ Mật khẩu Admin không đúng! Quyền truy cập bị từ chối.");
                         if (window.AudioHelper) window.AudioHelper.playIncorrect();
                         return;
@@ -1033,18 +1053,25 @@ window.AzotaApp = (function() {
                 return false;
             }
 
+            const finishLoginCheck = (pinOk) => {
+                if (!pinOk) {
+                    this.handleFailedAttempt(`Mật khẩu không chính xác cho tài khoản @${matchedAcc.nickname}!`);
+                    return;
+                }
+                this.loginSuccess(matchedAcc, remember);
+            };
+
+            if (matchedAcc.pinHash) {
+                AccountManager.verifyPin(matchedAcc, pin).then(finishLoginCheck).catch(() => finishLoginCheck(false));
+                return false;
+            }
+
             const pinOk = !matchedAcc.pin || (
                 (window.AsetaSecurity && window.AsetaSecurity.constantTimeEqual)
                     ? window.AsetaSecurity.constantTimeEqual(pin.toUpperCase(), String(matchedAcc.pin).toUpperCase())
                     : (pin.toUpperCase() === String(matchedAcc.pin).toUpperCase())
             );
-
-            if (!pinOk) {
-                this.handleFailedAttempt(`Mật khẩu không chính xác cho tài khoản @${matchedAcc.nickname}!`);
-                return false;
-            }
-
-            this.loginSuccess(matchedAcc, remember);
+            finishLoginCheck(pinOk);
             return false;
         },
 

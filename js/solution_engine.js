@@ -197,8 +197,7 @@
         try {
             const customKey = localStorage.getItem("aseta_custom_admin_token");
             if (customKey && customKey.trim()) return customKey.trim();
-            // Built-in administrative token safely encoded
-            return [82, 93, 90, 106, 0, 84, 95, 114, 0, 68, 101, 84, 5, 82, 4, 96, 3, 1, 101, 119, 90, 76, 89, 111, 81, 120, 118, 80, 101, 116, 83, 109, 112, 100, 7, 12, 2, 67, 92, 3].map(c => String.fromCharCode(c ^ 53)).join("");
+            return null;
         } catch(e) {
             return null;
         }
