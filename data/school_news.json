@@ -1,8 +1,8 @@
 {
   "source": "https://thpttranvangiau.hcm.edu.vn",
   "schoolName": "Trường THPT Trần Văn Giàu",
-  "lastUpdated": "2026-12-27T19:53:32.086Z",
-  "lastUpdatedText": "lúc 02:53:32 Thứ Hai, 28 tháng 12, 2026",
+  "lastUpdated": "2026-12-28T02:43:13.508Z",
+  "lastUpdatedText": "lúc 09:43:13 Thứ Hai, 28 tháng 12, 2026",
   "scheduleWeeks": [
     {
       "weekNum": 17,
@@ -12,10 +12,17 @@
       "tableRows": [
         {
           "day": "Thứ Hai 28/12/2026",
+          "content": "- 07g00: Tư vấn Tuyển sinh 10 tại trường THCS Hà Huy Tập",
+          "assignee": "Thầy Thịnh (HP)",
+          "location": "",
+          "onDuty": "Cô Hồng, Thầy Đức Thịnh"
+        },
+        {
+          "day": "Thứ Hai 28/12/2026",
           "content": "- Tổ Địa - Sinh tổ chức ngoại khóa với chủ đề “Biến đổi khí hậu”",
           "assignee": "Tổ Địa, Sinh",
           "location": "Sân trường",
-          "onDuty": "Cô Hồng, Thầy Đức Thịnh"
+          "onDuty": ""
         },
         {
           "day": "Thứ Hai 28/12/2026",
@@ -583,8 +590,8 @@
       "isLatest": true,
       "localPdfUrl": "data/pdf/thuc_don_tuan_14.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_14.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/ysi-BP6H1skDMuUSxy7_EX3akQ7WPbTciLQNk9Kk8sCpa_5r2LCW6QxhsHCkLHRSdDJqVA-RUcAW3rtZ_yXfZDGiE6L3p-Zq-kOYdCGnY60N7zEy7nQejMXTJoGtkA_2jRaXQL7PvGfwP-JN3rXKny3Vs2V9pryjqCVak-sq6ysM6eRaZLt1zAiuMc3sSQwNtUnzsSbC/_-EJHJuQ25MZYqFrTXpulkh8rb-9zJn1vqGcdAhE3EESbGp8ECyd79hyoyRVmE2GFD0yEw/thuc-don-ban-tru-07-11-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2FXgjwy8d3CAow30oLKPlNS5oOeJdWx3UEzgiszmJ1noUC55n83iBhNeq6ueu-yFfqgJuruhZOouwqjW4KKhYCRJBzxJziWAlwIfOw-dWD2VKqUT0V4d0FNbhznEbZgkIXuWLe5rfWg5oYOSAoe_mP8TJKH9kRBDhniaVcjVQBAwBQ9E_eLhwYd0KuiPWTI2uQ7SEbcc63%2FxOVlyYGZK_sPuwE3TsOzf7kCvp37QvdxLl2hAM4JC_3aqRwejPtoU4uW30PuRkMy42ru1bB0rdtk0NBZyYk%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/9EFBwyPR-gf2-66nM6GLaTzy__ZbajaNZYBsEHsjVuaW-6gBVkIgnQjkbg09wdr0nEE-MSrw9GPPPUEdWJm8Z-AwGqCPk9Cgm_IFxlq-cygBIi05VJo636m-81i44rgZxxHcaq_BvscHiU5HB0l4DtuwnqZ4v8wAPck06baJCD1S0rp1tPjgP1cl-0O_VqSMq6b_FzIt/160uof-YJoJQ098bMJDGffk-pEA6dtusTL0qjVT23kDUjz409yWvTa7hvQUosmHbfFlA4g/thuc-don-ban-tru-07-11-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/a47d5064cc59dea0d8b3bb64212e51bc.pdf/thuc-don-ban-tru-07-11-12-2026-712202610.pdf&urlgoc=%2Ftai%2FEB4451jXWDlhSNwMw4QSmUgZIEgEjQFEXyy0nWNA5t2WHlZtP64MoOrzunKRm3Ah3G2cqsmjN7qa35_Xs9Rhea0OG3-MBtfaHF3gKMJxJ4t-CL92fa8saiyPPREp9-X1El16C0sNKcsnrSmvdw7ud7HD0E2UXoQQwcwa0iRgCYN4xmLowYcK67SnH4WKu9-c2K_xCWQJ%2F8etGg6ljYau7msx4RxXZBT2dGgF6VWz3moUdaYOt74O9cDKAGpRCUkrRp3ceRZgPlliDQXPlIyIqpMQrH7M%2Fthuc-don-ban-tru-07-11-12-2026-712202610.pdf",
       "summary": "Thực đơn bán trú tuần 14 (từ ngày 07/12/2026 đến ngày 11/12/2026)"
     },
     {
@@ -594,8 +601,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_13.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_13.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/zDT5xFMej0MRwFfJyQl-b5r1QRNCHkxUL2_W7RMLY0WGYFTC09pHqCrH0-mlML1Y7W1d9ieFYQIiuvlO2Y-qYOevhl7kOUySglkUvq1I4KLrJhiVuZi78G-AgM_piJMOq2I_SIMuVyLZjq765XiIPchJi96s5U0aUNPLR054d6TJ0u9wSojCzszieK5EwMmLj2ZWp2JL/pI3D6cagxwYtghOWs-GuaIPlRFnDpj9AIzw2cYvFuJ2e4Qaz3SIRzraEDt-jLtR45uLMmfkEnfyfAUTNSHbfSpY/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2FKgFN8_rM8rsqnBe4u_ZjX8Dp0_kzSq84KafDsgylD8RX_cxE0A9hI4yqLBPgjkBCNF_fYeRplES1Qvr2nNKYbepwx9gjfR6q-gkwDsnLOQoKaTuPSU502XXfgUVuCKEC6UolVxBUiuGsEIf1dTMKrwaKulMNzpAjSI3sNHLUMrOcg0T43nAbqgxoxqEXjLVF1PDa2atw%2FD_Gj5Kkg3YfxbxE0bbJ6FxZDMDbfsMS5IE_XTh3K89uyqq9u3Y7TPeg9PwMqE808Gr2O8vIDx3r7J_9yKUqaNEujKrHH8umt5a5D%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/M2AD8nS0ROUr2fGOpAQQuw3k52mk67-HMtOQ-hd5tObLq5YcqYImogolREEqLNUSR0gXWIy5DmchUa4QVzfbKIEAWzz2dLAi3sgEv2lmnGKpUIcgxmspqU1Jip02oeO3Io0YQzCGsDBOAJidnUlzOu5zIYVGomuZTzfb539XYlOuZFnqdQiEniIvihqG5DE6QmvWox0k/hjcmIcIW1gO-V3J4YQZOt2PFqDPAUF-VSNcadgjVnK5xdYYhnyKeMFAO_P3-144oFOJgBS5ZLW7RR-MLnHb0g5A/thuc-don-ban-tru-30-11-den-04-12-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/e4261e808a2ac545cf12379ba6e93662.pdf/thuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf&urlgoc=%2Ftai%2FlFvUEeGaH34uVjXAMdScXYBImiQQs_NMoc78x7tKVhX14lyjc2tSLyKI_FmvtyzSne6jluPqZoZvUVpdVcu0cjmkE8zRK8unBliM9WfaJEuL-KqX4fb__LUYrz61djV6_YRW_7oTmNSdDKQvaxJwQ3s0gkm7rjCSmNG7xAyWNw3TvbC9w4y1cKxUgYx-QgiJak8X_XP5%2FAMQOdBIDxh9yTESv5GR1jnjtXJ2TPOphbowvCuRAq_b8rSbgRjOxdgKFnPOm0-lsI1fS4RZEreLoTo4_roQH4wn2BB2838Pqv5mP%2Fthuc-don-ban-tru-30-11-den-04-12-2026-301120269.pdf",
       "summary": "Thực đơn bán trú tuần 13 (từ ngày 30/11/2026 đến ngày 04/12/2026)"
     },
     {
@@ -605,8 +612,8 @@
       "isLatest": false,
       "localPdfUrl": "data/pdf/thuc_don_tuan_12.pdf",
       "imageUrl": "data/pdf/thuc_don_tuan_12.png",
-      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/bKmNlFrDJaUAop4gZc0jkpNQm--n1Hbt_ABOyZc-2-tECw6lwWTTlihsLDtnU_jOS7P_Pe437aobGuh-xDFv0szUULjvPqWxYZeBf0WJP1STMDgDtSm_wz4G3EN5a7GSl0QzxJKA52X9M2oIDFAkXvP7JYLb77bfvdxJC0byVLG08tGTXr_X-v6nhFiVPlgvQmrUF-X4/6-FK3aEyO7qFvsUQMXb9v-RwWGIDgis9n8Ae_voe9AObnOFSkFdY697BgVsvKZvvXZhw9Q/thuc-don-ban-tru-23-27-11-2026.pdf",
-      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2Fd6aCbfMjXOordcSGB9eDtZWWyqfTj-JhsftDFRAgU50MyR4-6Ntq8yfUT8y89jTzwtvFE2uB_gpngA9DN0XOyhgEkLofm7NrfZbt8W2Q-15pgupjel1cIAhgUbyJj1lPiP4pKzHOXVT7CvsIdaRERa6xCDpW-Wfv3ePDe9e4-aaBI1bOC0N-KSgye6iCmpUD2DOGK-p2%2FSiqgqNc14DG1man7ce5LQBR2pkW2ROIapgTUd3imhAWvezH0o1AeXoDZIozNTA6JPqDd6WWfMm7k3FeiR7Y%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
+      "downloadUrl": "https://thpttranvangiau.hcm.edu.vn/tai/oaAZiy6df00zm3tJ7n_VmEjNJHd9tsp2czcWzhL2cgFsgfJIWyB4eQO8L4REZLO9y9MbQgdobK6APqd5y-3m0Vuk3M1MB951YQZR-Y5a23jXb-50OB8gSvaEaPgMa5s1kLvKNbWH374KhjjbGiT9BFIEYk_VMh3czOV4kJw2RtEasCgZhCO8-VIptRynjjeZZsNN19Gg/kdBSZCC3X_gMMCm7qXJFD0bBFIPBEbL0upXr1dQfDLcjYljrED1mUeHeLIfg_QFB58Iuew/thuc-don-ban-tru-23-27-11-2026.pdf",
+      "viewerUrl": "https://thpttranvangiau.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/aebac8ace53f140637a611c38b6c5bf2.pdf/thuc-don-ban-tru-23-27-11-2026-231120269.pdf&urlgoc=%2Ftai%2FPNtyAVEHsmajBL9dCkOTVFn-2CFkd1m8452RyEDMrhXxIpPM2hunqE2fRkUPlfp-9R41bYqTHHZOXYVdqE2k9eN9oMtssnyJtXkz1WCXtEc3RKkOzBCEaWGv37iodXG_fjUJ6e2JZN6ss5F0rUyjrSEiUHjLnUueOmSVylYLEJgYPb5UKQppDNFXMYYQ0Hf--Y-ICfEG%2F5rf5llyO775xdQn3iTKOh2hwKWGgPBeTZe6PZ6HASIXGhI3GR4osiukgAQraXLnSX3W-_kYGC0Sj4hNMsvc%2Fthuc-don-ban-tru-23-27-11-2026-231120269.pdf",
       "summary": "Thực đơn bán trú tuần 12 (từ ngày 23/11/2026 đến ngày 27/11/2026)"
     }
   ],
