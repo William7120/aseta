@@ -367,7 +367,7 @@ window.AsetaSocialProfile = (function () {
     }
 
     async function syncFromCloud(force = false) {
-        if (!force && (Date.now() - lastCloudFetch < 30000)) return false;
+        if (!force && (Date.now() - lastCloudFetch < 4000)) return false;
         try {
             let files = null;
             if (window.AsetaCloudBus && window.AsetaCloudBus.fetchGist) {
@@ -391,13 +391,15 @@ window.AsetaSocialProfile = (function () {
                 const data = await res.json();
                 files = data && data.files ? data.files : null;
             }
+            const myId = getCurrentAccountId();
+            let remoteClean = {};
             const fileObj = files && files[PROFILE_FILENAME];
             if (fileObj && fileObj.content) {
                 const parsed = (window.AsetaSecurity && window.AsetaSecurity.safeJsonParse)
                     ? window.AsetaSecurity.safeJsonParse(fileObj.content, null)
                     : JSON.parse(fileObj.content);
                 if (parsed && parsed.profiles) {
-                    const remoteClean = sanitizeProfilesMap(parsed.profiles);
+                    remoteClean = sanitizeProfilesMap(parsed.profiles);
                     OFFICIAL_IDS.forEach(id => {
                         const r = remoteClean[id];
                         const l = profilesMap[id];
@@ -414,6 +416,15 @@ window.AsetaSocialProfile = (function () {
                 window.AsetaOnlinePresence.render();
             }
             if (activeProfileId && isModalOpen() && !isEditing) renderModal();
+
+            // Auto-migrate local-only profile edits (saved before Supabase migration) up to Cloud once
+            if (myId && OFFICIAL_IDS.includes(myId) && profilesMap[myId] && profilesMap[myId].updatedAt) {
+                const localTs = profilesMap[myId].updatedAt;
+                const remoteTs = remoteClean[myId] && remoteClean[myId].updatedAt;
+                if (!remoteTs || localTs > remoteTs) {
+                    pushProfileToCloud(myId).catch(() => {});
+                }
+            }
             return true;
         } catch (_) {
             return false;
@@ -609,7 +620,7 @@ window.AsetaSocialProfile = (function () {
         modal.classList.remove("hidden");
         modal.style.display = "flex";
         renderModal();
-        syncFromCloud(false);
+        syncFromCloud(true);
 
         if (window.AudioHelper && window.AudioHelper.playClick) {
             window.AudioHelper.playClick();
@@ -947,8 +958,12 @@ window.AsetaSocialProfile = (function () {
             window.SecurityGuard.showSecurityToast("✨ Đã lưu hồ sơ cá nhân! Đang đồng bộ lên Cloud...");
         }
         const ok = await pushProfileToCloud(myId);
-        if (ok && window.SecurityGuard) {
-            window.SecurityGuard.showSecurityToast("☁️ Đã đồng bộ hồ sơ & ảnh bìa lên Cloud cho cả lớp thấy!");
+        if (window.SecurityGuard) {
+            if (ok) {
+                window.SecurityGuard.showSecurityToast("☁️ Đã đồng bộ hồ sơ & ảnh bìa lên Supabase cho cả lớp thấy!");
+            } else {
+                window.SecurityGuard.showSecurityToast("⚠️ Đã lưu trên máy nhưng chưa đồng bộ được Cloud — kiểm tra mạng và thử bấm Lưu lại!");
+            }
         }
     }
 
