@@ -1066,10 +1066,31 @@ window.AzotaApp = (function() {
                 return false;
             }
 
-            const finishLoginCheck = (pinOk) => {
+            const finishLoginCheck = async (pinOk) => {
                 if (!pinOk) {
                     this.handleFailedAttempt(`Mật khẩu không chính xác cho tài khoản @${matchedAcc.nickname}!`);
                     return;
+                }
+                // Mức 2 — Strict Single-Device Online Lock (chặn 2 thiết bị dùng chung 1 tài khoản học sinh cùng lúc)
+                if (!matchedAcc.isAdmin && window.AsetaOnlinePresence && typeof window.AsetaOnlinePresence.checkAccountActiveElsewhere === "function") {
+                    this._isLoggingIn = true;
+                    const sp = document.getElementById("loginBtnSpinner");
+                    const bt = document.getElementById("loginBtnText");
+                    if (sp) sp.classList.remove("hidden");
+                    if (bt) bt.textContent = "ĐANG KIỂM TRA PHIÊN...";
+                    try {
+                        const lockRes = await window.AsetaOnlinePresence.checkAccountActiveElsewhere(matchedAcc.id);
+                        if (lockRes && lockRes.blocked) {
+                            this._isLoggingIn = false;
+                            if (sp) sp.classList.add("hidden");
+                            if (bt) bt.textContent = "Đăng nhập";
+                            const waitMin = Math.max(1, Math.ceil((lockRes.remainSec || 60) / 60));
+                            this.showAlert(`🔒 Tài khoản @${matchedAcc.nickname} đang được sử dụng trên một thiết bị khác! Vui lòng đợi thiết bị kia đăng xuất hoặc thử lại sau ~${waitMin} phút.`, "error");
+                            if (window.AudioHelper) window.AudioHelper.playIncorrect();
+                            return;
+                        }
+                    } catch (_) {}
+                    this._isLoggingIn = false;
                 }
                 this.loginSuccess(matchedAcc, remember);
             };
@@ -2086,8 +2107,6 @@ window.AzotaApp = (function() {
             updateMobileDockActive("root");
         } else if (targetKey === "sidebar-nav-dashboard") {
             updateMobileDockActive("dashboard");
-        } else if (targetKey === "sidebar-nav-exam-schedule") {
-            updateMobileDockActive("examSchedule");
         } else {
             updateMobileDockActive("utilities");
         }
@@ -2113,7 +2132,7 @@ window.AzotaApp = (function() {
             currentActiveViewId = viewId;
         }
 
-        const views = ["explorerView", "homeView", "dashboardView", "utilitiesView", "examScheduleView", "examView", "essayView", "resultView", "notebookView", "creatorView", "bankView", "historyView", "leaderboardView", "solutionsView", "gradeCalcView"];
+        const views = ["explorerView", "homeView", "dashboardView", "utilitiesView", "examView", "essayView", "resultView", "notebookView", "creatorView", "bankView", "historyView", "leaderboardView", "solutionsView", "gradeCalcView"];
         views.forEach(v => {
             const el = document.getElementById(v);
             if (el) {
@@ -2158,12 +2177,6 @@ window.AzotaApp = (function() {
             updateSidebarActive("sidebar-nav-utilities");
             if (window.DashboardHubEngine && typeof window.DashboardHubEngine.renderUtilities === "function") {
                 window.DashboardHubEngine.renderUtilities("utilitiesHubContainer");
-            }
-        } else if (viewId === "examSchedule") {
-            updateActiveAppName("Lịch Thi & Kế Hoạch");
-            updateSidebarActive("sidebar-nav-exam-schedule");
-            if (window.ExamScheduleEngine && typeof window.ExamScheduleEngine.render === "function") {
-                window.ExamScheduleEngine.render("examScheduleContainer");
             }
         } else if (viewId === "home") {
             openFileExplorer('root');
@@ -4983,7 +4996,7 @@ window.AzotaApp = (function() {
         getDashboardData: getDashboardData,
         openDashboard: () => showView("dashboard"),
         openUtilities: () => showView("utilities"),
-        openExamSchedule: () => showView("examSchedule"),
+        openExamSchedule: () => showView("dashboard"),
         openGradeCalculator: () => showView("gradeCalc"),
         openFileExplorer: openFileExplorer,
         openEssayStudy: openEssayStudy,

@@ -181,6 +181,24 @@
     }
 
     /**
+     * Fetch a single student's latest presence row from Supabase (~60ms) for Strict Single-Device Lock.
+     */
+    async function fetchPresenceRow(accountId) {
+        if (!accountId) return { ok: false, row: null };
+        try {
+            const res = await fetch(
+                `${SUPABASE_URL}/rest/v1/aseta_presence?account_id=eq.${encodeURIComponent(accountId)}&select=account_id,status,last_seen,session_id,activity&limit=1`,
+                { headers: sbHeaders(), cache: "no-store" }
+            );
+            if (!res.ok) return { ok: false, row: null, status: res.status };
+            const rows = await res.json();
+            return { ok: true, row: (Array.isArray(rows) && rows.length > 0) ? rows[0] : null, status: res.status };
+        } catch (err) {
+            return { ok: false, row: null, status: 0, error: err };
+        }
+    }
+
+    /**
      * Atomic per-student Online Presence upsert (zero race conditions across 42 students).
      */
     async function upsertPresence(record, opts = {}) {
@@ -403,6 +421,7 @@
         GIST_API_URL,
         isSupabaseReady,
         fetchGist,
+        fetchPresenceRow,
         upsertPresence,
         patchGistFile,
         getStats

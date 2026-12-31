@@ -12,10 +12,27 @@ window.AsetaOnlinePresence = (function () {
     const PRESENCE_FILENAME = "aseta_presence_v1.json";
     const CACHE_KEY = "aseta_presence_cache_v1";
 
-    const ONLINE_TTL_MS = 240000;      // 4 minutes window
-    const HEARTBEAT_MS = 90000;        // 1.5 minutes heartbeat (Supabase has no 60/hr limit!)
+    const ONLINE_TTL_MS = 240000;      // 4 minutes online display window
+    const STRICT_LOCK_TTL_MS = 120000; // 2 minutes strict single-device lock window
+    const HEARTBEAT_MS = 45000;        // 45s heartbeat keeps active session locked continuously
     const POLL_MS = 12000;             // 12s live polling for snappy online updates
     const ACTIVITY_DEBOUNCE_MS = 6000;
+    const DEVICE_ID_KEY = "aseta_device_id_v1";
+
+    function getOrCreateDeviceId() {
+        try {
+            let id = localStorage.getItem(DEVICE_ID_KEY);
+            if (!id || !/^dev_[a-z0-9]{6,20}$/.test(id)) {
+                id = "dev_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+                localStorage.setItem(DEVICE_ID_KEY, id);
+            }
+            return id;
+        } catch (_) {
+            return "dev_" + Math.random().toString(36).slice(2, 12);
+        }
+    }
+
+    const deviceId = getOrCreateDeviceId();
 
     const OFFICIAL_DIRECTORY = (Array.isArray(window.ASETA_CLASS_11A7_ROSTER) && window.ASETA_CLASS_11A7_ROSTER.length > 0)
         ? window.ASETA_CLASS_11A7_ROSTER.map(a => ({
@@ -40,7 +57,8 @@ window.AsetaOnlinePresence = (function () {
 
     const OFFICIAL_IDS = new Set(OFFICIAL_DIRECTORY.map(u => u.id));
 
-    let sessionId = "s_" + Math.random().toString(36).slice(2, 10);
+    let sessionId = deviceId + "|" + Math.random().toString(36).slice(2, 8);
+    let sessionClaimedAt = 0;
     let lastEtag = null;
     let lastRemoteFetchAt = 0;
     let lastSyncOkAt = 0;
@@ -174,6 +192,38 @@ window.AsetaOnlinePresence = (function () {
         return "📚";
     }
 
+    /**
+     * Mức 2 — Strict Online Session Lock:
+     * Blocks login if the account is actively online (< 2 min) on a DIFFERENT device.
+     * Same-device refresh (F5) is always allowed.
+     */
+    async function checkAccountActiveElsewhere(accountId) {
+        if (!accountId || !OFFICIAL_IDS.has(accountId)) return { blocked: false };
+        if (!(window.AsetaCloudBus && typeof window.AsetaCloudBus.fetchPresenceRow === "function")) {
+            return { blocked: false };
+        }
+        const res = await window.AsetaCloudBus.fetchPresenceRow(accountId);
+        if (!res || !res.ok || !res.row) return { blocked: false };
+
+        const row = res.row;
+        const lastSeen = Number(row.last_seen || 0);
+        const ageMs = Date.now() - lastSeen;
+        const remoteSession = String(row.session_id || "");
+        const remoteDeviceId = remoteSession.split("|")[0] || "";
+        const isActive = row.status !== "offline" && lastSeen > 0 && ageMs >= -30000 && ageMs < STRICT_LOCK_TTL_MS;
+
+        if (isActive && remoteDeviceId && remoteDeviceId !== deviceId) {
+            const remainSec = Math.max(15, Math.ceil((STRICT_LOCK_TTL_MS - Math.max(0, ageMs)) / 1000));
+            return {
+                blocked: true,
+                remainSec,
+                activity: row.activity || "Đang trực tuyến",
+                remoteDeviceId
+            };
+        }
+        return { blocked: false };
+    }
+
     function buildMergedDirectory() {
         const now = Date.now();
         const me = getCurrentUser();
@@ -293,6 +343,23 @@ window.AsetaOnlinePresence = (function () {
                     });
                     remoteUsers = cleaned;
                     saveCache();
+
+                    // Defense-in-depth: if a different device somehow raced & claimed this student account, auto-logout
+                    const me = getCurrentUser();
+                    if (me && !me.isAdmin && sessionClaimedAt > 0 && cleaned[me.id]) {
+                        const r = cleaned[me.id];
+                        const rDev = String(r.sessionId || "").split("|")[0] || "";
+                        const rSeen = Number(r.lastSeen || 0);
+                        if (r.status !== "offline" && rDev && rDev !== deviceId && rSeen > sessionClaimedAt + 3000) {
+                            sessionClaimedAt = 0;
+                            if (window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
+                                window.SecurityGuard.showSecurityToast("🔒 Tài khoản đang được đăng nhập trên thiết bị khác — tự động đăng xuất!");
+                            }
+                            if (window.AuthGate && typeof window.AuthGate.logout === "function") {
+                                setTimeout(() => window.AuthGate.logout(), 900);
+                            }
+                        }
+                    }
                 }
             }
             lastRemoteFetchAt = Date.now();
@@ -400,6 +467,7 @@ window.AsetaOnlinePresence = (function () {
 
             if (resOk) {
                 if (newEtag) lastEtag = newEtag;
+                if (status === "online") sessionClaimedAt = now;
                 lastSyncOkAt = Date.now();
                 lastRemoteFetchAt = Date.now();
                 lastPushAt = Date.now();
@@ -716,6 +784,8 @@ window.AsetaOnlinePresence = (function () {
         togglePopover,
         toggleMobileDrawer: togglePopover, // backward compatibility alias
         openMemberProfile,
+        checkAccountActiveElsewhere,
+        getDeviceId: () => deviceId,
         getOnlineUsers: () => buildMergedDirectory().filter(u => u.isOnline),
         getAllDirectory: buildMergedDirectory
     };
