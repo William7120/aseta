@@ -1,32 +1,36 @@
 // =========================================================================
-// ASETA CLOUD BUS v1.0 & CENTRAL TICKER
-// Unifies all 4 Cloud Gist engines (Progress, Presence, Profiles, Solutions):
-// 1. In-Flight GET Deduplication & 8s TTL Coalescing (4 GETs -> 1 GET)
-// 2. Shared ETag Conditional Requests (304 Not Modified = 0 bytes, 0 quota)
-// 3. Serialized Write Queue Mutex + Multi-File Coalescing (zero 409/403 clashes)
-// 4. Visibility-Aware Central Ticker (pauses idle work when tab hidden)
-// 5. Real-time Telemetry for Admin Diagnostics Panel
+// ASETA CLOUD BUS v2.0 — SUPABASE REALTIME & POSTGRES BACKEND + CENTRAL TICKER
+// Powers all 4 Cloud engines (Online Presence, BXH Progress, Profiles, Solutions)
+// with ZERO GitHub tokens required on student devices and ZERO 60 req/hr limits:
+// 1. Atomic per-student rows in `public.aseta_presence` (zero race conditions)
+// 2. Unified JSON documents in `public.aseta_cloud_files` (BXH, Profiles, Solutions)
+// 3. In-Flight GET Deduplication & 6s TTL Coalescing
+// 4. Serialized Write Queue Mutex + Multi-File Coalescing
+// 5. Visibility-Aware Central Ticker (pauses idle work when tab hidden)
 // =========================================================================
 
 (function (window) {
     "use strict";
 
-    const GIST_API_URL = "https://api.github.com/gists/589a26500953aa5bbd464b463c1cfd65";
-    const GET_CACHE_TTL_MS = 8000;
-    const COALESCE_WINDOW_MS = 320;
+    const SUPABASE_URL = "https://hslmlaficscikofyttrz.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kTZPKvQyU9vqupGQJTVXeQ_43o2uayV";
+    const GIST_API_URL = SUPABASE_URL + "/rest/v1";
 
-    let sharedFiles = null; // { [filename]: { content, truncated, raw_url } }
-    let sharedEtag = null;
+    const GET_CACHE_TTL_MS = 6000;
+    const COALESCE_WINDOW_MS = 260;
+
+    let sharedFiles = null; // { [filename]: { content, truncated } }
     let lastFetchOkAt = 0;
     let inFlightGet = null;
 
     // Write Mutex & Multi-File Coalescing Queue
-    let pendingFiles = {}; // { [filename]: { content, resolvers: [], token, callers: [] } }
+    let pendingFiles = {}; // { [filename]: { content, resolvers: [] } }
     let coalesceTimer = null;
     let writeChain = Promise.resolve();
     let globalPatchCooldownUntil = 0;
 
     const stats = {
+        backend: "supabase",
         httpGets: 0,
         coalescedGets: 0,
         notModified304: 0,
@@ -44,28 +48,65 @@
         }
     }
 
-    function normalizeAuthHeader(token) {
-        if (!token) return null;
-        return token.startsWith("Bearer ") || token.startsWith("token ") ? token : ("Bearer " + token);
+    function sbHeaders(extra = {}) {
+        return {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Accept": "application/json",
+            ...extra
+        };
+    }
+
+    function normalizeFilename(filename) {
+        if (filename === "aseta_solutions.json") return "aseta_solutions_v1.json";
+        return filename;
+    }
+
+    function isSupabaseReady() {
+        return !!(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
     }
 
     /**
-     * Unified Gist GET with in-flight deduplication, 8s TTL cache, and ETag 304 support.
-     * Returns: { ok, status, notModified, files, fromCache }
+     * Build `aseta_presence_v1.json` content from atomic `public.aseta_presence` rows.
+     */
+    function presenceRowsToFileContent(rows) {
+        const users = {};
+        if (Array.isArray(rows)) {
+            rows.forEach((r) => {
+                if (!r || !r.account_id) return;
+                users[r.account_id] = {
+                    id: r.account_id,
+                    name: r.name || "",
+                    nickname: r.nickname || "",
+                    avatar: r.avatar || "🎓",
+                    isAdmin: !!r.is_admin,
+                    status: r.status || "online",
+                    activity: r.activity || "",
+                    view: r.view || "dashboard",
+                    lastSeen: Number(r.last_seen || 0),
+                    sessionId: r.session_id || ""
+                };
+            });
+        }
+        return JSON.stringify({
+            version: 2,
+            updatedAt: Date.now(),
+            users
+        });
+    }
+
+    /**
+     * Unified Cloud GET (drop-in replacement for fetchGist) with 6s TTL & in-flight deduplication.
+     * Fetches `aseta_cloud_files` + `aseta_presence` in parallel from Supabase Singapore.
      */
     async function fetchGist(opts = {}) {
         const force = !!opts.force;
-        const useEtag = opts.useEtag !== false;
-        const token = opts.token || "";
         const now = Date.now();
 
-        // 1. Return fresh TTL-cached files without hitting network if not forced
         if (!force && sharedFiles && (now - lastFetchOkAt) < GET_CACHE_TTL_MS) {
             stats.coalescedGets++;
             return { ok: true, status: 200, notModified: false, files: sharedFiles, fromCache: true };
         }
 
-        // 2. Join existing in-flight GET request if one is already running
         if (inFlightGet && !force) {
             stats.coalescedGets++;
             return inFlightGet;
@@ -74,46 +115,60 @@
         const runFetch = async () => {
             const t0 = performance.now();
             try {
-                const headers = { "Accept": "application/vnd.github+json" };
-                const auth = normalizeAuthHeader(token);
-                if (auth) headers["Authorization"] = auth;
-                if (useEtag && sharedEtag && sharedFiles && !force) {
-                    headers["If-None-Match"] = sharedEtag;
-                }
-
                 stats.httpGets++;
-                const res = await fetch(GIST_API_URL, { headers, cache: "no-store" });
+                const [filesRes, presRes] = await Promise.all([
+                    fetch(`${SUPABASE_URL}/rest/v1/aseta_cloud_files?select=filename,content,updated_at`, {
+                        headers: sbHeaders(),
+                        cache: "no-store"
+                    }),
+                    fetch(`${SUPABASE_URL}/rest/v1/aseta_presence?select=*`, {
+                        headers: sbHeaders(),
+                        cache: "no-store"
+                    })
+                ]);
+
                 stats.lastLatencyMs = Math.round(performance.now() - t0);
                 stats.lastUpdatedAt = Date.now();
 
-                if (res.status === 304) {
-                    stats.notModified304++;
-                    stats.lastStatus = "304 OK";
-                    lastFetchOkAt = Date.now();
-                    return { ok: true, status: 304, notModified: true, files: sharedFiles || {}, fromCache: false };
-                }
-
-                if (!res.ok) {
+                if (!filesRes.ok && !presRes.ok) {
                     stats.errors++;
-                    stats.lastStatus = "GET " + res.status;
-                    diag("warn", `Gist GET failed (${res.status}) for ${opts.caller || "unknown"}`);
-                    return { ok: false, status: res.status, notModified: false, files: sharedFiles, fromCache: false };
+                    stats.lastStatus = "GET " + filesRes.status;
+                    diag("warn", `Supabase GET failed (${filesRes.status}/${presRes.status}) for ${opts.caller || "unknown"}`);
+                    return { ok: false, status: filesRes.status, notModified: false, files: sharedFiles, fromCache: false };
                 }
 
-                const etag = res.headers.get("ETag") || res.headers.get("etag");
-                if (etag) sharedEtag = etag;
+                const nextFiles = { ...(sharedFiles || {}) };
 
-                const data = await res.json();
-                if (data && data.files && typeof data.files === "object") {
-                    sharedFiles = data.files;
+                if (filesRes.ok) {
+                    const rows = await filesRes.json();
+                    if (Array.isArray(rows)) {
+                        rows.forEach((row) => {
+                            if (!row || !row.filename) return;
+                            const entry = { content: String(row.content || "{}"), truncated: false };
+                            nextFiles[row.filename] = entry;
+                            if (row.filename === "aseta_solutions_v1.json") {
+                                nextFiles["aseta_solutions.json"] = entry;
+                            }
+                        });
+                    }
                 }
+
+                if (presRes.ok) {
+                    const presRows = await presRes.json();
+                    nextFiles["aseta_presence_v1.json"] = {
+                        content: presenceRowsToFileContent(presRows),
+                        truncated: false
+                    };
+                }
+
+                sharedFiles = nextFiles;
                 lastFetchOkAt = Date.now();
                 stats.lastStatus = "200 OK";
-                return { ok: true, status: 200, notModified: false, files: sharedFiles || {}, fromCache: false };
+                return { ok: true, status: 200, notModified: false, files: sharedFiles, fromCache: false };
             } catch (err) {
                 stats.errors++;
                 stats.lastStatus = "Network Error";
-                diag("warn", `Gist GET error: ${err && err.message ? err.message : "offline"}`);
+                diag("warn", `Supabase GET error: ${err && err.message ? err.message : "offline"}`);
                 return { ok: false, status: 0, notModified: false, files: sharedFiles, fromCache: false, error: err };
             } finally {
                 if (inFlightGet === promise) inFlightGet = null;
@@ -126,7 +181,54 @@
     }
 
     /**
-     * Flush all coalesced file writes inside the serialized write mutex.
+     * Atomic per-student Online Presence upsert (zero race conditions across 42 students).
+     */
+    async function upsertPresence(record, opts = {}) {
+        if (!record || !record.id) return { ok: false, status: 400 };
+        const payload = {
+            account_id: String(record.id),
+            name: String(record.name || "").slice(0, 80),
+            nickname: String(record.nickname || "").slice(0, 40),
+            avatar: String(record.avatar || "🎓").slice(0, 16),
+            is_admin: !!record.isAdmin,
+            status: (record.status === "offline" || record.status === "away") ? record.status : "online",
+            activity: String(record.activity || "").slice(0, 80),
+            view: String(record.view || "dashboard").slice(0, 40),
+            last_seen: Number(record.lastSeen || Date.now()),
+            session_id: String(record.sessionId || "").slice(0, 40),
+            updated_at: new Date().toISOString()
+        };
+
+        const t0 = performance.now();
+        try {
+            stats.httpPatches++;
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/aseta_presence?on_conflict=account_id`, {
+                method: "POST",
+                headers: sbHeaders({
+                    "Content-Type": "application/json",
+                    "Prefer": "resolution=merge-duplicates,return=minimal"
+                }),
+                body: JSON.stringify(payload),
+                keepalive: !!opts.keepalive
+            });
+            stats.lastLatencyMs = Math.round(performance.now() - t0);
+            stats.lastUpdatedAt = Date.now();
+            if (res.ok) {
+                stats.lastStatus = "PRESENCE 200";
+                return { ok: true, status: res.status };
+            }
+            stats.errors++;
+            stats.lastStatus = "PRESENCE " + res.status;
+            return { ok: false, status: res.status };
+        } catch (err) {
+            stats.errors++;
+            stats.lastStatus = "PRESENCE NetErr";
+            return { ok: false, status: 0, error: err };
+        }
+    }
+
+    /**
+     * Flush all coalesced file upserts inside the serialized write mutex.
      */
     function scheduleFlush() {
         if (coalesceTimer) return;
@@ -151,63 +253,56 @@
                     return;
                 }
 
-                const filesPayload = {};
-                let chosenToken = "";
-                fileNames.forEach(fn => {
-                    filesPayload[fn] = { content: batch[fn].content };
-                    if (!chosenToken && batch[fn].token) chosenToken = batch[fn].token;
-                });
+                const nowIso = new Date().toISOString();
+                const rowsPayload = fileNames.map((fn) => ({
+                    filename: normalizeFilename(fn),
+                    content: batch[fn].content,
+                    updated_at: nowIso
+                }));
 
                 const t0 = performance.now();
                 try {
                     stats.httpPatches++;
-                    const headers = {
-                        "Accept": "application/vnd.github+json",
-                        "Content-Type": "application/json"
-                    };
-                    const auth = normalizeAuthHeader(chosenToken);
-                    if (auth) headers["Authorization"] = auth;
-
-                    const res = await fetch(GIST_API_URL, {
-                        method: "PATCH",
-                        headers,
-                        body: JSON.stringify({ files: filesPayload })
+                    const res = await fetch(`${SUPABASE_URL}/rest/v1/aseta_cloud_files?on_conflict=filename`, {
+                        method: "POST",
+                        headers: sbHeaders({
+                            "Content-Type": "application/json",
+                            "Prefer": "resolution=merge-duplicates,return=minimal"
+                        }),
+                        body: JSON.stringify(rowsPayload)
                     });
 
                     stats.lastLatencyMs = Math.round(performance.now() - t0);
                     stats.lastUpdatedAt = Date.now();
 
                     if (res.ok) {
-                        stats.lastStatus = "PATCH 200";
-                        sharedEtag = null; // Force next GET to receive canonical fresh ETag
+                        stats.lastStatus = "UPSERT 200";
                         if (!sharedFiles) sharedFiles = {};
-                        fileNames.forEach(fn => {
-                            sharedFiles[fn] = { content: batch[fn].content, truncated: false };
+                        fileNames.forEach((fn) => {
+                            const entry = { content: batch[fn].content, truncated: false };
+                            sharedFiles[fn] = entry;
+                            sharedFiles[normalizeFilename(fn)] = entry;
                         });
                         lastFetchOkAt = Date.now();
-                        const newEtag = res.headers.get("ETag") || res.headers.get("etag");
                         fileNames.forEach(fn => {
-                            batch[fn].resolvers.forEach(r => r({ ok: true, status: res.status, etag: newEtag }));
+                            batch[fn].resolvers.forEach(r => r({ ok: true, status: res.status }));
                         });
                     } else {
                         stats.errors++;
-                        stats.lastStatus = "PATCH " + res.status;
+                        stats.lastStatus = "UPSERT " + res.status;
                         const retryAfterSec = Number(res.headers.get("retry-after") || 0);
-                        if (res.status === 403 || res.status === 429) {
-                            const cooldown = Math.max(60000, retryAfterSec * 1000);
-                            globalPatchCooldownUntil = Date.now() + cooldown;
-                            diag("warn", `Gist PATCH rate-limited (${res.status}), global cooldown ${Math.round(cooldown / 1000)}s`);
-                        } else {
-                            diag("warn", `Gist PATCH failed (${res.status}) for [${fileNames.join(", ")}]`);
+                        if (res.status === 429) {
+                            globalPatchCooldownUntil = Date.now() + Math.max(30000, retryAfterSec * 1000);
                         }
+                        diag("warn", `Supabase UPSERT failed (${res.status}) for [${fileNames.join(", ")}]`);
                         fileNames.forEach(fn => {
                             batch[fn].resolvers.forEach(r => r({ ok: false, status: res.status, retryAfterSec }));
                         });
                     }
                 } catch (err) {
                     stats.errors++;
-                    stats.lastStatus = "PATCH NetErr";
-                    diag("warn", `Gist PATCH network error: ${err && err.message ? err.message : "offline"}`);
+                    stats.lastStatus = "UPSERT NetErr";
+                    diag("warn", `Supabase UPSERT network error: ${err && err.message ? err.message : "offline"}`);
                     fileNames.forEach(fn => {
                         batch[fn].resolvers.forEach(r => r({ ok: false, status: 0, error: err }));
                     });
@@ -217,46 +312,38 @@
     }
 
     /**
-     * Queue a serialized PATCH for a single Gist file.
-     * Keepalive beacons (pagehide) bypass the coalesce delay so browsers don't drop them.
+     * Queue a serialized cloud file write (drop-in replacement for patchGistFile).
+     * Zero GitHub token required — automatically authenticated via Supabase Publishable Key + RLS.
      */
     function patchGistFile(filename, contentString, opts = {}) {
         if (!filename || typeof contentString !== "string") {
             return Promise.resolve({ ok: false, status: 400 });
         }
-        if (!opts.token || !String(opts.token).trim()) {
-            return Promise.resolve({ ok: false, status: 401, noToken: true });
-        }
+        const normName = normalizeFilename(filename);
 
         if (opts.keepalive) {
-            const headers = {
-                "Accept": "application/vnd.github+json",
-                "Content-Type": "application/json"
-            };
-            const auth = normalizeAuthHeader(opts.token || "");
-            if (auth) headers["Authorization"] = auth;
             stats.httpPatches++;
-            return fetch(GIST_API_URL, {
-                method: "PATCH",
-                headers,
-                body: JSON.stringify({ files: { [filename]: { content: contentString } } }),
+            return fetch(`${SUPABASE_URL}/rest/v1/aseta_cloud_files?on_conflict=filename`, {
+                method: "POST",
+                headers: sbHeaders({
+                    "Content-Type": "application/json",
+                    "Prefer": "resolution=merge-duplicates,return=minimal"
+                }),
+                body: JSON.stringify([{ filename: normName, content: contentString, updated_at: new Date().toISOString() }]),
                 keepalive: true
             }).then(res => ({ ok: res.ok, status: res.status })).catch(() => ({ ok: false, status: 0 }));
         }
 
         return new Promise((resolve) => {
-            if (!pendingFiles[filename]) {
-                pendingFiles[filename] = {
+            if (!pendingFiles[normName]) {
+                pendingFiles[normName] = {
                     content: contentString,
-                    token: opts.token || "",
                     resolvers: [resolve]
                 };
             } else {
-                // Coalesce newer write to same file
                 stats.coalescedPatches++;
-                pendingFiles[filename].content = contentString;
-                if (opts.token) pendingFiles[filename].token = opts.token;
-                pendingFiles[filename].resolvers.push(resolve);
+                pendingFiles[normName].content = contentString;
+                pendingFiles[normName].resolvers.push(resolve);
             }
             scheduleFlush();
         });
@@ -311,9 +398,12 @@
     });
 
     const AsetaCloudBus = Object.freeze({
-        version: "1.0",
+        version: "2.0-supabase",
+        SUPABASE_URL,
         GIST_API_URL,
+        isSupabaseReady,
         fetchGist,
+        upsertPresence,
         patchGistFile,
         getStats
     });

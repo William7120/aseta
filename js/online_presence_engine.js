@@ -12,10 +12,10 @@ window.AsetaOnlinePresence = (function () {
     const PRESENCE_FILENAME = "aseta_presence_v1.json";
     const CACHE_KEY = "aseta_presence_cache_v1";
 
-    const ONLINE_TTL_MS = 360000;      // 6 minutes window
-    const HEARTBEAT_MS = 210000;       // 3.5 minutes heartbeat (keeps GitHub PATCH quota healthy for BXH)
-    const POLL_MS = 25000;             // 25s ETag 304 polling
-    const ACTIVITY_DEBOUNCE_MS = 15000;
+    const ONLINE_TTL_MS = 240000;      // 4 minutes window
+    const HEARTBEAT_MS = 90000;        // 1.5 minutes heartbeat (Supabase has no 60/hr limit!)
+    const POLL_MS = 12000;             // 12s live polling for snappy online updates
+    const ACTIVITY_DEBOUNCE_MS = 6000;
 
     const OFFICIAL_DIRECTORY = (Array.isArray(window.ASETA_CLASS_11A7_ROSTER) && window.ASETA_CLASS_11A7_ROSTER.length > 0)
         ? window.ASETA_CLASS_11A7_ROSTER.map(a => ({
@@ -359,34 +359,43 @@ window.AsetaOnlinePresence = (function () {
             let retryAfter = 0;
             let newEtag = null;
 
-            const token = getSyncToken();
-            if (!token) return false;
-
-            if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
-                const busRes = await window.AsetaCloudBus.patchGistFile(PRESENCE_FILENAME, contentStr, {
-                    token,
-                    keepalive: !!options.keepalive,
-                    caller: "online_presence"
+            const hasSupabase = !!(window.AsetaCloudBus && window.AsetaCloudBus.isSupabaseReady && window.AsetaCloudBus.isSupabaseReady());
+            if (hasSupabase && window.AsetaCloudBus.upsertPresence) {
+                const busRes = await window.AsetaCloudBus.upsertPresence(nextUsers[me.id], {
+                    keepalive: !!options.keepalive
                 });
                 resOk = !!busRes.ok;
                 resStatus = busRes.status || 0;
-                retryAfter = Number(busRes.retryAfterSec || 0);
-                newEtag = busRes.etag || null;
             } else {
-                const res = await fetch(GIST_API_URL, {
-                    method: "PATCH",
-                    headers: {
-                        "Accept": "application/vnd.github.v3+json",
-                        "Authorization": `token ${token}`,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ files: { [PRESENCE_FILENAME]: { content: contentStr } } }),
-                    keepalive: !!options.keepalive
-                });
-                resOk = res.ok;
-                resStatus = res.status;
-                retryAfter = Number(res.headers.get("retry-after") || 0);
-                newEtag = res.headers.get("etag");
+                const token = getSyncToken();
+                if (!token) return false;
+
+                if (window.AsetaCloudBus && window.AsetaCloudBus.patchGistFile) {
+                    const busRes = await window.AsetaCloudBus.patchGistFile(PRESENCE_FILENAME, contentStr, {
+                        token,
+                        keepalive: !!options.keepalive,
+                        caller: "online_presence"
+                    });
+                    resOk = !!busRes.ok;
+                    resStatus = busRes.status || 0;
+                    retryAfter = Number(busRes.retryAfterSec || 0);
+                    newEtag = busRes.etag || null;
+                } else {
+                    const res = await fetch(GIST_API_URL, {
+                        method: "PATCH",
+                        headers: {
+                            "Accept": "application/vnd.github.v3+json",
+                            "Authorization": `token ${token}`,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ files: { [PRESENCE_FILENAME]: { content: contentStr } } }),
+                        keepalive: !!options.keepalive
+                    });
+                    resOk = res.ok;
+                    resStatus = res.status;
+                    retryAfter = Number(res.headers.get("retry-after") || 0);
+                    newEtag = res.headers.get("etag");
+                }
             }
 
             if (resOk) {

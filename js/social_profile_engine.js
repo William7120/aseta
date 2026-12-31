@@ -422,8 +422,9 @@ window.AsetaSocialProfile = (function () {
 
     async function pushProfileToCloud(accId) {
         if (!OFFICIAL_IDS.includes(accId) || isSavingCloud) return false;
+        const hasSupabase = !!(window.AsetaCloudBus && window.AsetaCloudBus.isSupabaseReady && window.AsetaCloudBus.isSupabaseReady());
         const token = getSyncToken();
-        if (!token) {
+        if (!token && !hasSupabase) {
             saveCache();
             return false;
         }
