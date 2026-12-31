@@ -11,10 +11,23 @@
 window.Class11A7JournalEngine = (function () {
   "use strict";
 
-  // Công tắc bật/tắt tính năng Kỷ Niệm 11A7.
-  // Đang tạm đặt false để bảo trì & nâng cấp lưu trữ video ngoài GitHub Pages.
-  // Khi phát triển xong, đổi lại thành true để mở lại toàn bộ tính năng.
-  const FEATURE_ENABLED = false;
+  // Công tắc bật/tắt tính năng Kỷ Niệm 11A7 — ĐÃ NÂNG CẤP LÊN SUPABASE STORAGE & LƯU BÚT CLOUD!
+  const FEATURE_ENABLED = true;
+  const SB_BASE_URL = "https://hslmlaficscikofyttrz.supabase.co";
+  const SB_KEY = "sb_publishable_kTZPKvQyU9vqupGQJTVXeQ_43o2uayV";
+  const VIDEO_CDN_BASE = SB_BASE_URL + "/storage/v1/object/public/aseta-memories/videos/";
+
+  function escapeHtml(str) {
+    if (window.AsetaSecurity && typeof window.AsetaSecurity.escapeHTML === "function") {
+      return window.AsetaSecurity.escapeHTML(str);
+    }
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function buildMaintenanceModalHtml() {
     return `
@@ -268,11 +281,11 @@ window.Class11A7JournalEngine = (function () {
   // Combined Photos Array for Lightbox and Slider
   const ALL_PHOTOS = [...PHOTOS_11A7, ...PHOTOS_10A7];
 
-  // --- 8 Authentic Videos from 10A7 Archive ---
+  // --- 8 Authentic Videos hosted on Supabase Storage CDN (zero Git bloat!) ---
   const ALL_VIDEOS = [
     {
       id: "video_20_10_full",
-      src: "assets/10a7/videos/video_20_10_full.mp4",
+      src: VIDEO_CDN_BASE + "video_20_10_full.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_20_10_full.jpg",
       title: "Đại Lễ 20/10 — Toàn Cảnh Kỷ Niệm 10A7",
       desc: "Thước phim trọn vẹn không khí tưng bừng ngày 20/10: phái nam chuẩn bị hoa, quà và nụ cười rạng rỡ của phái nữ 10A7.",
@@ -283,7 +296,7 @@ window.Class11A7JournalEngine = (function () {
     },
     {
       id: "video_20_11_full",
-      src: "assets/10a7/videos/video_20_11_full.mp4",
+      src: VIDEO_CDN_BASE + "video_20_11_full.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_20_11_full.jpg",
       title: "Tri Ân Thầy Cô 20/11 — Giai Điệu Thanh Xuân",
       desc: "Toàn bộ tiết mục văn nghệ và khoảnh khắc tri ân ấm áp của đại gia đình 10A7 gửi đến thầy cô.",
@@ -294,7 +307,7 @@ window.Class11A7JournalEngine = (function () {
     },
     {
       id: "video_19_11_part1",
-      src: "assets/10a7/videos/video_19_11_part1.mp4",
+      src: VIDEO_CDN_BASE + "video_19_11_part1.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_19_11_part1.jpg",
       title: "Lễ 19/11 (Phần 1) — Rộn Rã Lớp Học",
       desc: "Những giây phút tập dượt và hoạt náo vui tươi của các bạn học sinh 10A7 trước ngày hội lớn.",
@@ -305,7 +318,7 @@ window.Class11A7JournalEngine = (function () {
     },
     {
       id: "video_19_11_part2",
-      src: "assets/10a7/videos/video_19_11_part2.mp4",
+      src: VIDEO_CDN_BASE + "video_19_11_part2.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_19_11_part2.jpg",
       title: "Lễ 19/11 (Phần 2) — Tiếng Cười Tuổi Học Trò",
       desc: "Kỷ niệm khó phai với những màn pha trò dí dỏm và sự gắn kết thân thương của cả lớp.",
@@ -316,7 +329,7 @@ window.Class11A7JournalEngine = (function () {
     },
     {
       id: "video_20_10_clip1",
-      src: "assets/10a7/videos/video_20_10_clip1.mp4",
+      src: VIDEO_CDN_BASE + "video_20_10_clip1.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_20_10_clip1.jpg",
       title: "Khoảnh Khắc Tặng Hoa & Quà 20/10",
       desc: "Từng cành hoa hồng trao tay các bạn nữ sinh 10A7 duyên dáng trong tà áo dài.",
@@ -327,7 +340,7 @@ window.Class11A7JournalEngine = (function () {
     },
     {
       id: "video_20_10_clip2",
-      src: "assets/10a7/videos/video_20_10_clip2.mp4",
+      src: VIDEO_CDN_BASE + "video_20_10_clip2.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_20_10_clip2.jpg",
       title: "Nụ Cười Tuổi 16 — Lời Chúc 20/10",
       desc: "Lời chúc dễ thương và những nụ cười tươi tắn nhất của phái đẹp 10A7.",
@@ -338,7 +351,7 @@ window.Class11A7JournalEngine = (function () {
     },
     {
       id: "video_20_10_clip3",
-      src: "assets/10a7/videos/video_20_10_clip3.mp4",
+      src: VIDEO_CDN_BASE + "video_20_10_clip3.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_20_10_clip3.jpg",
       title: "Hậu Trường Trang Trí Bảng Đen 20/10",
       desc: "Cùng ngắm nhìn nét vẽ nắn nót dòng chữ Happy Women’s Day trên bảng lớp.",
@@ -349,7 +362,7 @@ window.Class11A7JournalEngine = (function () {
     },
     {
       id: "video_20_10_clip4",
-      src: "assets/10a7/videos/video_20_10_clip4.mp4",
+      src: VIDEO_CDN_BASE + "video_20_10_clip4.mp4",
       thumb: "assets/10a7/video_thumbs/thumb_20_10_clip4.jpg",
       title: "Quẩy Hết Mình Ngày Phụ Nữ Việt Nam",
       desc: "Bóng bay bay khắp phòng học và tiếng cười vang vọng khắp hành lang trường TVG.",
@@ -360,10 +373,25 @@ window.Class11A7JournalEngine = (function () {
     },
   ];
 
-  // --- LocalStorage Notes ---
+  // --- Shared Cloud Notes (Supabase `public.aseta_memories_notes` + Local Fallback) ---
   const STORAGE_KEY = "aseta_class_a7_custom_notes_v6";
+  let cloudNotesCache = [];
+
+  function getActiveAccountMeta() {
+    try {
+      const accId = localStorage.getItem("azota_current_account_id") || "acc_guest";
+      if (window.AsetaSocialProfile && window.AsetaSocialProfile.getProfile) {
+        const p = window.AsetaSocialProfile.getProfile(accId);
+        if (p) return { id: accId, name: p.displayName || p.shortName || p.name || "Thành viên A7" };
+      }
+      return { id: accId, name: "Thành viên A7" };
+    } catch (_) {
+      return { id: "acc_guest", name: "Thành viên A7" };
+    }
+  }
 
   function loadCustomNotes() {
+    if (cloudNotesCache.length > 0) return cloudNotesCache;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
@@ -372,16 +400,89 @@ window.Class11A7JournalEngine = (function () {
     }
   }
 
-  function saveCustomNote(note) {
+  async function fetchCloudNotes() {
     try {
-      const list = loadCustomNotes();
-      list.unshift(note);
+      const res = await fetch(`${SB_BASE_URL}/rest/v1/aseta_memories_notes?select=*&order=created_at.desc&limit=60`, {
+        headers: { apikey: SB_KEY, Accept: "application/json" },
+        cache: "no-store"
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (Array.isArray(rows)) {
+        cloudNotesCache = rows.map((r) => ({
+          id: r.id,
+          accountId: r.account_id || "acc_guest",
+          author: r.author || "Thành viên A7",
+          title: r.title || "Lời nhắn gửi A7",
+          content: r.content || "",
+          likedBy: Array.isArray(r.liked_by) ? r.liked_by : [],
+          createdAt: r.created_at ? new Date(r.created_at).toLocaleDateString("vi-VN") : ""
+        }));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudNotesCache)); } catch (_) {}
+        renderNotes();
+      }
+    } catch (_) {}
+  }
+
+  async function saveCustomNote(note) {
+    try {
+      const list = [note, ...loadCustomNotes().filter((x) => x.id !== note.id)];
+      cloudNotesCache = list;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       renderNotes();
-      return true;
-    } catch (e) {
+    } catch (_) {}
+
+    try {
+      const res = await fetch(`${SB_BASE_URL}/rest/v1/aseta_memories_notes`, {
+        method: "POST",
+        headers: {
+          apikey: SB_KEY,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({
+          id: note.id,
+          account_id: note.accountId || "acc_guest",
+          author: String(note.author || "Thành viên A7").slice(0, 60),
+          title: String(note.title || "Lời nhắn gửi A7").slice(0, 120),
+          content: String(note.content || "").slice(0, 800),
+          tag: "11A7",
+          liked_by: []
+        })
+      });
+      if (res.ok && window.SecurityGuard && window.SecurityGuard.showSecurityToast) {
+        window.SecurityGuard.showSecurityToast("💌 Đã ghim lưu bút của bạn lên bảng chung cả lớp 11A7!");
+      }
+      return res.ok;
+    } catch (_) {
       return false;
     }
+  }
+
+  async function toggleNoteLike(noteId) {
+    const me = getActiveAccountMeta();
+    const list = loadCustomNotes();
+    const target = list.find((n) => n.id === noteId);
+    if (!target) return;
+    const set = new Set(Array.isArray(target.likedBy) ? target.likedBy : []);
+    if (set.has(me.id)) set.delete(me.id);
+    else set.add(me.id);
+    target.likedBy = Array.from(set);
+    cloudNotesCache = list;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+    renderNotes();
+
+    try {
+      await fetch(`${SB_BASE_URL}/rest/v1/aseta_memories_notes?id=eq.${encodeURIComponent(noteId)}`, {
+        method: "PATCH",
+        headers: {
+          apikey: SB_KEY,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ liked_by: target.likedBy })
+      });
+    } catch (_) {}
   }
 
   // --- Nhạc Nền: Ấn Nút Nhớ... Thả Giấc Mơ (Sơn Tùng M-TP) ---
@@ -663,6 +764,11 @@ window.Class11A7JournalEngine = (function () {
   function openAddNoteModal() {
     const modal = document.getElementById("galleryAddNoteModal");
     if (modal) {
+      const authorEl = document.getElementById("noteAuthorInput");
+      if (authorEl && !authorEl.value.trim()) {
+        const me = getActiveAccountMeta();
+        if (me.name && me.name !== "Thành viên A7") authorEl.value = me.name;
+      }
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
@@ -680,8 +786,9 @@ window.Class11A7JournalEngine = (function () {
     const authorEl = document.getElementById("noteAuthorInput");
     const titleEl = document.getElementById("noteTitleInput");
     const contentEl = document.getElementById("noteContentInput");
+    const me = getActiveAccountMeta();
 
-    const author = authorEl ? authorEl.value.trim() : "Thành viên A7";
+    const author = authorEl ? authorEl.value.trim() : me.name;
     const title = titleEl ? titleEl.value.trim() : "Kỷ niệm thanh xuân A7";
     const content = contentEl ? contentEl.value.trim() : "";
 
@@ -691,10 +798,12 @@ window.Class11A7JournalEngine = (function () {
     }
 
     const note = {
-      id: "note_" + Date.now(),
-      author: author || "Thành viên A7",
+      id: "note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      accountId: me.id,
+      author: author || me.name || "Thành viên A7",
       title: title || "Lời nhắn gửi A7",
       content,
+      likedBy: [],
       createdAt: new Date().toLocaleDateString("vi-VN"),
     };
 
@@ -874,34 +983,29 @@ window.Class11A7JournalEngine = (function () {
              onclick="window.Class11A7JournalEngine.openVideo(${idx})"
              title="${v.title} — Chạm để xem từ đầu có âm thanh">
           
-          <!-- Khung Video Player chạy liên tục (Muted Loop) -->
+          <!-- Thumbnail sắc nét (chỉ tải video MP4 khi người dùng bấm xem -> 0 lag, tiết kiệm 95% băng thông!) -->
           <div class="relative w-full aspect-video overflow-hidden bg-black">
-            <video src="${v.src}" 
-                   poster="${v.thumb}"
-                   autoplay 
-                   muted 
-                   loop 
-                   playsinline 
-                   preload="metadata"
-                   class="w-full h-full object-cover pointer-events-none transition-transform duration-700 ease-out group-hover:scale-105">
-            </video>
+            <img src="${v.thumb}"
+                 alt="${escapeHtml(v.title)}"
+                 loading="lazy"
+                 class="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105" />
 
             <!-- Gradient overlay for controls -->
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
 
-            <!-- Top live & tag badges -->
+            <!-- Top tag & HD cloud badge -->
             <div class="absolute top-2 left-2 right-2 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-black/60 text-blue-300 border border-blue-400/30 backdrop-blur-md uppercase tracking-wider">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-black/65 text-blue-300 border border-blue-400/30 uppercase tracking-wider">
                 ${v.tag}
               </span>
-              <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 backdrop-blur-md flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+              <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
+                <span>☁️</span> HD
               </span>
             </div>
 
-            <!-- Center Hover Play Button -->
-            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-              <div class="w-10 h-10 rounded-full bg-blue-600/90 text-white flex items-center justify-center text-base shadow-xl shadow-blue-500/30 backdrop-blur-md">
+            <!-- Center Play Button -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-11 h-11 rounded-full bg-blue-600/85 group-hover:bg-blue-500 group-hover:scale-110 text-white flex items-center justify-center text-base shadow-xl shadow-blue-500/30 transition-all duration-200">
                 ▶
               </div>
             </div>
@@ -951,22 +1055,30 @@ window.Class11A7JournalEngine = (function () {
     } else {
       notesContainer.style.display = "block";
       const grid = document.getElementById("galleryCustomNotesGrid");
+      const me = getActiveAccountMeta();
       if (grid) {
         grid.innerHTML = customNotes
-          .map(
-            (n) => `
+          .map((n) => {
+            const likes = Array.isArray(n.likedBy) ? n.likedBy : [];
+            const liked = likes.includes(me.id);
+            return `
           <div class="p-4 rounded-2xl bg-slate-900/90 border border-pink-500/20 shadow-lg text-white space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-pink-400 flex items-center gap-1.5">
-                <span>💌</span> ${n.author}
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-bold text-pink-400 flex items-center gap-1.5 truncate">
+                <span>💌</span> ${escapeHtml(n.author)}
               </span>
-              <span class="text-[10px] text-slate-500">${n.createdAt || ""}</span>
+              <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(n.createdAt || "")}</span>
             </div>
-            <h5 class="font-bold text-sm text-slate-100">${n.title}</h5>
-            <p class="text-xs text-slate-300 leading-relaxed italic">"${n.content}"</p>
+            <h5 class="font-bold text-sm text-slate-100">${escapeHtml(n.title)}</h5>
+            <p class="text-xs text-slate-300 leading-relaxed italic">"${escapeHtml(n.content)}"</p>
+            <div class="pt-1 flex items-center justify-end">
+              <button type="button" onclick="window.Class11A7JournalEngine.toggleNoteLike('${escapeHtml(n.id)}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer border ${liked ? "bg-rose-500/25 text-rose-300 border-rose-400/40" : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10"}">
+                ${liked ? "❤️" : "🤍"} ${likes.length}
+              </button>
+            </div>
           </div>
-        `
-          )
+        `;
+          })
           .join("");
       }
     }
@@ -1475,6 +1587,7 @@ window.Class11A7JournalEngine = (function () {
       if (!musicEnabled) {
         toggleMusic(true);
       }
+      fetchCloudNotes();
       setTimeout(() => {
         setupVideoObserver();
         setupSliderObserver();
@@ -1525,6 +1638,8 @@ window.Class11A7JournalEngine = (function () {
     openAddNoteModal,
     closeAddNoteModal,
     submitAddNote,
+    toggleNoteLike,
+    fetchCloudNotes,
     setVideoGridCols,
     scrollToSection,
   };
