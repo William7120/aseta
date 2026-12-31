@@ -1,26 +1,26 @@
 /* ============================================================================
-   ASETA 11A7 — CHRISTMAS 2026 FESTIVE THEME LAYER
-   - Gated cleanly by html.xmas-mode (1-click toggle via #toggleXmasBtn)
-   - Zero pointer-events interference, full Light & Dark parity
-   - Respects body.aseta-no-anim and prefers-reduced-motion
+   ASETA 11A7 — TẾT 2027 (XUÂN AN KHANG) FESTIVE THEME LAYER
+   - Gated cleanly by html.xmas-mode / html.tet-mode (1-click toggle via #toggleXmasBtn)
+   - Warm Crimson & Gold palette with full Light & Dark mode contrast parity
+   - Zero idle CPU burn: infinite animations ONLY run in html[data-perf-preset="high"]
    ============================================================================ */
 
-/* Hide decorative inline ornaments when Christmas mode is toggled OFF */
+/* Hide decorative inline ornaments when Tet mode is toggled OFF */
 html:not(.xmas-mode) .xmas-only {
   display: none !important;
 }
 
-/* Topbar 🎄 Toggle Button active festive glow */
+/* Topbar 🏮 Toggle Button active festive Crimson-Gold glow */
 html.xmas-mode #toggleXmasBtn {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(225, 29, 72, 0.18));
-  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.42), 0 4px 12px -4px rgba(16, 185, 129, 0.35);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(250, 204, 21, 0.24));
+  box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0.5), 0 4px 12px -4px rgba(220, 38, 38, 0.35);
 }
 html.dark.xmas-mode #toggleXmasBtn {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(244, 63, 94, 0.22));
-  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.42), 0 0 14px rgba(16, 185, 129, 0.25);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(250, 204, 21, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.45), 0 0 14px rgba(220, 38, 38, 0.28);
 }
 
-/* Snowfall Overlay Canvas */
+/* Falling Mai & Dao Petals Overlay Canvas */
 #asetaXmasSnowCanvas {
   position: fixed;
   inset: 0;
@@ -35,13 +35,13 @@ html.xmas-mode #asetaXmasSnowCanvas {
   opacity: 1;
 }
 
-/* Delicate Top Fairy Lights Garland right below #appNavbar */
+/* Delicate Top Red Lanterns & Golden Mai Blossoms Garland right below #appNavbar */
 #asetaXmasGarland {
   position: fixed;
   top: 56px;
   left: 0;
   right: 0;
-  height: 28px;
+  height: 30px;
   pointer-events: none !important;
   z-index: 29;
   overflow: hidden;
@@ -52,43 +52,43 @@ html.xmas-mode #asetaXmasGarland {
 }
 #asetaXmasGarland svg {
   width: 100%;
-  height: 28px;
+  height: 30px;
   display: block;
 }
 
-/* Twinkling LED Fairy Bulbs — opacity-only (100% GPU composited, zero filter repaints!) */
+/* Gentle Lantern & Blossom Shimmer — opacity-only (100% GPU composited, zero filter repaints!) */
 @keyframes xmas-twinkle-a {
   0%, 100% { opacity: 0.96; }
-  50% { opacity: 0.42; }
+  50% { opacity: 0.62; }
 }
 @keyframes xmas-twinkle-b {
-  0%, 100% { opacity: 0.42; }
+  0%, 100% { opacity: 0.62; }
   50% { opacity: 0.96; }
 }
 @keyframes xmas-tree-sway {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
 }
 @keyframes xmas-star-pulse {
   0%, 100% { opacity: 0.85; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.1); }
 }
 
-html[data-perf-preset="high"] .xmas-bulb-a { animation: xmas-twinkle-a 2.4s ease-in-out infinite; }
-html[data-perf-preset="high"] .xmas-bulb-b { animation: xmas-twinkle-b 2.8s ease-in-out infinite; }
-html[data-perf-preset="high"] .xmas-bulb-c { animation: xmas-twinkle-a 3.2s ease-in-out 0.6s infinite; }
+html[data-perf-preset="high"] .xmas-bulb-a { animation: xmas-twinkle-a 2.8s ease-in-out infinite; }
+html[data-perf-preset="high"] .xmas-bulb-b { animation: xmas-twinkle-b 3.2s ease-in-out infinite; }
+html[data-perf-preset="high"] .xmas-bulb-c { animation: xmas-twinkle-a 3.6s ease-in-out 0.6s infinite; }
 
-/* Inline Pine Tree & Ornament Accents next to Headings ("các chữ có cây thông các kiểu") */
+/* Inline Hoa Mai Blossom Accents next to Headings */
 .xmas-pine-inline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   vertical-align: -0.14em;
   flex-shrink: 0;
-  transform-origin: 50% 90%;
+  transform-origin: 50% 50%;
 }
 html[data-perf-preset="high"] .xmas-pine-inline {
-  animation: xmas-tree-sway 4.2s ease-in-out infinite;
+  animation: xmas-tree-sway 4.4s ease-in-out infinite;
 }
 .xmas-pine-inline.delay-1 { animation-delay: 0.8s; }
 .xmas-pine-inline.delay-2 { animation-delay: 1.5s; }
@@ -104,7 +104,7 @@ html[data-perf-preset="high"] .xmas-star-inline {
   animation: xmas-star-pulse 2.6s ease-in-out infinite;
 }
 
-/* Festive Heading Typography Treatment */
+/* Festive Tet Heading Typography Treatment (Crimson & Gold) */
 html.xmas-mode .xmas-heading-accent {
   position: relative;
   display: inline-flex;
@@ -112,35 +112,34 @@ html.xmas-mode .xmas-heading-accent {
   gap: 7px;
 }
 html.xmas-mode .xmas-text-festive {
-  background: linear-gradient(110deg, #166534 0%, #dc2626 48%, #b45309 100%);
+  background: linear-gradient(110deg, #b91c1c 0%, #d97706 50%, #dc2626 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
 }
 html.dark.xmas-mode .xmas-text-festive {
-  background: linear-gradient(110deg, #ffffff 0%, #fef08a 46%, #86efac 100%);
+  background: linear-gradient(110deg, #fef08a 0%, #facc15 48%, #fda4af 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
 }
 
-/* Santa Hat Perched on Logo Mark & Login Header */
+/* Mini Red Lantern Perched on Logo Mark */
 .xmas-hat-anchor {
   position: relative;
 }
 .xmas-logo-hat {
   position: absolute;
-  top: -8px;
-  left: -6px;
-  width: 22px;
-  height: 20px;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 21px;
   pointer-events: none;
-  transform: rotate(-14deg);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  transform: rotate(10deg);
   z-index: 5;
 }
 
-/* Frosted Snow Drift & Subtle Pine Glow on GlowWidgets Board + Bottom Dock */
+/* Golden-Crimson Silk Top Trim on GlowWidgets Board + Bottom Dock */
 html.xmas-mode .gw-board {
   position: relative;
 }
@@ -150,20 +149,20 @@ html.xmas-mode .gw-board::before {
   top: -1px;
   left: 28px;
   right: 28px;
-  height: 4px;
+  height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85) 22%, rgba(224, 242, 254, 0.95) 50%, rgba(255, 255, 255, 0.85) 78%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.72) 22%, rgba(250, 204, 21, 0.92) 50%, rgba(220, 38, 38, 0.72) 78%, transparent);
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 html.dark.xmas-mode .gw-board::before {
-  opacity: 0.42;
+  opacity: 0.62;
 }
 
-/* Subtle Festive Rim on Floating Bottom Dock */
+/* Subtle Golden-Crimson Rim on Floating Bottom Dock */
 html.xmas-mode #corbelBottomDock {
-  border-color: rgba(250, 204, 21, 0.24);
-  box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(52, 211, 153, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border-color: rgba(250, 204, 21, 0.28);
+  box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(220, 38, 38, 0.18), inset 0 1px 0 rgba(254, 240, 138, 0.18);
 }
 html.xmas-mode #corbelBottomDock::before {
   content: "";
@@ -171,14 +170,14 @@ html.xmas-mode #corbelBottomDock::before {
   top: -2px;
   left: 24px;
   right: 24px;
-  height: 3px;
+  height: 2.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78) 30%, rgba(254, 240, 138, 0.85) 50%, rgba(255, 255, 255, 0.78) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.85) 28%, rgba(250, 204, 21, 0.95) 50%, rgba(220, 38, 38, 0.85) 72%, transparent);
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.78;
 }
 
-/* Festive Tag Pill (e.g., on Login Card & Dashboard Header) */
+/* Festive Tet Tag Pill (Login Card & Dashboard Header) */
 .xmas-season-pill {
   display: inline-flex;
   align-items: center;
@@ -188,20 +187,20 @@ html.xmas-mode #corbelBottomDock::before {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  background: linear-gradient(135deg, rgba(22, 163, 74, 0.18), rgba(225, 29, 72, 0.18));
-  border: 1px solid rgba(250, 204, 21, 0.32);
-  color: #fde68a;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.24), rgba(245, 158, 11, 0.22));
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  color: #fef08a;
 }
 html:not(.dark) .xmas-season-pill-light {
-  background: linear-gradient(135deg, rgba(22, 163, 74, 0.12), rgba(225, 29, 72, 0.10));
-  border: 1px solid rgba(22, 163, 74, 0.26);
-  color: #166534;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(245, 158, 11, 0.14));
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  color: #b91c1c;
 }
 
-/* Login Card Christmas Top Glow & Snow Trim */
+/* Login Card Tet Crimson-Gold Top Glow & Ribbon */
 html.xmas-mode #loginCard3D {
-  border-color: rgba(250, 204, 21, 0.22) !important;
-  box-shadow: 0 26px 75px -20px rgba(0, 0, 0, 0.9), 0 0 42px -16px rgba(16, 185, 129, 0.28) !important;
+  border-color: rgba(250, 204, 21, 0.26) !important;
+  box-shadow: 0 26px 75px -20px rgba(0, 0, 0, 0.9), 0 0 42px -16px rgba(220, 38, 38, 0.34) !important;
 }
 html.xmas-mode #loginCard3D::before {
   content: "";
@@ -210,14 +209,14 @@ html.xmas-mode #loginCard3D::before {
   left: 20px;
   right: 20px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ef4444 25%, #fde047 50%, #22c55e 75%, transparent);
+  background: linear-gradient(90deg, transparent, #dc2626 22%, #facc15 50%, #f97316 78%, transparent);
   pointer-events: none;
   z-index: 2;
 }
 
-/* Festive Subtle Pine Border on Exam Launch Modal */
+/* Festive Subtle Gold Border on Exam Launch Modal */
 html.xmas-mode #examLaunchConfigCard {
-  border-color: rgba(52, 211, 153, 0.34) !important;
+  border-color: rgba(250, 204, 21, 0.38) !important;
 }
 
 /* Respect Siêu Mượt, Cân Bằng & Reduced Motion: stop animations cleanly while keeping static ornaments */

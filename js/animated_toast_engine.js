@@ -366,22 +366,27 @@
             };
         }
 
-        // 3. Appearance / Christmas / Performance
+        // 3. Appearance / Tet Festive / Performance
         if (
+            raw.startsWith("🏮") ||
+            raw.startsWith("🧧") ||
+            raw.startsWith("🌸") ||
             raw.startsWith("🎄") ||
             raw.startsWith("✨") ||
             raw.startsWith("⚡") ||
+            lower.includes("tết") ||
+            lower.includes("xuân") ||
             lower.includes("giáng sinh") ||
             lower.includes("đồ họa") ||
-            lower.includes("giao diện") ||
-            lower.includes("tuyết")
+            lower.includes("giao diện")
         ) {
             const isPerf = raw.startsWith("⚡") || lower.includes("đồ họa");
+            const isTet = raw.startsWith("🏮") || raw.startsWith("🧧") || raw.startsWith("🌸") || lower.includes("tết") || lower.includes("xuân");
             return {
-                title: isPerf ? "Hiệu năng & Đồ họa" : "Tùy chỉnh giao diện",
+                title: isPerf ? "Hiệu năng & Đồ họa" : (isTet ? "Giao diện Tết 2027" : "Tùy chỉnh giao diện"),
                 description: cleanDesc,
-                icon: isPerf ? "⚡" : (raw.startsWith("🎄") ? "🎄" : "✨"),
-                color: "#8B5CF6",
+                icon: isPerf ? "⚡" : (isTet ? "🏮" : "✨"),
+                color: isTet ? "#E11D48" : "#8B5CF6",
                 duration: 3400
             };
         }
@@ -518,11 +523,17 @@
     }
 
     function show(msgOrOptions) {
-        const stack = getStackContainer();
-        if (!stack) return null;
-
         const cfg = classifyNotification(msgOrOptions);
         if (!cfg.description) return null;
+
+        // Ưu tiên hiển thị trực tiếp ngay trên Dynamic Island chuẩn iPhone (không hiện trùng 2 nơi)
+        if (window.AsetaLivingDesk && window.AsetaLivingDesk.DynamicIsland && typeof window.AsetaLivingDesk.DynamicIsland.notify === "function") {
+            window.AsetaLivingDesk.DynamicIsland.notify(cfg);
+            return "island";
+        }
+
+        const stack = getStackContainer();
+        if (!stack) return null;
 
         // Capture current positions for FLIP layout animation (like Framer Motion layout)
         const firstRects = new Map();
